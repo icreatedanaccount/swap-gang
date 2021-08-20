@@ -5,8 +5,8 @@ Pre-requisites:
 
 Setup in a nut shell
 ```
-git clone https://github.com/john--/RiskMoonScripts.git
-cd RiskMoonScripts/bot
+git clone https://github.com/icreatedanaccount/swap-gang.git sg
+cd sg/bot
 npm install
 mkdir secrets
 echo BOTTOKEN="YOURSECRETTGTOKENHERE" > ./secrets/.env
