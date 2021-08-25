@@ -10,7 +10,7 @@ const BigNumber = require('bignumber.js');
 const Web3 = require('web3');
 const web3 = new Web3('https://bsc-dataseed1.binance.org:443');
 const abi = require('./abis/PornRocket.json');
-const pornRocketContract = new web3.eth.Contract(
+const tokenContract = new web3.eth.Contract(
     abi,
     ADDRESS_COIN,
 );
@@ -28,16 +28,16 @@ class PornRocketStats {
   };
 
   getBurnedTokens = async function() {
-    return (await pornRocketContract.methods.balanceOf(
+    return (await tokenContract.methods.balanceOf(
         '0x000000000000000000000000000000000000dead').call())
         / Math.pow(10, this.numDecimals);
   };
   getTotalSupply = async function() {
-    return (await pornRocketContract.methods.totalSupply().call())
+    return (await tokenContract.methods.totalSupply().call())
         / Math.pow(10, this.numDecimals);
   };
   getDecimals = async function() {
-    return await pornRocketContract.methods.decimals().call();
+    return await tokenContract.methods.decimals().call();
   };
   getDollarFormatted = function(rawDollar) {
     return '$' + rawDollar.toLocaleString('en-US',
@@ -62,7 +62,7 @@ class PornRocketPrice {
   }
 
   init = async function() {
-    this.decimals = await pornRocketContract.methods.decimals().call();
+    this.decimals = await tokenContract.methods.decimals().call();
     this.contractPairsA = [];
     this.contractPairsB = [];
 
