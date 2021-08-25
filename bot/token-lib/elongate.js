@@ -6,10 +6,10 @@ const ADDRESS_COIN = '0x2a9718deff471f3bb91fa0eceab14154f150a385';
 const ADDRESS_USDT = '0xe9e7cea3dedca5984780bafc599bd69add087d56';
 const ENABLE_PANCAKESWAP_V1 = false;
 const ENABLE_PANCAKESWAP_V2 = true;
-const BigNumber = require('bignumber.js');
+const BigNumber = require('../bignumber');
 const Web3 = require('web3');
 const web3 = new Web3('https://bsc-dataseed1.binance.org:443');
-const abi = require('./abis/Elongate.json');
+const abi = require('../abis/Elongate.json');
 const tokenContract = new web3.eth.Contract(
     abi,
     ADDRESS_COIN,
@@ -46,8 +46,8 @@ class ElongateStats {
 }
 
 class ElongatePrice {
-  pancakeswapFactoryAbi = require('./abis/PancakeFactoryV2.json');
-  pancakeswapPairAbi = require('./abis/PancakePair.json');
+  pancakeswapFactoryAbi = require('../abis/PancakeFactoryV2.json');
+  pancakeswapPairAbi = require('../abis/PancakePair.json');
   pancakeswapFactoryV1 = new web3.eth.Contract(
       this.pancakeswapFactoryAbi,
       PANCAKESWAP_FACTORY_ADDR_V1,

@@ -17,6 +17,7 @@ class TokenInfo {
     this.walletAmount = walletAmount
     this.timesMoved = timesMoved
 
+    // Swap profit calculations
     const afterTaxRate = 1 - this.tax
     const tokensBoughtOnPancakeSwap = this.walletAmount.dividedBy(pancakePrice)
     const amountPaid = tokensBoughtOnPancakeSwap.multipliedBy(pancakePrice)

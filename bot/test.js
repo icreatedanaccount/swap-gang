@@ -1,7 +1,9 @@
-const PORNROCKETLIB = require('./pornrocketlib.js')
-const BABYBNBLIB = require('./babybnb.js')
-const ELONGATELIB = require('./elongate.js')
-const ENERGYXLIB = require('./energyx.js')
+const PORNROCKETLIB = require('./token-lib/pornrocketlib.js')
+const BABYBNBLIB = require('./token-lib/babybnb.js')
+const ELONGATELIB = require('./token-lib/elongate.js')
+const ENERGYXLIB = require('./token-lib/energyx.js')
+const FULLSENDLIB = require('./token-lib/fullsend.js')
+const KARENLIB = require('./token-lib/karen.js')
 const BITMARTLIB = require('./bitmartlib')
 const BigNumber = require('bignumber.js')
 const Table = require('cli-table')
@@ -17,6 +19,8 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
   const babybnbPrice = new BABYBNBLIB.BabybnbPrice()
   const elongatePrice = new ELONGATELIB.ElongatePrice()
   const energyxPrice = new ENERGYXLIB.EnergyxPrice()
+  const fullsendPrice = new FULLSENDLIB.FullsendPrice()
+  const karenPrice = new KARENLIB.KarenPrice()
 
   // BITMART PRICE API
   const bitmartPriceApi = new BITMARTLIB.BitMartPrice()
@@ -27,11 +31,14 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
     const babybnbToken = await getTokenInfo(babybnbPrice, 'BABYBNB_USDT', 0.1, 0)
     const elongateToken = await getTokenInfo(elongatePrice, 'ELONGATE_USDT', 0.1, 0)
     const energyxToken = await getTokenInfo(energyxPrice, 'ENERGYX_USDT', 0.1, 2.5)
-    coinPrint([pornRocketToken, babybnbToken, elongateToken, energyxToken])
+    const fullsendToken = await getTokenInfo(fullsendPrice, 'FULLSEND_USDT', 0.1, 4.5)
+    const karenToken = await getTokenInfo(karenPrice, 'KAREN_USDT', 0.08, 3.5)
+    coinPrint([pornRocketToken, babybnbToken, elongateToken, energyxToken, fullsendToken, karenToken])
   }, 1000)
 
   async function coinPrint (tokens) {
     const table = new Table({head: HEADERS, colWidths: [20, 30, 30, 20]})
+    tokens.sort((a,b) => (a.swapProfit.toNumber() < b.swapProfit.toNumber()) ? 1 : -1)
     tokens.forEach(token => table.push(token.toArray()))
     console.log(table.toString())
   }
