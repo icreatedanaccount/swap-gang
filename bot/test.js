@@ -2,8 +2,8 @@ const PORNROCKETLIB = require('./pornrocketlib.js')
 const BITMARTLIB = require('./bitmartlib')
 const BigNumber = require('bignumber.js')
 const Table = require('cli-table')
-const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit']
 const TOKENINFO = require('./models/token-info');
+const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
 
 (async function () {
   const WALLET_AMOUNT = new BigNumber(250)
