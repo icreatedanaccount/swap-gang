@@ -1,4 +1,4 @@
-const BITMARTLIB = require('./bitmartlib.js');
+const BITMARTLIB = require('./lib/bitmart/bitmartlib.js');
 
 (async function () {
   const bitmartPrice = new BITMARTLIB.BitMartPrice();

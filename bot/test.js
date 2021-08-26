@@ -1,17 +1,34 @@
 // TOKENS LIB IMPORTS
-const PORNROCKETLIB = require('./token-lib/pornrocketlib.js')
-const ELONGATELIB = require('./token-lib/elongate.js')
-const ENERGYXLIB = require('./token-lib/energyx.js')
-const FULLSENDLIB = require('./token-lib/fullsend.js')
-const KARENLIB = require('./token-lib/karen.js')
-const MCONTENTLIB = require('./token-lib/mcontent.js')
-const MOONSHOTLIB = require('./token-lib/moonshot.js')
-const NAFTYLIB = require('./token-lib/nafty.js')
-const REALTRUMPTOKENLIB = require('./token-lib/realtrumptoken.js')
-const SAFEMARSLIB = require('./token-lib/safemars.js')
+const PORNROCKETLIB = require('./lib/token-lib/pornrocketlib.js')
+const ELONGATELIB = require('./lib/token-lib/elongate.js')
+const ENERGYXLIB = require('./lib/token-lib/energyx.js')
+const FULLSENDLIB = require('./lib/token-lib/fullsend.js')
+const KARENLIB = require('./lib/token-lib/karen.js')
+const MCONTENTLIB = require('./lib/token-lib/mcontent.js')
+const MOONSHOTLIB = require('./lib/token-lib/moonshot.js')
+const NAFTYLIB = require('./lib/token-lib/nafty.js')
+const REALTRUMPTOKENLIB = require('./lib/token-lib/realtrumptoken.js')
+const SAFEMARSLIB = require('./lib/token-lib/safemars.js')
+const SAFEMOONLIB = require('./lib/token-lib/safemoon.js')
+const SAFESTARLIB = require('./lib/token-lib/safestar.js')
+const WENMOONLIB = require('./lib/token-lib/wenmoon.js')
+const YUMMYLIB = require('./lib/token-lib/yummy.js')
+const ZEPLIB = require('./lib/token-lib/zep.js')
+const VANCATLIB = require('./lib/token-lib/vancat.js')
+const GMRLIB = require('./lib/token-lib/gmr.js')
+const MILLIB = require('./lib/token-lib/mil.js')
+const ASSLIB = require('./lib/token-lib/ass.js')
+const DADDYDOGELIB = require('./lib/token-lib/daddydoge.js')
+const PIGLIB = require('./lib/token-lib/pig.js')
+const LOVELYLIB = require('./lib/token-lib/lovely.js')
+const X100XLIB = require('./lib/token-lib/100x.js')
+const FOXLIB = require('./lib/token-lib/fox.js')
+const HODLLIB = require('./lib/token-lib/hodl.js')
+const PAPELLIB = require('./lib/token-lib/papel.js')
+const SGOLIB = require('./lib/token-lib/sgo.js')
 
-const BITMARTLIB = require('./bitmartlib')
-const BigNumber = require('bignumber.js')
+const BITMARTLIB = require('./lib/bitmart/bitmartlib')
+const BigNumber = require('./lib/bignumber')
 const Table = require('cli-table')
 const TOKENINFO = require('./models/token-info')
 const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
@@ -31,6 +48,23 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
   const naftyPrice = new NAFTYLIB.NaftyPrice()
   const realTrumpTokenPrice = new REALTRUMPTOKENLIB.RealTrumpTokenPrice()
   const safeMarsPrice = new SAFEMARSLIB.SafeMarsPrice()
+  const safeMoonPrice = new SAFEMOONLIB.SafeMoonPrice()
+  const safeStarPrice = new SAFESTARLIB.SafeStarPrice()
+  const wenMoonPrice = new WENMOONLIB.WenoonPrice()
+  const yummyPrice = new YUMMYLIB.YummyPrice()
+  const zepPrice = new ZEPLIB.ZepPrice()
+  const vancatPrice = new VANCATLIB.VancatPrice()
+  const gmrPrice = new GMRLIB.GmrPrice()
+  const milPrice = new MILLIB.MilPrice()
+  const assPrice = new ASSLIB.AssPrice()
+  const daddydogePrice = new DADDYDOGELIB.DaddyDogePrice()
+  const pigPrice = new PIGLIB.PigPrice()
+  const lovelyPrice = new LOVELYLIB.LovelyPrice()
+  const x100xPrice = new X100XLIB.X100xPrice()
+  const foxPrice = new FOXLIB.FoxPrice()
+  const hodlPrice = new HODLLIB.HodlPrice()
+  const papelPrice = new PAPELLIB.PapelPrice()
+  const sgoPrice = new SGOLIB.SgoPrice()
 
   // BITMART PRICE API
   const bitmartPriceApi = new BITMARTLIB.BitMartPrice()
@@ -48,6 +82,23 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
       const naftyToken = await getTokenInfo(naftyPrice, 'NAFTY_USDT', 0.1, 0)
       const realTrumpToken = await getTokenInfo(realTrumpTokenPrice, 'RTT_USDT', 0.1, 0)
       const safeMarsToken = await getTokenInfo(safeMarsPrice, 'SAFEMARS_USDT', 0.04, 1.5)
+      const safeMoonToken = await getTokenInfo(safeMoonPrice, 'SAFEMOON_USDT', 0.12, 0.5)
+      const safeStarToken = await getTokenInfo(safeStarPrice, 'SAFESTAR_USDT', 0.1, 0)
+      const wenMoonToken = await getTokenInfo(wenMoonPrice, 'WENMOON_USDT', 0.15, 0)
+      const yummyToken = await getTokenInfo(yummyPrice, 'YUMMY_USDT', 0.09, 0)
+      const zepToken = await getTokenInfo(zepPrice, 'ZEP_USDT', 0.1, 0)
+      const vancatToken = await getTokenInfo(vancatPrice, 'VANCAT_USDT', 0.1, 0)
+      const gmrToken = await getTokenInfo(gmrPrice, 'GMR_USDT', 0.1, 0)
+      const milToken = await getTokenInfo(milPrice, 'MIL_USDT', 0.08, 0)
+      const assToken = await getTokenInfo(assPrice, 'ASS_USDT', 0.1, 0)
+      const daddydogeToken = await getTokenInfo(daddydogePrice, 'DADDYDOGE_USDT', 0.09, 0)
+      const pigToken = await getTokenInfo(pigPrice, 'PIG_USDT', 0.05, 0)
+      const lovelyToken = await getTokenInfo(lovelyPrice, 'LOVELY_USDT', 0, 0)
+      const x100xToken = await getTokenInfo(x100xPrice, '100X_USDT', 0.1, 0)
+      const foxToken = await getTokenInfo(foxPrice, 'FOX_USDT', 0.12, 0)
+      const hodlToken = await getTokenInfo(hodlPrice, 'HODL_USDT', 0.1, 0)
+      const papelToken = await getTokenInfo(papelPrice, 'PAPEL_USDT', 0.1, 0)
+      const sgoToken = await getTokenInfo(sgoPrice, 'SGO_USDT', 0.12, 0)
       printTokensTable([
         pornRocketToken,
         elongateToken,
@@ -58,7 +109,25 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
         moonshotToken,
         naftyToken,
         realTrumpToken,
-        safeMarsToken])
+        safeMarsToken,
+        safeMoonToken,
+        safeStarToken,
+        wenMoonToken,
+        yummyToken,
+        zepToken,
+        vancatToken,
+        gmrToken,
+        milToken,
+        assToken,
+        daddydogeToken,
+        pigToken,
+        lovelyToken,
+        x100xToken,
+        foxToken,
+        hodlToken,
+        papelToken,
+        sgoToken
+      ])
     }
     catch (e) {
       console.error(e);
@@ -67,14 +136,26 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
 
   async function printTokensTable (tokens) {
     const table = new Table({head: HEADERS, colWidths: [20, 30, 30, 20]})
-    tokens.sort((a, b) => (a.swapProfit.toNumber() < b.swapProfit.toNumber()) ? 1 : -1)
+    tokens.sort((a, b) => (isNaN(a.swapProfit) || a.swapProfit.toNumber() < b.swapProfit.toNumber()) ? 1 : -1)
     tokens.forEach(token => table.push(token.toArray()))
     console.log(table.toString())
   }
 
   async function getTokenInfo (onChainPriceLib, symbol, tax, additionalFees = 0) {
-    const pancakePrice = await onChainPriceLib.getLatestPrice()
-    const bitmartPrice = new BigNumber((await bitmartPriceApi.getLatestPrice(symbol))['current_price'])
+    let pancakePrice = NaN
+    let bitmartPrice = NaN
+    try {
+      pancakePrice = await onChainPriceLib.getLatestPrice()
+    }
+    catch (e) {
+      console.error(e)
+    }
+    try {
+      bitmartPrice = new BigNumber((await bitmartPriceApi.getLatestPrice(symbol))['current_price'])
+    }
+    catch (e) {
+      console.error(e)
+    }
     return new TOKENINFO.TokenInfo(
       symbol,
       pancakePrice,

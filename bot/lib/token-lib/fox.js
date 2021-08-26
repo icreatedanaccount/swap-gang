@@ -2,22 +2,22 @@
 const PANCAKESWAP_FACTORY_ADDR_V1 = '0xBCfCcbde45cE874adCB698cC183deBcF17952812';
 const PANCAKESWAP_FACTORY_ADDR_V2 = '0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73';
 const ADDRESS_BNB = '0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c';
-const ADDRESS_COIN = '0x5788105375ecF7F675C29e822FD85fCd84d4cd86';
+const ADDRESS_COIN = '0xFAd8E46123D7b4e77496491769C167FF894d2ACB';
 const ADDRESS_USDT = '0xe9e7cea3dedca5984780bafc599bd69add087d56';
 const ENABLE_PANCAKESWAP_V1 = false;
 const ENABLE_PANCAKESWAP_V2 = true;
 const BigNumber = require('../bignumber');
 const Web3 = require('web3');
 const web3 = new Web3('https://bsc-dataseed1.binance.org:443');
-const abi = require('../abis/Hodl.json');
+const abi = require('../../abis/Fox.json');
 const tokenContract = new web3.eth.Contract(
     abi,
     ADDRESS_COIN,
 );
 
-class HodlPrice {
-  pancakeswapFactoryAbi = require('../abis/PancakeFactoryV2.json');
-  pancakeswapPairAbi = require('../abis/PancakePair.json');
+class FoxPrice {
+  pancakeswapFactoryAbi = require('../../abis/PancakeFactoryV2.json');
+  pancakeswapPairAbi = require('../../abis/PancakePair.json');
   pancakeswapFactoryV1 = new web3.eth.Contract(
       this.pancakeswapFactoryAbi,
       PANCAKESWAP_FACTORY_ADDR_V1,
@@ -144,4 +144,4 @@ class HodlPrice {
   };
 }
 
-module.exports.HodlPrice = HodlPrice;
+module.exports.FoxPrice = FoxPrice;

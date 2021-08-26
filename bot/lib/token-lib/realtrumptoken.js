@@ -2,20 +2,20 @@
 const PANCAKESWAP_FACTORY_ADDR_V1 = '0xBCfCcbde45cE874adCB698cC183deBcF17952812';
 const PANCAKESWAP_FACTORY_ADDR_V2 = '0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73';
 const ADDRESS_BNB = '0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c';
-const ADDRESS_COIN = '0x3ad9594151886ce8538c1ff615efa2385a8c3a88';
+const ADDRESS_COIN = '0x158648792927ebb7a5c0d598bab4d23417465e0b';
 const ADDRESS_USDT = '0xe9e7cea3dedca5984780bafc599bd69add087d56';
 const ENABLE_PANCAKESWAP_V1 = false;
 const ENABLE_PANCAKESWAP_V2 = true;
 const BigNumber = require('../bignumber');
 const Web3 = require('web3');
 const web3 = new Web3('https://bsc-dataseed1.binance.org:443');
-const abi = require('../abis/Safemars.json');
+const abi = require('../../abis/RealTrumpToken.json');
 const tokenContract = new web3.eth.Contract(
     abi,
     ADDRESS_COIN,
 );
 
-class SafeMarsStats {
+class RealTrumpTokenStats {
 
   decimals = 9; // gets overriden at run-time
 
@@ -45,9 +45,9 @@ class SafeMarsStats {
   };
 }
 
-class SafeMarsPrice {
-  pancakeswapFactoryAbi = require('../abis/PancakeFactoryV2.json');
-  pancakeswapPairAbi = require('../abis/PancakePair.json');
+class RealTrumpTokenPrice {
+  pancakeswapFactoryAbi = require('../../abis/PancakeFactoryV2.json');
+  pancakeswapPairAbi = require('../../abis/PancakePair.json');
   pancakeswapFactoryV1 = new web3.eth.Contract(
       this.pancakeswapFactoryAbi,
       PANCAKESWAP_FACTORY_ADDR_V1,
@@ -174,5 +174,5 @@ class SafeMarsPrice {
   };
 }
 
-module.exports.SafeMarsPrice = SafeMarsPrice;
-module.exports.SafeMarsStats = SafeMarsStats;
+module.exports.RealTrumpTokenPrice = RealTrumpTokenPrice;
+module.exports.RealTrumpTokenStats = RealTrumpTokenStats;

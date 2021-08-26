@@ -2,22 +2,22 @@
 const PANCAKESWAP_FACTORY_ADDR_V1 = '0xBCfCcbde45cE874adCB698cC183deBcF17952812';
 const PANCAKESWAP_FACTORY_ADDR_V2 = '0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73';
 const ADDRESS_BNB = '0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c';
-const ADDRESS_COIN = '0xe5d46cc0fd592804b36f9dc6d2ed7d4d149ebd6f';
+const ADDRESS_COIN = '0xb93ba7DC61ECFced69067151FC00C41cA369A797';
 const ADDRESS_USDT = '0xe9e7cea3dedca5984780bafc599bd69add087d56';
 const ENABLE_PANCAKESWAP_V1 = false;
 const ENABLE_PANCAKESWAP_V2 = true;
 const BigNumber = require('../bignumber');
 const Web3 = require('web3');
 const web3 = new Web3('https://bsc-dataseed1.binance.org:443');
-const abi = require('../abis/Sgo.json');
+const abi = require('../../abis/Wenmoon');
 const tokenContract = new web3.eth.Contract(
     abi,
     ADDRESS_COIN,
 );
 
-class SgoPrice {
-  pancakeswapFactoryAbi = require('../abis/PancakeFactoryV2.json');
-  pancakeswapPairAbi = require('../abis/PancakePair.json');
+class WenoonPrice {
+  pancakeswapFactoryAbi = require('../../abis/PancakeFactoryV2.json');
+  pancakeswapPairAbi = require('../../abis/PancakePair.json');
   pancakeswapFactoryV1 = new web3.eth.Contract(
       this.pancakeswapFactoryAbi,
       PANCAKESWAP_FACTORY_ADDR_V1,
@@ -144,4 +144,4 @@ class SgoPrice {
   };
 }
 
-module.exports.SgoPrice = SgoPrice;
+module.exports.WenoonPrice = WenoonPrice;

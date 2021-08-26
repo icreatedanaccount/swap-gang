@@ -1,5 +1,5 @@
-const RISKMOONLIB = require('./token-lib/riskmoonlib.js');
-const PORNROCKETLIB = require('./token-lib/pornrocketlib.js');
+const RISKMOONLIB = require('./lib/token-lib/riskmoonlib.js');
+const PORNROCKETLIB = require('./lib/token-lib/pornrocketlib.js');
 
 (async function () {
   const rmPrice = new RISKMOONLIB.RiskmoonPrice();  

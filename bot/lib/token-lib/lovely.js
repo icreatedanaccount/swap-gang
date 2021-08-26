@@ -2,52 +2,22 @@
 const PANCAKESWAP_FACTORY_ADDR_V1 = '0xBCfCcbde45cE874adCB698cC183deBcF17952812';
 const PANCAKESWAP_FACTORY_ADDR_V2 = '0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73';
 const ADDRESS_BNB = '0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c';
-const ADDRESS_COIN = '0x8076C74C5e3F5852037F31Ff0093Eeb8c8ADd8D3';
+const ADDRESS_COIN = '0x9E24415d1e549EBc626a13a482Bb117a2B43e9CF';
 const ADDRESS_USDT = '0xe9e7cea3dedca5984780bafc599bd69add087d56';
 const ENABLE_PANCAKESWAP_V1 = false;
 const ENABLE_PANCAKESWAP_V2 = true;
 const BigNumber = require('../bignumber');
 const Web3 = require('web3');
 const web3 = new Web3('https://bsc-dataseed1.binance.org:443');
-const abi = require('../abis/Safemoon.json');
+const abi = require('../../abis/Lovely.json');
 const tokenContract = new web3.eth.Contract(
     abi,
     ADDRESS_COIN,
 );
 
-class SafeMoonStats {
-
-  decimals = 9; // gets overriden at run-time
-
-  constructor() {
-    this.init();
-  }
-
-  init = async function() {
-    this.numDecimals = await this.getDecimals();
-  };
-
-  getBurnedTokens = async function() {
-    return (await tokenContract.methods.balanceOf(
-        '0x000000000000000000000000000000000000dead').call())
-        / Math.pow(10, this.numDecimals);
-  };
-  getTotalSupply = async function() {
-    return (await tokenContract.methods.totalSupply().call())
-        / Math.pow(10, this.numDecimals);
-  };
-  getDecimals = async function() {
-    return await tokenContract.methods.decimals().call();
-  };
-  getDollarFormatted = function(rawDollar) {
-    return '$' + rawDollar.toLocaleString('en-US',
-        {minimumFractionDigits: 2, maximumFractionDigits: 2});
-  };
-}
-
-class SafeMoonPrice {
-  pancakeswapFactoryAbi = require('../abis/PancakeFactoryV2.json');
-  pancakeswapPairAbi = require('../abis/PancakePair.json');
+class LovelyPrice {
+  pancakeswapFactoryAbi = require('../../abis/PancakeFactoryV2.json');
+  pancakeswapPairAbi = require('../../abis/PancakePair.json');
   pancakeswapFactoryV1 = new web3.eth.Contract(
       this.pancakeswapFactoryAbi,
       PANCAKESWAP_FACTORY_ADDR_V1,
@@ -174,5 +144,4 @@ class SafeMoonPrice {
   };
 }
 
-module.exports.SafeMoonPrice = SafeMoonPrice;
-module.exports.SafeMoonStats = SafeMoonStats;
+module.exports.LovelyPrice = LovelyPrice;

@@ -2,52 +2,22 @@
 const PANCAKESWAP_FACTORY_ADDR_V1 = '0xBCfCcbde45cE874adCB698cC183deBcF17952812';
 const PANCAKESWAP_FACTORY_ADDR_V2 = '0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73';
 const ADDRESS_BNB = '0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c';
-const ADDRESS_COIN = '0xCF9f991b14620f5ad144Eec11f9bc7Bf08987622';
+const ADDRESS_COIN = '0x2E291e1c9f85a86d0C58Ae15621aaC005a8b2EAD';
 const ADDRESS_USDT = '0xe9e7cea3dedca5984780bafc599bd69add087d56';
 const ENABLE_PANCAKESWAP_V1 = false;
 const ENABLE_PANCAKESWAP_V2 = true;
 const BigNumber = require('../bignumber');
 const Web3 = require('web3');
 const web3 = new Web3('https://bsc-dataseed1.binance.org:443');
-const abi = require('../abis/PornRocket.json');
+const abi = require('../../abis/Zep.json');
 const tokenContract = new web3.eth.Contract(
     abi,
     ADDRESS_COIN,
 );
 
-class PornRocketStats {
-
-  decimals = 9; // gets overriden at run-time
-
-  constructor() {
-    this.init();
-  }
-
-  init = async function() {
-    this.numDecimals = await this.getDecimals();
-  };
-
-  getBurnedTokens = async function() {
-    return (await tokenContract.methods.balanceOf(
-        '0x000000000000000000000000000000000000dead').call())
-        / Math.pow(10, this.numDecimals);
-  };
-  getTotalSupply = async function() {
-    return (await tokenContract.methods.totalSupply().call())
-        / Math.pow(10, this.numDecimals);
-  };
-  getDecimals = async function() {
-    return await tokenContract.methods.decimals().call();
-  };
-  getDollarFormatted = function(rawDollar) {
-    return '$' + rawDollar.toLocaleString('en-US',
-        {minimumFractionDigits: 2, maximumFractionDigits: 2});
-  };
-}
-
-class PornRocketPrice {
-  pancakeswapFactoryAbi = require('../abis/PancakeFactoryV2.json');
-  pancakeswapPairAbi = require('../abis/PancakePair.json');
+class ZepPrice {
+  pancakeswapFactoryAbi = require('../../abis/PancakeFactoryV2.json');
+  pancakeswapPairAbi = require('../../abis/PancakePair.json');
   pancakeswapFactoryV1 = new web3.eth.Contract(
       this.pancakeswapFactoryAbi,
       PANCAKESWAP_FACTORY_ADDR_V1,
@@ -67,24 +37,20 @@ class PornRocketPrice {
     this.contractPairsB = [];
 
     if (ENABLE_PANCAKESWAP_V1) {
-      // PCS V1, pairA = PORNROCKET/BNB
       this.contractPairsA.push(
           await this.getContractPair(this.pancakeswapFactoryV1, ADDRESS_COIN,
               ADDRESS_BNB));
 
-      // PCS V1, pairB = BNB/USDT
       this.contractPairsB.push(
           await this.getContractPair(this.pancakeswapFactoryV1, ADDRESS_BNB,
               ADDRESS_USDT));
     }
 
     if (ENABLE_PANCAKESWAP_V2) {
-      // PCS V2, pairA = PORNROCKET/BNB
       this.contractPairsA.push(
           await this.getContractPair(this.pancakeswapFactoryV2, ADDRESS_COIN,
               ADDRESS_BNB));
 
-      // PCS V2, pairB = BNB/USDT
       this.contractPairsB.push(
           await this.getContractPair(this.pancakeswapFactoryV2, ADDRESS_BNB,
               ADDRESS_USDT));
@@ -167,10 +133,7 @@ class PornRocketPrice {
             (cp) => ({call: cp.methods.getReserves(), contract: cp})),
     );
 
-    // Calculate average price for PORNROCKET/BNB pair from reserves for PCS V1/V2
     const pairPriceA = this.getAveragedPriceFromReserves(reservesResultsA);
-
-    // Calculate average price for BNB/USDT pair from reserves for PCS V1/V2
     const pairPriceB = this.getAveragedPriceFromReserves(reservesResultsB);
 
     // Multiply pair A by pair B to get the USD value
@@ -181,5 +144,4 @@ class PornRocketPrice {
   };
 }
 
-module.exports.PornRocketPrice = PornRocketPrice;
-module.exports.PornRocketStats = PornRocketStats;
+module.exports.ZepPrice = ZepPrice;
