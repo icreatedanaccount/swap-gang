@@ -148,13 +148,13 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
       pancakePrice = await onChainPriceLib.getLatestPrice()
     }
     catch (e) {
-      console.error(e)
+      // console.error(e)
     }
     try {
       bitmartPrice = new BigNumber((await bitmartPriceApi.getLatestPrice(symbol))['current_price'])
     }
     catch (e) {
-      console.error(e)
+      // console.error(e)
     }
     return new TOKENINFO.TokenInfo(
       symbol,
