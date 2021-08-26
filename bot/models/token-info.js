@@ -29,7 +29,11 @@ class TokenInfo {
   }
 
   toArray () {
-    return [this.symbol, this.pancakePrice.toFixed(12), this.bitmartPrice.toFixed(12), this.swapProfit.toFixed(6)]
+    return [
+      this.symbol,
+      this.pancakePrice ? this.pancakePrice.toFixed(12) : '?',
+      this.bitmartPrice ? this.bitmartPrice.toFixed(12) : '?',
+      this.swapProfit ? this.swapProfit.toFixed(6) : NaN]
   }
 }
 
