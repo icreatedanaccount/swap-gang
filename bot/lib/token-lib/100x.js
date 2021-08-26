@@ -137,10 +137,7 @@ class X100xPrice {
     const pairPriceB = this.getAveragedPriceFromReserves(reservesResultsB);
 
     // Multiply pair A by pair B to get the USD value
-    let price = pairPriceA.multipliedBy(pairPriceB);
-
-    // number is still a whole number, apply the proper decimal places from the contract (9)
-    return price.dividedBy(Math.pow(10, this.decimals));
+    return pairPriceA.multipliedBy(pairPriceB);
   };
 }
 
