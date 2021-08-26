@@ -32,7 +32,7 @@ class VancatPrice {
   }
 
   init = async function() {
-    this.decimals = await tokenContract.methods.decimals().call();
+    this.decimals = 18
     this.contractPairsA = [];
     this.contractPairsB = [];
 
