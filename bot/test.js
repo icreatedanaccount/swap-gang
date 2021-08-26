@@ -69,7 +69,7 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
   // BITMART PRICE API
   const bitmartPriceApi = new BITMARTLIB.BitMartPrice()
 
-  // Get token information every second
+  // Get token information every 2 seconds
   setInterval(async function () {
     try {
       const pornRocketToken = await getTokenInfo(prPrice, 'PORNROCKET_USDT', 0.1, 0.5)
@@ -132,7 +132,7 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
     catch (e) {
       console.error(e)
     }
-  }, 1000)
+  }, 2000)
 
   async function printTokensTable (tokens) {
     const table = new Table({head: HEADERS, colWidths: [20, 30, 30, 20]})
