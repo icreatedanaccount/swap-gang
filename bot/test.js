@@ -130,13 +130,13 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
       ])
     }
     catch (e) {
-      console.error(e);
+      console.error(e)
     }
   }, 1000)
 
   async function printTokensTable (tokens) {
     const table = new Table({head: HEADERS, colWidths: [20, 30, 30, 20]})
-    tokens.sort((a, b) => (isNaN(a.swapProfit) || a.swapProfit.toNumber() < b.swapProfit.toNumber()) ? 1 : -1)
+    tokens.sort((a, b) => (a.swapProfit == null || isNaN(a.swapProfit) || a.swapProfit.toNumber() < b.swapProfit.toNumber()) ? 1 : -1)
     tokens.forEach(token => table.push(token.toArray()))
     console.log(table.toString())
   }
