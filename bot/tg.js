@@ -1,4 +1,4 @@
-const RISKMOONLIB = require('./riskmoonlib.js');
+const RISKMOONLIB = require('./token-lib/riskmoonlib.js');
 const TelegramBot = require('node-telegram-bot-api');
 const dotenv = require('dotenv').config({
   path: './secrets/.env'

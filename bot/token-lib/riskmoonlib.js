@@ -7,10 +7,10 @@ const ADDRESS_RISKMOON = "0xa96f3414334F5A0A529ff5d9D8ea95f42147b8C9";
 const ADDRESS_USDT = "0xe9e7cea3dedca5984780bafc599bd69add087d56";
 const ENABLE_PANCAKESWAP_V1 = true;
 const ENABLE_PANCAKESWAP_V2 = true;
-const BigNumber = require("bignumber.js");
+const BigNumber = require("../bignumber");
 const Web3 = require("web3");
 const web3 = new Web3("https://bsc-dataseed1.binance.org:443");
-const riskmoonAbi = require("./abis/RiskMoon.json");
+const riskmoonAbi = require("../abis/RiskMoon.json");
 const riskmoonContract = new web3.eth.Contract(
   riskmoonAbi,
   ADDRESS_RISKMOON
@@ -51,8 +51,8 @@ class RiskmoonStats {
 }
 
 class RiskmoonPrice {
-  pancakeswapFactoryAbi = require("./abis/PancakeFactoryV2.json");
-  pancakeswapPairAbi = require("./abis/PancakePair.json");
+  pancakeswapFactoryAbi = require("../abis/PancakeFactoryV2.json");
+  pancakeswapPairAbi = require("../abis/PancakePair.json");
   pancakeswapFactoryV1 = new web3.eth.Contract(
     this.pancakeswapFactoryAbi,
     PANCAKESWAP_FACTORY_ADDR_V1
