@@ -28,14 +28,18 @@ const PAPELLIB = require('./lib/token-lib/papel.js')
 const SGOLIB = require('./lib/token-lib/sgo.js')
 
 const BITMARTLIB = require('./lib/bitmart/bitmartlib')
+const Image = require('ascii-art-image')
 const BigNumber = require('./lib/bignumber')
 const Table = require('cli-table')
 const TOKENINFO = require('./models/token-info')
 const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
 
 (async function () {
+
   const WALLET_AMOUNT = new BigNumber(250)
   const TIMES_MOVED = 3
+  const image = new Image({filepath: './images/swapgang.png'})
+  image.write(function(err, rendered){console.log(rendered)})
 
   // TOKENS LIBRARIES
   const prPrice = new PORNROCKETLIB.PornRocketPrice()
