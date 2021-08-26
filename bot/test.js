@@ -1,6 +1,5 @@
 // TOKENS LIB IMPORTS
 const PORNROCKETLIB = require('./token-lib/pornrocketlib.js')
-const BABYBNBLIB = require('./token-lib/babybnb.js')
 const ELONGATELIB = require('./token-lib/elongate.js')
 const ENERGYXLIB = require('./token-lib/energyx.js')
 const FULLSENDLIB = require('./token-lib/fullsend.js')
@@ -23,7 +22,6 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
 
   // TOKENS LIBRARIES
   const prPrice = new PORNROCKETLIB.PornRocketPrice()
-  const babybnbPrice = new BABYBNBLIB.BabybnbPrice()
   const elongatePrice = new ELONGATELIB.ElongatePrice()
   const energyxPrice = new ENERGYXLIB.EnergyxPrice()
   const fullsendPrice = new FULLSENDLIB.FullsendPrice()
@@ -39,29 +37,32 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
 
   // Get token information every second
   setInterval(async function () {
-    const pornRocketToken = await getTokenInfo(prPrice, 'PORNROCKET_USDT', 0.1, 0.5)
-    const babybnbToken = await getTokenInfo(babybnbPrice, 'BABYBNB_USDT', 0.1, 0)
-    const elongateToken = await getTokenInfo(elongatePrice, 'ELONGATE_USDT', 0.1, 0)
-    const energyxToken = await getTokenInfo(energyxPrice, 'ENERGYX_USDT', 0.1, 2.5)
-    const fullsendToken = await getTokenInfo(fullsendPrice, 'FULLSEND_USDT', 0.1, 4.5)
-    const karenToken = await getTokenInfo(karenPrice, 'KAREN_USDT', 0.08, 3.5)
-    const mcontentToken = await getTokenInfo(mcontentPrice, 'MCONTENT_USDT', 0.1, 5.5)
-    const moonshotToken = await getTokenInfo(moonshotPrice, 'MOONSHOT_USDT', 0.1, 0)
-    const naftyToken = await getTokenInfo(naftyPrice, 'NAFTY_USDT', 0.1, 0)
-    const realTrumpToken = await getTokenInfo(realTrumpTokenPrice, 'RTT_USDT', 0.1, 0)
-    const safeMarsToken = await getTokenInfo(safeMarsPrice, 'SAFEMARS_USDT', 0.04, 1.5)
-    printTokensTable([
-      pornRocketToken,
-      babybnbToken,
-      elongateToken,
-      energyxToken,
-      fullsendToken,
-      karenToken,
-      mcontentToken,
-      moonshotToken,
-      naftyToken,
-      realTrumpToken,
-      safeMarsToken])
+    try {
+      const pornRocketToken = await getTokenInfo(prPrice, 'PORNROCKET_USDT', 0.1, 0.5)
+      const elongateToken = await getTokenInfo(elongatePrice, 'ELONGATE_USDT', 0.1, 0)
+      const energyxToken = await getTokenInfo(energyxPrice, 'ENERGYX_USDT', 0.1, 2.5)
+      const fullsendToken = await getTokenInfo(fullsendPrice, 'FULLSEND_USDT', 0.1, 4.5)
+      const karenToken = await getTokenInfo(karenPrice, 'KAREN_USDT', 0.08, 3.5)
+      const mcontentToken = await getTokenInfo(mcontentPrice, 'MCONTENT_USDT', 0.1, 5.5)
+      const moonshotToken = await getTokenInfo(moonshotPrice, 'MOONSHOT_USDT', 0.1, 0)
+      const naftyToken = await getTokenInfo(naftyPrice, 'NAFTY_USDT', 0.1, 0)
+      const realTrumpToken = await getTokenInfo(realTrumpTokenPrice, 'RTT_USDT', 0.1, 0)
+      const safeMarsToken = await getTokenInfo(safeMarsPrice, 'SAFEMARS_USDT', 0.04, 1.5)
+      printTokensTable([
+        pornRocketToken,
+        elongateToken,
+        energyxToken,
+        fullsendToken,
+        karenToken,
+        mcontentToken,
+        moonshotToken,
+        naftyToken,
+        realTrumpToken,
+        safeMarsToken])
+    }
+    catch (e) {
+      console.error(e);
+    }
   }, 1000)
 
   async function printTokensTable (tokens) {
