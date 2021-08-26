@@ -62,7 +62,7 @@ class McontentPrice {
   }
 
   init = async function() {
-    this.decimals = await tokenContract.methods.decimals().call();
+    this.decimals = 12;
     this.contractPairsA = [];
     this.contractPairsB = [];
 

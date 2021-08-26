@@ -32,7 +32,7 @@ class WenoonPrice {
   }
 
   init = async function() {
-    this.decimals = await tokenContract.methods.decimals().call();
+    this.decimals = 11;
     this.contractPairsA = [];
     this.contractPairsB = [];
 
