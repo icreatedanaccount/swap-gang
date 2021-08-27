@@ -31,8 +31,8 @@ class TokenInfo {
   toArray () {
     return [
       this.symbol,
-      this.pancakePrice ? this.pancakePrice.toFixed(12) : '?',
-      this.bitmartPrice ? this.bitmartPrice.toFixed(12) : '?',
+      this.pancakePrice ? this.pancakePrice.toExponential(6) : '?',
+      this.bitmartPrice ? this.bitmartPrice.toExponential(6) : '?',
       this.swapProfit ? this.swapProfit.toFixed(6) : NaN]
   }
 }
