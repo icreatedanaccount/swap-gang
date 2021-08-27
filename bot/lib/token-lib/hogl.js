@@ -2,7 +2,7 @@
 const PANCAKESWAP_FACTORY_ADDR_V1 = '0xBCfCcbde45cE874adCB698cC183deBcF17952812';
 const PANCAKESWAP_FACTORY_ADDR_V2 = '0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73';
 const ADDRESS_BNB = '0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c';
-const ADDRESS_COIN = '0xf4820394120237a55db7fa7e15fee92f03b039c9';
+const ADDRESS_COIN = '0x04901E72e3BB95400d1D3f8be49c670ec7174EbA';
 const ADDRESS_USDT = '0xe9e7cea3dedca5984780bafc599bd69add087d56';
 const ENABLE_PANCAKESWAP_V1 = false;
 const ENABLE_PANCAKESWAP_V2 = true;
@@ -32,7 +32,7 @@ class HoglPrice {
   }
 
   init = async function() {
-    this.decimals = await tokenContract.methods.decimals().call();
+    this.decimals = 18;
     this.contractPairsA = [];
     this.contractPairsB = [];
 
@@ -135,12 +135,7 @@ class HoglPrice {
 
     const pairPriceA = this.getAveragedPriceFromReserves(reservesResultsA);
     const pairPriceB = this.getAveragedPriceFromReserves(reservesResultsB);
-
-    // Multiply pair A by pair B to get the USD value
-    let price = pairPriceA.multipliedBy(pairPriceB);
-
-    // number is still a whole number, apply the proper decimal places from the contract (9)
-    return price.dividedBy(Math.pow(10, this.decimals));
+    return pairPriceA.multipliedBy(pairPriceB);
   };
 }
 
