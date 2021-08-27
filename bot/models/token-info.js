@@ -1,3 +1,5 @@
+const colors = require('colors')
+
 class TokenInfo {
 
   constructor (symbol,
@@ -33,8 +35,19 @@ class TokenInfo {
       this.symbol,
       this.pancakePrice ? this.pancakePrice.toExponential(6) : '?',
       this.bitmartPrice ? this.bitmartPrice.toExponential(6) : '?',
-      this.swapProfit ? this.swapProfit.toFixed(6) : NaN]
+      this.formatSwapProfit()]
   }
-}
+
+  formatSwapProfit() {
+    if (!this.swapProfit) {
+      return NaN
+    }
+    else if (this.swapProfit > 0) {
+      return colors.green(this.swapProfit.toFixed(6))
+    }
+    else {
+      return colors.red(this.swapProfit.toFixed(6))
+    }
+  }}
 
 module.exports.TokenInfo = TokenInfo
