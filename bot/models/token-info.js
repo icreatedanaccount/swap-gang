@@ -32,7 +32,7 @@ class TokenInfo {
 
   toArray () {
     return [
-      this.symbol,
+      this.isProfitable() ? colors.green(this.symbol) : this.symbol,
       this.pancakePrice ? this.pancakePrice.toExponential(6) : '?',
       this.bitmartPrice ? this.bitmartPrice.toExponential(6) : '?',
       this.formatSwapProfit()]
@@ -42,12 +42,17 @@ class TokenInfo {
     if (!this.swapProfit) {
       return NaN
     }
-    else if (this.swapProfit > 0) {
+    else if (this.isProfitable()) {
       return colors.green(this.swapProfit.toFixed(6))
     }
     else {
       return colors.red(this.swapProfit.toFixed(6))
     }
-  }}
+  }
+
+  isProfitable() {
+    return this.swapProfit && this.swapProfit > 0
+  }
+}
 
 module.exports.TokenInfo = TokenInfo
