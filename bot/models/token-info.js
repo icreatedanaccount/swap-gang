@@ -50,8 +50,8 @@ class TokenInfo {
     }
   }
 
-  isProfitable() {
-    return this.swapProfit && this.swapProfit > 0
+  isProfitable(threshold = 0) {
+    return this.swapProfit && !isNaN(this.swapProfit) && this.swapProfit > threshold
   }
 }
 

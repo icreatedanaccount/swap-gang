@@ -32,6 +32,10 @@ const NDCLIB = require('./lib/token-lib/ndc.js')
 const HOGLLIB = require('./lib/token-lib/hogl.js')
 
 const BITMARTLIB = require('./lib/bitmart/bitmartlib')
+
+// OTHER LIBRARIES AND MODELS
+const DISCORDBOTLIB = require('./discord/discord-bot')
+const NodeCache = require('node-cache')
 const Image = require('ascii-art-image')
 const BigNumber = require('./lib/bignumber')
 const Table = require('cli-table')
@@ -40,10 +44,12 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
 
 (async function () {
 
+  const discordBot = new DISCORDBOTLIB.DiscordBot()
+  const notificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
   const WALLET_AMOUNT = new BigNumber(250)
   const TIMES_MOVED = 3
   const image = new Image({filepath: './images/swapgang.png'})
-  image.write(function(err, rendered){console.log(rendered)})
+  image.write(function (err, rendered) {console.log(rendered)})
 
   // TOKENS LIBRARIES
   const prPrice = new PORNROCKETLIB.PornRocketPrice()
@@ -115,7 +121,8 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
       const cluToken = await getTokenInfo(cluPrice, 'CLU_USDT', 0.1, 0)
       const ndcToken = await getTokenInfo(ndcPrice, 'NDC_USDT', 0.28, 0)
       const hoglToken = await getTokenInfo(hoglPrice, 'HOGL_USDT', 0.06, 0)
-      printTokensTable([
+
+      const tokens = [
         pornRocketToken,
         elongateToken,
         energyxToken,
@@ -147,18 +154,32 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
         cluToken,
         ndcToken,
         hoglToken
-      ])
+      ]
+      printTokensTable(tokens)
+      const profitableTokens = getProfitableTokens(tokens)
+      sendNotifications(profitableTokens)
     }
     catch (e) {
       console.error(e)
     }
   }, 2000)
 
-  async function printTokensTable (tokens) {
+  function printTokensTable (tokens) {
     const table = new Table({head: HEADERS, colWidths: [20, 20, 20, 20]})
     tokens.sort((a, b) => (a.swapProfit == null || isNaN(a.swapProfit) || a.swapProfit.toNumber() < (b.swapProfit ? b.swapProfit.toNumber() : Number.MAX_SAFE_INTEGER)) ? 1 : -1)
     tokens.forEach(token => table.push(token.toArray()))
     console.log(table.toString())
+  }
+
+  function getProfitableTokens (tokens, threshold = Number(process.env.PROFITTHRESHOLD)) {
+    return tokens.filter(token => token.isProfitable(threshold))
+  }
+
+  function sendNotifications (tokens) {
+    tokens.filter(token => !notificationCache.get(token.symbol)).forEach(token => {
+      notificationCache.set(token.symbol, token)
+      discordBot.sendTokenNotification(token)
+    })
   }
 
   async function getTokenInfo (onChainPriceLib, symbol, tax, additionalFees = 0) {
