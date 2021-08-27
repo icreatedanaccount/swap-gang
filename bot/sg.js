@@ -155,7 +155,7 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
   }, 2000)
 
   async function printTokensTable (tokens) {
-    const table = new Table({head: HEADERS, colWidths: [20, 30, 30, 20]})
+    const table = new Table({head: HEADERS, colWidths: [20, 20, 20, 20]})
     tokens.sort((a, b) => (a.swapProfit == null || isNaN(a.swapProfit) || a.swapProfit.toNumber() < (b.swapProfit ? b.swapProfit.toNumber() : Number.MAX_SAFE_INTEGER)) ? 1 : -1)
     tokens.forEach(token => table.push(token.toArray()))
     console.log(table.toString())
