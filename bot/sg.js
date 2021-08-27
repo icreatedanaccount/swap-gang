@@ -26,6 +26,10 @@ const FOXLIB = require('./lib/token-lib/fox.js')
 const HODLLIB = require('./lib/token-lib/hodl.js')
 const PAPELLIB = require('./lib/token-lib/papel.js')
 const SGOLIB = require('./lib/token-lib/sgo.js')
+const MOONSTAR = require('./lib/token-lib/moonstar.js')
+const CLULIB = require('./lib/token-lib/clu.js')
+const NDCLIB = require('./lib/token-lib/ndc.js')
+const HOGLLIB = require('./lib/token-lib/hogl.js')
 
 const BITMARTLIB = require('./lib/bitmart/bitmartlib')
 const Image = require('ascii-art-image')
@@ -69,6 +73,10 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
   const hodlPrice = new HODLLIB.HodlPrice()
   const papelPrice = new PAPELLIB.PapelPrice()
   const sgoPrice = new SGOLIB.SgoPrice()
+  const moonstarPrice = new MOONSTAR.MoonstarPrice()
+  const cluPrice = new CLULIB.CluPrice()
+  const ndcPrice = new NDCLIB.NdcPrice()
+  // const hoglPrice = new HOGLLIB.HoglPrice()
 
   // BITMART PRICE API
   const bitmartPriceApi = new BITMARTLIB.BitMartPrice()
@@ -103,6 +111,10 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
       const hodlToken = await getTokenInfo(hodlPrice, 'HODL_USDT', 0.1, 0)
       const papelToken = await getTokenInfo(papelPrice, 'PAPEL_USDT', 0.1, 0)
       const sgoToken = await getTokenInfo(sgoPrice, 'SGO_USDT', 0.12, 0)
+      const moonstarToken = await getTokenInfo(moonstarPrice, 'MOONSTAR_USDT', 0.1, 0)
+      const cluToken = await getTokenInfo(cluPrice, 'CLU_USDT', 0.1, 0)
+      const ndcToken = await getTokenInfo(ndcPrice, 'NDC_USDT', 0.28, 0)
+      // const hoglToken = await getTokenInfo(hoglPrice, 'HOGL_USDT', 0.06, 0)
       printTokensTable([
         pornRocketToken,
         elongateToken,
@@ -130,7 +142,10 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
         foxToken,
         hodlToken,
         papelToken,
-        sgoToken
+        sgoToken,
+        moonstarToken,
+        cluToken,
+        ndcToken,
       ])
     }
     catch (e) {

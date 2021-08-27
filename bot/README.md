@@ -10,7 +10,7 @@ cd sg/bot
 npm install
 mkdir secrets
 echo BOTTOKEN="YOURSECRETTGTOKENHERE" > ./secrets/.env
-node test.js
+node sg.js
 ```
 
 Note: If you use Linux, I'd recommend running the node script as a "screen" so that the session can be detached and continue running after you logout, etc.
