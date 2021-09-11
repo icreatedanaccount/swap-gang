@@ -81,7 +81,7 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
   const sgoPrice = new SGOLIB.SgoPrice()
   const moonstarPrice = new MOONSTAR.MoonstarPrice()
   const cluPrice = new CLULIB.CluPrice()
-  const ndcPrice = new NDCLIB.NdcPrice()
+  // const ndcPrice = new NDCLIB.NdcPrice()
   const hoglPrice = new HOGLLIB.HoglPrice()
 
   // BITMART PRICE API
@@ -119,7 +119,7 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
       const sgoToken = await getTokenInfo(sgoPrice, 'SGO_USDT', 0.12, 0)
       const moonstarToken = await getTokenInfo(moonstarPrice, 'MOONSTAR_USDT', 0.1, 0)
       const cluToken = await getTokenInfo(cluPrice, 'CLU_USDT', 0.1, 0)
-      const ndcToken = await getTokenInfo(ndcPrice, 'NDC_USDT', 0.28, 0)
+      // const ndcToken = await getTokenInfo(ndcPrice, 'NDC_USDT', 0.28, 0)
       const hoglToken = await getTokenInfo(hoglPrice, 'HOGL_USDT', 0.06, 0)
 
       const tokens = [
@@ -152,7 +152,7 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
         sgoToken,
         moonstarToken,
         cluToken,
-        ndcToken,
+        // ndcToken,
         hoglToken
       ]
       printTokensTable(tokens)
