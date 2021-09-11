@@ -172,7 +172,13 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
 
   function printTokensTable (tokens) {
     const table = new Table({head: HEADERS, colWidths: [20, 20, 20, 20]})
-    tokens.sort((a, b) => (a.swapProfit == null || isNaN(a.swapProfit) || a.swapProfit.toNumber() < (b.swapProfit ? b.swapProfit.toNumber() : Number.MAX_SAFE_INTEGER)) ? 1 : -1)
+    tokens.sort((a, b) => {
+      if(isFinite(b.swapProfit-a.swapProfit)) {
+        return b.swapProfit-a.swapProfit;
+      } else {
+        return isFinite(a.swapProfit) ? -1 : 1;
+      }
+    })
     tokens.forEach(token => table.push(token.toArray()))
     console.log(table.toString())
   }
