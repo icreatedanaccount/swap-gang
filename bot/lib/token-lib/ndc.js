@@ -32,7 +32,7 @@ class NdcPrice {
   }
 
   init = async function() {
-    this.decimals = await tokenContract.methods.decimals().call();
+    this.decimals = 9;
     this.contractPairsA = [];
     this.contractPairsB = [];
 
