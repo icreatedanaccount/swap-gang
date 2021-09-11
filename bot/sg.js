@@ -43,9 +43,13 @@ const TOKENINFO = require('./models/token-info')
 const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
 
 (async function () {
-
-  const discordBot = new DISCORDBOTLIB.DiscordBot()
-  const notificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
+  const discordBotEnabled = process.env.BOTTOKEN != null
+  let discordBot = null
+  let notificationCache = null
+  if (discordBotEnabled) {
+    discordBot = new DISCORDBOTLIB.DiscordBot();
+    notificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
+  }
   const WALLET_AMOUNT = new BigNumber(250)
   const TIMES_MOVED = 3
   const image = new Image({filepath: './images/swapgang.png'})
@@ -156,8 +160,10 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
         hoglToken
       ]
       printTokensTable(tokens)
-      const profitableTokens = getProfitableTokens(tokens)
-      sendNotifications(profitableTokens)
+      if (discordBotEnabled) {
+        const profitableTokens = getProfitableTokens(tokens)
+        sendNotifications(profitableTokens)
+      }
     }
     catch (e) {
       console.error(e)
