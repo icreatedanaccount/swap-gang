@@ -204,7 +204,7 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
       // console.error(e)
     }
     try {
-      bitmartPrice = new BigNumber((await bitmartPriceApi.getLatestPrice(symbol))['current_price'])
+      bitmartPrice = new BigNumber((await bitmartPriceApi.getTicker(symbol))['bid_1'])
     }
     catch (e) {
       // console.error(e)

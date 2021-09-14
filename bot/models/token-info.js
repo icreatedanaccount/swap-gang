@@ -18,15 +18,7 @@ class TokenInfo {
     this.timesMoved = timesMoved
 
     if (!isNaN(this.pancakePrice) && !isNaN(this.bitmartPrice)) {
-      // Swap profit calculations
-      const afterTaxRate = 1 - this.tax
-      const tokensBoughtOnPancakeSwap = this.walletAmount.dividedBy(pancakePrice)
-      const amountPaid = tokensBoughtOnPancakeSwap.multipliedBy(pancakePrice)
-      const tokensSoldOnBitMart = tokensBoughtOnPancakeSwap.multipliedBy(
-        Math.pow(afterTaxRate, this.timesMoved)
-      )
-      const cashSoldOnBitMart = tokensSoldOnBitMart.multipliedBy(bitmartPrice)
-      this.swapProfit = cashSoldOnBitMart.minus(this.additionalFee).minus(amountPaid)
+      this.computeSwapProfit()
     }
   }
 
@@ -52,6 +44,17 @@ class TokenInfo {
 
   isProfitable(threshold = 0) {
     return this.swapProfit && !isNaN(this.swapProfit) && this.swapProfit > threshold
+  }
+
+  computeSwapProfit() {
+    const afterTaxRate = 1 - this.tax
+    const tokensBoughtOnPancakeSwap = this.walletAmount.dividedBy(this.pancakePrice)
+    const amountPaid = tokensBoughtOnPancakeSwap.multipliedBy(this.pancakePrice)
+    const tokensSoldOnBitMart = tokensBoughtOnPancakeSwap.multipliedBy(
+      Math.pow(afterTaxRate, this.timesMoved)
+    )
+    const cashSoldOnBitMart = tokensSoldOnBitMart.multipliedBy(this.bitmartPrice)
+    this.swapProfit = cashSoldOnBitMart.minus(this.additionalFee).minus(amountPaid)
   }
 }
 

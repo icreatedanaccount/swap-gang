@@ -11,7 +11,7 @@ class BitMartPrice {
     this.time = await client.getTime();
   };
 
-  getLatestPrice = async function(symbol) {
+  getTicker = async function(symbol) {
     return client.getTicker(symbol);
   };
 }
