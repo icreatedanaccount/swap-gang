@@ -40,15 +40,18 @@ const Image = require('ascii-art-image')
 const BigNumber = require('./lib/bignumber')
 const Table = require('cli-table')
 const TOKENINFO = require('./models/token-info')
-const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
+const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit', 'Reverse Profit'];
+const COLUMN_SIZES = [20, 20, 20, 20, 30];
 
 (async function () {
   const discordBotEnabled = process.env.BOTTOKEN != null
   let discordBot = null
-  let notificationCache = null
+  let profitNotificationCache = null
+  let reverseProfitNotificationCache = null
   if (discordBotEnabled) {
     discordBot = new DISCORDBOTLIB.DiscordBot();
-    notificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
+    profitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
+    reverseProfitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
   }
   const WALLET_AMOUNT = new BigNumber(250)
   const TIMES_MOVED = 3
@@ -162,7 +165,9 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
       printTokensTable(tokens)
       if (discordBotEnabled) {
         const profitableTokens = getProfitableTokens(tokens)
-        sendNotifications(profitableTokens)
+        const reverseProfitableTokens = getReverseProfitableTokens(tokens)
+        sendNotifications(profitableTokens, profitNotificationCache)
+        sendNotifications(reverseProfitableTokens, reverseProfitNotificationCache)
       }
     }
     catch (e) {
@@ -171,7 +176,7 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
   }, 2000)
 
   function printTokensTable (tokens) {
-    const table = new Table({head: HEADERS, colWidths: [20, 20, 20, 20]})
+    const table = new Table({head: HEADERS, colWidths: COLUMN_SIZES})
     tokens.sort((a, b) => {
       if(isFinite(b.swapProfit-a.swapProfit)) {
         return b.swapProfit-a.swapProfit;
@@ -187,10 +192,14 @@ const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit'];
     return tokens.filter(token => token.isProfitable(threshold))
   }
 
-  function sendNotifications (tokens) {
-    tokens.filter(token => !notificationCache.get(token.symbol)).forEach(token => {
-      notificationCache.set(token.symbol, token)
-      discordBot.sendTokenNotification(token)
+  function getReverseProfitableTokens (tokens, threshold = Number(process.env.PROFITTHRESHOLD)) {
+    return tokens.filter(token => token.isReverseProfitable(threshold))
+  }
+
+  function sendNotifications (tokens, cache, threshold = Number(process.env.PROFITTHRESHOLD)) {
+    tokens.filter(token => !cache.get(token.symbol)).forEach(token => {
+      cache.set(token.symbol, token)
+      discordBot.sendTokenNotification(token, threshold)
     })
   }
 

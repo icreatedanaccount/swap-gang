@@ -1,6 +1,12 @@
 [
   {
-    "inputs": [],
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "routerAddress",
+        "type": "address"
+      }
+    ],
     "stateMutability": "nonpayable",
     "type": "constructor"
   },
@@ -31,15 +37,8 @@
   },
   {
     "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "minTokensBeforeSwap",
-        "type": "uint256"
-      }
-    ],
-    "name": "MinTokensBeforeSwapUpdated",
+    "inputs": [],
+    "name": "FeesChanged",
     "type": "event"
   },
   {
@@ -67,36 +66,11 @@
       {
         "indexed": false,
         "internalType": "uint256",
-        "name": "tokensSwapped",
-        "type": "uint256"
-      },
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "ethReceived",
-        "type": "uint256"
-      },
-      {
-        "indexed": false,
-        "internalType": "uint256",
-        "name": "tokensIntoLiqudity",
+        "name": "startDate",
         "type": "uint256"
       }
     ],
-    "name": "SwapAndLiquify",
-    "type": "event"
-  },
-  {
-    "anonymous": false,
-    "inputs": [
-      {
-        "indexed": false,
-        "internalType": "bool",
-        "name": "enabled",
-        "type": "bool"
-      }
-    ],
-    "name": "SwapAndLiquifyEnabledUpdated",
+    "name": "TradingEnabled",
     "type": "event"
   },
   {
@@ -125,56 +99,23 @@
     "type": "event"
   },
   {
-    "inputs": [],
-    "name": "_burnFee",
-    "outputs": [
+    "anonymous": false,
+    "inputs": [
       {
-        "internalType": "uint256",
-        "name": "",
-        "type": "uint256"
+        "indexed": false,
+        "internalType": "address",
+        "name": "oldRouter",
+        "type": "address"
+      },
+      {
+        "indexed": false,
+        "internalType": "address",
+        "name": "newRouter",
+        "type": "address"
       }
     ],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [],
-    "name": "_liquidityFee",
-    "outputs": [
-      {
-        "internalType": "uint256",
-        "name": "",
-        "type": "uint256"
-      }
-    ],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [],
-    "name": "_maxTxAmount",
-    "outputs": [
-      {
-        "internalType": "uint256",
-        "name": "",
-        "type": "uint256"
-      }
-    ],
-    "stateMutability": "view",
-    "type": "function"
-  },
-  {
-    "inputs": [],
-    "name": "_taxFee",
-    "outputs": [
-      {
-        "internalType": "uint256",
-        "name": "",
-        "type": "uint256"
-      }
-    ],
-    "stateMutability": "view",
-    "type": "function"
+    "name": "UpdatedRouter",
+    "type": "event"
   },
   {
     "inputs": [
@@ -245,6 +186,45 @@
   },
   {
     "inputs": [],
+    "name": "buyBackEnabled",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "buyBackUpperLimit",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "deadAddress",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
     "name": "decimals",
     "outputs": [
       {
@@ -253,7 +233,7 @@
         "type": "uint8"
       }
     ],
-    "stateMutability": "view",
+    "stateMutability": "pure",
     "type": "function"
   },
   {
@@ -321,11 +301,31 @@
   },
   {
     "inputs": [],
-    "name": "geUnlockTime",
+    "name": "feeRates",
     "outputs": [
       {
         "internalType": "uint256",
-        "name": "",
+        "name": "rfi",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "operations",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "marketing",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "liquidity",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "buyback",
         "type": "uint256"
       }
     ],
@@ -390,6 +390,25 @@
         "type": "address"
       }
     ],
+    "name": "isBot",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      }
+    ],
     "name": "isExcludedFromFee",
     "outputs": [
       {
@@ -421,16 +440,42 @@
     "type": "function"
   },
   {
-    "inputs": [
+    "inputs": [],
+    "name": "marketingAddress",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "maxBuyAmount",
+    "outputs": [
       {
         "internalType": "uint256",
-        "name": "time",
+        "name": "",
         "type": "uint256"
       }
     ],
-    "name": "lock",
-    "outputs": [],
-    "stateMutability": "nonpayable",
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "maxSellAmount",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
     "type": "function"
   },
   {
@@ -441,6 +486,19 @@
         "internalType": "string",
         "name": "",
         "type": "string"
+      }
+    ],
+    "stateMutability": "pure",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "operationsAddress",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
       }
     ],
     "stateMutability": "view",
@@ -460,6 +518,19 @@
     "type": "function"
   },
   {
+    "inputs": [],
+    "name": "pair",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
     "inputs": [
       {
         "internalType": "uint256",
@@ -468,7 +539,7 @@
       },
       {
         "internalType": "bool",
-        "name": "deductTransferFee",
+        "name": "deductTransferRfi",
         "type": "bool"
       }
     ],
@@ -493,12 +564,12 @@
   {
     "inputs": [
       {
-        "internalType": "uint256",
-        "name": "burnFee",
-        "type": "uint256"
+        "internalType": "address",
+        "name": "tokenAddress",
+        "type": "address"
       }
     ],
-    "name": "setBurnFeePercent",
+    "name": "rescueBEP20Tokens",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -507,11 +578,75 @@
     "inputs": [
       {
         "internalType": "uint256",
-        "name": "liquidityFee",
+        "name": "weiAmount",
         "type": "uint256"
       }
     ],
-    "name": "setLiquidityFeePercent",
+    "name": "rescueBNB",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "router",
+    "outputs": [
+      {
+        "internalType": "contract IRouter",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "sellFeeRates",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "rfi",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "operations",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "marketing",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "liquidity",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "buyback",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "account",
+        "type": "address"
+      },
+      {
+        "internalType": "bool",
+        "name": "_bot",
+        "type": "bool"
+      }
+    ],
+    "name": "setAntibot",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -520,11 +655,62 @@
     "inputs": [
       {
         "internalType": "uint256",
-        "name": "maxTxPercent",
+        "name": "buyBackLimit",
         "type": "uint256"
       }
     ],
-    "name": "setMaxTxPercent",
+    "name": "setBuybackUpperLimit",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "_rfi",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_operations",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_marketing",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_liquidity",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_buyback",
+        "type": "uint256"
+      }
+    ],
+    "name": "setFeeRates",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "_maxBuyamount",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_maxSellAmount",
+        "type": "uint256"
+      }
+    ],
+    "name": "setMaxBuyAndSellAmount",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
@@ -545,37 +731,64 @@
   {
     "inputs": [
       {
-        "internalType": "bool",
-        "name": "_enabled",
-        "type": "bool"
-      }
-    ],
-    "name": "setSwapAndLiquifyEnabled",
-    "outputs": [],
-    "stateMutability": "nonpayable",
-    "type": "function"
-  },
-  {
-    "inputs": [
+        "internalType": "uint256",
+        "name": "_rfi",
+        "type": "uint256"
+      },
       {
         "internalType": "uint256",
-        "name": "taxFee",
+        "name": "_operations",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_marketing",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_liquidity",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "_buyback",
         "type": "uint256"
       }
     ],
-    "name": "setTaxFeePercent",
+    "name": "setSellFeeRates",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
   },
   {
     "inputs": [],
-    "name": "swapAndLiquifyEnabled",
+    "name": "startTrading",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "swapEnabled",
     "outputs": [
       {
         "internalType": "bool",
         "name": "",
         "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "swapTokensAtAmount",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
       }
     ],
     "stateMutability": "view",
@@ -591,7 +804,7 @@
         "type": "string"
       }
     ],
-    "stateMutability": "view",
+    "stateMutability": "pure",
     "type": "function"
   },
   {
@@ -615,11 +828,31 @@
   },
   {
     "inputs": [],
-    "name": "totalFees",
+    "name": "totFeesPaid",
     "outputs": [
       {
         "internalType": "uint256",
-        "name": "",
+        "name": "rfi",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "operations",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "marketing",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "liquidity",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "buyBack",
         "type": "uint256"
       }
     ],
@@ -634,6 +867,19 @@
         "internalType": "uint256",
         "name": "",
         "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "tradingEnabled",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
       }
     ],
     "stateMutability": "view",
@@ -706,34 +952,66 @@
     "type": "function"
   },
   {
-    "inputs": [],
-    "name": "uniswapV2Pair",
-    "outputs": [
+    "inputs": [
+      {
+        "internalType": "bool",
+        "name": "_enabled",
+        "type": "bool"
+      }
+    ],
+    "name": "updateBuybackEnabled",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
       {
         "internalType": "address",
-        "name": "",
+        "name": "newWallet",
         "type": "address"
       }
     ],
-    "stateMutability": "view",
+    "name": "updateMarketingWallet",
+    "outputs": [],
+    "stateMutability": "nonpayable",
     "type": "function"
   },
   {
-    "inputs": [],
-    "name": "uniswapV2Router",
-    "outputs": [
+    "inputs": [
       {
-        "internalType": "contract IUniswapV2Router02",
-        "name": "",
+        "internalType": "address",
+        "name": "newWallet",
         "type": "address"
       }
     ],
-    "stateMutability": "view",
+    "name": "updateOperationsWallet",
+    "outputs": [],
+    "stateMutability": "nonpayable",
     "type": "function"
   },
   {
-    "inputs": [],
-    "name": "unlock",
+    "inputs": [
+      {
+        "internalType": "bool",
+        "name": "_enabled",
+        "type": "bool"
+      }
+    ],
+    "name": "updateSwapEnabled",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "amount",
+        "type": "uint256"
+      }
+    ],
+    "name": "updateSwapTokensAtAmount",
     "outputs": [],
     "stateMutability": "nonpayable",
     "type": "function"
