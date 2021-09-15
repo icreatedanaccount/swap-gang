@@ -1,4 +1,3 @@
-// A PornRocket library for common on-chain data. Currently just price data.
 const PANCAKESWAP_FACTORY_ADDR_V1 = '0xBCfCcbde45cE874adCB698cC183deBcF17952812';
 const PANCAKESWAP_FACTORY_ADDR_V2 = '0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73';
 const ADDRESS_BNB = '0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c';
