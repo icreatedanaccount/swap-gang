@@ -11,7 +11,7 @@ const BITMARTLIB = require('./lib/bitmart/bitmartlib.js');
 
   async function coinPrint(symbol) {
     try {
-      const price = (await bitmartPrice.getTicker(symbol))['bid_1'];
+      const price = (await bitmartPrice.getTicker(symbol))['ask_1'];
       const pricePer1M = price * (Math.pow(10, 6));
       console.log('====== '+ symbol + ' ======');
       console.log(`1 token = \$${price}`);

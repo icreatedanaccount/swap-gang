@@ -213,7 +213,7 @@ const COLUMN_SIZES = [20, 20, 20, 20, 30];
       // console.error(e)
     }
     try {
-      bitmartPrice = new BigNumber((await bitmartPriceApi.getTicker(symbol))['bid_1'])
+      bitmartPrice = new BigNumber((await bitmartPriceApi.getTicker(symbol))['ask_1'])
     }
     catch (e) {
       // console.error(e)
