@@ -4,21 +4,23 @@ class TokenInfo {
 
   constructor (symbol,
                pancakePrice,
-               bitmartPrice,
+               bitmartBidPrice,
+               bitmartAskPrice,
                tax,
                additionalFee,
                walletAmount,
                timesMoved) {
     this.symbol = symbol
     this.pancakePrice = pancakePrice
-    this.bitmartPrice = bitmartPrice
+    this.bitmartBidPrice = bitmartBidPrice
+    this.bitmartAskPrice = bitmartAskPrice
     this.tax = tax
     this.additionalFee = additionalFee
     this.walletAmount = walletAmount
     this.timesMoved = timesMoved
     this.afterTaxRate = 1 - this.tax
 
-    if (!isNaN(this.pancakePrice) && !isNaN(this.bitmartPrice)) {
+    if (!isNaN(this.pancakePrice) && !isNaN(this.bitmartBidPrice) && !isNaN(this.bitmartAskPrice)) {
       this.computeSwapProfit()
       this.computeReverseSwapProfit()
     }
@@ -28,7 +30,8 @@ class TokenInfo {
     return [
       this.isProfitable() || this.isReverseProfitable() ? colors.green(this.symbol) : this.symbol,
       this.pancakePrice ? this.pancakePrice.toExponential(6) : '?',
-      this.bitmartPrice ? this.bitmartPrice.toExponential(6) : '?',
+      this.bitmartBidPrice ? this.bitmartBidPrice.toExponential(6) : '?',
+      this.bitmartAskPrice ? this.bitmartAskPrice.toExponential(6) : '?',
       this.formatSwapProfit(this.swapProfit),
       this.formatSwapProfit(this.reverseSwapProfit)]
   }
@@ -59,13 +62,13 @@ class TokenInfo {
     const tokensSoldOnBitMart = tokensBoughtOnPancakeSwap.multipliedBy(
       Math.pow(this.afterTaxRate, this.timesMoved)
     )
-    const cashSoldOnBitMart = tokensSoldOnBitMart.multipliedBy(this.bitmartPrice)
+    const cashSoldOnBitMart = tokensSoldOnBitMart.multipliedBy(this.bitmartBidPrice)
     this.swapProfit = cashSoldOnBitMart.minus(this.additionalFee).minus(amountPaid)
   }
 
   computeReverseSwapProfit() {
-    const tokensBoughtOnBitMart = this.walletAmount.dividedBy(this.bitmartPrice)
-    const amountPaid = tokensBoughtOnBitMart.multipliedBy(this.bitmartPrice)
+    const tokensBoughtOnBitMart = this.walletAmount.dividedBy(this.bitmartAskPrice)
+    const amountPaid = tokensBoughtOnBitMart.multipliedBy(this.bitmartAskPrice)
     const tokensSoldOnPancakeSwap = tokensBoughtOnBitMart.multipliedBy(
       Math.pow(this.afterTaxRate, this.timesMoved)
     )

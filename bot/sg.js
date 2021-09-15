@@ -40,8 +40,8 @@ const Image = require('ascii-art-image')
 const BigNumber = require('./lib/bignumber')
 const Table = require('cli-table')
 const TOKENINFO = require('./models/token-info')
-const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price', 'Profit', 'Reverse Profit'];
-const COLUMN_SIZES = [20, 20, 20, 20, 30];
+const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price (bid)', 'Bitmart Price (ask)', 'Profit', 'Reverse Profit'];
+const COLUMN_SIZES = [20, 20, 22, 22, 20, 30];
 
 (async function () {
   const discordBotEnabled = process.env.BOTTOKEN != null
@@ -205,7 +205,8 @@ const COLUMN_SIZES = [20, 20, 20, 20, 30];
 
   async function getTokenInfo (onChainPriceLib, symbol, tax, additionalFees = 0) {
     let pancakePrice = NaN
-    let bitmartPrice = NaN
+    let bitmartBidPrice = NaN
+    let bitmartAskPrice = NaN
     try {
       pancakePrice = await onChainPriceLib.getLatestPrice()
     }
@@ -213,7 +214,9 @@ const COLUMN_SIZES = [20, 20, 20, 20, 30];
       // console.error(e)
     }
     try {
-      bitmartPrice = new BigNumber((await bitmartPriceApi.getTicker(symbol))['ask_1'])
+      const bitMartTicker = await bitmartPriceApi.getTicker(symbol)
+      bitmartBidPrice = new BigNumber(bitMartTicker['bid_1'])
+      bitmartAskPrice = new BigNumber(bitMartTicker['ask_1'])
     }
     catch (e) {
       // console.error(e)
@@ -221,7 +224,8 @@ const COLUMN_SIZES = [20, 20, 20, 20, 30];
     return new TOKENINFO.TokenInfo(
       symbol,
       pancakePrice,
-      bitmartPrice,
+      bitmartBidPrice,
+      bitmartAskPrice,
       tax,
       additionalFees,
       WALLET_AMOUNT,
