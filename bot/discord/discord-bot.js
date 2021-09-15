@@ -26,12 +26,13 @@ class DiscordBot {
   }
 
   sendTokenNotification (token, threshold) {
-    const isReverse = token.isProfitable(threshold)
+    const isReverse = token.isReverseProfitable(threshold)
     this.sendMessage(`\`\`\`
 ${token.symbol}
-💰${isReverse ? '' : ' Reverse'} Profit = $${isReverse ? token.reverseSwapProfit.toFixed(2) : token.swapProfit.toFixed(2)}
+💰${isReverse ? ' Reverse' : ''} Profit = $${isReverse ? token.reverseSwapProfit.toFixed(2) : token.swapProfit.toFixed(2)}
 \`\`\``)
   }
+
 }
 
 module.exports.DiscordBot = DiscordBot
