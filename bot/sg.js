@@ -40,7 +40,7 @@ const Image = require('ascii-art-image')
 const BigNumber = require('./lib/bignumber')
 const Table = require('cli-table')
 const TOKENINFO = require('./models/token-info')
-const HEADERS = ['Token', 'Pancake Price', 'Bitmart Price (bid)', 'Bitmart Price (ask)', 'Profit', 'Reverse Profit'];
+const HEADERS = ['Token', 'Pancake Price', 'Bitmart Bid Price', 'Bitmart Ask Price', 'Profit', 'Reverse Profit'];
 const COLUMN_SIZES = [20, 20, 22, 22, 20, 30];
 
 (async function () {
