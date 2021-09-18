@@ -28,7 +28,6 @@ const PAPELLIB = require('./lib/token-lib/papel.js')
 const SGOLIB = require('./lib/token-lib/sgo.js')
 const MOONSTAR = require('./lib/token-lib/moonstar.js')
 const CLULIB = require('./lib/token-lib/clu.js')
-const NDCLIB = require('./lib/token-lib/ndc.js')
 const HOGLLIB = require('./lib/token-lib/hogl.js')
 
 const BITMARTLIB = require('./lib/bitmart/bitmartlib')
@@ -88,7 +87,6 @@ const COLUMN_SIZES = [20, 20, 22, 22, 20, 30];
   const sgoPrice = new SGOLIB.SgoPrice()
   const moonstarPrice = new MOONSTAR.MoonstarPrice()
   const cluPrice = new CLULIB.CluPrice()
-  // const ndcPrice = new NDCLIB.NdcPrice()
   const hoglPrice = new HOGLLIB.HoglPrice()
 
   // BITMART PRICE API
@@ -126,7 +124,6 @@ const COLUMN_SIZES = [20, 20, 22, 22, 20, 30];
       const sgoToken = await getTokenInfo(sgoPrice, 'SGO_USDT', 0.12, 0)
       const moonstarToken = await getTokenInfo(moonstarPrice, 'MOONSTAR_USDT', 0.1, 0)
       const cluToken = await getTokenInfo(cluPrice, 'CLU_USDT', 0.1, 0)
-      // const ndcToken = await getTokenInfo(ndcPrice, 'NDC_USDT', 0.28, 0)
       const hoglToken = await getTokenInfo(hoglPrice, 'HOGL_USDT', 0.06, 0)
 
       const tokens = [
@@ -159,7 +156,6 @@ const COLUMN_SIZES = [20, 20, 22, 22, 20, 30];
         sgoToken,
         moonstarToken,
         cluToken,
-        // ndcToken,
         hoglToken
       ]
       printTokensTable(tokens)
