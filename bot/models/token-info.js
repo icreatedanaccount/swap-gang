@@ -75,6 +75,15 @@ class TokenInfo {
     const cashSoldOnPancake = tokensSoldOnPancakeSwap.multipliedBy(this.pancakePrice)
     this.reverseSwapProfit = cashSoldOnPancake.minus(this.additionalFee).minus(amountPaid)
   }
+
+  getMaxProfit() {
+    if (isFinite(this.swapProfit) && this.swapProfit > this.reverseSwapProfit) {
+      return this.swapProfit
+    } else if (isFinite(this.reverseSwapProfit)) {
+      return this.reverseSwapProfit
+    }
+    return NaN
+  }
 }
 
 module.exports.TokenInfo = TokenInfo

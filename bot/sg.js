@@ -61,7 +61,7 @@ const Image = require('ascii-art-image')
 const BigNumber = require('./lib/bignumber')
 const Table = require('cli-table')
 const TOKENINFO = require('./models/token-info')
-const HEADERS = ['Token', 'Pancake Price', 'Bitmart Bid Price', 'Bitmart Ask Price', 'Profit', 'Reverse Profit'];
+const HEADERS = ['Token', 'Pancake Price', 'Bitmart Bid Price', 'Bitmart Ask Price', 'Profit', 'Reverse Profit']
 const COLUMN_SIZES = [20, 20, 22, 22, 20, 30];
 
 (async function () {
@@ -70,7 +70,7 @@ const COLUMN_SIZES = [20, 20, 22, 22, 20, 30];
   let profitNotificationCache = null
   let reverseProfitNotificationCache = null
   if (discordBotEnabled) {
-    discordBot = new DISCORDBOTLIB.DiscordBot();
+    discordBot = new DISCORDBOTLIB.DiscordBot()
     profitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
     reverseProfitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
   }
@@ -257,17 +257,18 @@ const COLUMN_SIZES = [20, 20, 22, 22, 20, 30];
     catch (e) {
       console.error(e)
     }
-  }, 2000)
+  }, 5000)
 
-  function printTokensTable (tokens) {
+  function printTokensTable (tokens, maxTokens = 20) {
     const table = new Table({head: HEADERS, colWidths: COLUMN_SIZES})
     tokens.sort((a, b) => {
-      if(isFinite(b.swapProfit-a.swapProfit)) {
-        return b.swapProfit-a.swapProfit;
+      if (isFinite(b.getMaxProfit() - a.getMaxProfit())) {
+        return b.getMaxProfit() - a.getMaxProfit()
       } else {
-        return isFinite(a.swapProfit) ? -1 : 1;
+        return isFinite(a.getMaxProfit()) ? -1 : 1
       }
     })
+    tokens = tokens.slice(0, maxTokens)
     tokens.forEach(token => table.push(token.toArray()))
     console.log(table.toString())
   }
