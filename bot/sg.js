@@ -29,6 +29,28 @@ const SGOLIB = require('./lib/token-lib/sgo.js')
 const MOONSTAR = require('./lib/token-lib/moonstar.js')
 const CLULIB = require('./lib/token-lib/clu.js')
 const HOGLLIB = require('./lib/token-lib/hogl.js')
+const WHIRLLIB = require('./lib/token-lib/whirl.js')
+const SAFESUNLIB = require('./lib/token-lib/safesun.js')
+const EARNXLIB = require('./lib/token-lib/earnx.js')
+const GFCELIB = require('./lib/token-lib/gfce.js')
+const SAFESPACEIB = require('./lib/token-lib/safespace.js')
+const BSFMLIB = require('./lib/token-lib/bsfm.js')
+const LEOSLIB = require('./lib/token-lib/leos.js')
+const WSGLIB = require('./lib/token-lib/wsg.js')
+const GDTLIB = require('./lib/token-lib/gdt.js')
+const HAPPYLIB = require('./lib/token-lib/happy.js')
+const BLPLIB = require('./lib/token-lib/blp')
+const TCTLIB = require('./lib/token-lib/tct')
+const LORDZLIB = require('./lib/token-lib/lordz')
+const STOPELONLIB = require('./lib/token-lib/stopelon')
+const ALPACALIB = require('./lib/token-lib/alpaca')
+const LEXILIB = require('./lib/token-lib/lexi')
+const FREELIB = require('./lib/token-lib/free')
+const TASTELIB = require('./lib/token-lib/taste')
+const XDNALIB = require('./lib/token-lib/xdna')
+const HEROLIB = require('./lib/token-lib/hero')
+const PROPELLIB = require('./lib/token-lib/propel')
+const BABYLIB = require('./lib/token-lib/baby')
 
 const BITMARTLIB = require('./lib/bitmart/bitmartlib')
 
@@ -88,6 +110,28 @@ const COLUMN_SIZES = [20, 20, 22, 22, 20, 30];
   const moonstarPrice = new MOONSTAR.MoonstarPrice()
   const cluPrice = new CLULIB.CluPrice()
   const hoglPrice = new HOGLLIB.HoglPrice()
+  const whirlPrice = new WHIRLLIB.WhirlPrice()
+  const safesunPrice = new SAFESUNLIB.SafeSunPrice()
+  const earnxPrice = new EARNXLIB.EarnxPrice()
+  const gfcePrice = new GFCELIB.GfcePrice()
+  const safespacePrice = new SAFESPACEIB.SafeSpacePrice()
+  const bsfmPrice = new BSFMLIB.BsfmPrice()
+  const leosPrice = new LEOSLIB.LeosPrice()
+  const wsgPrice = new WSGLIB.WsgPrice()
+  const gdtPrice = new GDTLIB.GdtPrice()
+  const happyPrice = new HAPPYLIB.HappyPrice()
+  const blpPrice = new BLPLIB.BlpPrice()
+  const tctPrice = new TCTLIB.TctPrice()
+  const lordzPrice = new LORDZLIB.LordzPrice()
+  const stopelonPrice = new STOPELONLIB.StopelonPrice()
+  const alpacaPrice = new ALPACALIB.AlpacaPrice()
+  const lexiPrice = new LEXILIB.LexiPrice()
+  const freePrice = new FREELIB.FreePrice()
+  const tastePrice = new TASTELIB.TastePrice()
+  const xdnaPrice = new XDNALIB.XdnaPrice()
+  const heroPrice = new HEROLIB.HeroPrice()
+  const propelPrice = new PROPELLIB.PropelPrice()
+  const babyPrice = new BABYLIB.BabyPrice()
 
   // BITMART PRICE API
   const bitmartPriceApi = new BITMARTLIB.BitMartPrice()
@@ -125,6 +169,28 @@ const COLUMN_SIZES = [20, 20, 22, 22, 20, 30];
       const moonstarToken = await getTokenInfo(moonstarPrice, 'MOONSTAR_USDT', 0.1, 0)
       const cluToken = await getTokenInfo(cluPrice, 'CLU_USDT', 0.1, 0)
       const hoglToken = await getTokenInfo(hoglPrice, 'HOGL_USDT', 0.06, 0)
+      const whirlToken = await getTokenInfo(whirlPrice, 'WHIRL_USDT', 0.02, 0)
+      const safesunToken = await getTokenInfo(safesunPrice, 'SAFESUN_USDT', 0.04, 0)
+      const earnxToken = await getTokenInfo(earnxPrice, 'EARNX_USDT', 0.1, 0)
+      const gfceToken = await getTokenInfo(gfcePrice, 'GFCE_USDT', 0.02, 0)
+      const safespaceToken = await getTokenInfo(safespacePrice, 'SAFESPACE_USDT', 0.1, 0)
+      const bsfmToken = await getTokenInfo(bsfmPrice, 'BSFM_USDT', 0.15, 0)
+      const leosToken = await getTokenInfo(leosPrice, 'LEOS_USDT', 0.02, 0)
+      const wsgToken = await getTokenInfo(wsgPrice, 'WSG_USDT', 0, 0)
+      const gdtToken = await getTokenInfo(gdtPrice, 'GDT_USDT', 0.11, 0)
+      const happyToken = await getTokenInfo(happyPrice, 'HAPPY_USDT', 0.10, 0)
+      const blpToken = await getTokenInfo(blpPrice, 'BLP_USDT', 0, 0)
+      const tctToken = await getTokenInfo(tctPrice, 'TCT_USDT', 0.09, 0)
+      const lordzToken = await getTokenInfo(lordzPrice, '$LORDZ_USDT', 0, 0)
+      const stopelonToken = await getTokenInfo(stopelonPrice, 'STOPELON_USDT', 0.1, 0)
+      const alpacaToken = await getTokenInfo(alpacaPrice, 'ALPACA_USDT', 0, 0)
+      const lexiToken = await getTokenInfo(lexiPrice, 'LEXI_USDT', 0, 0)
+      const freeToken = await getTokenInfo(freePrice, 'FREE_USDT', 0, 0)
+      const tasteToken = await getTokenInfo(tastePrice, 'TASTE_USDT', 0.1, 0)
+      const xdnaToken = await getTokenInfo(xdnaPrice, 'XDNA_USDT', 0, 0)
+      const heroToken = await getTokenInfo(heroPrice, '$HERO_USDT', 0, 0)
+      const propelToken = await getTokenInfo(propelPrice, 'PROPEL_USDT', 0, 0)
+      const babyToken = await getTokenInfo(babyPrice, 'BABY_USDT', 0, 0)
 
       const tokens = [
         pornRocketToken,
@@ -156,7 +222,29 @@ const COLUMN_SIZES = [20, 20, 22, 22, 20, 30];
         sgoToken,
         moonstarToken,
         cluToken,
-        hoglToken
+        hoglToken,
+        whirlToken,
+        safesunToken,
+        earnxToken,
+        gfceToken,
+        safespaceToken,
+        bsfmToken,
+        leosToken,
+        wsgToken,
+        gdtToken,
+        happyToken,
+        blpToken,
+        tctToken,
+        lordzToken,
+        stopelonToken,
+        alpacaToken,
+        lexiToken,
+        freeToken,
+        tasteToken,
+        xdnaToken,
+        heroToken,
+        propelToken,
+        babyToken
       ]
       printTokensTable(tokens)
       if (discordBotEnabled) {

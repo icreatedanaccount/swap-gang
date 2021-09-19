@@ -5,7 +5,7 @@ const TOKEN = require('./base-token/token.js')
 
 class HeroPrice extends TOKEN.TokenPrice {
   constructor() {
-    super(ADDRESS_COIN, abi)
+    super(ADDRESS_COIN, abi, 0)
   }
 }
 

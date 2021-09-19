@@ -1,4 +1,4 @@
-const ADDRESS_COIN = '0xc2cb89bbb5bba6e21db1dfe13493dfd7dcbabd68'
+const ADDRESS_COIN = '0xc2CB89bBB5BBA6E21db1dFe13493Dfd7dCBabD68'
 
 const abi = require('../../abis/manga.json');
 const TOKEN = require('./base-token/token.js')
