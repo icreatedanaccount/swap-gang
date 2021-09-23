@@ -3,16 +3,12 @@ const client = new BitmartRestApi();
 
 class BitMartPrice {
 
-  constructor() {
-    this.init();
-  }
-
-  init = async function() {
-    this.time = await client.getTime();
-  };
-
   getTicker = async function(symbol) {
     return client.getTicker(symbol);
+  };
+
+  getOrderBook = async function(symbol, precision=null) {
+    return client.getOrderBook(symbol, precision);
   };
 }
 

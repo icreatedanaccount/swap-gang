@@ -134,7 +134,7 @@ const COLUMN_SIZES = [20, 20, 22, 22, 20, 30];
   // BITMART PRICE API
   const bitmartPriceApi = new BITMARTLIB.BitMartPrice()
 
-  // Get token information every 2 seconds
+  // Get token information every 5 seconds
   setInterval(async function () {
     try {
       const pornRocketToken = await getTokenInfo(prPrice, 'PORNROCKET_USDT', 0.1, 0.5)
