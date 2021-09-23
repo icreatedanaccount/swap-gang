@@ -1,4 +1,4 @@
-export const swapRatios = new Map([
+const swapRatios = new Map([
   [0, 1.10],
   [0.01, 1.13],
   [0.02, 1.17],
@@ -16,3 +16,5 @@ export const swapRatios = new Map([
   [0.14, 1.73],
   [0.15, 1.79],
 ]);
+
+module.exports.swapRatios = swapRatios

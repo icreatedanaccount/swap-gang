@@ -1,4 +1,5 @@
 const colors = require('colors')
+const SWAP_RATIOS = require('./swap-ratios')
 
 class TokenInfo {
 
@@ -19,6 +20,7 @@ class TokenInfo {
     this.walletAmount = walletAmount
     this.timesMoved = timesMoved
     this.afterTaxRate = 1 - this.tax
+    this.swapRatio = SWAP_RATIOS.swapRatios.get(this.tax)
 
     if (!isNaN(this.pancakePrice) && !isNaN(this.bitmartBidPrice) && !isNaN(this.bitmartAskPrice)) {
       this.computeSwapProfit()
@@ -36,7 +38,7 @@ class TokenInfo {
       this.formatSwapProfit(this.reverseSwapProfit)]
   }
 
-  formatSwapProfit(profit) {
+  formatSwapProfit (profit) {
     if (!profit) {
       return NaN
     }
@@ -48,15 +50,15 @@ class TokenInfo {
     }
   }
 
-  isProfitable(threshold = 0, profit = this.swapProfit) {
+  isProfitable (threshold = 0, profit = this.swapProfit) {
     return profit && !isNaN(profit) && profit > threshold
   }
 
-  isReverseProfitable(threshold = 0) {
+  isReverseProfitable (threshold = 0) {
     return this.reverseSwapProfit && !isNaN(this.reverseSwapProfit) && this.reverseSwapProfit > threshold
   }
 
-  computeSwapProfit() {
+  computeSwapProfit () {
     const tokensBoughtOnPancakeSwap = this.walletAmount.dividedBy(this.pancakePrice)
     const amountPaid = tokensBoughtOnPancakeSwap.multipliedBy(this.pancakePrice)
     const tokensSoldOnBitMart = tokensBoughtOnPancakeSwap.multipliedBy(
@@ -66,7 +68,7 @@ class TokenInfo {
     this.swapProfit = cashSoldOnBitMart.minus(this.additionalFee).minus(amountPaid)
   }
 
-  computeReverseSwapProfit() {
+  computeReverseSwapProfit () {
     const tokensBoughtOnBitMart = this.walletAmount.dividedBy(this.bitmartAskPrice)
     const amountPaid = tokensBoughtOnBitMart.multipliedBy(this.bitmartAskPrice)
     const tokensSoldOnPancakeSwap = tokensBoughtOnBitMart.multipliedBy(
@@ -76,7 +78,7 @@ class TokenInfo {
     this.reverseSwapProfit = cashSoldOnPancake.minus(this.additionalFee).minus(amountPaid)
   }
 
-  getMaxProfit() {
+  getMaxProfit () {
     if (isFinite(this.swapProfit) && this.swapProfit > this.reverseSwapProfit) {
       return this.swapProfit
     } else if (isFinite(this.reverseSwapProfit)) {
