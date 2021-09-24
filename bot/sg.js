@@ -47,7 +47,6 @@ const ALPACALIB = require('./lib/token-lib/alpaca')
 const LEXILIB = require('./lib/token-lib/lexi')
 const FREELIB = require('./lib/token-lib/free')
 const TASTELIB = require('./lib/token-lib/taste')
-const XDNALIB = require('./lib/token-lib/xdna')
 const HEROLIB = require('./lib/token-lib/hero')
 const PROPELLIB = require('./lib/token-lib/propel')
 const BABYLIB = require('./lib/token-lib/baby')
@@ -128,7 +127,6 @@ const COLUMN_SIZES = [20, 20, 22, 22, 20, 30];
   const lexiPrice = new LEXILIB.LexiPrice()
   const freePrice = new FREELIB.FreePrice()
   const tastePrice = new TASTELIB.TastePrice()
-  const xdnaPrice = new XDNALIB.XdnaPrice()
   const heroPrice = new HEROLIB.HeroPrice()
   const propelPrice = new PROPELLIB.PropelPrice()
   const babyPrice = new BABYLIB.BabyPrice()
@@ -187,7 +185,6 @@ const COLUMN_SIZES = [20, 20, 22, 22, 20, 30];
       const lexiToken = await getTokenInfo(lexiPrice, 'LEXI_USDT', 0, 0)
       const freeToken = await getTokenInfo(freePrice, 'FREE_USDT', 0, 0)
       const tasteToken = await getTokenInfo(tastePrice, 'TASTE_USDT', 0.1, 0)
-      const xdnaToken = await getTokenInfo(xdnaPrice, 'XDNA_USDT', 0, 0)
       const heroToken = await getTokenInfo(heroPrice, '$HERO_USDT', 0, 0)
       const propelToken = await getTokenInfo(propelPrice, 'PROPEL_USDT', 0, 0)
       const babyToken = await getTokenInfo(babyPrice, 'BABY_USDT', 0, 0)
@@ -241,7 +238,6 @@ const COLUMN_SIZES = [20, 20, 22, 22, 20, 30];
         lexiToken,
         freeToken,
         tasteToken,
-        xdnaToken,
         heroToken,
         propelToken,
         babyToken
