@@ -60,6 +60,7 @@ const Image = require('ascii-art-image')
 const BigNumber = require('./lib/bignumber')
 const Table = require('cli-table')
 const TOKENINFO = require('./models/token-info')
+const TOKENORDERS = require('./models/token-orders')
 const HEADERS = ['Token', 'Pancake Price', 'Bitmart Bid Price', 'Bitmart Ask Price', 'Profit', 'Reverse Profit']
 const COLUMN_SIZES = [20, 20, 22, 22, 20, 30];
 
@@ -288,6 +289,7 @@ const COLUMN_SIZES = [20, 20, 22, 22, 20, 30];
     let pancakePrice = NaN
     let bitmartBidPrice = NaN
     let bitmartAskPrice = NaN
+    let bitmartOrders = null
     try {
       pancakePrice = await onChainPriceLib.getLatestPrice()
     }
@@ -296,6 +298,7 @@ const COLUMN_SIZES = [20, 20, 22, 22, 20, 30];
     }
     try {
       const bitMartTicker = await bitmartPriceApi.getTicker(symbol)
+      bitmartOrders = await bitmartPriceApi.getOrderBook(symbol)
       bitmartBidPrice = new BigNumber(bitMartTicker['bid_1'])
       bitmartAskPrice = new BigNumber(bitMartTicker['ask_1'])
     }
@@ -310,7 +313,8 @@ const COLUMN_SIZES = [20, 20, 22, 22, 20, 30];
       tax,
       additionalFees,
       WALLET_AMOUNT,
-      TIMES_MOVED)
+      TIMES_MOVED,
+      new TOKENORDERS.TokenOrders(bitmartOrders))
   }
 
 })()

@@ -10,7 +10,8 @@ class TokenInfo {
                tax,
                additionalFee,
                walletAmount,
-               timesMoved) {
+               timesMoved,
+               bitMartOrders) {
     this.symbol = symbol
     this.pancakePrice = pancakePrice
     this.bitmartBidPrice = bitmartBidPrice
@@ -20,11 +21,13 @@ class TokenInfo {
     this.walletAmount = walletAmount
     this.timesMoved = timesMoved
     this.afterTaxRate = 1 - this.tax
+    this.bitMartOrders = bitMartOrders
     this.swapRatio = SWAP_RATIOS.swapRatios.get(this.tax)
 
     if (!isNaN(this.pancakePrice) && !isNaN(this.bitmartBidPrice) && !isNaN(this.bitmartAskPrice)) {
       this.computeSwapProfit()
       this.computeReverseSwapProfit()
+      this.minBitmartBidPrice = this.pancakePrice.multipliedBy(this.swapRatio)
     }
   }
 
