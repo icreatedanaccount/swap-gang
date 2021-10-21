@@ -13,12 +13,12 @@ class TokenOrders {
     }
   }
 
-  getProfitableBuyOrders (orders, minimumPrice) {
-    this.buyOrders.filter(order => order.isBuyingProfitable(minimumPrice))
+  getProfitableBuyOrders (minimumPrice) {
+    return this.buyOrders.filter(order => order.isBuyingProfitable(minimumPrice))
   }
 
-  getProfitableSellOrders (orders, minimumPrice) {
-    this.sellOrders.filter(order => order.isSellingProfitable(minimumPrice))
+  getProfitableSellOrders (minimumPrice) {
+    return this.sellOrders.filter(order => order.isSellingProfitable(minimumPrice))
   }
 
   getProfitableBuyOrdersVolume (minimumPrice) {

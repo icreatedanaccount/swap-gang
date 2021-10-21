@@ -21,13 +21,16 @@ class TokenInfo {
     this.walletAmount = walletAmount
     this.timesMoved = timesMoved
     this.afterTaxRate = 1 - this.tax
+    this.inverseAfterTaxRate = 1 / this.afterTaxRate
     this.bitMartOrders = bitMartOrders
     this.swapRatio = SWAP_RATIOS.swapRatios.get(this.tax)
+    this.swapVolumeProfit = undefined
+    this.swapVolumeProfitRatio = undefined
 
-    if (!isNaN(this.pancakePrice) && !isNaN(this.bitmartBidPrice) && !isNaN(this.bitmartAskPrice)) {
+    if (this.arePricesSet()) {
       this.computeSwapProfit()
       this.computeReverseSwapProfit()
-      this.minBitmartBidPrice = this.pancakePrice.multipliedBy(this.swapRatio)
+      this.computeSwapVolumeProfit()
     }
   }
 
@@ -71,6 +74,21 @@ class TokenInfo {
     this.swapProfit = cashSoldOnBitMart.minus(this.additionalFee).minus(amountPaid)
   }
 
+  computeSwapVolumeProfit () {
+    if (this.swapRatio) {
+      this.minBitmartBidPrice = this.pancakePrice.multipliedBy(this.swapRatio)
+      this.profitableBitmartVolume = this.bitMartOrders.getProfitableBuyOrdersVolume(this.minBitmartBidPrice)
+      this.profitableBitmartUSDVolume = this.bitMartOrders.getProfitableBuyOrdersUSDVolume(this.minBitmartBidPrice)
+      const tokensBoughtOnPancake = this.profitableBitmartVolume * Math.pow(this.inverseAfterTaxRate, this.timesMoved)
+      const pancakeUSDValue = this.pancakePrice.multipliedBy(tokensBoughtOnPancake)
+      this.swapVolumeProfit = this.profitableBitmartUSDVolume - pancakeUSDValue
+      this.swapVolumeProfitRatio = this.swapVolumeProfit / pancakeUSDValue
+    }
+    else {
+      throw 'No Swap Ratio defined for: ' + this.symbol;
+    }
+  }
+
   computeReverseSwapProfit () {
     const tokensBoughtOnBitMart = this.walletAmount.dividedBy(this.bitmartAskPrice)
     const amountPaid = tokensBoughtOnBitMart.multipliedBy(this.bitmartAskPrice)
@@ -88,6 +106,10 @@ class TokenInfo {
       return this.reverseSwapProfit
     }
     return NaN
+  }
+
+  arePricesSet () {
+    return !isNaN(this.pancakePrice) && !isNaN(this.bitmartBidPrice) && !isNaN(this.bitmartAskPrice)
   }
 }
 
