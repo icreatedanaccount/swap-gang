@@ -41,7 +41,7 @@ ${token.symbol}
 💴 Bitmart Minimum Price = $${token.minBitmartBidPrice.toExponential(6)}
 📈 Bitmart Bid Volume = $${token.profitableBitmartVolume.toFormat()}
 💸 Bitmart USD Volume = $${token.profitableBitmartUSDVolume.toFormat()}
-💸 Pancake USD Value = $${token.pancakeUSDValue.toFormat()}
+💸 Pancake USD Value = $${token.pancakeUSDValue.toFixed(2)}
 \`\`\``
     }
     this.sendMessage(message)

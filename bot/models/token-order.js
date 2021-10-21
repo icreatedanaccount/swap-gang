@@ -9,11 +9,11 @@ class TokenOrder {
   }
 
   isBuyingProfitable(minimumPrice) {
-    return this.price > minimumPrice
+    return this.price >= minimumPrice
   }
 
   isSellingProfitable(minimumPrice) {
-    return this.price < minimumPrice
+    return this.price <= minimumPrice
   }
 
 }

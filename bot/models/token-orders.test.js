@@ -28,7 +28,7 @@ describe('Token Orders', () => {
   const ORDERS = new TOKENORDERS.TokenOrders(BM_RAW_DATA)
 
   test('should get profitable buy orders', () => {
-    const actual = ORDERS.getProfitableBuyOrders(5)
+    const actual = ORDERS.getProfitableBuyOrders(6)
     expect(actual.length).toBe(2)
     expect(actual[0].amount).toBe(1)
     expect(actual[0].count).toBe(1)
@@ -41,14 +41,14 @@ describe('Token Orders', () => {
   })
 
   test('should get profitable buy order volumes', () => {
-    let actual = ORDERS.getProfitableBuyOrdersVolume(5)
+    let actual = ORDERS.getProfitableBuyOrdersVolume(6)
     expect(actual).toBe(2)
     actual = ORDERS.getProfitableBuyOrdersVolume(10)
-    expect(actual).toBe(0)
+    expect(actual).toBe(1)
   })
 
   test('should get profitable buy order USD volumes', () => {
-    const actual = ORDERS.getProfitableBuyOrdersUSDVolume(5)
+    const actual = ORDERS.getProfitableBuyOrdersUSDVolume(6)
     expect(actual).toBe(18)
   })
 })
