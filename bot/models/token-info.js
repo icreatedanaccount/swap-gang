@@ -36,7 +36,6 @@ class TokenInfo {
     this.swapVolumeProfitRatio = undefined
 
     if (this.arePricesSet()) {
-      this.computeSwapProfit()
       this.computeReverseSwapProfit()
       this.computeSwapVolumeProfit()
     }
@@ -54,8 +53,7 @@ class TokenInfo {
       this.tokensBoughtOnPancake ? this.tokensBoughtOnPancake.toExponential(6): '?',
       this.pancakeUSDValue ? this.pancakeUSDValue.toExponential(6): '?',
       this.formatSwapProfit(this.swapVolumeProfit),
-      this.swapVolumeProfitRatio ? this.swapVolumeProfitRatio.toFixed(6): '?',
-      this.formatSwapProfit(this.swapProfit),
+      this.swapVolumeProfitRatio ? this.swapVolumeProfitRatio.toFixed(2): 0,
       this.formatSwapProfit(this.reverseSwapProfit)]
   }
 
@@ -84,16 +82,6 @@ class TokenInfo {
     return this.reverseSwapProfit && !isNaN(this.reverseSwapProfit) && this.reverseSwapProfit > threshold
   }
 
-  computeSwapProfit () {
-    const tokensBoughtOnPancakeSwap = this.walletAmount.dividedBy(this.pancakePrice)
-    const amountPaid = tokensBoughtOnPancakeSwap.multipliedBy(this.pancakePrice)
-    const tokensSoldOnBitMart = tokensBoughtOnPancakeSwap.multipliedBy(
-      Math.pow(this.afterTaxRate, this.timesMoved)
-    )
-    const cashSoldOnBitMart = tokensSoldOnBitMart.multipliedBy(this.bitmartBidPrice)
-    this.swapProfit = cashSoldOnBitMart.minus(this.additionalFee).minus(amountPaid)
-  }
-
   computeSwapVolumeProfit () {
     if (this.swapRatio) {
       this.minBitmartBidPrice = this.pancakePrice.multipliedBy(this.swapRatio)
@@ -102,7 +90,7 @@ class TokenInfo {
       this.tokensBoughtOnPancake = this.profitableBitmartVolume.multipliedBy(Math.pow(this.inverseAfterTaxRate, this.timesMoved))
       this.pancakeUSDValue = this.pancakePrice.multipliedBy(this.tokensBoughtOnPancake)
       this.swapVolumeProfit = this.profitableBitmartUSDVolume.minus(this.pancakeUSDValue)
-      this.swapVolumeProfitRatio = this.swapVolumeProfit.dividedBy(this.pancakeUSDValue)
+      this.swapVolumeProfitRatio = this.pancakeUSDValue.isZero() ? 0 : this.swapVolumeProfit.dividedBy(this.pancakeUSDValue)
     }
     else {
       throw 'No Swap Ratio defined for: ' + this.symbol;

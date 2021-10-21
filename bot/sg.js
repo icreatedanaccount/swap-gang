@@ -73,9 +73,8 @@ const HEADERS = [
   'Pancake USD Value',
   'Profit',
   'Profit Ratio',
-  '(dep) Profit',
   'Reverse Profit']
-const COLUMN_SIZES = [20, 20, 22, 22, 22, 22, 22, 30, 30, 20, 25, 30, 30];
+const COLUMN_SIZES = [20, 20, 22, 22, 22, 22, 22, 30, 30, 15, 20, 20];
 
 (async function () {
   const discordBotEnabled = process.env.BOTTOKEN != null
@@ -90,7 +89,10 @@ const COLUMN_SIZES = [20, 20, 22, 22, 22, 22, 22, 30, 30, 20, 25, 30, 30];
   const WALLET_AMOUNT = new BigNumber(250)
   const TIMES_MOVED = 3
   const image = new Image({filepath: './images/swapgang.png'})
-  image.write(function (err, rendered) {console.log(rendered)})
+  image.write(function (err, rendered) {
+    console.log(rendered)
+    console.log('Now volume-based!')
+  })
 
   // TOKENS LIBRARIES
   const prPrice = new PORNROCKETLIB.PornRocketPrice()
