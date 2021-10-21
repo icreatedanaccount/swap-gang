@@ -22,11 +22,13 @@ class TokenOrders {
   }
 
   getProfitableBuyOrdersVolume (minimumPrice) {
-    return this.getProfitableBuyOrders(minimumPrice).reduce((a, b) => a.amount + b.amount, 0)
+    const profitableBuyOrders = this.getProfitableBuyOrders(minimumPrice)
+    return profitableBuyOrders.length > 0 ? profitableBuyOrders.reduce((a, b) => a.amount + b.amount) : 0
   }
 
   getProfitableBuyOrdersUSDVolume (minimumPrice) {
-    return this.getProfitableBuyOrders(minimumPrice).reduce((a, b) => (a.amount * a.price) + (b.amount * b.price), 0)
+    const profitableBuyOrders = this.getProfitableBuyOrders(minimumPrice)
+    return profitableBuyOrders.length > 0 ? profitableBuyOrders.reduce((a, b) => (a.amount * a.price) + (b.amount * b.price)) : 0
   }
 
 }

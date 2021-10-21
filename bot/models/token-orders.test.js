@@ -39,4 +39,16 @@ describe('Token Orders', () => {
     expect(actual[1].price).toBe(8)
     expect(actual[1].total).toBe(2)
   })
+
+  test('should get profitable buy order volumes', () => {
+    let actual = ORDERS.getProfitableBuyOrdersVolume(5)
+    expect(actual).toBe(2)
+    actual = ORDERS.getProfitableBuyOrdersVolume(10)
+    expect(actual).toBe(0)
+  })
+
+  test('should get profitable buy order USD volumes', () => {
+    const actual = ORDERS.getProfitableBuyOrdersUSDVolume(5)
+    expect(actual).toBe(18)
+  })
 })

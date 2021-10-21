@@ -27,10 +27,24 @@ class DiscordBot {
 
   sendTokenNotification (token, threshold) {
     const isReverse = token.isReverseProfitable(threshold)
-    this.sendMessage(`\`\`\`
+    let message = null
+    if (isReverse) {
+      message = `\`\`\`
 ${token.symbol}
-💰${isReverse ? ' Reverse' : ''} Profit = $${isReverse ? token.reverseSwapProfit.toFixed(2) : token.swapProfit.toFixed(2)}
-\`\`\``)
+💰 Reverse Profit = $${token.reverseSwapProfit.toFixed(2)}
+\`\`\``
+    } else {
+      message = `\`\`\`
+${token.symbol}
+💰 Profit = $${token.swapVolumeProfit.toFixed(2)}
+➗ Profit Ratio = $${token.swapVolumeProfitRatio.toFixed(2)}
+💴 Bitmart Minimum Price = $${token.minBitmartBidPrice.toExponential(6)}
+📈 Bitmart Bid Volume = $${token.profitableBitmartVolume.toFormat()}
+💸 Bitmart USD Volume = $${token.profitableBitmartUSDVolume.toFormat()}
+💸 Pancake USD Value = $${token.pancakeUSDValue.toFormat()}
+\`\`\``
+    }
+    this.sendMessage(message)
   }
 
 }
