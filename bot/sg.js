@@ -61,8 +61,21 @@ const BigNumber = require('./lib/bignumber')
 const Table = require('cli-table')
 const TOKENINFO = require('./models/token-info')
 const TOKENORDERS = require('./models/token-orders')
-const HEADERS = ['Token', 'Pancake Price', 'Bitmart Bid Price', 'Bitmart Ask Price', 'Profit', 'Reverse Profit']
-const COLUMN_SIZES = [20, 20, 22, 22, 20, 30];
+const HEADERS = [
+  'Token',
+  'Pancake Price',
+  'BM Bid Price',
+  'BM Ask Price',
+  'BM Min Price',
+  'BM Bid Volume',
+  'BM USD Volume',
+  'Tokens -> Pancake',
+  'Pancake USD Value',
+  'Profit',
+  'Profit Ratio',
+  '(dep) Profit',
+  'Reverse Profit']
+const COLUMN_SIZES = [20, 20, 22, 22, 22, 22, 22, 30, 30, 20, 25, 30, 30];
 
 (async function () {
   const discordBotEnabled = process.env.BOTTOKEN != null
@@ -271,7 +284,7 @@ const COLUMN_SIZES = [20, 20, 22, 22, 20, 30];
   }
 
   function getProfitableTokens (tokens, threshold = Number(process.env.PROFITTHRESHOLD)) {
-    return tokens.filter(token => token.isProfitable(threshold))
+    return tokens.filter(token => token.isProfitable(threshold) && token.isRatioProfitable())
   }
 
   function getReverseProfitableTokens (tokens, threshold = Number(process.env.PROFITTHRESHOLD)) {
