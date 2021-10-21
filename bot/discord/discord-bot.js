@@ -40,7 +40,7 @@ ${token.symbol}
 ➗ Profit Ratio = $${token.swapVolumeProfitRatio.toFixed(2)}
 💴 Bitmart Minimum Price = $${token.minBitmartBidPrice.toExponential(6)}
 📈 Bitmart Bid Volume = $${token.profitableBitmartVolume.toFormat()}
-💸 Bitmart USD Volume = $${token.profitableBitmartUSDVolume.toFormat()}
+💸 Bitmart USD Volume = $${token.profitableBitmartUSDVolume.toFixed(2)}
 💸 Pancake USD Value = $${token.pancakeUSDValue.toFixed(2)}
 \`\`\``
     }

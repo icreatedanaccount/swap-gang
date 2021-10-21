@@ -74,7 +74,7 @@ const HEADERS = [
   'Profit',
   'Profit Ratio',
   'Reverse Profit']
-const COLUMN_SIZES = [20, 20, 22, 22, 22, 22, 22, 30, 30, 15, 20, 20];
+const COLUMN_SIZES = [20, 20, 22, 22, 22, 22, 22, 20, 20, 15, 20, 20];
 
 (async function () {
   const discordBotEnabled = process.env.BOTTOKEN != null
