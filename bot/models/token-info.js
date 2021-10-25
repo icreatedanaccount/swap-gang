@@ -59,6 +59,7 @@ class TokenInfo {
       this.profitableBitmartUSDVolume ? this.profitableBitmartUSDVolume.toFixed(2) : '?',
       this.tokensBoughtOnPancake ? this.tokensBoughtOnPancake.toExponential(6) : '?',
       this.pancakeUSDValue ? this.pancakeUSDValue.toFixed(2) : '?',
+      this.totalFees ? this.totalFees.toFixed(2) : '?',
       this.formatSwapProfit(this.swapVolumeProfit),
       this.swapVolumeProfitRatio ? this.swapVolumeProfitRatio.toFixed(2) : 0,
       this.formatSwapProfit(this.reverseSwapProfit)]
@@ -69,10 +70,10 @@ class TokenInfo {
       return NaN
     }
     else if (this.isProfitable(0, profit)) {
-      return colors.green(profit.toFixed(6))
+      return colors.green(profit.toFixed(2))
     }
     else {
-      return colors.red(profit.toFixed(6))
+      return colors.red(profit.toFixed(2))
     }
   }
 

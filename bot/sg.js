@@ -63,18 +63,19 @@ const TOKENINFO = require('./models/token-info')
 const TOKENORDERS = require('./models/token-orders')
 const HEADERS = [
   'Token',
-  'Pancake Price',
+  'PNCK Price',
   'BM Bid Price',
   'BM Ask Price',
   'BM Min Price',
   'BM Bid Volume',
   'BM USD Volume',
-  'Tokens -> Pancake',
+  'Tokens -> PNCK',
   'Pancake USD Value',
+  'Fees',
   'Profit',
-  'Profit Ratio',
+  'P.R.',
   'Reverse Profit']
-const COLUMN_SIZES = [20, 20, 22, 22, 22, 22, 22, 20, 20, 15, 20, 20];
+const COLUMN_SIZES = [20, 15, 15, 15, 15, 20, 22, 20, 20, 15, 15, 10, 18];
 
 (async function () {
   const discordBotEnabled = process.env.BOTTOKEN != null

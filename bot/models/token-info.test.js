@@ -7,14 +7,14 @@ describe('Token Info', () => {
   const BM_ORDERS = {
     "buys": [
       {
-        "amount": "161407766",
-        "total": "161407766.00",
+        "amount": "10",
+        "total": "10",
         "price": "10",
         "count": "1"
       },
       {
-        "amount": "1504413107.000000000000000000000000000000",
-        "total": "1665820873.00",
+        "amount": "5",
+        "total": "15",
         "price": "5",
         "count": "2"
       },
@@ -50,5 +50,11 @@ describe('Token Info', () => {
 
   test('should print to array', () => {
     expect(TOKEN.toArray()).toBeDefined()
+  })
+
+  test('should weight in fees into profit calculations', () => {
+    expect(TOKEN.feesBuyingWithUSD.toNumber()).toEqual(0.342935528120713375)
+    expect(TOKEN.feesSellingOnExchange.toNumber()).toBe(0.25)
+    expect(TOKEN.totalFees.toNumber()).toBe(0.5929355281207134)
   })
 })
