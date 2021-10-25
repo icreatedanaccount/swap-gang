@@ -1,4 +1,4 @@
-const swapRatios = new Map([
+const highSwapRatios = new Map([
   [0, 1.10],
   [0.01, 1.13],
   [0.02, 1.17],
@@ -17,4 +17,24 @@ const swapRatios = new Map([
   [0.15, 1.79],
 ]);
 
-module.exports.swapRatios = swapRatios
+const lowSwapRatios = new Map([
+  [0, 1.029999486],
+  [0.01, 1.061528457],
+  [0.02, 1.094356944],
+  [0.03, 1.128553163],
+  [0.04, 1.164189092],
+  [0.05, 1.201341304],
+  [0.06, 1.24009131],
+  [0.07, 1.280525937],
+  [0.08, 1.322737734],
+  [0.09, 1.366825423],
+  [0.1, 1.412894377],
+  [0.11, 1.461057154],
+  [0.12, 1.511434074],
+  [0.13, 1.564153848],
+  [0.14, 1.619354272],
+  [0.15, 1.677182986],
+]);
+
+module.exports.highSwapRatios = highSwapRatios
+module.exports.lowSwapRatios = lowSwapRatios

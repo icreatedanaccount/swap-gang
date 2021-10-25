@@ -286,7 +286,7 @@ const COLUMN_SIZES = [20, 20, 22, 22, 22, 22, 22, 20, 20, 15, 20, 20];
   }
 
   function getProfitableTokens (tokens, threshold = Number(process.env.PROFITTHRESHOLD)) {
-    return tokens.filter(token => token.isProfitable(threshold))
+    return tokens.filter(token => token.isProfitable(threshold) && token.isRatioProfitable())
   }
 
   function getReverseProfitableTokens (tokens, threshold = Number(process.env.PROFITTHRESHOLD)) {

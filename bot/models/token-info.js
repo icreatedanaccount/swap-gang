@@ -24,9 +24,8 @@ class TokenInfo {
     this.afterTaxRate = 1 - this.tax
     this.inverseAfterTaxRate = 1 / this.afterTaxRate
     this.bitMartOrders = bitMartOrders
-    this.swapRatio = SWAP_RATIOS.swapRatios.get(this.tax)
+    this.swapRatio = SWAP_RATIOS.lowSwapRatios.get(this.tax)
     this.swapVolumeProfit = undefined
-    this.swapVolumeProfitRatio = undefined
     this.minBitmartBidPrice = undefined
     this.profitableBitmartVolume = undefined
     this.profitableBitmartUSDVolume = undefined
@@ -74,7 +73,7 @@ class TokenInfo {
   }
 
 
-  isRatioProfitable (profitRatio = this.swapVolumeProfitRatio, profitRatioThreshold = 0.10) {
+  isRatioProfitable (profitRatio = this.swapVolumeProfitRatio, profitRatioThreshold = 0.03) {
     return profitRatio && !isNaN(profitRatio) && this.swapVolumeProfitRatio > profitRatioThreshold
   }
 
@@ -84,8 +83,7 @@ class TokenInfo {
 
   computeSwapVolumeProfit () {
     if (this.swapRatio) {
-      // this.minBitmartBidPrice = this.pancakePrice.multipliedBy(this.swapRatio)
-      this.minBitmartBidPrice = this.bitmartBidPrice
+      this.minBitmartBidPrice = this.pancakePrice.multipliedBy(this.swapRatio)
       this.profitableBitmartVolume = new BigNumber(this.bitMartOrders.getProfitableBuyOrdersVolume(this.minBitmartBidPrice))
       this.profitableBitmartUSDVolume = new BigNumber(this.bitMartOrders.getProfitableBuyOrdersUSDVolume(this.minBitmartBidPrice))
       this.tokensBoughtOnPancake = this.profitableBitmartVolume.multipliedBy(Math.pow(this.inverseAfterTaxRate, this.timesMoved))
