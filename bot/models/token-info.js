@@ -112,7 +112,7 @@ class TokenInfo {
     const tokensBoughtOnBitMart = this.walletAmount.dividedBy(this.bitmartAskPrice)
     const amountPaid = tokensBoughtOnBitMart.multipliedBy(this.bitmartAskPrice)
     const tokensSoldOnPancakeSwap = tokensBoughtOnBitMart.multipliedBy(
-      Math.pow(this.afterTaxRate, this.timesMoved)
+      Math.pow(this.afterTaxRate, 2)
     )
     const cashSoldOnPancake = tokensSoldOnPancakeSwap.multipliedBy(this.pancakePrice)
     this.reverseSwapProfit = cashSoldOnPancake.minus(this.additionalFee).minus(amountPaid)
