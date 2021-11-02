@@ -1,5 +1,5 @@
 const colors = require('colors')
-const SWAP_RATIOS = require('./swap-ratios')
+const FORWARD_SWAP_RATIOS = require('./forward-swap-ratios')
 const BigNumber = require('../lib/bignumber')
 
 class TokenInfo {
@@ -28,23 +28,23 @@ class TokenInfo {
     this.feesBuyingWithUSD = undefined
     this.feesSellingOnExchange = undefined
     this.totalFees = undefined
-    this.swapRatio = SWAP_RATIOS.lowSwapRatios.get(this.tax)
+    this.forwardSwapRatio = FORWARD_SWAP_RATIOS.lowSwapRatios.get(this.tax)
 
     this.bitMartOrders = bitMartOrders
-    this.swapVolumeProfit = undefined
+    this.forwardSwapVolumeProfit = undefined
     this.minBitmartBidPrice = undefined
     this.profitableBitmartVolume = undefined
     this.profitableBitmartUSDVolume = undefined
     this.tokensBoughtOnPancake = undefined
     this.pancakeUSDValue = undefined
-    this.swapVolumeProfit = undefined
-    this.swapVolumeProfitRatio = undefined
+    this.forwardSwapVolumeProfit = undefined
+    this.forwardSwapVolumeProfitRatio = undefined
 
     // FEES & TAXES
 
     if (this.arePricesSet()) {
       this.computeReverseSwapProfit()
-      this.computeSwapVolumeProfit()
+      this.computeForwardSwapVolumeProfit()
     }
   }
 
@@ -60,12 +60,12 @@ class TokenInfo {
       this.tokensBoughtOnPancake ? this.tokensBoughtOnPancake.toExponential(6) : '?',
       this.pancakeUSDValue ? this.pancakeUSDValue.toFixed(2) : '?',
       this.totalFees ? this.totalFees.toFixed(2) : '?',
-      this.formatSwapProfit(this.swapVolumeProfit),
-      this.swapVolumeProfitRatio ? this.swapVolumeProfitRatio.toFixed(2) : 0,
-      this.formatSwapProfit(this.reverseSwapProfit)]
+      this.formatProfit(this.forwardSwapVolumeProfit),
+      this.forwardSwapVolumeProfitRatio ? this.forwardSwapVolumeProfitRatio.toFixed(2) : 0,
+      this.formatProfit(this.reverseSwapProfit)]
   }
 
-  formatSwapProfit (profit) {
+  formatProfit (profit) {
     if (!profit) {
       return NaN
     }
@@ -77,21 +77,21 @@ class TokenInfo {
     }
   }
 
-  isProfitable (threshold = 0, profit = this.swapVolumeProfit) {
+  isProfitable (threshold = 0, profit = this.forwardSwapVolumeProfit) {
     return profit && !isNaN(profit) && profit > threshold
   }
 
-  isRatioProfitable (profitRatio = this.swapVolumeProfitRatio, profitRatioThreshold = 0.03) {
-    return profitRatio && !isNaN(profitRatio) && this.swapVolumeProfitRatio > profitRatioThreshold
+  isRatioProfitable (profitRatio = this.forwardSwapVolumeProfitRatio, profitRatioThreshold = 0.03) {
+    return profitRatio && !isNaN(profitRatio) && this.forwardSwapVolumeProfitRatio > profitRatioThreshold
   }
 
   isReverseProfitable (threshold = 0) {
     return this.reverseSwapProfit && !isNaN(this.reverseSwapProfit) && this.reverseSwapProfit > threshold
   }
 
-  computeSwapVolumeProfit () {
-    if (this.swapRatio) {
-      this.minBitmartBidPrice = this.pancakePrice.multipliedBy(this.swapRatio)
+  computeForwardSwapVolumeProfit () {
+    if (this.forwardSwapRatio) {
+      this.minBitmartBidPrice = this.pancakePrice.multipliedBy(this.forwardSwapRatio)
       this.profitableBitmartVolume = new BigNumber(this.bitMartOrders.getProfitableBuyOrdersVolume(this.minBitmartBidPrice))
       this.profitableBitmartUSDVolume = new BigNumber(this.bitMartOrders.getProfitableBuyOrdersUSDVolume(this.minBitmartBidPrice))
       this.tokensBoughtOnPancake = this.profitableBitmartVolume.multipliedBy(Math.pow(this.inverseAfterTaxRate, this.timesMoved))
@@ -100,8 +100,8 @@ class TokenInfo {
       this.feesSellingOnExchange = this.profitableBitmartUSDVolume.multipliedBy(0.25 / 100)
       this.totalFees = this.feesBuyingWithUSD.plus(this.feesSellingOnExchange)
 
-      this.swapVolumeProfit = this.profitableBitmartUSDVolume.minus(this.pancakeUSDValue).minus(this.totalFees)
-      this.swapVolumeProfitRatio = this.pancakeUSDValue.isZero() ? 0 : this.swapVolumeProfit.dividedBy(this.pancakeUSDValue)
+      this.forwardSwapVolumeProfit = this.profitableBitmartUSDVolume.minus(this.pancakeUSDValue).minus(this.totalFees)
+      this.forwardSwapVolumeProfitRatio = this.pancakeUSDValue.isZero() ? 0 : this.forwardSwapVolumeProfit.dividedBy(this.pancakeUSDValue)
     }
     else {
       throw 'No Swap Ratio defined for: ' + this.symbol
@@ -119,8 +119,8 @@ class TokenInfo {
   }
 
   getMaxProfit () {
-    if (isFinite(this.swapVolumeProfit) && this.swapVolumeProfit > this.reverseSwapProfit) {
-      return this.swapVolumeProfit
+    if (isFinite(this.forwardSwapVolumeProfit) && this.forwardSwapVolumeProfit > this.reverseSwapProfit) {
+      return this.forwardSwapVolumeProfit
     } else if (isFinite(this.reverseSwapProfit)) {
       return this.reverseSwapProfit
     }

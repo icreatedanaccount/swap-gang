@@ -45,7 +45,7 @@ describe('Token Info', () => {
   })
 
   test('should have swap ratio', () => {
-    expect(TOKEN.swapRatio).toBe(1.412894377)
+    expect(TOKEN.forwardSwapRatio).toBe(1.412894377)
   })
 
   test('should print to array', () => {

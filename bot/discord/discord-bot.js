@@ -36,8 +36,8 @@ ${token.symbol}
     } else {
       message = `\`\`\`
 ${token.symbol}
-💰 Profit = $${token.swapVolumeProfit.toFixed(2)}
-➗ Profit Ratio = ${token.swapVolumeProfitRatio.toFixed(2)}
+💰 Profit = $${token.forwardSwapVolumeProfit.toFixed(2)}
+➗ Profit Ratio = ${token.forwardSwapVolumeProfitRatio.toFixed(2)}
 💴 Bitmart Minimum Price = $${token.minBitmartBidPrice.toExponential(6)}
 📈 Bitmart Bid Volume = ${token.profitableBitmartVolume.toFormat()}
 💸 Bitmart USD Volume = $${token.profitableBitmartUSDVolume.toFixed(2)}

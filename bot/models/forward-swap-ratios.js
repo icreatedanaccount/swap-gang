@@ -1,3 +1,4 @@
+// High SR represents 0.10$ per 1$
 const highSwapRatios = new Map([
   [0, 1.10],
   [0.01, 1.13],
@@ -17,6 +18,7 @@ const highSwapRatios = new Map([
   [0.15, 1.79],
 ]);
 
+// Low SR represents 0.03$ per 1$
 const lowSwapRatios = new Map([
   [0, 1.029999486],
   [0.01, 1.061528457],
