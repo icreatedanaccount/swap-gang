@@ -81,14 +81,29 @@ class TokenInfo {
     return profit && !isNaN(profit) && profit > threshold
   }
 
-  isRatioProfitable (profitRatio = this.forwardSwapVolumeProfitRatio, profitRatioThreshold = 0.03) {
+  /**
+   * Returns true if a forward swap profit ratio is profitable, false otherwise.
+   * @param profitRatio
+   * @param profitRatioThreshold
+   * @returns {boolean}
+   */
+  isForwardRatioProfitable (profitRatio = this.forwardSwapVolumeProfitRatio, profitRatioThreshold = 0.03) {
     return profitRatio && !isNaN(profitRatio) && this.forwardSwapVolumeProfitRatio > profitRatioThreshold
   }
 
+  /**
+   * Returns true if a reverse swap is profitable, false otherwise.
+   * @param threshold
+   * @returns {boolean}
+   */
   isReverseProfitable (threshold = 0) {
     return this.reverseSwapProfit && !isNaN(this.reverseSwapProfit) && this.reverseSwapProfit > threshold
   }
 
+  /**
+   * Computes forward swap profit values and ratios.
+   * Two important variables being set are forwardSwapVolumeProfit & forwardSwapVolumeProfitRatio.
+   */
   computeForwardSwapVolumeProfit () {
     if (this.forwardSwapRatio) {
       this.minBitmartBidPrice = this.pancakePrice.multipliedBy(this.forwardSwapRatio)
@@ -104,7 +119,7 @@ class TokenInfo {
       this.forwardSwapVolumeProfitRatio = this.pancakeUSDValue.isZero() ? 0 : this.forwardSwapVolumeProfit.dividedBy(this.pancakeUSDValue)
     }
     else {
-      throw 'No Swap Ratio defined for: ' + this.symbol
+      throw 'No Forward Swap Ratio defined for: ' + this.symbol
     }
   }
 
@@ -127,6 +142,10 @@ class TokenInfo {
     return NaN
   }
 
+  /**
+   * Returns true if both Bitmart and Pancake prices are set.
+   * @returns {boolean}
+   */
   arePricesSet () {
     return !isNaN(this.pancakePrice) && !isNaN(this.bitmartBidPrice) && !isNaN(this.bitmartAskPrice)
   }
