@@ -2,6 +2,7 @@ const colors = require('colors')
 const FORWARD_SWAP_RATIOS = require('./forward-swap-ratios')
 const REVERSE_SWAP_RATIOS = require('./reverse-swap-ratios')
 const BigNumber = require('../lib/bignumber')
+const BM_WITHDRAW_FEES = require('./fees')
 
 class TokenInfo {
 
@@ -15,6 +16,7 @@ class TokenInfo {
                timesMoved,
                bitMartOrders) {
     this.symbol = symbol
+    this.symbolShort = this.symbol.replace('_USDT', '')
     this.pancakePrice = pancakePrice
     this.bitmartBidPrice = bitmartBidPrice
     this.bitmartAskPrice = bitmartAskPrice
@@ -29,6 +31,7 @@ class TokenInfo {
     this.inverseAfterTaxRate = 1 / this.afterTaxRate
     this.feesBuyingWithUSD = undefined
     this.feesSellingOnExchange = undefined
+    this.bitmartWithdrawFeesInTokens = BM_WITHDRAW_FEES.fees.get(this.symbolShort)
     this.totalFees = undefined
     this.forwardSwapRatio = FORWARD_SWAP_RATIOS.lowSwapRatios.get(this.tax)
     this.reverseSwapRatio = REVERSE_SWAP_RATIOS.lowSwapRatios.get(this.tax)
