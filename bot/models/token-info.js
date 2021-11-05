@@ -72,6 +72,7 @@ class TokenInfo {
       this.bitmartBidPrice ? this.bitmartBidPrice.toExponential(6) : '?',
       this.bitmartAskPrice ? this.bitmartAskPrice.toExponential(6) : '?',
       this.minBitmartBidPrice ? this.minBitmartBidPrice.toExponential(6) : '?',
+      this.maxBitmartAskPrice ? this.maxBitmartAskPrice.toExponential(6) : '?',
       this.forwardProfitableBitmartVolume ? this.forwardProfitableBitmartVolume.toFormat() : '?',
       this.forwardProfitableBitmartUSDVolume ? this.forwardProfitableBitmartUSDVolume.toFixed(2) : '?',
       this.forwardTokensBoughtOnPancake ? this.forwardTokensBoughtOnPancake.toExponential(6) : '?',
