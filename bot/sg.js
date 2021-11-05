@@ -68,12 +68,14 @@ const HEADERS = [
   'BM Bid Volume',
   'BM USD Volume',
   'Tokens -> PNCK',
-  'Pancake USD Value',
+  'PNCK USD',
   'Fees',
-  'Profit',
-  'P.R.',
-  'Reverse Profit']
-const COLUMN_SIZES = [20, 15, 15, 15, 20, 22, 20, 20, 15, 15, 10, 18];
+  'F. Profit',
+  'F.P.R.',
+  'R. Profit',
+  'R.P.R.',
+]
+const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 18, 10];
 
 (async function () {
   const discordBotEnabled = process.env.BOTTOKEN != null

@@ -78,7 +78,9 @@ class TokenInfo {
       this.forwardTotalFees ? this.forwardTotalFees.toFixed(2) : '?',
       this.formatProfit(this.forwardSwapVolumeProfit),
       this.forwardSwapVolumeProfitRatio ? this.forwardSwapVolumeProfitRatio.toFixed(2) : 0,
-      this.formatProfit(this.reverseSwapProfit)]
+      this.formatProfit(this.reverseSwapVolumeProfit),
+      this.reverseSwapVolumeProfitRatio ? this.reverseSwapVolumeProfitRatio.toFixed(2) : 0,
+    ]
   }
 
   formatProfit (profit) {
