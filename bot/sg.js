@@ -150,7 +150,7 @@ const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 18, 10];
   // BITMART PRICE API
   const bitmartPriceApi = new BITMARTLIB.BitMartPrice()
 
-  // Get token information every 5 seconds
+  // Get token information every 7 seconds
   setInterval(async function () {
     try {
       const pornRocketToken = await getTokenInfo(prPrice, 'PORNROCKET_USDT', 0.1, 0.5)
@@ -267,7 +267,7 @@ const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 18, 10];
     catch (e) {
       console.error(e)
     }
-  }, 5000)
+  }, 7000)
 
   function printTokensTable (tokens, maxTokens = 20) {
     const table = new Table({head: HEADERS, colWidths: COLUMN_SIZES})
