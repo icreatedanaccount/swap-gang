@@ -53,9 +53,9 @@ describe('Token Info', () => {
   })
 
   test('should weight in fees into profit calculations', () => {
-    expect(TOKEN.feesBuyingWithUSD.toNumber()).toEqual(0.342935528120713375)
-    expect(TOKEN.feesSellingOnExchange.toNumber()).toBe(0.25)
-    expect(TOKEN.totalFees.toNumber()).toBe(0.5929355281207134)
+    expect(TOKEN.forwardFeesBuyingWithUSD.toNumber()).toEqual(0.342935528120713375)
+    expect(TOKEN.forwardFeesSellingOnExchange.toNumber()).toBe(0.25)
+    expect(TOKEN.forwardTotalFees.toNumber()).toBe(0.5929355281207134)
   })
 
   test('should load bitmart withdraw fees', () => {

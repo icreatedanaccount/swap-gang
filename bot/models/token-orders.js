@@ -41,6 +41,26 @@ class TokenOrders {
     }
   }
 
+  getProfitableSellOrdersVolume (minimumPrice) {
+    const profitableSellOrders = this.getProfitableSellOrders(minimumPrice)
+    if (profitableSellOrders.length === 0) {
+      return 0
+    }
+    else {
+      return profitableSellOrders.map(order => order.amount).reduce((a, b) => a + b, 0)
+    }
+  }
+
+  getProfitableSellOrdersUSDVolume (minimumPrice) {
+    const profitableSellOrders = this.getProfitableSellOrders(minimumPrice)
+    if (profitableSellOrders.length === 0) {
+      return 0
+    }
+    else {
+      return profitableSellOrders.map(order => order.amount * order.price).reduce((a, b) => a + b, 0)
+    }
+  }
+
 }
 
 module.exports.TokenOrders = TokenOrders
