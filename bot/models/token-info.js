@@ -69,8 +69,6 @@ class TokenInfo {
     return [
       this.isProfitable() || this.isReverseProfitable() ? colors.green(this.symbol) : this.symbol,
       this.pancakePrice ? this.pancakePrice.toExponential(6) : '?',
-      this.bitmartBidPrice ? this.bitmartBidPrice.toExponential(6) : '?',
-      this.bitmartAskPrice ? this.bitmartAskPrice.toExponential(6) : '?',
       this.minBitmartBidPrice ? this.minBitmartBidPrice.toExponential(6) : '?',
       this.maxBitmartAskPrice ? this.maxBitmartAskPrice.toExponential(6) : '?',
       this.forwardProfitableBitmartVolume ? this.forwardProfitableBitmartVolume.toFormat() : '?',
