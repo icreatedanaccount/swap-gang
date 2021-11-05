@@ -64,24 +64,33 @@ const HEADERS = [
   'Token',
   `Pancake 
 Price`,
-  'BM Min Price',
-  'BM Max Price',
-  'BM Bid Volume',
-  'BM USD Volume',
+  `Bitmart 
+Min Price`,
+  `Bitmart
+Max Price`,
+  `Bitmart 
+Bid Volume`,
+  `Forward Bitmart 
+USD Volume`,
   `Tokens Bought 
 On Pancake`,
   'PNCK USD',
-  'Fees',
+  `Foward 
+Fees`,
   `Forward 
 Profit`,
   'F.P.R.',
+  `Bitmart Ask 
+Volume`,
+  `Reverse Bitmart 
+USD Volume`,
   `Tokens Sold
 On Pancake`,
   `Reverse 
 Profit`,
   'R.P.R.',
 ]
-const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 18, 15, 10];
+const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 18, 18, 15, 12, 10];
 
 (async function () {
   const discordBotEnabled = process.env.BOTTOKEN != null
