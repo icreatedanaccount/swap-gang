@@ -82,6 +82,7 @@ class TokenInfo {
       this.reverseProfitableBitmartUSDVolume ? this.reverseProfitableBitmartUSDVolume.toFixed(2) : '?',
       this.reverseTokensSoldOnPancake ? this.reverseTokensSoldOnPancake.toExponential(6) : '?',
       this.reversePancakeUSDValue ? this.reversePancakeUSDValue.toFixed(2) : '?',
+      this.reverseTotalFees ? this.reverseTotalFees.toFixed(2) : '?',
       this.formatProfit(this.reverseSwapVolumeProfit),
       this.reverseSwapVolumeProfitRatio ? this.reverseSwapVolumeProfitRatio.toFixed(2) : 0,
     ]

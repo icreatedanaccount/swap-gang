@@ -76,7 +76,7 @@ USD Volume`,
 On Pancake`,
   `Forward Pancake 
 USD Value`,
-  `Foward 
+  `Forward 
 Fees`,
   `Forward 
 Profit`,
@@ -91,11 +91,13 @@ On Pancake`,
   `Rev. Pancake 
 USD Value`,
   `Reverse 
+Fees`,
+  `Reverse 
 Profit`,
   `Reverse 
 P.R.`,
 ]
-const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 18, 18, 15, 15, 12, 10];
+const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 18, 18, 15, 15, 12, 12, 10];
 
 (async function () {
   const discordBotEnabled = process.env.BOTTOKEN != null
