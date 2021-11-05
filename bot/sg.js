@@ -62,20 +62,26 @@ const TOKENINFO = require('./models/token-info')
 const TOKENORDERS = require('./models/token-orders')
 const HEADERS = [
   'Token',
-  'PNCK Price',
+  `Pancake 
+Price`,
   'BM Min Price',
   'BM Max Price',
   'BM Bid Volume',
   'BM USD Volume',
-  'Tokens -> PNCK',
+  `Tokens Bought 
+On Pancake`,
   'PNCK USD',
   'Fees',
-  'F. Profit',
+  `Forward 
+Profit`,
   'F.P.R.',
-  'R. Profit',
+  `Tokens Sold
+On Pancake`,
+  `Reverse 
+Profit`,
   'R.P.R.',
 ]
-const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 18, 10];
+const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 18, 15, 10];
 
 (async function () {
   const discordBotEnabled = process.env.BOTTOKEN != null
@@ -150,7 +156,7 @@ const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 18, 10];
   // BITMART PRICE API
   const bitmartPriceApi = new BITMARTLIB.BitMartPrice()
 
-  // Get token information every 7 seconds
+  // Get token information every 10 seconds
   setInterval(async function () {
     try {
       const pornRocketToken = await getTokenInfo(prPrice, 'PORNROCKET_USDT', 0.1, 0.5)
@@ -267,7 +273,7 @@ const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 18, 10];
     catch (e) {
       console.error(e)
     }
-  }, 7000)
+  }, 10000)
 
   function printTokensTable (tokens, maxTokens = 20) {
     const table = new Table({head: HEADERS, colWidths: COLUMN_SIZES})
