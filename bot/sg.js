@@ -74,7 +74,7 @@ Bid Volume`,
 USD Volume`,
   `Tokens Bought 
 On Pancake`,
-  `Forward Pancake 
+  `For. Pancake 
 USD Value`,
   `Forward 
 Fees`,
@@ -82,22 +82,12 @@ Fees`,
 Profit`,
   `Forward 
 P.R.`,
-  `Bitmart Ask 
-Volume`,
-  `Reverse Bitmart 
-USD Volume`,
-  `Tokens Sold
-On Pancake`,
-  `Rev. Pancake 
-USD Value`,
-  `Reverse 
-Fees`,
   `Reverse 
 Profit`,
   `Reverse 
 P.R.`,
 ]
-const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 18, 18, 15, 15, 12, 12, 10];
+const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 12, 10];
 
 (async function () {
   const discordBotEnabled = process.env.BOTTOKEN != null
