@@ -103,8 +103,11 @@ const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 12, 10];
   const image = new Image({filepath: './images/swapgang.png'})
   image.write(function (err, rendered) {
     console.log(rendered)
-    console.log('Now volume-based!')
+    console.log('Volumetric!')
+    console.log('Refresh interval: 30s')
+
   })
+  // console.debug('--- Constructing libraries ---')
 
   // TOKENS LIBRARIES
   const prPrice = new PORNROCKETLIB.PornRocketPrice()
@@ -160,9 +163,10 @@ const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 12, 10];
   // BITMART PRICE API
   const bitmartPriceApi = new BITMARTLIB.BitMartPrice()
 
-  // Get token information every 20 seconds
+  // Get token information every 30 seconds
   setInterval(async function () {
     try {
+      // console.debug('--- NEW LOOP ---')
       const pornRocketToken = await getTokenInfo(prPrice, 'PORNROCKET_USDT', 0.1, 0.5)
       const elongateToken = await getTokenInfo(elongatePrice, 'ELONGATE_USDT', 0.1, 0)
       const energyxToken = await getTokenInfo(energyxPrice, 'ENERGYX_USDT', 0.1, 2.5)
@@ -275,7 +279,7 @@ const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 12, 10];
     catch (e) {
       console.error(e)
     }
-  }, 20000)
+  }, 30000)
 
   function printTokensTable (tokens, maxTokens = 20) {
     const table = new Table({head: HEADERS, colWidths: COLUMN_SIZES})
