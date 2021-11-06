@@ -27,24 +27,34 @@ class DiscordBot {
 
   sendTokenNotification (token, threshold) {
     const isReverse = token.isReverseProfitable(threshold)
-    let message = null
-    if (isReverse) {
-      message = `\`\`\`
+    const message = isReverse ? DiscordBot.getReverseMessage(token) : DiscordBot.getForwardMessage(token)
+    this.sendMessage(message)
+  }
+
+  static getForwardMessage (token) {
+    return `\`\`\`
 ${token.symbol}
-💰 Reverse Profit = $${token.reverseSwapProfit.toFixed(2)}
-\`\`\``
-    } else {
-      message = `\`\`\`
-${token.symbol}
+👉 Direction = Forward
 💰 Profit = $${token.forwardSwapVolumeProfit.toFixed(2)}
 ➗ Profit Ratio = ${token.forwardSwapVolumeProfitRatio.toFixed(2)}
-💴 Bitmart Minimum Price = $${token.minBitmartBidPrice.toExponential(6)}
-📈 Bitmart Bid Volume = ${token.profitableBitmartVolume.toFormat()}
-💸 Bitmart USD Volume = $${token.profitableBitmartUSDVolume.toFixed(2)}
-💸 Pancake USD Value = $${token.pancakeUSDValue.toFixed(2)}
+💴 Bitmart Minimum Bid Price = $${token.minBitmartBidPrice.toExponential(6)}
+📈 Bitmart Bid Volume = ${token.forwardProfitableBitmartVolume.toFormat()}
+💸 Bitmart USD Volume = $${token.forwardProfitableBitmartUSDVolume.toFixed(2)}
+💸 Pancake USD Value = $${token.forwardPancakeUSDValue.toFixed(2)}
 \`\`\``
-    }
-    this.sendMessage(message)
+  }
+
+  static getReverseMessage (token) {
+    return `\`\`\`
+${token.symbol}
+👈 Direction = Reverse
+💰 Profit = $${token.reverseSwapVolumeProfit.toFixed(2)}
+➗ Profit Ratio = ${token.reverseSwapVolumeProfitRatio.toFixed(2)}
+💴 Bitmart Max Ask Price = $${token.maxBitmartAskPrice.toExponential(6)}
+📈 Bitmart Bid Volume = ${token.reverseProfitableBitmartVolume.toFormat()}
+💸 Bitmart USD Volume = $${token.reverseProfitableBitmartUSDVolume.toFixed(2)}
+💸 Pancake USD Value = $${token.reversePancakeUSDValue.toFixed(2)}
+\`\`\``
   }
 
 }

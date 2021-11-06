@@ -7,7 +7,6 @@ const KARENLIB = require('./lib/token-lib/karen.js')
 const MCONTENTLIB = require('./lib/token-lib/mcontent.js')
 const MOONSHOTLIB = require('./lib/token-lib/moonshot.js')
 const NAFTYLIB = require('./lib/token-lib/nafty.js')
-const REALTRUMPTOKENLIB = require('./lib/token-lib/realtrumptoken.js')
 const SAFEMARSLIB = require('./lib/token-lib/safemars.js')
 const SAFEMOONLIB = require('./lib/token-lib/safemoon.js')
 const SAFESTARLIB = require('./lib/token-lib/safestar.js')
@@ -62,19 +61,32 @@ const TOKENINFO = require('./models/token-info')
 const TOKENORDERS = require('./models/token-orders')
 const HEADERS = [
   'Token',
-  'PNCK Price',
-  'BM Bid Price',
-  'BM Ask Price',
-  'BM Min Price',
-  'BM Bid Volume',
-  'BM USD Volume',
-  'Tokens -> PNCK',
-  'Pancake USD Value',
-  'Fees',
-  'Profit',
-  'P.R.',
-  'Reverse Profit']
-const COLUMN_SIZES = [20, 15, 15, 15, 15, 20, 22, 20, 20, 15, 15, 10, 18];
+  `Pancake 
+Price`,
+  `Bitmart 
+Min Price`,
+  `Bitmart
+Max Price`,
+  `Bitmart 
+Bid Volume`,
+  `Forward Bitmart 
+USD Volume`,
+  `Tokens Bought 
+On Pancake`,
+  `For. Pancake 
+USD Value`,
+  `Forward 
+Fees`,
+  `Forward 
+Profit`,
+  `Forward 
+P.R.`,
+  `Reverse 
+Profit`,
+  `Reverse 
+P.R.`,
+]
+const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 12, 10];
 
 (async function () {
   const discordBotEnabled = process.env.BOTTOKEN != null
@@ -103,7 +115,6 @@ const COLUMN_SIZES = [20, 15, 15, 15, 15, 20, 22, 20, 20, 15, 15, 10, 18];
   const mcontentPrice = new MCONTENTLIB.McontentPrice()
   const moonshotPrice = new MOONSHOTLIB.MoonshotPrice()
   const naftyPrice = new NAFTYLIB.NaftyPrice()
-  const realTrumpTokenPrice = new REALTRUMPTOKENLIB.RealTrumpTokenPrice()
   const safeMarsPrice = new SAFEMARSLIB.SafeMarsPrice()
   const safeMoonPrice = new SAFEMOONLIB.SafeMoonPrice()
   const safeStarPrice = new SAFESTARLIB.SafeStarPrice()
@@ -149,7 +160,7 @@ const COLUMN_SIZES = [20, 15, 15, 15, 15, 20, 22, 20, 20, 15, 15, 10, 18];
   // BITMART PRICE API
   const bitmartPriceApi = new BITMARTLIB.BitMartPrice()
 
-  // Get token information every 5 seconds
+  // Get token information every 20 seconds
   setInterval(async function () {
     try {
       const pornRocketToken = await getTokenInfo(prPrice, 'PORNROCKET_USDT', 0.1, 0.5)
@@ -160,7 +171,6 @@ const COLUMN_SIZES = [20, 15, 15, 15, 15, 20, 22, 20, 20, 15, 15, 10, 18];
       const mcontentToken = await getTokenInfo(mcontentPrice, 'MCONTENT_USDT', 0.1, 5.5)
       const moonshotToken = await getTokenInfo(moonshotPrice, 'MOONSHOT_USDT', 0.1, 0)
       const naftyToken = await getTokenInfo(naftyPrice, 'NAFTY_USDT', 0.1, 0)
-      const realTrumpToken = await getTokenInfo(realTrumpTokenPrice, 'RTT_USDT', 0.1, 0)
       const safeMarsToken = await getTokenInfo(safeMarsPrice, 'SAFEMARS_USDT', 0.04, 1.5)
       const safeMoonToken = await getTokenInfo(safeMoonPrice, 'SAFEMOON_USDT', 0.12, 0.5)
       const safeStarToken = await getTokenInfo(safeStarPrice, 'SAFESTAR_USDT', 0.1, 0)
@@ -212,7 +222,6 @@ const COLUMN_SIZES = [20, 15, 15, 15, 15, 20, 22, 20, 20, 15, 15, 10, 18];
         mcontentToken,
         moonshotToken,
         naftyToken,
-        realTrumpToken,
         safeMarsToken,
         safeMoonToken,
         safeStarToken,
@@ -266,7 +275,7 @@ const COLUMN_SIZES = [20, 15, 15, 15, 15, 20, 22, 20, 20, 15, 15, 10, 18];
     catch (e) {
       console.error(e)
     }
-  }, 5000)
+  }, 20000)
 
   function printTokensTable (tokens, maxTokens = 20) {
     const table = new Table({head: HEADERS, colWidths: COLUMN_SIZES})
@@ -304,11 +313,6 @@ const COLUMN_SIZES = [20, 15, 15, 15, 15, 20, 22, 20, 20, 15, 15, 10, 18];
     let bitmartOrders = null
     try {
       pancakePrice = await onChainPriceLib.getLatestPrice()
-    }
-    catch (e) {
-      // console.error(e)
-    }
-    try {
       const bitMartTicker = await bitmartPriceApi.getTicker(symbol)
       bitmartOrders = await bitmartPriceApi.getOrderBook(symbol)
       bitmartBidPrice = new BigNumber(bitMartTicker['bid_1'])

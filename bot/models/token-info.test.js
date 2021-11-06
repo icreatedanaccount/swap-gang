@@ -23,7 +23,7 @@ describe('Token Info', () => {
   }
 
   const TOKEN = new TokenInfo(
-    'PORNROCKET',
+    'PORNROCKET_USDT',
     new BigNumber(5),
     new BigNumber(6),
     new BigNumber(6),
@@ -35,7 +35,7 @@ describe('Token Info', () => {
   )
 
   test('should have a token symbol', () => {
-    expect(TOKEN.symbol).toBe('PORNROCKET')
+    expect(TOKEN.symbol).toBe('PORNROCKET_USDT')
   })
 
   test('should have tax information', () => {
@@ -53,8 +53,12 @@ describe('Token Info', () => {
   })
 
   test('should weight in fees into profit calculations', () => {
-    expect(TOKEN.feesBuyingWithUSD.toNumber()).toEqual(0.342935528120713375)
-    expect(TOKEN.feesSellingOnExchange.toNumber()).toBe(0.25)
-    expect(TOKEN.totalFees.toNumber()).toBe(0.5929355281207134)
+    expect(TOKEN.forwardFeesBuyingWithUSD.toNumber()).toEqual(0.342935528120713375)
+    expect(TOKEN.forwardFeesSellingOnExchange.toNumber()).toBe(0.25)
+    expect(TOKEN.forwardTotalFees.toNumber()).toBe(0.5929355281207134)
+  })
+
+  test('should load bitmart withdraw fees', () => {
+    expect(TOKEN.bitmartWithdrawFeesInTokens).toEqual(6500000)
   })
 })
