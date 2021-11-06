@@ -73,28 +73,28 @@ describe('Token Orders', () => {
   })
 
   test('should get profitable buy order volumes', () => {
-    let actual = ORDERS.getProfitableBuyOrdersVolume(6)
+    let actual = TOKENORDERS.TokenOrders.getProfitableBuyOrdersVolume(6, ORDERS.getProfitableBuyOrders(6))
     expect(actual).toBe(2)
-    actual = ORDERS.getProfitableBuyOrdersVolume(10)
+    actual = TOKENORDERS.TokenOrders.getProfitableBuyOrdersVolume(10, ORDERS.getProfitableBuyOrders(10))
     expect(actual).toBe(1)
   })
 
   test('should get profitable sell order volumes', () => {
-    let actual = ORDERS.getProfitableSellOrdersVolume(8)
+    let actual = TOKENORDERS.TokenOrders.getProfitableSellOrdersVolume(8, ORDERS.getProfitableSellOrders(8))
     expect(actual).toBe(3)
-    actual = ORDERS.getProfitableSellOrdersVolume(10)
+    actual = TOKENORDERS.TokenOrders.getProfitableSellOrdersVolume(10, ORDERS.getProfitableSellOrders(10))
     expect(actual).toBe(4)
   })
 
   test('should get profitable buy order USD volumes', () => {
-    const actual = ORDERS.getProfitableBuyOrdersUSDVolume(6)
+    const actual = TOKENORDERS.TokenOrders.getProfitableBuyOrdersUSDVolume(6, ORDERS.getProfitableBuyOrders(6))
     expect(actual).toBe(18)
   })
 
   test('should get profitable sell order USD volumes', () => {
-    let actual = ORDERS.getProfitableBuyOrdersUSDVolume(5)
+    let actual = TOKENORDERS.TokenOrders.getProfitableBuyOrdersUSDVolume(5, ORDERS.getProfitableBuyOrders(5))
     expect(actual).toBe(28)
-    actual = ORDERS.getProfitableBuyOrdersUSDVolume(8)
+    actual = TOKENORDERS.TokenOrders.getProfitableBuyOrdersUSDVolume(8, ORDERS.getProfitableBuyOrders(8))
     expect(actual).toBe(18)
   })
 })

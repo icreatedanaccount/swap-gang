@@ -7,7 +7,6 @@ const KARENLIB = require('./lib/token-lib/karen.js')
 const MCONTENTLIB = require('./lib/token-lib/mcontent.js')
 const MOONSHOTLIB = require('./lib/token-lib/moonshot.js')
 const NAFTYLIB = require('./lib/token-lib/nafty.js')
-const REALTRUMPTOKENLIB = require('./lib/token-lib/realtrumptoken.js')
 const SAFEMARSLIB = require('./lib/token-lib/safemars.js')
 const SAFEMOONLIB = require('./lib/token-lib/safemoon.js')
 const SAFESTARLIB = require('./lib/token-lib/safestar.js')
@@ -116,7 +115,6 @@ const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 12, 10];
   const mcontentPrice = new MCONTENTLIB.McontentPrice()
   const moonshotPrice = new MOONSHOTLIB.MoonshotPrice()
   const naftyPrice = new NAFTYLIB.NaftyPrice()
-  const realTrumpTokenPrice = new REALTRUMPTOKENLIB.RealTrumpTokenPrice()
   const safeMarsPrice = new SAFEMARSLIB.SafeMarsPrice()
   const safeMoonPrice = new SAFEMOONLIB.SafeMoonPrice()
   const safeStarPrice = new SAFESTARLIB.SafeStarPrice()
@@ -173,7 +171,6 @@ const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 12, 10];
       const mcontentToken = await getTokenInfo(mcontentPrice, 'MCONTENT_USDT', 0.1, 5.5)
       const moonshotToken = await getTokenInfo(moonshotPrice, 'MOONSHOT_USDT', 0.1, 0)
       const naftyToken = await getTokenInfo(naftyPrice, 'NAFTY_USDT', 0.1, 0)
-      const realTrumpToken = await getTokenInfo(realTrumpTokenPrice, 'RTT_USDT', 0.1, 0)
       const safeMarsToken = await getTokenInfo(safeMarsPrice, 'SAFEMARS_USDT', 0.04, 1.5)
       const safeMoonToken = await getTokenInfo(safeMoonPrice, 'SAFEMOON_USDT', 0.12, 0.5)
       const safeStarToken = await getTokenInfo(safeStarPrice, 'SAFESTAR_USDT', 0.1, 0)
@@ -225,7 +222,6 @@ const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 12, 10];
         mcontentToken,
         moonshotToken,
         naftyToken,
-        realTrumpToken,
         safeMarsToken,
         safeMoonToken,
         safeStarToken,
@@ -317,18 +313,14 @@ const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 12, 10];
     let bitmartOrders = null
     try {
       pancakePrice = await onChainPriceLib.getLatestPrice()
-    }
-    catch (e) {
-      // console.error(e)
-    }
-    try {
       const bitMartTicker = await bitmartPriceApi.getTicker(symbol)
       bitmartOrders = await bitmartPriceApi.getOrderBook(symbol)
       bitmartBidPrice = new BigNumber(bitMartTicker['bid_1'])
       bitmartAskPrice = new BigNumber(bitMartTicker['ask_1'])
     }
     catch (e) {
-      // console.error(e)
+      console.error(symbol)
+      console.error(e)
     }
     return new TOKENINFO.TokenInfo(
       symbol,

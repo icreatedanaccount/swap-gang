@@ -21,8 +21,7 @@ class TokenOrders {
     return this.sellOrders.filter(order => order.isSellingProfitable(minimumPrice))
   }
 
-  getProfitableBuyOrdersVolume (minimumPrice) {
-    const profitableBuyOrders = this.getProfitableBuyOrders(minimumPrice)
+  static getProfitableBuyOrdersVolume (minimumPrice, profitableBuyOrders) {
     if (profitableBuyOrders.length === 0) {
       return 0
     }
@@ -31,8 +30,7 @@ class TokenOrders {
     }
   }
 
-  getProfitableBuyOrdersUSDVolume (minimumPrice) {
-    const profitableBuyOrders = this.getProfitableBuyOrders(minimumPrice)
+  static getProfitableBuyOrdersUSDVolume (minimumPrice, profitableBuyOrders) {
     if (profitableBuyOrders.length === 0) {
       return 0
     }
@@ -41,8 +39,7 @@ class TokenOrders {
     }
   }
 
-  getProfitableSellOrdersVolume (minimumPrice) {
-    const profitableSellOrders = this.getProfitableSellOrders(minimumPrice)
+  static getProfitableSellOrdersVolume (minimumPrice, profitableSellOrders) {
     if (profitableSellOrders.length === 0) {
       return 0
     }
@@ -51,8 +48,7 @@ class TokenOrders {
     }
   }
 
-  getProfitableSellOrdersUSDVolume (minimumPrice) {
-    const profitableSellOrders = this.getProfitableSellOrders(minimumPrice)
+  static getProfitableSellOrdersUSDVolume (minimumPrice, profitableSellOrders) {
     if (profitableSellOrders.length === 0) {
       return 0
     }
