@@ -1,7 +1,7 @@
 Pre-requisites:
 - git
 - nodejs
-- A telegram bot configured, and a token generated (see https://core.telegram.org/bots)
+- A discord bot configured
 
 Setup in a nut shell
 ```
