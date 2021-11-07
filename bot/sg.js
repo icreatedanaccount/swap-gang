@@ -301,7 +301,7 @@ const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 12, 10];
   }
 
   function getReverseProfitableTokens (tokens, threshold = Number(process.env.PROFITTHRESHOLD)) {
-    return tokens.filter(token => token.isReverseProfitable(threshold))
+    return tokens.filter(token => token.isReverseProfitable(threshold) && token.isReverseRatioProfitable())
   }
 
   function sendNotifications (tokens, cache, threshold = Number(process.env.PROFITTHRESHOLD)) {
