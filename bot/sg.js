@@ -164,7 +164,6 @@ const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 12, 10];
   function infiniteLoop() {
     setTimeout(async () => {
       try {
-        console.debug('--- NEW LOOP ---')
         const pornRocketToken = await getTokenInfo(prPrice, 'PORNROCKET_USDT', 0.1, 0.5)
         const elongateToken = await getTokenInfo(elongatePrice, 'ELONGATE_USDT', 0.1, 0)
         const energyxToken = await getTokenInfo(energyxPrice, 'ENERGYX_USDT', 0.1, 2.5)
@@ -325,7 +324,8 @@ const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 12, 10];
       bitmartAskPrice = new BigNumber(bitMartTicker['ask_1'])
     }
     catch (e) {
-      console.debug(symbol)
+      console.error('Error fetching prices for: ' + symbol)
+      // console.error(e)
     }
     return new TOKENINFO.TokenInfo(
       symbol,

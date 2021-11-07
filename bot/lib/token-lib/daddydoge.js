@@ -3,6 +3,7 @@ const abi = require('../../abis/Daddydoge.json')
 const TOKEN = require('./base-token/token.js')
 
 class DaddyDogePrice extends TOKEN.TokenPrice {
+
   constructor () {
     super(ADDRESS_COIN, abi)
   }
