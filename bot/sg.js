@@ -98,7 +98,7 @@ const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 12, 10];
     reverseProfitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
   }
   const WALLET_AMOUNT = new BigNumber(250)
-  const TIMES_MOVED = 3
+  const TIMES_MOVED = 2
   const image = new Image({filepath: './images/swapgang.png'})
   image.write(function (err, rendered) {
     console.log(rendered)
