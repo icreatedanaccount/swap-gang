@@ -103,7 +103,7 @@ const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 12, 10];
   image.write(function (err, rendered) {
     console.log(rendered)
     console.log('Volumetric!')
-    console.log('Refresh interval: 20s')
+    console.log('Refresh interval: 10s')
 
   })
 
@@ -277,7 +277,7 @@ const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 12, 10];
         console.error(e)
       }
       infiniteLoop();
-    }, 20000)
+    }, 10000)
   }
 
   infiniteLoop()
