@@ -56,7 +56,7 @@ class DiscordBot {
 💰 Reverse Profit = $${token.reverseSwapVolumeProfit.toFixed(2)}
 🧾 Withdrawal Fee = $${token.reverseWithdrawlFeeUSD.toFixed(2)}
 ➗ Reverse Profit Ratio = ${token.reverseSwapVolumeProfitRatio.toFixed(2)}
-💴 Max Bid Price = $${token.maxBitmartBidPrice.toExponential(6)}
+💴 Max Ask Price = $${token.maxBitmartAskPrice.toExponential(6)}
 💴 Pancake Price = $${token.pancakePrice.toExponential(6)}
 📈 Ask Volume = ${token.reverseProfitableBitmartVolume.toFormat()}
 💸 Ask USD Volume = $${token.reverseProfitableBitmartUSDVolume.toFixed(2)}
