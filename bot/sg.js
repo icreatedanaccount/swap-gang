@@ -21,7 +21,6 @@ const DADDYDOGELIB = require('./lib/token-lib/daddydoge.js')
 const PIGLIB = require('./lib/token-lib/pig.js')
 const LOVELYLIB = require('./lib/token-lib/lovely.js')
 const FOXLIB = require('./lib/token-lib/fox.js')
-const HODLLIB = require('./lib/token-lib/hodl.js')
 const PAPELLIB = require('./lib/token-lib/papel.js')
 const SGOLIB = require('./lib/token-lib/sgo.js')
 const MOONSTAR = require('./lib/token-lib/moonstar.js')
@@ -130,7 +129,6 @@ const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 12, 10];
   const pigPrice = new PIGLIB.PigPrice()
   const lovelyPrice = new LOVELYLIB.LovelyPrice()
   const foxPrice = new FOXLIB.FoxPrice()
-  const hodlPrice = new HODLLIB.HodlPrice()
   const papelPrice = new PAPELLIB.PapelPrice()
   const sgoPrice = new SGOLIB.SgoPrice()
   const moonstarPrice = new MOONSTAR.MoonstarPrice()
@@ -186,7 +184,6 @@ const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 12, 10];
         const pigToken = await getTokenInfo(pigPrice, 'PIG_USDT', 0.05, 0)
         const lovelyToken = await getTokenInfo(lovelyPrice, 'LOVELY_USDT', 0, 0)
         const foxToken = await getTokenInfo(foxPrice, 'FOX_USDT', 0.12, 0)
-        const hodlToken = await getTokenInfo(hodlPrice, 'HODL_USDT', 0.1, 0)
         const papelToken = await getTokenInfo(papelPrice, 'PAPEL_USDT', 0.1, 0)
         const sgoToken = await getTokenInfo(sgoPrice, 'SGO_USDT', 0.12, 0)
         const moonstarToken = await getTokenInfo(moonstarPrice, 'MOONSTAR_USDT', 0.1, 0)
@@ -237,7 +234,6 @@ const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 12, 10];
           pigToken,
           lovelyToken,
           foxToken,
-          hodlToken,
           papelToken,
           sgoToken,
           moonstarToken,
