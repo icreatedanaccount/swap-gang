@@ -38,6 +38,7 @@ class DiscordBot {
     return `\`\`\`
 📀 Coin Name = ${token.symbol}
 👉 Direction = Forward
+📫 Deposit = ${token.formatDepositEnabled()}
 💱 Exchange = Bitmart
 💰 Profit = $${token.forwardSwapVolumeProfit.toFixed(2)}
 ➗ Profit Ratio = ${token.forwardSwapVolumeProfitRatio.toFixed(2)}
@@ -53,6 +54,7 @@ class DiscordBot {
     return `\`\`\`
 📀 Coin Name = ${token.symbol}
 👈 Direction = Reverse
+📫 Withdrawal = ${token.formatWithdrawEnabled()}
 💰 Reverse Profit = $${token.reverseSwapVolumeProfit.toFixed(2)}
 🧾 Withdrawal Fee = $${token.reverseWithdrawlFeeUSD.toFixed(2)}
 ➗ Reverse Profit Ratio = ${token.reverseSwapVolumeProfitRatio.toFixed(2)}

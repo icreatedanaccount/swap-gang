@@ -12,19 +12,21 @@ class TokenInfo {
                bitmartBidPrice,
                bitmartAskPrice,
                tax,
-               additionalFee,
-               walletAmount,
                timesMoved,
-               bitMartOrders) {
-    this.symbol = symbol
-    this.symbolShort = this.symbol.replace('_USDT', '')
+               bitMartOrders,
+               currencyInfo) {
+    this.symbolShort = symbol
+    this.symbol = symbol + '_USDT'
     this.pancakePrice = pancakePrice
     this.bitmartBidPrice = bitmartBidPrice
     this.bitmartAskPrice = bitmartAskPrice
-    this.additionalFee = additionalFee
-    this.walletAmount = walletAmount
     this.timesMoved = timesMoved
     this.bitMartOrders = bitMartOrders
+
+    if (currencyInfo != null) {
+      this.withdrawEnabled = currencyInfo.withdraw_enabled
+      this.depositEnabled = currencyInfo.deposit_enabled
+    }
 
     // FEES & TAXES
     this.tax = tax
@@ -68,7 +70,7 @@ class TokenInfo {
 
   toArray () {
     return [
-      this.isProfitable() || this.isReverseProfitable() ? colors.green(this.symbol) : this.symbol,
+      this.isProfitable() || this.isReverseProfitable() ? colors.green(this.symbolShort) : this.symbolShort,
       this.pancakePrice ? this.pancakePrice.toExponential(6) : '?',
       this.minBitmartBidPrice ? this.minBitmartBidPrice.toExponential(6) : '?',
       this.maxBitmartAskPrice ? this.maxBitmartAskPrice.toExponential(6) : '?',
@@ -195,6 +197,32 @@ class TokenInfo {
    */
   pricesSet () {
     return !isNaN(this.pancakePrice) && !isNaN(this.bitmartBidPrice) && !isNaN(this.bitmartAskPrice)
+  }
+
+  /**
+   * Formats the deposit information.
+   * @returns {string}
+   */
+  formatDepositEnabled () {
+    if (this.depositEnabled == null) {
+      return '?'
+    }
+    else {
+      return this.depositEnabled ? 'Enabled' : 'Disabled'
+    }
+  }
+
+  /**
+   * Formats the withdraw information.
+   * @returns {string}
+   */
+  formatWithdrawEnabled () {
+    if (this.withdrawEnabled == null) {
+      return '?'
+    }
+    else {
+      return this.withdrawEnabled ? 'Enabled' : 'Disabled'
+    }
   }
 }
 

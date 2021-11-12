@@ -85,253 +85,265 @@ Profit`,
   `Reverse 
 P.R.`,
 ]
-const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 12, 10];
+const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 12, 10]
 
-  const discordBotEnabled = process.env.BOTTOKEN != null
-  let discordBot = null
-  let profitNotificationCache = null
-  let reverseProfitNotificationCache = null
-  if (discordBotEnabled) {
-    discordBot = new DISCORDBOTLIB.DiscordBot()
-    profitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
-    reverseProfitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
-  }
-  const WALLET_AMOUNT = new BigNumber(250)
-  const TIMES_MOVED = 2
-  const image = new Image({filepath: './images/swapgang.png'})
-  image.write(function (err, rendered) {
-    console.log(rendered)
-    console.log('Volumetric!')
-    console.log('Refresh interval: 10s')
+const discordBotEnabled = process.env.BOTTOKEN != null
+let discordBot = null
+let profitNotificationCache = null
+let reverseProfitNotificationCache = null
+if (discordBotEnabled) {
+  discordBot = new DISCORDBOTLIB.DiscordBot()
+  profitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
+  reverseProfitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
+}
+const TIMES_MOVED = 2
+const image = new Image({filepath: './images/swapgang.png'})
+image.write(function (err, rendered) {
+  console.log(rendered)
+  console.log('Volumetric!')
+  console.log('Refresh interval: 10s')
 
-  })
+})
 
-  // TOKENS LIBRARIES
-  const prPrice = new PORNROCKETLIB.PornRocketPrice()
-  const elongatePrice = new ELONGATELIB.ElongatePrice()
-  const energyxPrice = new ENERGYXLIB.EnergyxPrice()
-  const fullsendPrice = new FULLSENDLIB.FullsendPrice()
-  const karenPrice = new KARENLIB.KarenPrice()
-  const mcontentPrice = new MCONTENTLIB.McontentPrice()
-  const moonshotPrice = new MOONSHOTLIB.MoonshotPrice()
-  const naftyPrice = new NAFTYLIB.NaftyPrice()
-  const safeMarsPrice = new SAFEMARSLIB.SafeMarsPrice()
-  const safeMoonPrice = new SAFEMOONLIB.SafeMoonPrice()
-  const safeStarPrice = new SAFESTARLIB.SafeStarPrice()
-  const wenMoonPrice = new WENMOONLIB.WenoonPrice()
-  const yummyPrice = new YUMMYLIB.YummyPrice()
-  const zepPrice = new ZEPLIB.ZepPrice()
-  const vancatPrice = new VANCATLIB.VancatPrice()
-  const gmrPrice = new GMRLIB.GmrPrice()
-  const milPrice = new MILLIB.MilPrice()
-  const assPrice = new ASSLIB.AssPrice()
-  const daddydogePrice = new DADDYDOGELIB.DaddyDogePrice()
-  const pigPrice = new PIGLIB.PigPrice()
-  const lovelyPrice = new LOVELYLIB.LovelyPrice()
-  const foxPrice = new FOXLIB.FoxPrice()
-  const papelPrice = new PAPELLIB.PapelPrice()
-  const sgoPrice = new SGOLIB.SgoPrice()
-  const moonstarPrice = new MOONSTAR.MoonstarPrice()
-  const cluPrice = new CLULIB.CluPrice()
-  const hoglPrice = new HOGLLIB.HoglPrice()
-  const whirlPrice = new WHIRLLIB.WhirlPrice()
-  const safesunPrice = new SAFESUNLIB.SafeSunPrice()
-  const earnxPrice = new EARNXLIB.EarnxPrice()
-  const gfcePrice = new GFCELIB.GfcePrice()
-  const safespacePrice = new SAFESPACEIB.SafeSpacePrice()
-  const bsfmPrice = new BSFMLIB.BsfmPrice()
-  const leosPrice = new LEOSLIB.LeosPrice()
-  const wsgPrice = new WSGLIB.WsgPrice()
-  const gdtPrice = new GDTLIB.GdtPrice()
-  const happyPrice = new HAPPYLIB.HappyPrice()
-  const blpPrice = new BLPLIB.BlpPrice()
-  const tctPrice = new TCTLIB.TctPrice()
-  const lordzPrice = new LORDZLIB.LordzPrice()
-  const stopelonPrice = new STOPELONLIB.StopelonPrice()
-  const alpacaPrice = new ALPACALIB.AlpacaPrice()
-  const lexiPrice = new LEXILIB.LexiPrice()
-  const freePrice = new FREELIB.FreePrice()
-  const tastePrice = new TASTELIB.TastePrice()
-  const heroPrice = new HEROLIB.HeroPrice()
-  const propelPrice = new PROPELLIB.PropelPrice()
-  const babyPrice = new BABYLIB.BabyPrice()
+// TOKENS LIBRARIES
+const prPrice = new PORNROCKETLIB.PornRocketPrice()
+const elongatePrice = new ELONGATELIB.ElongatePrice()
+const energyxPrice = new ENERGYXLIB.EnergyxPrice()
+const fullsendPrice = new FULLSENDLIB.FullsendPrice()
+const karenPrice = new KARENLIB.KarenPrice()
+const mcontentPrice = new MCONTENTLIB.McontentPrice()
+const moonshotPrice = new MOONSHOTLIB.MoonshotPrice()
+const naftyPrice = new NAFTYLIB.NaftyPrice()
+const safeMarsPrice = new SAFEMARSLIB.SafeMarsPrice()
+const safeMoonPrice = new SAFEMOONLIB.SafeMoonPrice()
+const safeStarPrice = new SAFESTARLIB.SafeStarPrice()
+const wenMoonPrice = new WENMOONLIB.WenoonPrice()
+const yummyPrice = new YUMMYLIB.YummyPrice()
+const zepPrice = new ZEPLIB.ZepPrice()
+const vancatPrice = new VANCATLIB.VancatPrice()
+const gmrPrice = new GMRLIB.GmrPrice()
+const milPrice = new MILLIB.MilPrice()
+const assPrice = new ASSLIB.AssPrice()
+const daddydogePrice = new DADDYDOGELIB.DaddyDogePrice()
+const pigPrice = new PIGLIB.PigPrice()
+const lovelyPrice = new LOVELYLIB.LovelyPrice()
+const foxPrice = new FOXLIB.FoxPrice()
+const papelPrice = new PAPELLIB.PapelPrice()
+const sgoPrice = new SGOLIB.SgoPrice()
+const moonstarPrice = new MOONSTAR.MoonstarPrice()
+const cluPrice = new CLULIB.CluPrice()
+const hoglPrice = new HOGLLIB.HoglPrice()
+const whirlPrice = new WHIRLLIB.WhirlPrice()
+const safesunPrice = new SAFESUNLIB.SafeSunPrice()
+const earnxPrice = new EARNXLIB.EarnxPrice()
+const gfcePrice = new GFCELIB.GfcePrice()
+const safespacePrice = new SAFESPACEIB.SafeSpacePrice()
+const bsfmPrice = new BSFMLIB.BsfmPrice()
+const leosPrice = new LEOSLIB.LeosPrice()
+const wsgPrice = new WSGLIB.WsgPrice()
+const gdtPrice = new GDTLIB.GdtPrice()
+const happyPrice = new HAPPYLIB.HappyPrice()
+const blpPrice = new BLPLIB.BlpPrice()
+const tctPrice = new TCTLIB.TctPrice()
+const lordzPrice = new LORDZLIB.LordzPrice()
+const stopelonPrice = new STOPELONLIB.StopelonPrice()
+const alpacaPrice = new ALPACALIB.AlpacaPrice()
+const lexiPrice = new LEXILIB.LexiPrice()
+const freePrice = new FREELIB.FreePrice()
+const tastePrice = new TASTELIB.TastePrice()
+const heroPrice = new HEROLIB.HeroPrice()
+const propelPrice = new PROPELLIB.PropelPrice()
+const babyPrice = new BABYLIB.BabyPrice()
 
-  // BITMART PRICE API
-  const bitmartPriceApi = new BITMARTLIB.BitMartPrice()
+// BITMART API
+const bitmartApi = new BITMARTLIB.BitMartApi()
 
-  function infiniteLoop() {
-    setTimeout(async () => {
-      try {
-        const pornRocketToken = await getTokenInfo(prPrice, 'PORNROCKET_USDT', 0.1, 0.5)
-        const elongateToken = await getTokenInfo(elongatePrice, 'ELONGATE_USDT', 0.1, 0)
-        const energyxToken = await getTokenInfo(energyxPrice, 'ENERGYX_USDT', 0.1, 2.5)
-        const fullsendToken = await getTokenInfo(fullsendPrice, 'FULLSEND_USDT', 0.1, 4.5)
-        const karenToken = await getTokenInfo(karenPrice, 'KAREN_USDT', 0.08, 3.5)
-        const mcontentToken = await getTokenInfo(mcontentPrice, 'MCONTENT_USDT', 0.1, 5.5)
-        const moonshotToken = await getTokenInfo(moonshotPrice, 'MOONSHOT_USDT', 0.1, 0)
-        const naftyToken = await getTokenInfo(naftyPrice, 'NAFTY_USDT', 0.1, 0)
-        const safeMarsToken = await getTokenInfo(safeMarsPrice, 'SAFEMARS_USDT', 0.04, 1.5)
-        const safeMoonToken = await getTokenInfo(safeMoonPrice, 'SAFEMOON_USDT', 0.12, 0.5)
-        const safeStarToken = await getTokenInfo(safeStarPrice, 'SAFESTAR_USDT', 0.1, 0)
-        const wenMoonToken = await getTokenInfo(wenMoonPrice, 'WENMOON_USDT', 0.15, 0)
-        const yummyToken = await getTokenInfo(yummyPrice, 'YUMMY_USDT', 0.09, 0)
-        const zepToken = await getTokenInfo(zepPrice, 'ZEP_USDT', 0.1, 0)
-        const vancatToken = await getTokenInfo(vancatPrice, 'VANCAT_USDT', 0.1, 0)
-        const gmrToken = await getTokenInfo(gmrPrice, 'GMR_USDT', 0.1, 0)
-        const milToken = await getTokenInfo(milPrice, 'MIL_USDT', 0.08, 0)
-        const assToken = await getTokenInfo(assPrice, 'ASS_USDT', 0.1, 0)
-        const daddydogeToken = await getTokenInfo(daddydogePrice, 'DADDYDOGE_USDT', 0.09, 0)
-        const pigToken = await getTokenInfo(pigPrice, 'PIG_USDT', 0.05, 0)
-        const lovelyToken = await getTokenInfo(lovelyPrice, 'LOVELY_USDT', 0, 0)
-        const foxToken = await getTokenInfo(foxPrice, 'FOX_USDT', 0.12, 0)
-        const papelToken = await getTokenInfo(papelPrice, 'PAPEL_USDT', 0.1, 0)
-        const sgoToken = await getTokenInfo(sgoPrice, 'SGO_USDT', 0.12, 0)
-        const moonstarToken = await getTokenInfo(moonstarPrice, 'MOONSTAR_USDT', 0.1, 0)
-        const cluToken = await getTokenInfo(cluPrice, 'CLU_USDT', 0.1, 0)
-        const hoglToken = await getTokenInfo(hoglPrice, 'HOGL_USDT', 0.06, 0)
-        const whirlToken = await getTokenInfo(whirlPrice, 'WHIRL_USDT', 0.02, 0)
-        const safesunToken = await getTokenInfo(safesunPrice, 'SAFESUN_USDT', 0.04, 0)
-        const earnxToken = await getTokenInfo(earnxPrice, 'EARNX_USDT', 0.1, 0)
-        const gfceToken = await getTokenInfo(gfcePrice, 'GFCE_USDT', 0.02, 0)
-        const safespaceToken = await getTokenInfo(safespacePrice, 'SAFESPACE_USDT', 0.1, 0)
-        const bsfmToken = await getTokenInfo(bsfmPrice, 'BSFM_USDT', 0.15, 0)
-        const leosToken = await getTokenInfo(leosPrice, 'LEOS_USDT', 0.02, 0)
-        const wsgToken = await getTokenInfo(wsgPrice, 'WSG_USDT', 0, 0)
-        const gdtToken = await getTokenInfo(gdtPrice, 'GDT_USDT', 0.11, 0)
-        const happyToken = await getTokenInfo(happyPrice, 'HAPPY_USDT', 0.10, 0)
-        const blpToken = await getTokenInfo(blpPrice, 'BLP_USDT', 0, 0)
-        const tctToken = await getTokenInfo(tctPrice, 'TCT_USDT', 0.09, 0)
-        const lordzToken = await getTokenInfo(lordzPrice, '$LORDZ_USDT', 0, 0)
-        const stopelonToken = await getTokenInfo(stopelonPrice, 'STOPELON_USDT', 0.1, 0)
-        const alpacaToken = await getTokenInfo(alpacaPrice, 'ALPACA_USDT', 0, 0)
-        const lexiToken = await getTokenInfo(lexiPrice, 'LEXI_USDT', 0, 0)
-        const freeToken = await getTokenInfo(freePrice, 'FREE_USDT', 0, 0)
-        const tasteToken = await getTokenInfo(tastePrice, 'TASTE_USDT', 0.1, 0)
-        const heroToken = await getTokenInfo(heroPrice, '$HERO_USDT', 0, 0)
-        const propelToken = await getTokenInfo(propelPrice, 'PROPEL_USDT', 0, 0)
-        const babyToken = await getTokenInfo(babyPrice, 'BABY_USDT', 0, 0)
-
-        const tokens = [
-          pornRocketToken,
-          elongateToken,
-          energyxToken,
-          fullsendToken,
-          karenToken,
-          mcontentToken,
-          moonshotToken,
-          naftyToken,
-          safeMarsToken,
-          safeMoonToken,
-          safeStarToken,
-          wenMoonToken,
-          yummyToken,
-          zepToken,
-          vancatToken,
-          gmrToken,
-          milToken,
-          assToken,
-          daddydogeToken,
-          pigToken,
-          lovelyToken,
-          foxToken,
-          papelToken,
-          sgoToken,
-          moonstarToken,
-          cluToken,
-          hoglToken,
-          whirlToken,
-          safesunToken,
-          earnxToken,
-          gfceToken,
-          safespaceToken,
-          bsfmToken,
-          leosToken,
-          wsgToken,
-          gdtToken,
-          happyToken,
-          blpToken,
-          tctToken,
-          lordzToken,
-          stopelonToken,
-          alpacaToken,
-          lexiToken,
-          freeToken,
-          tasteToken,
-          heroToken,
-          propelToken,
-          babyToken
-        ]
-        printTokensTable(tokens)
-        if (discordBotEnabled) {
-          const profitableTokens = getProfitableTokens(tokens)
-          const reverseProfitableTokens = getReverseProfitableTokens(tokens)
-          sendNotifications(profitableTokens, profitNotificationCache)
-          sendNotifications(reverseProfitableTokens, reverseProfitNotificationCache)
-        }
-      }
-      catch (e) {
-        console.error(e)
-      }
-      infiniteLoop();
-    }, 10000)
-  }
-
-  infiniteLoop()
-
-  function printTokensTable (tokens, maxTokens = 20) {
-    const table = new Table({head: HEADERS, colWidths: COLUMN_SIZES})
-    tokens.sort((a, b) => {
-      if (isFinite(b.getMaxProfit() - a.getMaxProfit())) {
-        return b.getMaxProfit() - a.getMaxProfit()
-      } else {
-        return isFinite(a.getMaxProfit()) ? -1 : 1
-      }
-    })
-    tokens = tokens.slice(0, maxTokens)
-    tokens.forEach(token => table.push(token.toArray()))
-    console.log(table.toString())
-  }
-
-  function getProfitableTokens (tokens, threshold = Number(process.env.PROFITTHRESHOLD)) {
-    return tokens.filter(token => token.isProfitable(threshold) && token.isForwardRatioProfitable())
-  }
-
-  function getReverseProfitableTokens (tokens, threshold = Number(process.env.PROFITTHRESHOLD)) {
-    return tokens.filter(token => token.isReverseProfitable(threshold) && token.isReverseRatioProfitable())
-  }
-
-  function sendNotifications (tokens, cache, threshold = Number(process.env.PROFITTHRESHOLD)) {
-    tokens.filter(token => !cache.get(token.symbol)).forEach(token => {
-      cache.set(token.symbol, token)
-      discordBot.sendTokenNotification(token, threshold)
-    })
-  }
-
-  async function getTokenInfo (onChainPriceLib, symbol, tax, additionalFees = 0) {
-    let pancakePrice = NaN
-    let bitmartBidPrice = NaN
-    let bitmartAskPrice = NaN
-    let bitmartOrders = null
+function infiniteLoop () {
+  setTimeout(async () => {
     try {
-      pancakePrice = await onChainPriceLib.getLatestPrice()
-      const bitMartTicker = await bitmartPriceApi.getTicker(symbol)
-      bitmartOrders = await bitmartPriceApi.getOrderBook(symbol)
-      bitmartBidPrice = new BigNumber(bitMartTicker['bid_1'])
-      bitmartAskPrice = new BigNumber(bitMartTicker['ask_1'])
+      // Get currencies list
+      const bitmartCurrencyList = await bitmartApi.getCurrencies()
+
+      // Get tokens info
+      const pornRocketToken = await getTokenInfo(prPrice, 'PORNROCKET', bitmartCurrencyList, 0.1)
+      const elongateToken = await getTokenInfo(elongatePrice, 'ELONGATE', bitmartCurrencyList, 0.1)
+      const energyxToken = await getTokenInfo(energyxPrice, 'ENERGYX', bitmartCurrencyList, 0.1)
+      const fullsendToken = await getTokenInfo(fullsendPrice, 'FULLSEND', bitmartCurrencyList, 0.1)
+      const karenToken = await getTokenInfo(karenPrice, 'KAREN', bitmartCurrencyList, 0.08)
+      const mcontentToken = await getTokenInfo(mcontentPrice, 'MCONTENT', bitmartCurrencyList, 0.1)
+      const moonshotToken = await getTokenInfo(moonshotPrice, 'MOONSHOT', bitmartCurrencyList, 0.1)
+      const naftyToken = await getTokenInfo(naftyPrice, 'NAFTY', bitmartCurrencyList, 0.1)
+      const safeMarsToken = await getTokenInfo(safeMarsPrice, 'SAFEMARS', bitmartCurrencyList, 0.04)
+      const safeMoonToken = await getTokenInfo(safeMoonPrice, 'SAFEMOON', bitmartCurrencyList, 0.12)
+      const safeStarToken = await getTokenInfo(safeStarPrice, 'SAFESTAR', bitmartCurrencyList, 0.1)
+      const wenMoonToken = await getTokenInfo(wenMoonPrice, 'WENMOON', bitmartCurrencyList, 0.15)
+      const yummyToken = await getTokenInfo(yummyPrice, 'YUMMY', bitmartCurrencyList, 0.09)
+      const zepToken = await getTokenInfo(zepPrice, 'ZEP', bitmartCurrencyList, 0.1)
+      const vancatToken = await getTokenInfo(vancatPrice, 'VANCAT', bitmartCurrencyList, 0.1)
+      const gmrToken = await getTokenInfo(gmrPrice, 'GMR', bitmartCurrencyList, 0.1)
+      const milToken = await getTokenInfo(milPrice, 'MIL', bitmartCurrencyList, 0.08)
+      const assToken = await getTokenInfo(assPrice, 'ASS', bitmartCurrencyList, 0.1)
+      const daddydogeToken = await getTokenInfo(daddydogePrice, 'DADDYDOGE', bitmartCurrencyList, 0.09)
+      const pigToken = await getTokenInfo(pigPrice, 'PIG', bitmartCurrencyList, 0.05)
+      const lovelyToken = await getTokenInfo(lovelyPrice, 'LOVELY', bitmartCurrencyList, 0)
+      const foxToken = await getTokenInfo(foxPrice, 'FOX', bitmartCurrencyList, 0.12)
+      const papelToken = await getTokenInfo(papelPrice, 'PAPEL', bitmartCurrencyList, 0.1)
+      const sgoToken = await getTokenInfo(sgoPrice, 'SGO', bitmartCurrencyList, 0.12)
+      const moonstarToken = await getTokenInfo(moonstarPrice, 'MOONSTAR', bitmartCurrencyList, 0.1)
+      const cluToken = await getTokenInfo(cluPrice, 'CLU', bitmartCurrencyList, 0.1)
+      const hoglToken = await getTokenInfo(hoglPrice, 'HOGL', bitmartCurrencyList, 0.06)
+      const whirlToken = await getTokenInfo(whirlPrice, 'WHIRL', bitmartCurrencyList, 0.02)
+      const safesunToken = await getTokenInfo(safesunPrice, 'SAFESUN', bitmartCurrencyList, 0.04)
+      const earnxToken = await getTokenInfo(earnxPrice, 'EARNX', bitmartCurrencyList, 0.1)
+      const gfceToken = await getTokenInfo(gfcePrice, 'GFCE', bitmartCurrencyList, 0.02)
+      const safespaceToken = await getTokenInfo(safespacePrice, 'SAFESPACE', bitmartCurrencyList, 0.1)
+      const bsfmToken = await getTokenInfo(bsfmPrice, 'BSFM', bitmartCurrencyList, 0.15)
+      const leosToken = await getTokenInfo(leosPrice, 'LEOS', bitmartCurrencyList, 0.02)
+      const wsgToken = await getTokenInfo(wsgPrice, 'WSG', bitmartCurrencyList, 0)
+      const gdtToken = await getTokenInfo(gdtPrice, 'GDT', bitmartCurrencyList, 0.11)
+      const happyToken = await getTokenInfo(happyPrice, 'HAPPY', bitmartCurrencyList, 0.10)
+      const blpToken = await getTokenInfo(blpPrice, 'BLP', bitmartCurrencyList, 0)
+      const tctToken = await getTokenInfo(tctPrice, 'TCT', bitmartCurrencyList, 0.09)
+      const lordzToken = await getTokenInfo(lordzPrice, '$LORDZ', bitmartCurrencyList, 0)
+      const stopelonToken = await getTokenInfo(stopelonPrice, 'STOPELON', bitmartCurrencyList, 0.1)
+      const alpacaToken = await getTokenInfo(alpacaPrice, 'ALPACA', bitmartCurrencyList, 0)
+      const lexiToken = await getTokenInfo(lexiPrice, 'LEXI', bitmartCurrencyList, 0)
+      const freeToken = await getTokenInfo(freePrice, 'FREE', bitmartCurrencyList, 0)
+      const tasteToken = await getTokenInfo(tastePrice, 'TASTE', bitmartCurrencyList, 0.1)
+      const heroToken = await getTokenInfo(heroPrice, '$HERO', bitmartCurrencyList, 0)
+      const propelToken = await getTokenInfo(propelPrice, 'PROPEL', bitmartCurrencyList, 0)
+      const babyToken = await getTokenInfo(babyPrice, 'BABY', bitmartCurrencyList, 0)
+
+      const tokens = [
+        pornRocketToken,
+        elongateToken,
+        energyxToken,
+        fullsendToken,
+        karenToken,
+        mcontentToken,
+        moonshotToken,
+        naftyToken,
+        safeMarsToken,
+        safeMoonToken,
+        safeStarToken,
+        wenMoonToken,
+        yummyToken,
+        zepToken,
+        vancatToken,
+        gmrToken,
+        milToken,
+        assToken,
+        daddydogeToken,
+        pigToken,
+        lovelyToken,
+        foxToken,
+        papelToken,
+        sgoToken,
+        moonstarToken,
+        cluToken,
+        hoglToken,
+        whirlToken,
+        safesunToken,
+        earnxToken,
+        gfceToken,
+        safespaceToken,
+        bsfmToken,
+        leosToken,
+        wsgToken,
+        gdtToken,
+        happyToken,
+        blpToken,
+        tctToken,
+        lordzToken,
+        stopelonToken,
+        alpacaToken,
+        lexiToken,
+        freeToken,
+        tasteToken,
+        heroToken,
+        propelToken,
+        babyToken
+      ]
+      printTokensTable(tokens)
+      if (discordBotEnabled) {
+        const profitableTokens = getProfitableTokens(tokens)
+        const reverseProfitableTokens = getReverseProfitableTokens(tokens)
+        sendNotifications(profitableTokens, profitNotificationCache)
+        sendNotifications(reverseProfitableTokens, reverseProfitNotificationCache)
+      }
     }
     catch (e) {
-      console.error('Error fetching prices for: ' + symbol)
-      // console.error(e)
+      console.error(e)
     }
-    return new TOKENINFO.TokenInfo(
-      symbol,
-      pancakePrice,
-      bitmartBidPrice,
-      bitmartAskPrice,
-      tax,
-      additionalFees,
-      WALLET_AMOUNT,
-      TIMES_MOVED,
-      new TOKENORDERS.TokenOrders(bitmartOrders))
+    infiniteLoop()
+  }, 10000)
+}
+
+infiniteLoop()
+
+function printTokensTable (tokens, maxTokens = 20) {
+  const table = new Table({head: HEADERS, colWidths: COLUMN_SIZES})
+  tokens.sort((a, b) => {
+    if (isFinite(b.getMaxProfit() - a.getMaxProfit())) {
+      return b.getMaxProfit() - a.getMaxProfit()
+    } else {
+      return isFinite(a.getMaxProfit()) ? -1 : 1
+    }
+  })
+  tokens = tokens.slice(0, maxTokens)
+  tokens.forEach(token => table.push(token.toArray()))
+  console.log(table.toString())
+}
+
+function getProfitableTokens (tokens, threshold = Number(process.env.PROFITTHRESHOLD)) {
+  return tokens.filter(token => token.isProfitable(threshold) && token.isForwardRatioProfitable())
+}
+
+function getReverseProfitableTokens (tokens, threshold = Number(process.env.PROFITTHRESHOLD)) {
+  return tokens.filter(token => token.isReverseProfitable(threshold) && token.isReverseRatioProfitable())
+}
+
+function sendNotifications (tokens, cache, threshold = Number(process.env.PROFITTHRESHOLD)) {
+  tokens.filter(token => !cache.get(token.symbol)).forEach(token => {
+    cache.set(token.symbol, token)
+    discordBot.sendTokenNotification(token, threshold)
+  })
+}
+
+async function getTokenInfo (onChainPriceLib, symbol, currencyList, tax) {
+  const usdtPairSymbol = symbol + '_USDT'
+  let pancakePrice = NaN
+  let bitmartBidPrice = NaN
+  let bitmartAskPrice = NaN
+  let bitmartOrders = null
+  try {
+    pancakePrice = await onChainPriceLib.getLatestPrice()
+    const bitMartTicker = await bitmartApi.getTicker(usdtPairSymbol)
+    bitmartOrders = await bitmartApi.getOrderBook(usdtPairSymbol)
+    bitmartBidPrice = new BigNumber(bitMartTicker['bid_1'])
+    bitmartAskPrice = new BigNumber(bitMartTicker['ask_1'])
   }
+  catch (e) {
+    console.error('Error fetching prices for: ' + symbol)
+    // console.error(e)
+  }
+  return new TOKENINFO.TokenInfo(
+    symbol,
+    pancakePrice,
+    bitmartBidPrice,
+    bitmartAskPrice,
+    tax,
+    TIMES_MOVED,
+    new TOKENORDERS.TokenOrders(bitmartOrders),
+    getCurrencyInfo(symbol, currencyList))
+}
+
+/**
+ * Parses a currency list to get a currency information
+ * @param symbol
+ * @param currencyList
+ */
+function getCurrencyInfo (symbol, currencyList) {
+  return currencyList.find(currency => currency['id'] === symbol)
+}
 
