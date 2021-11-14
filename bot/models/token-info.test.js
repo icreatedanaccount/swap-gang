@@ -19,19 +19,37 @@ describe('Token Info', () => {
         "count": "2"
       },
     ],
-    "sells": []
+    "sells": [
+      {
+        "amount": "1",
+        "total": "1",
+        "price": "10",
+        "count": "1"
+      },
+      {
+        "amount": "1",
+        "total": "2",
+        "price": "8",
+        "count": "1"
+      },
+      {
+        "amount": "2",
+        "total": "3",
+        "price": "5",
+        "count": "2"
+      },
+    ]
   }
 
   const TOKEN = new TokenInfo(
-    'PORNROCKET_USDT',
+    'PORNROCKET',
     new BigNumber(5),
     new BigNumber(6),
     new BigNumber(6),
     0.1,
-    0,
-    new BigNumber(250),
-    3,
-    new TOKENORDERS.TokenOrders(BM_ORDERS)
+    2,
+    new TOKENORDERS.TokenOrders(BM_ORDERS),
+    null
   )
 
   test('should have a token symbol', () => {
@@ -53,9 +71,9 @@ describe('Token Info', () => {
   })
 
   test('should weight in fees into profit calculations', () => {
-    expect(TOKEN.forwardFeesBuyingWithUSD.toNumber()).toEqual(0.342935528120713375)
+    expect(TOKEN.forwardFeesBuyingWithUSD.toNumber()).toEqual(0.308641975308642)
     expect(TOKEN.forwardFeesSellingOnExchange.toNumber()).toBe(0.25)
-    expect(TOKEN.forwardTotalFees.toNumber()).toBe(0.5929355281207134)
+    expect(TOKEN.forwardTotalFees.toNumber()).toBe(0.558641975308642)
   })
 
   test('should load bitmart withdraw fees', () => {
