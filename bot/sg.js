@@ -262,7 +262,7 @@ function infiniteLoop () {
 
 infiniteLoop()
 
-function printTokensTable (tokens, maxTokens = 100) {
+function printTokensTable (tokens, maxTokens = 20) {
   const table = new Table({head: HEADERS, colWidths: COLUMN_SIZES})
   tokens.sort((a, b) => {
     if (isFinite(b.getMaxProfit() - a.getMaxProfit())) {
