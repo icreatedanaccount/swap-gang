@@ -29,7 +29,7 @@ class BbtPrice {
   }
 
   init = async function() {
-    this.decimals = await tokenContract.methods.decimals().call();
+    this.decimals = 10;
     this.contractPairsA = [];
     this.contractPairsB = [];
       this.contractPairsA.push(
