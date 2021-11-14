@@ -101,8 +101,6 @@ const image = new Image({filepath: './images/swapgang.png'})
 image.write(function (err, rendered) {
   console.log(rendered)
   console.log('Volumetric!')
-  console.log('Refresh interval: 10s')
-
 })
 
 // TOKENS LIBRARIES
@@ -137,7 +135,6 @@ const whirlPrice = new WHIRLLIB.WhirlPrice()
 const safesunPrice = new SAFESUNLIB.SafeSunPrice()
 const earnxPrice = new EARNXLIB.EarnxPrice()
 const gfcePrice = new GFCELIB.GfcePrice()
-const safespacePrice = new SAFESPACEIB.SafeSpacePrice()
 const bsfmPrice = new BSFMLIB.BsfmPrice()
 const leosPrice = new LEOSLIB.LeosPrice()
 const wsgPrice = new WSGLIB.WsgPrice()
@@ -196,7 +193,6 @@ function infiniteLoop () {
       const safesunToken = await getTokenInfo(safesunPrice, 'SAFESUN', bitmartCurrencyList, 0.04)
       const earnxToken = await getTokenInfo(earnxPrice, 'EARNX', bitmartCurrencyList, 0.1)
       const gfceToken = await getTokenInfo(gfcePrice, 'GFCE', bitmartCurrencyList, 0.02)
-      const safespaceToken = await getTokenInfo(safespacePrice, 'SAFESPACE', bitmartCurrencyList, 0.1)
       const bsfmToken = await getTokenInfo(bsfmPrice, 'BSFM', bitmartCurrencyList, 0.15)
       const leosToken = await getTokenInfo(leosPrice, 'LEOS', bitmartCurrencyList, 0.02)
       const wsgToken = await getTokenInfo(wsgPrice, 'WSG', bitmartCurrencyList, 0)
@@ -246,7 +242,6 @@ function infiniteLoop () {
         safesunToken,
         earnxToken,
         gfceToken,
-        safespaceToken,
         bsfmToken,
         leosToken,
         wsgToken,
@@ -276,7 +271,7 @@ function infiniteLoop () {
       console.error(e)
     }
     infiniteLoop()
-  }, 10000)
+  }, 1000)
 }
 
 infiniteLoop()
