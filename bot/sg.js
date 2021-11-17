@@ -58,6 +58,16 @@ const BBTLIB = require('./lib/token-lib/bbt')
 const BREWLIB = require('./lib/token-lib/brew')
 const BUGGLIB = require('./lib/token-lib/bugg')
 const WSBLIB = require('./lib/token-lib/wsb')
+const VCSPERMLIB = require('./lib/token-lib/vcsperm')
+const DBZLIB = require('./lib/token-lib/dbz')
+const MRCRLIB = require('./lib/token-lib/mrcr')
+const FTSLIB = require('./lib/token-lib/fts')
+const ETERNALLIB = require('./lib/token-lib/eternal')
+const GOALLIB = require('./lib/token-lib/goal')
+const DFCLIB = require('./lib/token-lib/dfc')
+const XWGLIB = require('./lib/token-lib/xwg')
+const CTTLIB = require('./lib/token-lib/ctt')
+const BMELIB = require('./lib/token-lib/bme')
 
 const BITMARTLIB = require('./lib/bitmart/bitmartlib')
 
@@ -174,6 +184,16 @@ const bbtPrice = new BBTLIB.BbtPrice()
 const brewPrice = new BREWLIB.BrewPrice()
 const buggPrice = new BUGGLIB.BuggPrice()
 const wsbPrice = new WSBLIB.WsbPrice()
+const vcspermPrice = new VCSPERMLIB.VcspermPrice()
+const dbzPrice = new DBZLIB.DbzPrice()
+const mrcrPrice = new MRCRLIB.MrcrPrice()
+const ftsPrice = new FTSLIB.FtsPrice()
+const eternalPrice = new ETERNALLIB.EternalPrice()
+const goalPrice = new GOALLIB.GoalPrice()
+const dfcPrice = new DFCLIB.DfcPrice()
+const xwgPrice = new XWGLIB.XwgPrice
+const cttPrice = new CTTLIB.CttPrice()
+const bmePrice = new BMELIB.BmePrice()
 
 // BITMART API
 const bitmartApi = new BITMARTLIB.BitMartApi()
@@ -244,6 +264,16 @@ function infiniteLoop () {
         await getTokenInfo(brewPrice, 'BREW', bitmartCurrencyList, 0),
         await getTokenInfo(buggPrice, 'BUGG', bitmartCurrencyList, 0.1),
         await getTokenInfo(wsbPrice, 'WSB', bitmartCurrencyList, 0),
+        await getTokenInfo(vcspermPrice, 'VCSPERM', bitmartCurrencyList, .1),
+        await getTokenInfo(dbzPrice, 'DBZ', bitmartCurrencyList, 0.04),
+        await getTokenInfo(mrcrPrice, 'MRCR', bitmartCurrencyList, 0),
+        await getTokenInfo(ftsPrice, '$FTS', bitmartCurrencyList, 0.06),
+        await getTokenInfo(eternalPrice, 'ETERNAL', bitmartCurrencyList, 0),
+        await getTokenInfo(goalPrice, 'GOAL', bitmartCurrencyList, 0),
+        await getTokenInfo(dfcPrice, 'DFC', bitmartCurrencyList, 0),
+        await getTokenInfo(xwgPrice, 'XWG', bitmartCurrencyList, 0),
+        await getTokenInfo(cttPrice, 'CTT', bitmartCurrencyList, 0.05),
+        await getTokenInfo(bmePrice, 'BME', bitmartCurrencyList, 0),
       ]
       printTokensTable(tokens)
       if (discordBotEnabled) {
