@@ -34,7 +34,7 @@ class TokenInfo {
     this.inverseAfterTaxRate = 1 / this.afterTaxRate
     this.forwardFeesBuyingWithUSD = undefined
     this.forwardFeesSellingOnExchange = undefined
-    this.bitmartWithdrawFeesInTokens = BM_WITHDRAW_FEES.fees.get(this.symbolShort)
+    this.bitmartWithdrawFeesInTokens = BM_WITHDRAW_FEES.fees.has(this.symbolShort) ? BM_WITHDRAW_FEES.fees.get(this.symbolShort) : 0
     this.forwardTotalFees = undefined
     this.forwardSwapRatio = FORWARD_SWAP_RATIOS.lowSwapRatios.get(this.tax)
     this.reverseSwapRatio = REVERSE_SWAP_RATIOS.lowSwapRatios.get(this.tax)

@@ -31,7 +31,7 @@ class EternalPrice {
   }
 
   init = async function () {
-    this.decimals = await tokenContract.methods.decimals().call()
+    this.decimals = (await tokenContract.methods.decimals().call()) - 18
     this.contractPairsA = []
     this.contractPairsB = []
 

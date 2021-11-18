@@ -31,7 +31,7 @@ class MrcrPrice {
   }
 
   init = async function () {
-    this.decimals = await tokenContract.methods.decimals().call()
+    this.decimals = 0
     this.contractPairsA = []
     this.contractPairsB = []
 
