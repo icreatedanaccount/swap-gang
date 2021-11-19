@@ -2,7 +2,6 @@
 const PORNROCKETLIB = require('./lib/token-lib/pornrocketlib.js')
 const ELONGATELIB = require('./lib/token-lib/elongate.js')
 const ENERGYXLIB = require('./lib/token-lib/energyx.js')
-const FULLSENDLIB = require('./lib/token-lib/fullsend.js')
 const KARENLIB = require('./lib/token-lib/karen.js')
 const MCONTENTLIB = require('./lib/token-lib/mcontent.js')
 const MOONSHOTLIB = require('./lib/token-lib/moonshot.js')
@@ -39,7 +38,6 @@ const BLPLIB = require('./lib/token-lib/blp')
 const TCTLIB = require('./lib/token-lib/tct')
 const LORDZLIB = require('./lib/token-lib/lordz')
 const STOPELONLIB = require('./lib/token-lib/stopelon')
-const ALPACALIB = require('./lib/token-lib/alpaca')
 const LEXILIB = require('./lib/token-lib/lexi')
 const FREELIB = require('./lib/token-lib/free')
 const TASTELIB = require('./lib/token-lib/taste')
@@ -68,6 +66,15 @@ const DFCLIB = require('./lib/token-lib/dfc')
 const XWGLIB = require('./lib/token-lib/xwg')
 const CTTLIB = require('./lib/token-lib/ctt')
 const BMELIB = require('./lib/token-lib/bme')
+const BONDLYLIB = require('./lib/token-lib/bondly')
+const BPAYLIB = require('./lib/token-lib/bpay')
+const BUSTLIB = require('./lib/token-lib/bust')
+const CDTCLIB = require('./lib/token-lib/cdtc')
+const DESLIB = require('./lib/token-lib/des')
+const DVDXLIB = require('./lib/token-lib/dvdx')
+const EGRLIB = require('./lib/token-lib/egr')
+const STACKLIB = require('./lib/token-lib/stack')
+const USELESSLIB = require('./lib/token-lib/useless')
 
 const BITMARTLIB = require('./lib/bitmart/bitmartlib')
 
@@ -121,14 +128,13 @@ const TIMES_MOVED = 2
 const image = new Image({filepath: './images/swapgang.png'})
 image.write(function (err, rendered) {
   console.log(rendered)
-  console.log('NNN!')
+  console.log('90 TOKENS!')
 })
 
 // TOKENS LIBRARIES
 const prPrice = new PORNROCKETLIB.PornRocketPrice()
 const elongatePrice = new ELONGATELIB.ElongatePrice()
 const energyxPrice = new ENERGYXLIB.EnergyxPrice()
-const fullsendPrice = new FULLSENDLIB.FullsendPrice()
 const karenPrice = new KARENLIB.KarenPrice()
 const mcontentPrice = new MCONTENTLIB.McontentPrice()
 const moonshotPrice = new MOONSHOTLIB.MoonshotPrice()
@@ -165,7 +171,6 @@ const blpPrice = new BLPLIB.BlpPrice()
 const tctPrice = new TCTLIB.TctPrice()
 const lordzPrice = new LORDZLIB.LordzPrice()
 const stopelonPrice = new STOPELONLIB.StopelonPrice()
-const alpacaPrice = new ALPACALIB.AlpacaPrice()
 const lexiPrice = new LEXILIB.LexiPrice()
 const freePrice = new FREELIB.FreePrice()
 const tastePrice = new TASTELIB.TastePrice()
@@ -194,6 +199,15 @@ const dfcPrice = new DFCLIB.DfcPrice()
 const xwgPrice = new XWGLIB.XwgPrice
 const cttPrice = new CTTLIB.CttPrice()
 const bmePrice = new BMELIB.BmePrice()
+const bondlyPrice = new BONDLYLIB.BondlyPrice()
+const bpayPrice = new BPAYLIB.BpayPrice()
+const bustPrice = new BUSTLIB.BustPrice()
+const cdtcPrice = new CDTCLIB.CdtcPrice()
+const desPrice = new DESLIB.DesPrice()
+const dvdxPrice = new DVDXLIB.DvdxPrice()
+const egrPrice = new EGRLIB.EgrPrice()
+const stackPrice = new STACKLIB.StackPrice()
+const uselessPrice = new USELESSLIB.UselessPrice()
 
 // BITMART API
 const bitmartApi = new BITMARTLIB.BitMartApi()
@@ -208,7 +222,6 @@ function infiniteLoop () {
         await getTokenInfo(prPrice, 'PORNROCKET', bitmartCurrencyList, 0.1),
         await getTokenInfo(elongatePrice, 'ELONGATE', bitmartCurrencyList, 0.1),
         await getTokenInfo(energyxPrice, 'ENERGYX', bitmartCurrencyList, 0.1),
-        await getTokenInfo(fullsendPrice, 'FULLSEND', bitmartCurrencyList, 0.1),
         await getTokenInfo(karenPrice, 'KAREN', bitmartCurrencyList, 0.08),
         await getTokenInfo(mcontentPrice, 'MCONTENT', bitmartCurrencyList, 0.1),
         await getTokenInfo(moonshotPrice, 'MOONSHOT', bitmartCurrencyList, 0.1),
@@ -245,7 +258,6 @@ function infiniteLoop () {
         await getTokenInfo(tctPrice, 'TCT', bitmartCurrencyList, 0.09),
         await getTokenInfo(lordzPrice, '$LORDZ', bitmartCurrencyList, 0),
         await getTokenInfo(stopelonPrice, 'STOPELON', bitmartCurrencyList, 0.1),
-        await getTokenInfo(alpacaPrice, 'ALPACA', bitmartCurrencyList, 0),
         await getTokenInfo(lexiPrice, 'LEXI', bitmartCurrencyList, 0),
         await getTokenInfo(freePrice, 'FREE', bitmartCurrencyList, 0),
         await getTokenInfo(tastePrice, 'TASTE', bitmartCurrencyList, 0.1),
@@ -274,6 +286,15 @@ function infiniteLoop () {
         await getTokenInfo(xwgPrice, 'XWG', bitmartCurrencyList, 0),
         await getTokenInfo(cttPrice, 'CTT', bitmartCurrencyList, 0.05),
         await getTokenInfo(bmePrice, 'BME', bitmartCurrencyList, 0),
+        await getTokenInfo(bondlyPrice, 'BONDLY', bitmartCurrencyList, 0),
+        await getTokenInfo(bpayPrice, 'BPAY', bitmartCurrencyList, 0.1),
+        await getTokenInfo(bustPrice, 'BUST', bitmartCurrencyList, 0),
+        await getTokenInfo(cdtcPrice, 'CDTC', bitmartCurrencyList, 0),
+        await getTokenInfo(desPrice, 'DES', bitmartCurrencyList, 0),
+        await getTokenInfo(dvdxPrice, 'DVDX', bitmartCurrencyList, 0),
+        await getTokenInfo(egrPrice, 'EGR', bitmartCurrencyList, 0),
+        await getTokenInfo(stackPrice, 'STACK', bitmartCurrencyList, 0),
+        await getTokenInfo(uselessPrice, 'USELESS', bitmartCurrencyList, 0.08),
       ]
       printTokensTable(tokens)
       if (discordBotEnabled) {
