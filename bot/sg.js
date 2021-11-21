@@ -75,6 +75,13 @@ const DVDXLIB = require('./lib/token-lib/dvdx')
 const EGRLIB = require('./lib/token-lib/egr')
 const STACKLIB = require('./lib/token-lib/stack')
 const USELESSLIB = require('./lib/token-lib/useless')
+const FINELIB = require('./lib/token-lib/fine')
+const FUELLIB = require('./lib/token-lib/fuel')
+const FUKULIB = require('./lib/token-lib/fuku')
+const GHCLIB = require('./lib/token-lib/ghc')
+const GHDLIB = require('./lib/token-lib/ghd')
+const HODLIB = require('./lib/token-lib/hod')
+const HUGOLIB = require('./lib/token-lib/hugo')
 
 const BITMARTLIB = require('./lib/bitmart/bitmartlib')
 
@@ -208,6 +215,13 @@ const dvdxPrice = new DVDXLIB.DvdxPrice()
 const egrPrice = new EGRLIB.EgrPrice()
 const stackPrice = new STACKLIB.StackPrice()
 const uselessPrice = new USELESSLIB.UselessPrice()
+const finePrice = new FINELIB.FinePrice()
+const fuelPrice = new FUELLIB.FuelPrice()
+const fukuPrice = new FUKULIB.FukuPrice()
+const ghcPrice = new GHCLIB.GhcPrice()
+const ghdPrice = new GHDLIB.GhdPrice()
+const hodPrice = new HODLIB.HodPrice()
+const hugoPrice = new HUGOLIB.HugoPrice()
 
 // BITMART API
 const bitmartApi = new BITMARTLIB.BitMartApi()
@@ -295,6 +309,13 @@ function infiniteLoop () {
         await getTokenInfo(egrPrice, 'EGR', bitmartCurrencyList, 0),
         await getTokenInfo(stackPrice, 'STACK', bitmartCurrencyList, 0),
         await getTokenInfo(uselessPrice, 'USELESS', bitmartCurrencyList, 0.08),
+        await getTokenInfo(finePrice, 'FINE', bitmartCurrencyList, 0),
+        await getTokenInfo(fuelPrice, 'FUEL', bitmartCurrencyList, 0.02),
+        await getTokenInfo(fukuPrice, 'FUKU', bitmartCurrencyList, 0),
+        await getTokenInfo(ghcPrice, 'GHC', bitmartCurrencyList, 0.1),
+        await getTokenInfo(ghdPrice, 'GHD', bitmartCurrencyList, 0),
+        await getTokenInfo(hodPrice, 'HOD', bitmartCurrencyList, 0),
+        await getTokenInfo(hugoPrice, 'HUGO', bitmartCurrencyList, 0.02),
       ]
       printTokensTable(tokens)
       if (discordBotEnabled) {
