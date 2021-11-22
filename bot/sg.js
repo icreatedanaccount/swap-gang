@@ -82,6 +82,16 @@ const GHCLIB = require('./lib/token-lib/ghc')
 const GHDLIB = require('./lib/token-lib/ghd')
 const HODLIB = require('./lib/token-lib/hod')
 const HUGOLIB = require('./lib/token-lib/hugo')
+const JADELIB = require('./lib/token-lib/jade')
+const JULDLIB = require('./lib/token-lib/juld')
+const KINGSHIBLIB = require('./lib/token-lib/kingshib')
+const LANCLIB = require('./lib/token-lib/lanc')
+const MOKLIB = require('./lib/token-lib/mok')
+const MONILIB = require('./lib/token-lib/moni')
+const NABOXLIB = require('./lib/token-lib/nabox')
+const NAOSLIB = require('./lib/token-lib/naos')
+const PIZALIB = require('./lib/token-lib/piza')
+const PKRLIB = require('./lib/token-lib/pkr')
 
 const BITMARTLIB = require('./lib/bitmart/bitmartlib')
 
@@ -222,6 +232,16 @@ const ghcPrice = new GHCLIB.GhcPrice()
 const ghdPrice = new GHDLIB.GhdPrice()
 const hodPrice = new HODLIB.HodPrice()
 const hugoPrice = new HUGOLIB.HugoPrice()
+const jadePrice = new JADELIB.JadePrice()
+const juldPrice = new JULDLIB.JuldPrice()
+const kingshibPrice = new KINGSHIBLIB.KingshibPrice()
+const lancPrice = new LANCLIB.LancPrice()
+const mokPrice = new MOKLIB.MokPrice()
+const moniPrice = new MONILIB.MoniPrice()
+const naboxPrice = new NABOXLIB.NaboxPrice()
+const naosPrice = new NAOSLIB.NaosPrice()
+const pizaPrice = new PIZALIB.PizaPrice()
+const pkrPrice = new PKRLIB.PkrPrice()
 
 // BITMART API
 const bitmartApi = new BITMARTLIB.BitMartApi()
@@ -316,6 +336,16 @@ function infiniteLoop () {
         await getTokenInfo(ghdPrice, 'GHD', bitmartCurrencyList, 0),
         await getTokenInfo(hodPrice, 'HOD', bitmartCurrencyList, 0),
         await getTokenInfo(hugoPrice, 'HUGO', bitmartCurrencyList, 0.02),
+        await getTokenInfo(jadePrice, 'JADE', bitmartCurrencyList, 0),
+        await getTokenInfo(juldPrice, 'JULD', bitmartCurrencyList, 0),
+        await getTokenInfo(kingshibPrice, 'KINGSHIB', bitmartCurrencyList, 0.12),
+        await getTokenInfo(lancPrice, 'LANC', bitmartCurrencyList, 0),
+        await getTokenInfo(mokPrice, 'MOK', bitmartCurrencyList, 0),
+        await getTokenInfo(moniPrice, 'MONI', bitmartCurrencyList, 0),
+        await getTokenInfo(naboxPrice, 'NABOX', bitmartCurrencyList, 0),
+        await getTokenInfo(naosPrice, 'NAOS', bitmartCurrencyList, 0),
+        await getTokenInfo(pizaPrice, 'PIZA', bitmartCurrencyList, 0),
+        await getTokenInfo(pkrPrice, 'PKR', bitmartCurrencyList, 0)
       ]
       printTokensTable(tokens)
       if (discordBotEnabled) {
@@ -329,7 +359,7 @@ function infiniteLoop () {
       console.error(e)
     }
     infiniteLoop()
-  }, 1000)
+  }, 500)
 }
 
 infiniteLoop()
@@ -363,8 +393,8 @@ function sendNotifications (tokens, cache, threshold = Number(process.env.PROFIT
   })
 }
 
-async function getTokenInfo (onChainPriceLib, symbol, currencyList, tax) {
-  const usdtPairSymbol = symbol + '_USDT'
+async function getTokenInfo (onChainPriceLib, symbol, currencyList, tax, symbolSuffix = '_USDT') {
+  const usdtPairSymbol = symbol + symbolSuffix
   let pancakePrice = NaN
   let bitmartBidPrice = NaN
   let bitmartAskPrice = NaN
