@@ -145,7 +145,7 @@ const TIMES_MOVED = 2
 const image = new Image({filepath: './images/swapgang.png'})
 image.write(function (err, rendered) {
   console.log(rendered)
-  console.log('90 TOKENS!')
+  console.log('COLORIZED ROWS')
 })
 
 // TOKENS LIBRARIES

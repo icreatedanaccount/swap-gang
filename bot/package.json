@@ -15,7 +15,7 @@
     "axios": "^0.21.1",
     "bignumber": "^1.1.0",
     "bitmart-api": "^1.2.1",
-    "cli-table": "^0.3.6",
+    "cli-table": "^0.3.9",
     "discord.js": "^13.1.0",
     "dotenv": "^10.0.0",
     "node-cache": "^5.1.2",

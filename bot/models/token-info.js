@@ -69,32 +69,40 @@ class TokenInfo {
   }
 
   toArray () {
+    const isProfitable = this.isProfitable()
+    const isReverseProfitable = this.isReverseProfitable()
     return [
-      this.isProfitable() || this.isReverseProfitable() ? colors.green(this.symbolShort) : this.symbolShort,
+      this.symbolShort,
       this.pancakePrice ? this.pancakePrice.toExponential(6) : '?',
       this.minBitmartBidPrice ? this.minBitmartBidPrice.toExponential(6) : '?',
       this.maxBitmartAskPrice ? this.maxBitmartAskPrice.toExponential(6) : '?',
-      this.forwardProfitableBitmartVolume ? this.forwardProfitableBitmartVolume.toFormat() : '?',
+      this.forwardProfitableBitmartVolume ? this.forwardProfitableBitmartVolume.toFixed() : '?',
       this.forwardProfitableBitmartUSDVolume ? this.forwardProfitableBitmartUSDVolume.toFixed(2) : '?',
       this.forwardTokensBoughtOnPancake ? this.forwardTokensBoughtOnPancake.toExponential(6) : '?',
       this.forwardPancakeUSDValue ? this.forwardPancakeUSDValue.toFixed(2) : '?',
       this.forwardTotalFees ? this.forwardTotalFees.toFixed(2) : '?',
-      this.formatProfit(this.forwardSwapVolumeProfit),
+      this.forwardSwapVolumeProfit.toFixed(2),
       this.forwardSwapVolumeProfitRatio ? this.forwardSwapVolumeProfitRatio.toFixed(2) : 0,
-      this.formatProfit(this.reverseSwapVolumeProfit),
+      this.reverseSwapVolumeProfit.toFixed(2),
       this.reverseSwapVolumeProfitRatio ? this.reverseSwapVolumeProfitRatio.toFixed(2) : 0,
-    ]
+    ].map(cell => this.applyColors(cell, isProfitable, isReverseProfitable))
   }
 
-  formatProfit (profit) {
-    if (!profit) {
-      return NaN
+  /**
+   * Applies colors when profitable/reverse.
+   * @param value
+   * @param isProfitable
+   * @param isReverseProfitable
+   */
+  applyColors (value, isProfitable, isReverseProfitable) {
+    if (isProfitable) {
+      return colors.green(value)
     }
-    else if (this.isProfitable(0, profit)) {
-      return colors.green(profit.toFixed(2))
+    else if (isReverseProfitable) {
+      return colors.blue(value)
     }
     else {
-      return colors.red(profit.toFixed(2))
+      return value
     }
   }
 
