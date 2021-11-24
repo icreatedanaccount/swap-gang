@@ -69,14 +69,14 @@ class TokenInfo {
   }
 
   toArray () {
-    const isProfitable = this.isProfitable()
-    const isReverseProfitable = this.isReverseProfitable()
+    const isProfitable = this.isForwardProfitable() && this.isForwardRatioProfitable()
+    const isReverseProfitable = this.isReverseProfitable() && this.isReverseRatioProfitable()
     return [
       this.symbolShort,
       this.pancakePrice ? this.pancakePrice.toExponential(6) : '?',
       this.minBitmartBidPrice ? this.minBitmartBidPrice.toExponential(6) : '?',
       this.maxBitmartAskPrice ? this.maxBitmartAskPrice.toExponential(6) : '?',
-      this.forwardProfitableBitmartVolume ? this.forwardProfitableBitmartVolume.toFixed() : '?',
+      this.forwardProfitableBitmartVolume ? this.forwardProfitableBitmartVolume.toFixed(0) : '?',
       this.forwardProfitableBitmartUSDVolume ? this.forwardProfitableBitmartUSDVolume.toFixed(2) : '?',
       this.forwardTokensBoughtOnPancake ? this.forwardTokensBoughtOnPancake.toExponential(6) : '?',
       this.forwardPancakeUSDValue ? this.forwardPancakeUSDValue.toFixed(2) : '?',
@@ -106,8 +106,25 @@ class TokenInfo {
     }
   }
 
-  isProfitable (threshold = 0, profit = this.forwardSwapVolumeProfit) {
-    return profit && !isNaN(profit) && profit > threshold
+  /**
+   * Returns true if swap is profitable and ratio profitable, false otherwise.
+   * @param threshold
+   * @returns {boolean}
+   */
+  isProfitableAndRatioProfitable (threshold = 0) {
+    return (this.isForwardProfitable(threshold) && this.isForwardRatioProfitable())
+      || (this.isReverseProfitable(threshold) && this.isReverseRatioProfitable())
+  }
+
+  /**
+   * Returns true if a forward swap is profitable, false otherwise.
+   * @param threshold
+   * @returns {(undefined|boolean)|boolean}
+   */
+  isForwardProfitable (threshold = 0) {
+    return this.forwardSwapVolumeProfit &&
+      !isNaN(this.forwardSwapVolumeProfit) &&
+      this.forwardSwapVolumeProfit > threshold
   }
 
   /**
@@ -116,27 +133,27 @@ class TokenInfo {
    * @returns {boolean}
    */
   isReverseProfitable (threshold = 0) {
-    return this.isProfitable(threshold, this.reverseSwapVolumeProfit)
+    return this.reverseSwapVolumeProfit &&
+      !isNaN(this.reverseSwapVolumeProfit) &&
+      this.reverseSwapVolumeProfit > threshold
   }
 
   /**
    * Returns true if a forward swap profit ratio is profitable, false otherwise.
-   * @param profitRatio
    * @param profitRatioThreshold
    * @returns {boolean}
    */
-  isForwardRatioProfitable (profitRatio = this.forwardSwapVolumeProfitRatio, profitRatioThreshold = 0.03) {
-    return profitRatio && !isNaN(profitRatio) && this.forwardSwapVolumeProfitRatio > profitRatioThreshold
+  isForwardRatioProfitable (profitRatioThreshold = 0.03) {
+    return this.forwardSwapVolumeProfitRatio && !isNaN(this.forwardSwapVolumeProfitRatio) && this.forwardSwapVolumeProfitRatio > profitRatioThreshold
   }
 
   /**
    * Returns true if a reverse swap profit ratio is profitable, false otherwise.
-   * @param profitRatio
    * @param profitRatioThreshold
    * @returns {boolean}
    */
-  isReverseRatioProfitable (profitRatio = this.reverseSwapVolumeProfitRatio, profitRatioThreshold = 0.03) {
-    return profitRatio && !isNaN(profitRatio) && this.reverseSwapVolumeProfitRatio > profitRatioThreshold
+  isReverseRatioProfitable (profitRatioThreshold = 0.03) {
+    return this.reverseSwapVolumeProfitRatio && !isNaN(this.reverseSwapVolumeProfitRatio) && this.reverseSwapVolumeProfitRatio > profitRatioThreshold
   }
 
   /**

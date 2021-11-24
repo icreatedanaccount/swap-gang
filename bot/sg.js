@@ -131,7 +131,7 @@ Profit`,
 P.R.`,
 ]
 const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 12, 10]
-
+const debugEnabled = process.env.DEBUG === 'true'
 const discordBotEnabled = process.env.BOTTOKEN != null
 let discordBot = null
 let profitNotificationCache = null
@@ -145,7 +145,7 @@ const TIMES_MOVED = 2
 const image = new Image({filepath: './images/swapgang.png'})
 image.write(function (err, rendered) {
   console.log(rendered)
-  console.log('COLORIZED ROWS')
+  console.log('I got blue, I got green, what you want?')
 })
 
 // TOKENS LIBRARIES
@@ -349,9 +349,9 @@ function infiniteLoop () {
       ]
       printTokensTable(tokens)
       if (discordBotEnabled) {
-        const profitableTokens = getProfitableTokens(tokens)
+        const forwardProfitableTokens = getForwardProfitableTokens(tokens)
         const reverseProfitableTokens = getReverseProfitableTokens(tokens)
-        sendNotifications(profitableTokens, profitNotificationCache)
+        sendNotifications(forwardProfitableTokens, profitNotificationCache)
         sendNotifications(reverseProfitableTokens, reverseProfitNotificationCache)
       }
     }
@@ -366,6 +366,11 @@ infiniteLoop()
 
 function printTokensTable (tokens, maxTokens = 20) {
   const table = new Table({head: HEADERS, colWidths: COLUMN_SIZES})
+
+  // Filter out non-profitable tokens
+  if (!debugEnabled) {
+    tokens = getProfitableTokens(tokens)
+  }
   tokens.sort((a, b) => {
     if (isFinite(b.getMaxProfit() - a.getMaxProfit())) {
       return b.getMaxProfit() - a.getMaxProfit()
@@ -379,7 +384,11 @@ function printTokensTable (tokens, maxTokens = 20) {
 }
 
 function getProfitableTokens (tokens, threshold = Number(process.env.PROFITTHRESHOLD)) {
-  return tokens.filter(token => token.isProfitable(threshold) && token.isForwardRatioProfitable())
+  return tokens.filter(token => token.isProfitableAndRatioProfitable(threshold))
+}
+
+function getForwardProfitableTokens (tokens, threshold = Number(process.env.PROFITTHRESHOLD)) {
+  return tokens.filter(token => token.isForwardProfitable(threshold) && token.isForwardRatioProfitable())
 }
 
 function getReverseProfitableTokens (tokens, threshold = Number(process.env.PROFITTHRESHOLD)) {
@@ -408,7 +417,9 @@ async function getTokenInfo (onChainPriceLib, symbol, currencyList, tax, symbolS
   }
   catch (e) {
     console.error('Error fetching prices for: ' + symbol)
-    // console.error(e)
+    if (debugEnabled) {
+      console.error(e)
+    }
   }
   return new TOKENINFO.TokenInfo(
     symbol,
