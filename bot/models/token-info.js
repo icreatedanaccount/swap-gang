@@ -74,8 +74,7 @@ class TokenInfo {
     return [
       this.symbolShort,
       this.pancakePrice ? this.pancakePrice.toExponential(6) : '?',
-      this.minBitmartBidPrice ? this.minBitmartBidPrice.toExponential(6) : '?',
-      this.maxBitmartAskPrice ? this.maxBitmartAskPrice.toExponential(6) : '?',
+      this.getFormattedExchangePrice(isProfitable, isReverseProfitable),
       this.forwardProfitableBitmartVolume ? this.forwardProfitableBitmartVolume.toFixed(0) : '?',
       this.forwardProfitableBitmartUSDVolume ? this.forwardProfitableBitmartUSDVolume.toFixed(2) : '?',
       this.forwardTokensBoughtOnPancake ? this.forwardTokensBoughtOnPancake.toExponential(6) : '?',
@@ -85,7 +84,7 @@ class TokenInfo {
       this.forwardSwapVolumeProfitRatio ? this.forwardSwapVolumeProfitRatio.toFixed(2) : 0,
       this.reverseSwapVolumeProfit.toFixed(2),
       this.reverseSwapVolumeProfitRatio ? this.reverseSwapVolumeProfitRatio.toFixed(2) : 0,
-    ].map(cell => this.applyColors(cell, isProfitable, isReverseProfitable))
+    ].map(cell => TokenInfo.applyColors(cell, isProfitable, isReverseProfitable))
   }
 
   /**
@@ -94,7 +93,7 @@ class TokenInfo {
    * @param isProfitable
    * @param isReverseProfitable
    */
-  applyColors (value, isProfitable, isReverseProfitable) {
+  static applyColors (value, isProfitable, isReverseProfitable) {
     if (isProfitable) {
       return colors.green(value)
     }
@@ -144,7 +143,7 @@ class TokenInfo {
    * @returns {boolean}
    */
   isForwardRatioProfitable (profitRatioThreshold = 0.03) {
-    return this.forwardSwapVolumeProfitRatio && !isNaN(this.forwardSwapVolumeProfitRatio) && this.forwardSwapVolumeProfitRatio > profitRatioThreshold
+    return this.forwardSwapVolumeProfitRatio && !isNaN(this.forwardSwapVolumeProfitRatio) && this.forwardSwapVolumeProfitRatio >= profitRatioThreshold
   }
 
   /**
@@ -153,7 +152,7 @@ class TokenInfo {
    * @returns {boolean}
    */
   isReverseRatioProfitable (profitRatioThreshold = 0.03) {
-    return this.reverseSwapVolumeProfitRatio && !isNaN(this.reverseSwapVolumeProfitRatio) && this.reverseSwapVolumeProfitRatio > profitRatioThreshold
+    return this.reverseSwapVolumeProfitRatio && !isNaN(this.reverseSwapVolumeProfitRatio) && this.reverseSwapVolumeProfitRatio >= profitRatioThreshold
   }
 
   /**
@@ -214,6 +213,28 @@ class TokenInfo {
       return this.reverseSwapVolumeProfit
     }
     return NaN
+  }
+
+  /**
+   * Returns dynamic formatted exchange price.
+   * If not profitable; will stack min/max prices.
+   * @param isProfitable
+   * @param isReverseProfitable
+   * @returns {string}
+   */
+  getFormattedExchangePrice(isProfitable, isReverseProfitable) {
+    const minBitmartBidPrice = this.minBitmartBidPrice ? this.minBitmartBidPrice.toExponential(6) : '?'
+    const maxBitmartAskPrice = this.maxBitmartAskPrice ? this.maxBitmartAskPrice.toExponential(6) : '?'
+    if (isProfitable) {
+      return minBitmartBidPrice
+    }
+    else if (isReverseProfitable) {
+      return maxBitmartAskPrice
+    }
+    else {
+      return `${minBitmartBidPrice}
+${maxBitmartAskPrice}`
+    }
   }
 
   /**

@@ -103,34 +103,8 @@ const BigNumber = require('./lib/bignumber')
 const Table = require('cli-table')
 const TOKENINFO = require('./models/token-info')
 const TOKENORDERS = require('./models/token-orders')
-const HEADERS = [
-  'Token',
-  `Pancake 
-Price`,
-  `Bitmart 
-Min Price`,
-  `Bitmart
-Max Price`,
-  `Bitmart 
-Bid Volume`,
-  `Forward Bitmart 
-USD Volume`,
-  `Tokens Bought 
-On Pancake`,
-  `For. Pancake 
-USD Value`,
-  `Forward 
-Fees`,
-  `Forward 
-Profit`,
-  `Forward 
-P.R.`,
-  `Reverse 
-Profit`,
-  `Reverse 
-P.R.`,
-]
-const COLUMN_SIZES = [20, 15, 15, 15, 18, 18, 18, 15, 15, 15, 10, 12, 10]
+const COLUMNS = require('./models/columns')
+
 const debugEnabled = process.env.DEBUG === 'true'
 const discordBotEnabled = process.env.BOTTOKEN != null
 let discordBot = null
@@ -365,7 +339,7 @@ function infiniteLoop () {
 infiniteLoop()
 
 function printTokensTable (tokens, maxTokens = 20) {
-  const table = new Table({head: HEADERS, colWidths: COLUMN_SIZES})
+  const table = new Table({head: COLUMNS.COLUMN_NAMES, colWidths: COLUMNS.COLUMN_SIZES})
 
   // Filter out non-profitable tokens
   if (!debugEnabled) {
