@@ -9,9 +9,7 @@ const NAFTYLIB = require('./lib/token-lib/nafty.js')
 const SAFEMARSLIB = require('./lib/token-lib/safemars.js')
 const SAFEMOONLIB = require('./lib/token-lib/safemoon.js')
 const SAFESTARLIB = require('./lib/token-lib/safestar.js')
-const WENMOONLIB = require('./lib/token-lib/wenmoon.js')
 const YUMMYLIB = require('./lib/token-lib/yummy.js')
-const ZEPLIB = require('./lib/token-lib/zep.js')
 const VANCATLIB = require('./lib/token-lib/vancat.js')
 const GMRLIB = require('./lib/token-lib/gmr.js')
 const MILLIB = require('./lib/token-lib/mil.js')
@@ -26,14 +24,11 @@ const MOONSTAR = require('./lib/token-lib/moonstar.js')
 const CLULIB = require('./lib/token-lib/clu.js')
 const HOGLLIB = require('./lib/token-lib/hogl.js')
 const WHIRLLIB = require('./lib/token-lib/whirl.js')
-const SAFESUNLIB = require('./lib/token-lib/safesun.js')
-const EARNXLIB = require('./lib/token-lib/earnx.js')
 const GFCELIB = require('./lib/token-lib/gfce.js')
 const BSFMLIB = require('./lib/token-lib/bsfm.js')
 const LEOSLIB = require('./lib/token-lib/leos.js')
 const WSGLIB = require('./lib/token-lib/wsg.js')
 const GDTLIB = require('./lib/token-lib/gdt.js')
-const HAPPYLIB = require('./lib/token-lib/happy.js')
 const BLPLIB = require('./lib/token-lib/blp')
 const TCTLIB = require('./lib/token-lib/tct')
 const LORDZLIB = require('./lib/token-lib/lordz')
@@ -53,7 +48,6 @@ const ALTRUCOINLIB = require('./lib/token-lib/altrucoin')
 const AMCLIB = require('./lib/token-lib/amc')
 const ANYLIB = require('./lib/token-lib/any')
 const BBTLIB = require('./lib/token-lib/bbt')
-const BREWLIB = require('./lib/token-lib/brew')
 const BUGGLIB = require('./lib/token-lib/bugg')
 const WSBLIB = require('./lib/token-lib/wsb')
 const VCSPERMLIB = require('./lib/token-lib/vcsperm')
@@ -69,7 +63,6 @@ const BMELIB = require('./lib/token-lib/bme')
 const BONDLYLIB = require('./lib/token-lib/bondly')
 const BPAYLIB = require('./lib/token-lib/bpay')
 const BUSTLIB = require('./lib/token-lib/bust')
-const CDTCLIB = require('./lib/token-lib/cdtc')
 const DESLIB = require('./lib/token-lib/des')
 const DVDXLIB = require('./lib/token-lib/dvdx')
 const EGRLIB = require('./lib/token-lib/egr')
@@ -133,9 +126,7 @@ const naftyPrice = new NAFTYLIB.NaftyPrice()
 const safeMarsPrice = new SAFEMARSLIB.SafeMarsPrice()
 const safeMoonPrice = new SAFEMOONLIB.SafeMoonPrice()
 const safeStarPrice = new SAFESTARLIB.SafeStarPrice()
-const wenMoonPrice = new WENMOONLIB.WenoonPrice()
 const yummyPrice = new YUMMYLIB.YummyPrice()
-const zepPrice = new ZEPLIB.ZepPrice()
 const vancatPrice = new VANCATLIB.VancatPrice()
 const gmrPrice = new GMRLIB.GmrPrice()
 const milPrice = new MILLIB.MilPrice()
@@ -150,14 +141,11 @@ const moonstarPrice = new MOONSTAR.MoonstarPrice()
 const cluPrice = new CLULIB.CluPrice()
 const hoglPrice = new HOGLLIB.HoglPrice()
 const whirlPrice = new WHIRLLIB.WhirlPrice()
-const safesunPrice = new SAFESUNLIB.SafeSunPrice()
-const earnxPrice = new EARNXLIB.EarnxPrice()
 const gfcePrice = new GFCELIB.GfcePrice()
 const bsfmPrice = new BSFMLIB.BsfmPrice()
 const leosPrice = new LEOSLIB.LeosPrice()
 const wsgPrice = new WSGLIB.WsgPrice()
 const gdtPrice = new GDTLIB.GdtPrice()
-const happyPrice = new HAPPYLIB.HappyPrice()
 const blpPrice = new BLPLIB.BlpPrice()
 const tctPrice = new TCTLIB.TctPrice()
 const lordzPrice = new LORDZLIB.LordzPrice()
@@ -177,7 +165,6 @@ const altrucoinPrice = new ALTRUCOINLIB.AltrucoinPrice()
 const amcPrice = new AMCLIB.AmcPrice()
 const anyPrice = new ANYLIB.AnyPrice()
 const bbtPrice = new BBTLIB.BbtPrice()
-const brewPrice = new BREWLIB.BrewPrice()
 const buggPrice = new BUGGLIB.BuggPrice()
 const wsbPrice = new WSBLIB.WsbPrice()
 const vcspermPrice = new VCSPERMLIB.VcspermPrice()
@@ -193,7 +180,6 @@ const bmePrice = new BMELIB.BmePrice()
 const bondlyPrice = new BONDLYLIB.BondlyPrice()
 const bpayPrice = new BPAYLIB.BpayPrice()
 const bustPrice = new BUSTLIB.BustPrice()
-const cdtcPrice = new CDTCLIB.CdtcPrice()
 const desPrice = new DESLIB.DesPrice()
 const dvdxPrice = new DVDXLIB.DvdxPrice()
 const egrPrice = new EGRLIB.EgrPrice()
@@ -237,9 +223,7 @@ function infiniteLoop () {
         await getTokenInfo(safeMarsPrice, 'SAFEMARS', bitmartCurrencyList, 0.04),
         await getTokenInfo(safeMoonPrice, 'SAFEMOON', bitmartCurrencyList, 0.12),
         await getTokenInfo(safeStarPrice, 'SAFESTAR', bitmartCurrencyList, 0.1),
-        await getTokenInfo(wenMoonPrice, 'WENMOON', bitmartCurrencyList, 0.15),
         await getTokenInfo(yummyPrice, 'YUMMY', bitmartCurrencyList, 0.09),
-        await getTokenInfo(zepPrice, 'ZEP', bitmartCurrencyList, 0.1),
         await getTokenInfo(vancatPrice, 'VANCAT', bitmartCurrencyList, 0.1),
         await getTokenInfo(gmrPrice, 'GMR', bitmartCurrencyList, 0.1),
         await getTokenInfo(milPrice, 'MIL', bitmartCurrencyList, 0.08),
@@ -254,14 +238,11 @@ function infiniteLoop () {
         await getTokenInfo(cluPrice, 'CLU', bitmartCurrencyList, 0.1),
         await getTokenInfo(hoglPrice, 'HOGL', bitmartCurrencyList, 0.06),
         await getTokenInfo(whirlPrice, 'WHIRL', bitmartCurrencyList, 0.02),
-        await getTokenInfo(safesunPrice, 'SAFESUN', bitmartCurrencyList, 0.04),
-        await getTokenInfo(earnxPrice, 'EARNX', bitmartCurrencyList, 0.1),
         await getTokenInfo(gfcePrice, 'GFCE', bitmartCurrencyList, 0.02),
         await getTokenInfo(bsfmPrice, 'BSFM', bitmartCurrencyList, 0.15),
         await getTokenInfo(leosPrice, 'LEOS', bitmartCurrencyList, 0.02),
         await getTokenInfo(wsgPrice, 'WSG', bitmartCurrencyList, 0),
         await getTokenInfo(gdtPrice, 'GDT', bitmartCurrencyList, 0.11),
-        await getTokenInfo(happyPrice, 'HAPPY', bitmartCurrencyList, 0.10),
         await getTokenInfo(blpPrice, 'BLP', bitmartCurrencyList, 0),
         await getTokenInfo(tctPrice, 'TCT', bitmartCurrencyList, 0.09),
         await getTokenInfo(lordzPrice, '$LORDZ', bitmartCurrencyList, 0),
@@ -281,7 +262,6 @@ function infiniteLoop () {
         await getTokenInfo(amcPrice, 'AMC', bitmartCurrencyList, 0),
         await getTokenInfo(anyPrice, 'ANY', bitmartCurrencyList, 0),
         await getTokenInfo(bbtPrice, 'BBT', bitmartCurrencyList, 0),
-        await getTokenInfo(brewPrice, 'BREW', bitmartCurrencyList, 0),
         await getTokenInfo(buggPrice, 'BUGG', bitmartCurrencyList, 0.1),
         await getTokenInfo(wsbPrice, 'WSB', bitmartCurrencyList, 0),
         await getTokenInfo(vcspermPrice, 'VCSPERM', bitmartCurrencyList, .1),
@@ -297,7 +277,6 @@ function infiniteLoop () {
         await getTokenInfo(bondlyPrice, 'BONDLY', bitmartCurrencyList, 0),
         await getTokenInfo(bpayPrice, 'BPAY', bitmartCurrencyList, 0.1),
         await getTokenInfo(bustPrice, 'BUST', bitmartCurrencyList, 0),
-        await getTokenInfo(cdtcPrice, 'CDTC', bitmartCurrencyList, 0),
         await getTokenInfo(desPrice, 'DES', bitmartCurrencyList, 0),
         await getTokenInfo(dvdxPrice, 'DVDX', bitmartCurrencyList, 0),
         await getTokenInfo(egrPrice, 'EGR', bitmartCurrencyList, 0),
