@@ -47,7 +47,6 @@ describe('Token Info', () => {
     new BigNumber(6),
     new BigNumber(6),
     0.1,
-    2,
     new TOKENORDERS.TokenOrders(BM_ORDERS),
     null
   )
@@ -63,7 +62,7 @@ describe('Token Info', () => {
   })
 
   test('should have swap ratio', () => {
-    expect(TOKEN.forwardSwapRatio).toBe(1.271604938)
+    expect(TOKEN.forwardSwapRatio).toBe(1.412894377)
   })
 
   test('should print to array', () => {
@@ -71,9 +70,9 @@ describe('Token Info', () => {
   })
 
   test('should weight in fees into profit calculations', () => {
-    expect(TOKEN.forwardFeesBuyingWithUSD.toNumber()).toEqual(0.308641975308642)
+    expect(TOKEN.forwardFeesBuyingWithUSD.toNumber()).toEqual(0.3429355281207134)
     expect(TOKEN.forwardFeesSellingOnExchange.toNumber()).toBe(0.25)
-    expect(TOKEN.forwardTotalFees.toNumber()).toBe(0.558641975308642)
+    expect(TOKEN.forwardTotalFees.toNumber()).toBe(0.5929355281207134)
   })
 
   test('should load bitmart withdraw fees', () => {

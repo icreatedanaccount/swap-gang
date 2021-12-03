@@ -7,12 +7,14 @@ const TOKEN_ORDERS = require('./token-orders')
 
 class TokenInfo {
 
+  static FORWARD_TIMES_MOVED = 3
+  static REVERSE_TIMES_MOVED = 2
+
   constructor (symbol,
                pancakePrice,
                bitmartBidPrice,
                bitmartAskPrice,
                tax,
-               timesMoved,
                bitMartOrders,
                currencyInfo) {
     this.symbolShort = symbol
@@ -20,7 +22,6 @@ class TokenInfo {
     this.pancakePrice = pancakePrice
     this.bitmartBidPrice = bitmartBidPrice
     this.bitmartAskPrice = bitmartAskPrice
-    this.timesMoved = timesMoved
     this.bitMartOrders = bitMartOrders
 
     if (currencyInfo != null) {
@@ -165,7 +166,7 @@ class TokenInfo {
       const profitableBuyOrders = this.bitMartOrders.getProfitableBuyOrders(this.minBitmartBidPrice)
       this.forwardProfitableBitmartVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersVolume(this.minBitmartBidPrice, profitableBuyOrders))
       this.forwardProfitableBitmartUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersUSDVolume(this.minBitmartBidPrice, profitableBuyOrders))
-      this.forwardTokensBoughtOnPancake = this.forwardProfitableBitmartVolume.multipliedBy(Math.pow(this.inverseAfterTaxRate, this.timesMoved))
+      this.forwardTokensBoughtOnPancake = this.forwardProfitableBitmartVolume.multipliedBy(Math.pow(this.inverseAfterTaxRate, TokenInfo.FORWARD_TIMES_MOVED))
       this.forwardPancakeUSDValue = this.pancakePrice.multipliedBy(this.forwardTokensBoughtOnPancake)
       // Fees calculations
       this.forwardFeesBuyingWithUSD = this.forwardPancakeUSDValue.multipliedBy(0.5 / 100)
@@ -190,7 +191,7 @@ class TokenInfo {
       const profitableSellOrders = this.bitMartOrders.getProfitableSellOrders(this.maxBitmartAskPrice)
       this.reverseProfitableBitmartVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersVolume(this.maxBitmartAskPrice, profitableSellOrders))
       this.reverseProfitableBitmartUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersUSDVolume(this.maxBitmartAskPrice, profitableSellOrders))
-      this.reverseTokensSoldOnPancake = this.reverseProfitableBitmartVolume.multipliedBy(Math.pow(this.inverseAfterTaxRate, this.timesMoved))
+      this.reverseTokensSoldOnPancake = this.reverseProfitableBitmartVolume.multipliedBy(Math.pow(this.inverseAfterTaxRate, TokenInfo.REVERSE_TIMES_MOVED))
       this.reversePancakeUSDValue = this.pancakePrice.multipliedBy(this.reverseTokensSoldOnPancake)
       // Fees calculations
       this.reverseWithdrawlFeeUSD = this.bitmartAskPrice.multipliedBy(this.bitmartWithdrawFeesInTokens)

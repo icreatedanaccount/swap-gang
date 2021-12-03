@@ -108,7 +108,6 @@ if (discordBotEnabled) {
   profitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
   reverseProfitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
 }
-const TIMES_MOVED = 2
 const image = new Image({filepath: './images/swapgang.png'})
 image.write(function (err, rendered) {
   console.log(rendered)
@@ -380,7 +379,6 @@ async function getTokenInfo (onChainPriceLib, symbol, currencyList, tax, symbolS
     bitmartBidPrice,
     bitmartAskPrice,
     tax,
-    TIMES_MOVED,
     new TOKENORDERS.TokenOrders(bitmartOrders),
     getCurrencyInfo(symbol, currencyList))
 }
