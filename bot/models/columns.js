@@ -1,27 +1,22 @@
 const COLUMN_MAP = new Map([
-  ['Token', 20],
-  [`Pancake 
-Price`, 15],
-  [`Exchange 
-Price`, 15],
-  [`Bitmart 
-Bid Volume`, 15],
-  [`Forward Bitmart 
-USD Volume`, 18],
-  [`Tokens Bought 
-On Pancake`, 18],
-  [`For. Pancake 
-USD Value`, 18],
-  [`Forward 
-Fees`, 15],
-  [`Forward 
-Profit`, 15],
-  [`Forward 
-P.R.`, 15],
-  [`Reverse 
-Profit`, 10],
-  [`Reverse 
-P.R.`, 12],
+  ['TOKEN', 20],
+  ['EXCHANGE', 15],
+  ['SWAP TYPE', 15],
+  [`PANCAKE 
+PRICE`, 15],
+  [`EXCHANGE 
+PRICE`, 15],
+  [`TOKEN 
+VOLUME`, 15],
+  [`USD VOLUME`, 18],
+  [`PANCAKE TOKEN
+VOLUME`, 18],
+  [`PANCAKE USD 
+VOLUME`, 18],
+  [`FEES`, 15],
+  [`PROFIT`, 15],
+  [`P.R.`, 15],
+  [`MOVABLE`, 10]
 ]);
 
 const COLUMN_NAMES = Array.from(COLUMN_MAP.keys())

@@ -40,8 +40,8 @@ class DiscordBot {
 👉 Direction = Forward
 📫 Deposit = ${token.formatDepositEnabled()}
 💱 Exchange = Bitmart
-💰 Profit = $${token.forwardSwapVolumeProfit.toFixed(2)}
-➗ Profit Ratio = ${token.forwardSwapVolumeProfitRatio.toFixed(2)}
+💰 Profit = $${token.forwardProfit.toFixed(2)}
+➗ Profit Ratio = ${token.forwardProfitRatio.toFixed(2)}
 💴 Minimum Bid Price = $${token.minBitmartBidPrice.toExponential(6)}
 💴 Pancake Price = $${token.pancakePrice.toExponential(6)}
 📈 Bid Volume = ${token.forwardProfitableBitmartVolume.toFormat()}
@@ -55,9 +55,9 @@ class DiscordBot {
 📀 Coin Name = ${token.symbol}
 👈 Direction = Reverse
 📫 Withdrawal = ${token.formatWithdrawEnabled()}
-💰 Reverse Profit = $${token.reverseSwapVolumeProfit.toFixed(2)}
+💰 Reverse Profit = $${token.reverseProfit.toFixed(2)}
 🧾 Withdrawal Fee = $${token.reverseWithdrawlFeeUSD.toFixed(2)}
-➗ Reverse Profit Ratio = ${token.reverseSwapVolumeProfitRatio.toFixed(2)}
+➗ Reverse Profit Ratio = ${token.reverseProfitRatio.toFixed(2)}
 💴 Max Ask Price = $${token.maxBitmartAskPrice.toExponential(6)}
 💴 Pancake Price = $${token.pancakePrice.toExponential(6)}
 📈 Ask Volume = ${token.reverseProfitableBitmartVolume.toFormat()}

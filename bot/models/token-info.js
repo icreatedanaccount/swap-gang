@@ -9,6 +9,11 @@ class TokenInfo {
 
   static FORWARD_TIMES_MOVED = 3
   static REVERSE_TIMES_MOVED = 2
+  static REVERSE_SWAP_TYPE = 'Reverse'
+  static FORWARD_SWAP_TYPE = 'Forward'
+  static NONE_SWAP_TYPE = 'None'
+  static ENABLED = 'ENABLED'
+  static DISABLED = 'DISABLED'
 
   constructor (symbol,
                pancakePrice,
@@ -46,8 +51,8 @@ class TokenInfo {
     this.forwardProfitableBitmartUSDVolume = undefined
     this.forwardTokensBoughtOnPancake = undefined
     this.forwardPancakeUSDValue = undefined
-    this.forwardSwapVolumeProfit = undefined
-    this.forwardSwapVolumeProfitRatio = undefined
+    this.forwardProfit = undefined
+    this.forwardProfitRatio = undefined
 
     // REVERSE SWAP
     this.maxBitmartAskPrice = undefined
@@ -60,8 +65,8 @@ class TokenInfo {
     this.reverseFeesSellingOnPancake = undefined
     this.reverseTotalFees = undefined
 
-    this.reverseSwapVolumeProfit = undefined
-    this.reverseSwapVolumeProfitRatio = undefined
+    this.reverseProfit = undefined
+    this.reverseProfitRatio = undefined
 
     if (this.pricesSet()) {
       this.computeReverseSwapVolumeProfit()
@@ -72,19 +77,21 @@ class TokenInfo {
   toArray () {
     const isProfitable = this.isForwardProfitable() && this.isForwardRatioProfitable()
     const isReverseProfitable = this.isReverseProfitable() && this.isReverseRatioProfitable()
+
     return [
       this.symbolShort,
+      'Bitmart',
+      this.getSwapType(isProfitable, isReverseProfitable),
       this.pancakePrice ? this.pancakePrice.toExponential(6) : '?',
       this.getFormattedExchangePrice(isProfitable, isReverseProfitable),
-      this.forwardProfitableBitmartVolume ? this.forwardProfitableBitmartVolume.toFixed(0) : '?',
-      this.forwardProfitableBitmartUSDVolume ? this.forwardProfitableBitmartUSDVolume.toFixed(2) : '?',
-      this.forwardTokensBoughtOnPancake ? this.forwardTokensBoughtOnPancake.toExponential(6) : '?',
-      this.forwardPancakeUSDValue ? this.forwardPancakeUSDValue.toFixed(2) : '?',
-      this.forwardTotalFees ? this.forwardTotalFees.toFixed(2) : '?',
-      this.forwardSwapVolumeProfit.toFixed(2),
-      this.forwardSwapVolumeProfitRatio ? this.forwardSwapVolumeProfitRatio.toFixed(2) : 0,
-      this.reverseSwapVolumeProfit.toFixed(2),
-      this.reverseSwapVolumeProfitRatio ? this.reverseSwapVolumeProfitRatio.toFixed(2) : 0,
+      this.getProfitableTokenVolume(isProfitable, isReverseProfitable),
+      this.getProfitableUSDVolume(isProfitable, isReverseProfitable),
+      this.getPancakeTokenVolume(isProfitable, isReverseProfitable),
+      this.getPancakeUSDVolume(isProfitable, isReverseProfitable),
+      this.getTotalFees(isProfitable, isReverseProfitable),
+      this.getProfit(isProfitable, isReverseProfitable),
+      this.getProfitRatio(isProfitable, isReverseProfitable),
+      this.isMovable(isProfitable, isReverseProfitable)
     ].map(cell => TokenInfo.applyColors(cell, isProfitable, isReverseProfitable))
   }
 
@@ -122,9 +129,9 @@ class TokenInfo {
    * @returns {(undefined|boolean)|boolean}
    */
   isForwardProfitable (threshold = 0) {
-    return this.forwardSwapVolumeProfit &&
-      !isNaN(this.forwardSwapVolumeProfit) &&
-      this.forwardSwapVolumeProfit > threshold
+    return this.forwardProfit &&
+      !isNaN(this.forwardProfit) &&
+      this.forwardProfit > threshold
   }
 
   /**
@@ -133,9 +140,9 @@ class TokenInfo {
    * @returns {boolean}
    */
   isReverseProfitable (threshold = 0) {
-    return this.reverseSwapVolumeProfit &&
-      !isNaN(this.reverseSwapVolumeProfit) &&
-      this.reverseSwapVolumeProfit > threshold
+    return this.reverseProfit &&
+      !isNaN(this.reverseProfit) &&
+      this.reverseProfit > threshold
   }
 
   /**
@@ -144,7 +151,7 @@ class TokenInfo {
    * @returns {boolean}
    */
   isForwardRatioProfitable (profitRatioThreshold = 0.03) {
-    return this.forwardSwapVolumeProfitRatio && !isNaN(this.forwardSwapVolumeProfitRatio) && this.forwardSwapVolumeProfitRatio >= profitRatioThreshold
+    return this.forwardProfitRatio && !isNaN(this.forwardProfitRatio) && this.forwardProfitRatio >= profitRatioThreshold
   }
 
   /**
@@ -153,12 +160,12 @@ class TokenInfo {
    * @returns {boolean}
    */
   isReverseRatioProfitable (profitRatioThreshold = 0.03) {
-    return this.reverseSwapVolumeProfitRatio && !isNaN(this.reverseSwapVolumeProfitRatio) && this.reverseSwapVolumeProfitRatio >= profitRatioThreshold
+    return this.reverseProfitRatio && !isNaN(this.reverseProfitRatio) && this.reverseProfitRatio >= profitRatioThreshold
   }
 
   /**
    * Computes forward swap profit values and ratios.
-   * Two important variables being set are forwardSwapVolumeProfit & forwardSwapVolumeProfitRatio.
+   * Two important variables being set are forwardProfit & forwardProfitRatio.
    */
   computeForwardSwapVolumeProfit () {
     if (this.forwardSwapRatio) {
@@ -173,8 +180,8 @@ class TokenInfo {
       this.forwardFeesSellingOnExchange = this.forwardProfitableBitmartUSDVolume.multipliedBy(0.25 / 100)
       this.forwardTotalFees = this.forwardFeesBuyingWithUSD.plus(this.forwardFeesSellingOnExchange)
       // Profit-related calculations
-      this.forwardSwapVolumeProfit = this.forwardProfitableBitmartUSDVolume.minus(this.forwardPancakeUSDValue).minus(this.forwardTotalFees)
-      this.forwardSwapVolumeProfitRatio = this.forwardPancakeUSDValue.isZero() ? 0 : this.forwardSwapVolumeProfit.dividedBy(this.forwardPancakeUSDValue)
+      this.forwardProfit = this.forwardProfitableBitmartUSDVolume.minus(this.forwardPancakeUSDValue).minus(this.forwardTotalFees)
+      this.forwardProfitRatio = this.forwardPancakeUSDValue.isZero() ? 0 : this.forwardProfit.dividedBy(this.forwardPancakeUSDValue)
     }
     else {
       throw 'No Forward Swap Ratio defined for: ' + this.symbol
@@ -183,7 +190,7 @@ class TokenInfo {
 
   /**
    * Computes reverse swap profit values and ratios.
-   * Two important variables being set are reverseSwapVolumeProfit & reverseSwapVolumeProfitRatio.
+   * Two important variables being set are reverseProfit & reverseProfitRatio.
    */
   computeReverseSwapVolumeProfit () {
     if (this.reverseSwapRatio) {
@@ -199,8 +206,8 @@ class TokenInfo {
       this.reverseFeesSellingOnPancake = this.reversePancakeUSDValue.multipliedBy(0.5 / 100)
       this.reverseTotalFees = this.reverseFeesBuyingWithUSD.plus(this.reverseFeesSellingOnPancake).plus(this.reverseWithdrawlFeeUSD)
       // Profit-related calculations
-      this.reverseSwapVolumeProfit = this.reversePancakeUSDValue.minus(this.reverseProfitableBitmartUSDVolume).minus(this.reverseTotalFees)
-      this.reverseSwapVolumeProfitRatio = this.reversePancakeUSDValue.isZero() ? 0 : this.reverseSwapVolumeProfit.dividedBy(this.reversePancakeUSDValue)
+      this.reverseProfit = this.reversePancakeUSDValue.minus(this.reverseProfitableBitmartUSDVolume).minus(this.reverseTotalFees)
+      this.reverseProfitRatio = this.reversePancakeUSDValue.isZero() ? 0 : this.reverseProfit.dividedBy(this.reversePancakeUSDValue)
     }
     else {
       throw 'No Reverse Swap Ratio defined for: ' + this.symbol
@@ -208,10 +215,10 @@ class TokenInfo {
   }
 
   getMaxProfit () {
-    if (isFinite(this.forwardSwapVolumeProfit) && this.forwardSwapVolumeProfit > this.reverseSwapVolumeProfit) {
-      return this.forwardSwapVolumeProfit
-    } else if (isFinite(this.reverseSwapVolumeProfit)) {
-      return this.reverseSwapVolumeProfit
+    if (isFinite(this.forwardProfit) && this.forwardProfit > this.reverseProfit) {
+      return this.forwardProfit
+    } else if (isFinite(this.reverseProfit)) {
+      return this.reverseProfit
     }
     return NaN
   }
@@ -223,7 +230,7 @@ class TokenInfo {
    * @param isReverseProfitable
    * @returns {string}
    */
-  getFormattedExchangePrice(isProfitable, isReverseProfitable) {
+  getFormattedExchangePrice (isProfitable, isReverseProfitable) {
     const minBitmartBidPrice = this.minBitmartBidPrice ? this.minBitmartBidPrice.toExponential(6) : '?'
     const maxBitmartAskPrice = this.maxBitmartAskPrice ? this.maxBitmartAskPrice.toExponential(6) : '?'
     if (isProfitable) {
@@ -235,6 +242,168 @@ class TokenInfo {
     else {
       return `${minBitmartBidPrice}
 ${maxBitmartAskPrice}`
+    }
+  }
+
+  /**
+   * Returns swap type (considering ratios and profit).
+   * @param isProfitable
+   * @param isReverseProfitable
+   * @returns {string}
+   */
+  getSwapType (isProfitable, isReverseProfitable) {
+    if (isProfitable) {
+      return TokenInfo.FORWARD_SWAP_TYPE
+    }
+    else if (isReverseProfitable) {
+      return TokenInfo.REVERSE_SWAP_TYPE
+    }
+    else {
+      return TokenInfo.NONE_SWAP_TYPE
+    }
+  }
+
+  /**
+   * Returns dynamic token volume (bid/ask depending on swap type).
+   * @param isProfitable
+   * @param isReverseProfitable
+   * @returns {string}
+   */
+  getProfitableTokenVolume (isProfitable, isReverseProfitable) {
+    if (isProfitable) {
+      return this.forwardProfitableBitmartVolume.toFixed(0)
+    }
+    else if (isReverseProfitable) {
+      return this.reverseProfitableBitmartVolume.toFixed(0)
+    }
+    else {
+      return 0
+    }
+  }
+
+  /**
+   * Returns dynamic USD volume (depending on swap type).
+   * @param isProfitable
+   * @param isReverseProfitable
+   * @returns {string}
+   */
+  getProfitableUSDVolume (isProfitable, isReverseProfitable) {
+    if (isProfitable) {
+      return this.forwardProfitableBitmartUSDVolume.toFixed(2)
+    }
+    else if (isReverseProfitable) {
+      return this.reverseProfitableBitmartUSDVolume.toFixed(2)
+    }
+    else {
+      return 0
+    }
+  }
+
+  /**
+   * Returns pancake token volume (depending on swap type).
+   * @param isProfitable
+   * @param isReverseProfitable
+   * @returns {string}
+   */
+  getPancakeTokenVolume (isProfitable, isReverseProfitable) {
+    if (isProfitable) {
+      return this.forwardTokensBoughtOnPancake ? this.forwardTokensBoughtOnPancake.toExponential(6) : '?'
+    }
+    else if (isReverseProfitable) {
+      return this.reverseTokensSoldOnPancake ? this.reverseTokensSoldOnPancake.toExponential(6) : '?'
+    }
+    else {
+      return 0
+    }
+  }
+
+  /**
+   * Returns pancake USD token volume (depending on swap type).
+   * @param isProfitable
+   * @param isReverseProfitable
+   * @returns {string}
+   */
+  getPancakeUSDVolume (isProfitable, isReverseProfitable) {
+    if (isProfitable) {
+      return this.forwardPancakeUSDValue ? this.forwardPancakeUSDValue.toFixed(2) : '?'
+    }
+    else if (isReverseProfitable) {
+      return this.reversePancakeUSDValue ? this.reversePancakeUSDValue.toFixed(2) : '?'
+    }
+    else {
+      return 0
+    }
+  }
+
+  /**
+   * Returns total fees.
+   * @param isProfitable
+   * @param isReverseProfitable
+   * @returns {string}
+   */
+  getTotalFees (isProfitable, isReverseProfitable) {
+    if (isProfitable) {
+      return this.forwardTotalFees ? this.forwardTotalFees.toFixed(2) : '?'
+    }
+    else if (isReverseProfitable) {
+      return this.reverseTotalFees ? this.reverseTotalFees.toFixed(2) : '?'
+    }
+    else {
+      return 0
+    }
+  }
+
+  /**
+   * Returns dynamic profit.
+   * @param isProfitable
+   * @param isReverseProfitable
+   * @returns {string}
+   */
+  getProfit (isProfitable, isReverseProfitable) {
+    if (isProfitable) {
+      return this.forwardProfit ? this.forwardProfit.toFixed(2) : '?'
+    }
+    else if (isReverseProfitable) {
+      return this.reverseProfit ? this.reverseProfit.toFixed(2) : '?'
+    }
+    else {
+      return 0
+    }
+  }
+
+  /**
+   * Returns dynamic profit-ratio.
+   * @param isProfitable
+   * @param isReverseProfitable
+   * @returns {string}
+   */
+  getProfitRatio (isProfitable, isReverseProfitable) {
+    if (isProfitable) {
+      return this.forwardProfitRatio ? this.forwardProfitRatio.toFixed(2) : '?'
+    }
+    else if (isReverseProfitable) {
+      return this.reverseProfitRatio ? this.reverseProfitRatio.toFixed(2) : '?'
+    }
+    else {
+      return 0
+    }
+  }
+
+  /**
+   * Returns dynamic deposit/withdraw-able.
+   * @param isProfitable
+   * @param isReverseProfitable
+   * @returns {string}
+   */
+  isMovable (isProfitable, isReverseProfitable) {
+    if (isProfitable) {
+      return this.depositEnabled ? TokenInfo.ENABLED : TokenInfo.DISABLED
+    }
+    else if (isReverseProfitable) {
+      return this.withdrawEnabled ? TokenInfo.ENABLED : TokenInfo.DISABLED
+    }
+    else {
+      return 'Deposit: ' + this.depositEnabled + ', Withdraw: ' + this.withdrawEnabled
     }
   }
 
