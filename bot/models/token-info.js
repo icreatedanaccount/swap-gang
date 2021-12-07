@@ -91,7 +91,7 @@ class TokenInfo {
       this.getTotalFees(isProfitable, isReverseProfitable),
       this.getProfit(isProfitable, isReverseProfitable),
       this.getProfitRatio(isProfitable, isReverseProfitable),
-      this.isMovable(isProfitable, isReverseProfitable)
+      this.getMovableValue(isProfitable, isReverseProfitable)
     ].map(cell => TokenInfo.applyColors(cell, isProfitable, isReverseProfitable))
   }
 
@@ -395,7 +395,7 @@ ${maxBitmartAskPrice}`
    * @param isReverseProfitable
    * @returns {string}
    */
-  isMovable (isProfitable, isReverseProfitable) {
+  getMovableValue (isProfitable, isReverseProfitable) {
     if (isProfitable) {
       return this.depositEnabled ? TokenInfo.ENABLED : TokenInfo.DISABLED
     }
@@ -404,6 +404,20 @@ ${maxBitmartAskPrice}`
     }
     else {
       return 'Deposit: ' + this.depositEnabled + ', Withdraw: ' + this.withdrawEnabled
+    }
+  }
+
+  /**
+   * Returns true if deposit/withdraw-able.
+   * @param isForward
+   * @returns {boolean}
+   */
+  isMovable (isForward = true) {
+    if (isForward) {
+      return this.depositEnabled
+    }
+    else {
+      return this.withdrawEnabled
     }
   }
 

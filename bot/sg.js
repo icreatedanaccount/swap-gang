@@ -334,14 +334,14 @@ function getForwardProfitableMovableTokens (tokens, threshold = Number(process.e
   return tokens.filter(token =>
     token.isForwardProfitable(threshold) &&
     token.isForwardRatioProfitable() &&
-    token.isMovable(true, false))
+    token.isMovable(true))
 }
 
 function getReverseProfitableMovableTokens (tokens, threshold = Number(process.env.PROFITTHRESHOLD)) {
   return tokens.filter(token =>
     token.isReverseProfitable(threshold) &&
     token.isReverseRatioProfitable() &&
-    token.isMovable(false, true))
+    token.isMovable(false))
 }
 
 function sendNotifications (tokens, cache, threshold = Number(process.env.PROFITTHRESHOLD)) {
