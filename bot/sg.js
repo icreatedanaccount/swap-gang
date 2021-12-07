@@ -290,13 +290,16 @@ function infiniteLoop () {
         getTokenInfo(pizaPrice, 'PIZA', bitmartCurrencyList, 0),
         getTokenInfo(pkrPrice, 'PKR', bitmartCurrencyList, 0)
       ]
-      allSettled(tokens).then(results => printTokensTable(results.map( r => r.value)))
-      if (discordBotEnabled) {
-        const forwardProfitableTokens = getForwardProfitableMovableTokens(tokens)
-        const reverseProfitableTokens = getReverseProfitableMovableTokens(tokens)
-        sendNotifications(forwardProfitableTokens, profitNotificationCache)
-        sendNotifications(reverseProfitableTokens, reverseProfitNotificationCache)
-      }
+      allSettled(tokens).then(results => {
+        const tokenValues = results.map(r => r.value)
+        printTokensTable(tokenValues)
+        if (discordBotEnabled) {
+          const forwardProfitableTokens = getForwardProfitableMovableTokens(tokenValues)
+          const reverseProfitableTokens = getReverseProfitableMovableTokens(tokenValues)
+          sendNotifications(forwardProfitableTokens, profitNotificationCache)
+          sendNotifications(reverseProfitableTokens, reverseProfitNotificationCache)
+        }
+      })
     }
     catch (e) {
       console.error(e)
