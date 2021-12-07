@@ -292,8 +292,8 @@ function infiniteLoop () {
       ]
       allSettled(tokens).then(results => printTokensTable(results.map( r => r.value)))
       if (discordBotEnabled) {
-        const forwardProfitableTokens = getForwardProfitableTokens(tokens)
-        const reverseProfitableTokens = getReverseProfitableTokens(tokens)
+        const forwardProfitableTokens = getForwardProfitableMovableTokens(tokens)
+        const reverseProfitableTokens = getReverseProfitableMovableTokens(tokens)
         sendNotifications(forwardProfitableTokens, profitNotificationCache)
         sendNotifications(reverseProfitableTokens, reverseProfitNotificationCache)
       }
@@ -330,12 +330,18 @@ function getProfitableTokens (tokens, threshold = Number(process.env.PROFITTHRES
   return tokens.filter(token => token.isProfitableAndRatioProfitable(threshold))
 }
 
-function getForwardProfitableTokens (tokens, threshold = Number(process.env.PROFITTHRESHOLD)) {
-  return tokens.filter(token => token.isForwardProfitable(threshold) && token.isForwardRatioProfitable())
+function getForwardProfitableMovableTokens (tokens, threshold = Number(process.env.PROFITTHRESHOLD)) {
+  return tokens.filter(token =>
+    token.isForwardProfitable(threshold) &&
+    token.isForwardRatioProfitable() &&
+    token.isMovable(true, false))
 }
 
-function getReverseProfitableTokens (tokens, threshold = Number(process.env.PROFITTHRESHOLD)) {
-  return tokens.filter(token => token.isReverseProfitable(threshold) && token.isReverseRatioProfitable())
+function getReverseProfitableMovableTokens (tokens, threshold = Number(process.env.PROFITTHRESHOLD)) {
+  return tokens.filter(token =>
+    token.isReverseProfitable(threshold) &&
+    token.isReverseRatioProfitable() &&
+    token.isMovable(false, true))
 }
 
 function sendNotifications (tokens, cache, threshold = Number(process.env.PROFITTHRESHOLD)) {
