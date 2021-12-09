@@ -82,6 +82,7 @@ const PIZALIB = require('./lib/token-lib/piza')
 const PKRLIB = require('./lib/token-lib/pkr')
 
 const BITMARTLIB = require('./lib/bitmart/bitmartlib')
+const HOTBITLIB = require('./lib/hotbit/hotbit')
 
 // OTHER LIBRARIES AND MODELS
 const DISCORDBOTLIB = require('./discord/discord-bot')
@@ -92,7 +93,7 @@ const Table = require('cli-table')
 const TOKENINFO = require('./models/token-info')
 const TOKENORDERS = require('./models/token-orders')
 const COLUMNS = require('./models/columns')
-const allSettled = require('promise.allsettled');
+const allSettled = require('promise.allsettled')
 
 const debugEnabled = process.env.DEBUG === 'true'
 const discordBotEnabled = process.env.BOTTOKEN != null
@@ -195,6 +196,9 @@ const pkrPrice = new PKRLIB.PkrPrice()
 
 // BITMART API
 const bitmartApi = new BITMARTLIB.BitMartApi()
+
+// HOTBIT API
+const hotbitApi = new HOTBITLIB.HotBitApi()
 
 function infiniteLoop () {
   setTimeout(async () => {
@@ -357,14 +361,12 @@ function sendNotifications (tokens, cache, threshold = Number(process.env.PROFIT
 async function getTokenInfo (onChainPriceLib, symbol, currencyList, tax, symbolSuffix = '_USDT') {
   const usdtPairSymbol = symbol + symbolSuffix
   let pancakePrice = NaN
-  let bitmartBidPrice = NaN
   let bitmartAskPrice = NaN
   let bitmartOrders = null
   try {
     pancakePrice = await onChainPriceLib.getLatestPrice()
     const bitMartTicker = await bitmartApi.getTicker(usdtPairSymbol)
     bitmartOrders = await bitmartApi.getOrderBook(usdtPairSymbol)
-    bitmartBidPrice = new BigNumber(bitMartTicker['bid_1'])
     bitmartAskPrice = new BigNumber(bitMartTicker['ask_1'])
   }
   catch (e) {
@@ -376,7 +378,6 @@ async function getTokenInfo (onChainPriceLib, symbol, currencyList, tax, symbolS
   return new TOKENINFO.TokenInfo(
     symbol,
     pancakePrice,
-    bitmartBidPrice,
     bitmartAskPrice,
     tax,
     new TOKENORDERS.TokenOrders(bitmartOrders),

@@ -17,7 +17,6 @@ class TokenInfo {
 
   constructor (symbol,
                pancakePrice,
-               bitmartBidPrice,
                bitmartAskPrice,
                tax,
                bitMartOrders,
@@ -25,7 +24,6 @@ class TokenInfo {
     this.symbolShort = symbol
     this.symbol = symbol + '_USDT'
     this.pancakePrice = pancakePrice
-    this.bitmartBidPrice = bitmartBidPrice
     this.bitmartAskPrice = bitmartAskPrice
     this.bitMartOrders = bitMartOrders
 
@@ -81,7 +79,7 @@ class TokenInfo {
     return [
       this.symbolShort,
       'Bitmart',
-      this.getSwapType(isProfitable, isReverseProfitable),
+      TokenInfo.getSwapType(isProfitable, isReverseProfitable),
       this.pancakePrice ? this.pancakePrice.toExponential(6) : '?',
       this.getFormattedExchangePrice(isProfitable, isReverseProfitable),
       this.getProfitableTokenVolume(isProfitable, isReverseProfitable),
@@ -251,7 +249,7 @@ ${maxBitmartAskPrice}`
    * @param isReverseProfitable
    * @returns {string}
    */
-  getSwapType (isProfitable, isReverseProfitable) {
+  static getSwapType (isProfitable, isReverseProfitable) {
     if (isProfitable) {
       return TokenInfo.FORWARD_SWAP_TYPE
     }
@@ -426,7 +424,7 @@ ${maxBitmartAskPrice}`
    * @returns {boolean}
    */
   pricesSet () {
-    return !isNaN(this.pancakePrice) && !isNaN(this.bitmartBidPrice) && !isNaN(this.bitmartAskPrice)
+    return !isNaN(this.pancakePrice) && !isNaN(this.bitmartAskPrice)
   }
 
   /**
