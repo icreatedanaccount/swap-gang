@@ -1,3672 +1,4217 @@
 [
   [
-    "BTC",
+    "BTC Bitcoin",
     "0.005",
-    "0.0005"
+    "0.0005 BTC"
   ],
   [
-    "ETH",
-    "0.1",
-    "0.2"
+    "ETH Ethereum",
+    "0.01",
+    "0.005 - 0.2 ETH"
   ],
   [
-    "USDT",
+    "USDT Tether USD",
     "10",
-    "2"
+    "2 USDT"
   ],
   [
-    "BMX",
+    "BMX BitMart Token",
     "500",
-    "1000"
+    "50 - 10000 BMX"
   ],
   [
-    "XLM",
+    "XLM Stellar",
     "100",
-    "0.01"
+    "0.01 XLM"
   ],
   [
-    "MOBI",
+    "MOBI Mobius",
     "50",
-    "0.001"
+    "0.001 MOBI"
   ],
   [
-    "EOS",
+    "EOS EOS",
     "5",
-    "0.2"
+    "0.2 EOS"
   ],
   [
-    "USDT",
+    "USDT-ERC20 USDT-ERC20",
     "25",
-    "50"
+    "2 - 50 USDT-ERC20"
   ],
   [
-    "ABT",
+    "ABT ArcBlock",
     "2",
-    "1"
+    "1 ABT"
   ],
   [
-    "KAN",
+    "KAN BitKan",
     "20",
-    "15"
+    "2 - 450 KAN"
   ],
   [
-    "NEO",
+    "NEO NEO",
     "1",
-    "0"
+    "0 NEO"
   ],
   [
-    "OMG",
+    "OMG OmiseGO",
     "5",
-    "5"
+    "0.2 - 50 OMG"
   ],
   [
-    "EFX",
+    "EFX Effect.AI",
     "1",
-    "0"
+    "0 EFX"
   ],
   [
-    "AISI",
+    "AISI Aisi",
     "0.00002",
-    "0"
+    "0 AISI"
   ],
   [
-    "ZRX",
+    "ZRX 0x",
     "20",
-    "540"
+    "16 - 540 ZRX"
   ],
   [
-    "ZIL",
+    "ZIL Zilliqa",
     "20",
-    "10"
+    "10 ZIL"
   ],
   [
-    "IOST",
+    "IOST IOST",
     "1000",
-    "1000"
+    "50 - 1000 IOST"
   ],
   [
-    "XRR",
+    "XRR XchangeRate",
     "400",
-    "400"
+    "20 - 400 XRR"
   ],
   [
-    "ONT",
+    "ONT Ontology Token",
     "0.2",
-    "0.1"
+    "0.1 ONT"
   ],
   [
-    "GNT",
+    "GNT Golem",
     "200",
-    "200"
+    "10 - 200 GNT"
   ],
   [
-    "AE",
+    "AE Aeternity",
     "200",
-    "200"
+    "10 - 200 AE"
   ],
   [
-    "RHOC",
+    "RHOC RChain",
     "400",
-    "400"
+    "20 - 400 RHOC"
   ],
   [
-    "MKR",
+    "MKR Maker",
     "0.02",
-    "0.02"
+    "0.0008 - 0.02 MKR"
   ],
   [
-    "BTM",
+    "BTM Bytom",
     "20",
-    "10"
+    "10 BTM"
   ],
   [
-    "BBK",
+    "BBK BrickBlock",
     "3000",
-    "3000"
+    "100 - 3000 BBK"
   ],
   [
-    "DPST",
+    "DPST DPSChain",
     "30000",
-    "30000"
+    "1000 - 30000 DPST"
   ],
   [
-    "HYDRO",
+    "HYDRO Hydro",
     "1000",
-    "500"
+    "500 HYDRO"
   ],
   [
-    "MMC",
+    "MMC Mimibit Coin",
     "20",
-    "10"
+    "10 MMC"
   ],
   [
-    "AEF",
+    "AEF AISI ECO FOF",
     "1000",
-    "1000"
+    "50 - 1000 AEF"
   ],
   [
-    "EBC",
+    "EBC EBCoin",
     "20",
-    "10"
+    "10 EBC"
   ],
   [
-    "MT",
+    "MT MyToken",
     "10000",
-    "10000"
+    "600 - 10000 MT"
   ],
   [
-    "BCH",
+    "BCH Bitcoin Cash",
     "0.05",
-    "0.001"
+    "0.001 BCH"
   ],
   [
-    "XRP",
+    "XRP Ripple",
     "0",
-    "0.2"
+    "0.2 XRP"
   ],
   [
-    "VET",
+    "VET VeChain",
     "200",
-    "100"
+    "100 VET"
   ],
   [
-    "VTHO",
+    "VTHO VenChain",
     "0.01",
-    "100"
+    "100 VTHO"
   ],
   [
-    "TIC",
+    "TIC Thingschain",
     "20",
-    "10"
+    "10 TIC"
   ],
   [
-    "CHE",
+    "CHE CryptoHarborExchange",
     "20",
-    "10"
+    "10 CHE"
   ],
   [
-    "WAB",
+    "WAB WABnetwork",
     "20",
-    "10"
+    "10 WAB"
   ],
   [
-    "NER",
+    "NER Nerves",
     "20",
-    "10"
+    "10 NER"
   ],
   [
-    "RFUEL",
+    "RFUEL RFUEL",
     "50",
-    "1000"
+    "20 - 1000 RFUEL"
   ],
   [
-    "OAS",
+    "OAS OASES",
     "20",
-    "10"
+    "10 OAS"
   ],
   [
-    "$WILD",
+    "$WILD Wild Crypto",
     "20",
-    "10"
+    "10 $WILD"
   ],
   [
-    "SANC",
+    "SANC Sancoj",
     "20",
-    "10"
+    "10 SANC"
   ],
   [
-    "XYO",
+    "XYO XYO Network",
     "20",
-    "10"
+    "10 XYO"
   ],
   [
-    "CREDO",
+    "CREDO Credo",
     "5000",
-    "5000"
+    "500 - 5000 CREDO"
   ],
   [
-    "CTU",
+    "CTU Contractium",
     "20",
-    "10"
+    "10 CTU"
   ],
   [
-    "FDZ",
+    "FDZ Friendz",
     "20000",
-    "15000"
+    "1000 - 15000 FDZ"
   ],
   [
-    "AVH",
+    "AVH Animation Vision Cash",
     "20",
-    "10"
+    "10 AVH"
   ],
   [
-    "SKM",
+    "SKM Skrumble Network",
     "5000",
-    "5000"
+    "500 - 5000 SKM"
   ],
   [
-    "LPK",
+    "LPK KRIPTON",
     "20",
-    "10"
+    "10 LPK"
   ],
   [
-    "WEB",
+    "WEB Webcoin",
     "40000",
-    "30000"
+    "2000 - 30000 WEB"
   ],
   [
-    "LEML",
+    "LEML Energy Source",
     "20",
-    "10"
+    "10 LEML"
   ],
   [
-    "BHD",
+    "BHD Bitcoin HD",
     "5",
-    "0.1"
+    "0.1 BHD"
   ],
   [
-    "NAT",
+    "NAT Natmin",
     "20",
-    "10"
+    "10 NAT"
   ],
   [
-    "PLEX",
+    "PLEX Mineplex",
     "40",
-    "1"
+    "1 PLEX"
   ],
   [
-    "XCH",
+    "XCH Chia Network",
     "0.1",
-    "0.01"
+    "0.01 XCH"
   ],
   [
-    "CCX",
+    "CCX ConcealNetwork",
     "80",
-    "0.1"
+    "0.1 CCX"
   ],
   [
-    "AVAX-C",
+    "AVAX-C Avalanche C-Chain",
     "1",
-    "0.1"
+    "0.1 AVAX-C"
   ],
   [
-    "KAR",
+    "KAR KAR",
     "4",
-    "0.1"
+    "0.1 KAR"
   ],
   [
-    "NEAR",
+    "NEAR Near Protocol",
     "10",
-    "0.1"
+    "0.1 NEAR"
   ],
   [
-    "FIO",
+    "FIO FIO",
     "120",
-    "12"
+    "12 FIO"
   ],
   [
-    "SCRT(SecretNetwork)",
+    "SCRT(SecretNetwork) Secret Network",
     "10",
-    "1"
+    "1 SCRT(SecretNetwork)"
   ],
   [
-    "IOTX",
+    "IOTX IoTeX",
     "1000",
-    "100"
+    "100 IOTX"
   ],
   [
-    "MATIC-POLYGON",
+    "MATIC-POLYGON POLYGON",
     "20",
-    "1"
+    "1 MATIC-POLYGON"
   ],
   [
-    "HT-HECO",
+    "HT-HECO Huobi Token",
     "1",
-    "0.1"
+    "0.1 HT-HECO"
   ],
   [
-    "XDC",
+    "XDC XinFin Network",
     "300",
-    "15"
+    "15 XDC"
   ],
   [
-    "ONE",
+    "ONE Harmony",
     "200",
-    "5"
+    "20 ONE"
   ],
   [
-    "AVAX",
+    "AVAX Avalanche",
     "2",
-    "0.1"
+    "0.1 AVAX"
   ],
   [
-    "SOL",
+    "SOL Solana",
     "0.5",
-    "0.01"
+    "0.05 SOL"
   ],
   [
-    "LAT",
+    "LAT PlatOn Network",
     "40",
-    "1"
+    "4 LAT"
   ],
   [
-    "CSPR",
+    "CSPR Casper Network",
     "1",
-    "0.03"
+    "0.1 CSPR"
   ],
   [
-    "ICP",
+    "ICP Internet Computer",
     "0.1",
-    "0.001"
+    "0.01 ICP"
   ],
   [
-    "LBC",
+    "LBC LBRY Credits",
     "1000",
-    "25"
+    "25 LBC"
   ],
   [
-    "XTZ",
+    "XTZ Tezos",
     "3",
-    "0.2"
+    "0.2 XTZ"
   ],
   [
-    "OK",
+    "OK Okcash",
     "500",
-    "40"
+    "40 OK"
   ],
   [
-    "MINA",
+    "MINA MINA",
     "5",
-    "1"
+    "1 MINA"
   ],
   [
-    "CS",
+    "CS Credits",
     "1",
-    "0"
+    "0 CS"
   ],
   [
-    "RDD",
+    "RDD ReddCoin",
     "5000",
-    "100"
+    "100 RDD"
   ],
   [
-    "ADA",
+    "ADA Cardano",
     "40",
-    "1"
+    "1 ADA"
   ],
   [
-    "BNB-BEP20",
+    "BNB-BEP20 Binance Smart Chain",
     "0.05",
-    "0.001"
+    "0.001 BNB-BEP20"
   ],
   [
-    "ERG",
+    "ERG Ergo",
     "0",
-    "0.005"
+    "0.005 ERG"
   ],
   [
-    "DOGE",
+    "DOGE Dogecoin",
     "500",
-    "6"
+    "6 DOGE"
   ],
   [
-    "THETA",
+    "THETA Theta",
     "5",
-    "0.2"
+    "0.2 THETA"
   ],
   [
-    "XYM",
+    "XYM Symbol",
     "0",
-    "2"
+    "2 XYM"
   ],
   [
-    "GOBLIN",
-    "1",
-    "0.1"
-  ],
-  [
-    "CPH",
+    "CPH Cypherium",
     "0",
-    "0.01"
+    "0.01 CPH"
   ],
   [
-    "MW",
+    "MW MW",
     "0",
-    "10"
+    "10 MW"
   ],
   [
-    "FIC",
+    "FIC Filecash",
     "20",
-    "2"
+    "2 FIC"
   ],
   [
-    "XAG",
+    "XAG Xrpalike Gene",
     "100",
-    "10"
+    "10 XAG"
   ],
   [
-    "AKT",
+    "AKT Akash",
     "1",
-    "0.5"
+    "0.5 AKT"
   ],
   [
-    "XEM",
+    "XEM NEM",
     "100",
-    "5"
+    "5 XEM"
   ],
   [
-    "XIN",
+    "XIN XIN",
     "5",
-    "2"
+    "2 XIN"
   ],
   [
-    "AR",
+    "AR Arweave",
     "1",
-    "1"
+    "1 AR"
   ],
   [
-    "CELO",
+    "CELO CELO",
     "5",
-    "0.5"
+    "0.5 CELO"
   ],
   [
-    "SMH",
+    "SMH SMH Coin",
     "0.01",
-    "0.001"
+    "0.001 SMH"
   ],
   [
-    "BTCV",
+    "BTCV Bitcoin Vault",
     "0.01",
-    "0.005"
+    "0.005 BTCV"
   ],
   [
-    "NVT",
+    "NVT NerveNetwork",
     "10",
-    "5"
+    "5 NVT"
   ],
   [
-    "FIL",
+    "FIL Filecoin",
     "1",
-    "0.01"
+    "0.01 FIL"
   ],
   [
-    "CLC",
+    "CLC Cifculation",
     "15",
-    "10"
+    "10 CLC"
   ],
   [
-    "NULS",
+    "NULS NULS",
     "0.02",
-    "0.01"
+    "0.01 NULS"
   ],
   [
-    "CLX",
+    "CLX CasperLabs",
     "10",
-    "100"
+    "100 CLX"
   ],
   [
-    "EWT",
+    "EWT Energy Web Token",
     "1",
-    "0.25"
+    "0.25 EWT"
   ],
   [
-    "mHLX",
+    "mHLX Helix",
     "10",
-    "0.01"
+    "0.01 mHLX"
   ],
   [
-    "MXW",
+    "MXW Maxonrow",
     "20",
-    "5"
+    "5 MXW"
   ],
   [
-    "ETE",
+    "ETE Ethercoin",
     "1",
-    "0.05"
+    "0.05 ETE"
   ],
   [
-    "VEIL",
+    "VEIL Veil",
     "10",
-    "0.2"
+    "0.2 VEIL"
   ],
   [
-    "ETC",
+    "ETC Ethereum Classic",
     "0.1",
-    "0.001"
+    "0.001 ETC"
   ],
   [
-    "UGC",
+    "UGC Unigold Coin",
     "0.1",
-    "0.05"
+    "0.05 UGC"
   ],
   [
-    "TSL",
+    "TSL TreasureSL",
     "200",
-    "100"
+    "100 TSL"
   ],
   [
-    "UPG",
+    "UPG Unipay God",
     "20",
-    "10"
+    "10 UPG"
   ],
   [
-    "XHD",
+    "XHD XRPHD",
     "200",
-    "100"
+    "100 XHD"
   ],
   [
-    "HDD",
+    "HDD HDD.Cash",
     "100",
-    "50"
+    "50 HDD"
   ],
   [
-    "WICC",
+    "WICC WICC",
     "20",
-    "10"
+    "10 WICC"
   ],
   [
-    "DOT",
+    "DOT Polkadot",
     "2",
-    "0.2"
+    "0.2 DOT"
   ],
   [
-    "DASH",
+    "DASH DASH",
     "0.1",
-    "0.002"
+    "0.002 DASH"
   ],
   [
-    "DGB",
+    "DGB DigiByte",
     "1",
-    "0.5"
+    "0.5 DGB"
   ],
   [
-    "LHD",
+    "LHD LitecoinHD",
     "20",
-    "3"
+    "3 LHD"
   ],
   [
-    "KSM",
+    "KSM Kusama",
     "0.4",
-    "0.02"
+    "0.04 KSM"
   ],
   [
-    "BNB",
+    "BNB BNB",
     "0.05",
-    "0.001"
+    "0.001 BNB"
   ],
   [
-    "GRIN",
+    "GRIN GRIN",
     "0.2",
-    "0.1"
+    "0.1 GRIN"
   ],
   [
-    "WAVES",
+    "WAVES WAVES",
     "10",
-    "0.002"
+    "0.002 WAVES"
   ],
   [
-    "ALGO",
+    "ALGO Algorand",
     "10",
-    "0.01"
+    "0.01 ALGO"
   ],
   [
-    "ATOM",
+    "ATOM Cosmos",
     "0.01",
-    "0.005"
+    "0.005 ATOM"
   ],
   [
-    "NDAU",
+    "NDAU NDAU",
     "0.8",
-    "0.2"
+    "0.2 NDAU"
   ],
   [
-    "ABBC",
+    "ABBC ABBC coin",
     "10",
-    "1"
+    "1 ABBC"
   ],
   [
-    "LTC",
+    "LTC LiteCoin",
     "0.2",
-    "0.001"
+    "0.001 LTC"
   ],
   [
-    "BSV",
+    "BSV Bitcoin SV",
     "0.1",
-    "0.01"
+    "0.01 BSV"
   ],
   [
-    "APL",
+    "APL Apollo Currency",
     "10000",
-    "10"
+    "10 APL"
   ],
   [
-    "TRX",
+    "TRX TRON",
     "600",
-    "1"
+    "1 TRX"
   ],
   [
-    "QTUM",
+    "QTUM Qtum",
     "6",
-    "0.01"
+    "0.01 QTUM"
   ],
   [
-    "ZEC",
+    "ZEC Zcash",
     "0.2",
-    "0.001"
+    "0.001 ZEC"
   ],
   [
-    "GUSD",
+    "GUSD Gemini Dollar",
     "10",
-    "500"
+    "15 - 500 GUSD"
   ],
   [
-    "METM",
+    "METM MetaMorph",
     "20",
-    "10"
+    "10 METM"
   ],
   [
-    "CV",
+    "CV carVertical",
     "20",
-    "10"
+    "10 CV"
   ],
   [
-    "Menlo",
+    "Menlo Menlo One",
     "15000",
-    "15000"
+    "1000 - 15000 Menlo"
   ],
   [
-    "USDC",
+    "USDC USD Coin",
     "20",
-    "500"
+    "15 - 500 USDC"
   ],
   [
-    "MSG",
+    "MSG BitMessage",
     "20",
-    "10"
+    "10 MSG"
   ],
   [
-    "NFC",
+    "NFC NoFakeCoin",
     "0.015",
-    "10"
+    "10 NFC"
   ],
   [
-    "LXT",
+    "LXT LEXIT",
     "20",
-    "10"
+    "10 LXT"
   ],
   [
-    "TUSD",
+    "TUSD TrueUSD",
     "20",
-    "500"
+    "15 - 500 TUSD"
   ],
   [
-    "DROP",
+    "DROP Dropil",
     "20",
-    "10"
+    "10 DROP"
   ],
   [
-    "BOB",
+    "BOB Bob's Repair",
     "4000",
-    "4000"
+    "200 - 4000 BOB"
   ],
   [
-    "PLA",
+    "PLA Plair",
     "20",
-    "10"
+    "10 PLA"
   ],
   [
-    "ATP",
+    "ATP Atlas Protocol",
     "40",
-    "20"
+    "20 ATP"
   ],
   [
-    "USDP",
+    "USDP Pax Dollar",
     "20",
-    "500"
+    "15 - 500 USDP"
   ],
   [
-    "TNS",
+    "TNS Transcodium",
     "20",
-    "10"
+    "10 TNS"
   ],
   [
-    "COT",
+    "COT Community Coin",
     "20",
-    "10"
+    "10 COT"
   ],
   [
-    "RFR",
+    "RFR Refereum",
     "200",
-    "200"
+    "200 RFR"
   ],
   [
-    "CERT",
+    "CERT CertifiedEmissionReductionsToken",
     "20",
-    "10"
+    "10 CERT"
   ],
   [
-    "FCY",
+    "FCY FANCY Token",
     "20",
-    "20"
+    "1 - 20 FCY"
   ],
   [
-    "1SG",
+    "1SG 1SG",
     "50",
-    "100"
+    "2 - 100 1SG"
   ],
   [
-    "ENTS",
+    "ENTS Eunomia",
     "20",
-    "10"
+    "10 ENTS"
   ],
   [
-    "REPO",
+    "REPO Repo Coin",
     "1",
-    "0.01"
+    "0.01 REPO"
   ],
   [
-    "ODE",
+    "ODE ODEM",
     "2000",
-    "2000"
+    "100 - 2000 ODE"
   ],
   [
-    "EDR",
+    "EDR Endor Protocol",
     "1000",
-    "10000"
+    "100 - 10000 EDR"
   ],
   [
-    "LQD",
+    "LQD Liquidity Network",
     "500",
-    "300"
+    "20 - 300 LQD"
   ],
   [
-    "CR",
+    "CR CryptoRiyal",
     "20",
-    "30"
+    "1 - 30 CR"
   ],
   [
-    "BTT",
+    "BTT BitTorrent",
     "40000",
-    "100"
+    "100 BTT"
   ],
   [
-    "EUM",
+    "EUM Elitium",
     "1",
-    "8"
+    "0.5 - 8 EUM"
   ],
   [
-    "MBMT",
+    "MBMT MessengerBank Metals Token",
     "2000",
-    "3000"
+    "100 - 3000 MBMT"
   ],
   [
-    "SKI",
+    "SKI SkillChain",
     "2",
-    "1000"
+    "50 - 1000 SKI"
   ],
   [
-    "GMC",
+    "GMC GemmyCoin",
     "10",
-    "5"
+    "5 GMC"
   ],
   [
-    "KTN",
+    "KTN Kasoutuuka News",
     "100",
-    "50"
+    "50 KTN"
   ],
   [
-    "FLC",
+    "FLC FlowchainCoin",
     "300",
-    "300"
+    "10 - 300 FLC"
   ],
   [
-    "OIO",
+    "OIO Online",
     "200",
-    "20000"
+    "1000 - 20000 OIO"
   ],
   [
-    "AVA",
+    "AVA Travala.com",
     "20",
-    "10"
+    "10 AVA"
   ],
   [
-    "MBIT",
+    "MBIT Messenger Bank Investment Token",
     "200",
-    "100"
+    "100 MBIT"
   ],
   [
-    "JCT",
+    "JCT Japan Content Token",
     "100",
-    "50"
+    "50 JCT"
   ],
   [
-    "KICK",
+    "KICK KickToken",
     "2000",
-    "4000"
+    "200 - 4000 KICK"
   ],
   [
-    "DAPS",
+    "DAPS DAPS Coin",
     "200",
-    "100"
+    "100 DAPS"
   ],
   [
-    "TCNX",
+    "TCNX Tercet Network",
     "100",
-    "10"
+    "10 TCNX"
   ],
   [
-    "BRC",
+    "BRC Baer Chain",
     "0.4",
-    "0.2"
+    "0.2 BRC"
   ],
   [
-    "NNC",
+    "NNC NEO Name Credit",
     "20",
-    "0"
+    "0 NNC"
   ],
   [
-    "BCT",
+    "BCT Bicoin Token",
     "500",
-    "1000"
+    "50 - 1000 BCT"
   ],
   [
-    "FNB",
+    "FNB FNB",
     "20",
-    "6000"
+    "300 - 6000 FNB"
   ],
   [
-    "IOTW",
+    "IOTW IOTW",
     "200",
-    "40000"
+    "2000 - 40000 IOTW"
   ],
   [
-    "ZEBI",
+    "ZEBI Zebi",
     "1",
-    "0.5"
+    "0.5 ZEBI"
   ],
   [
-    "MCC",
+    "MCC Magic Cube",
     "600",
-    "300"
+    "300 MCC"
   ],
   [
-    "HT",
+    "HT Huobi Token",
     "5",
-    "2"
+    "0.1 - 2 HT"
   ],
   [
-    "OKB",
+    "OKB OKB",
     "2.5",
-    "2"
+    "0.1 - 20 OKB"
   ],
   [
-    "LINA",
+    "LINA LINA",
     "20",
-    "4000"
+    "200 - 4000 LINA"
   ],
   [
-    "INF",
+    "INF Infinitus Token",
     "2",
-    "1"
+    "1 INF"
   ],
   [
-    "SRK",
+    "SRK SparkPoint",
     "10000",
-    "120000"
+    "3500 - 120000 SRK"
   ],
   [
-    "GNY",
+    "GNY GNY",
     "20",
-    "20"
+    "10 - 20 GNY"
   ],
   [
-    "SHR",
+    "SHR ShareToken",
     "1000",
-    "25000"
+    "750 - 250000 SHR"
   ],
   [
-    "SLV",
+    "SLV Silverway",
     "30",
-    "3"
+    "3 SLV"
   ],
   [
-    "BOOM",
+    "BOOM BOOM",
     "10000",
-    "10000"
+    "500 - 10000 BOOM"
   ],
   [
-    "ZNC",
+    "ZNC Zioncoin",
     "200",
-    "100"
+    "100 ZNC"
   ],
   [
-    "DAS",
+    "DAS DAST",
     "2000",
-    "1000"
+    "1000 DAS"
   ],
   [
-    "VGX",
+    "VGX Voyager Token",
     "20",
-    "10"
+    "10 VGX"
   ],
   [
-    "ITOC",
+    "ITOC ITOChain Token",
     "200",
-    "2000"
+    "50 - 2000 ITOC"
   ],
   [
-    "NYN",
+    "NYN NYNJACoin",
     "20",
-    "10"
+    "10 NYN"
   ],
   [
-    "AMON",
+    "AMON AmonD",
     "200",
-    "100"
+    "100 AMON"
   ],
   [
-    "VOTE",
+    "VOTE VOTE",
     "0.1",
-    "10"
+    "10 VOTE"
   ],
   [
-    "GE",
+    "GE GE",
     "100",
-    "50"
+    "50 GE"
   ],
   [
-    "WIN",
+    "WIN WINk",
     "100",
-    "50"
+    "50 WIN"
   ],
   [
-    "TEP",
+    "TEP Tepleton",
     "10",
-    "10000"
+    "500 - 10000 TEP"
   ],
   [
-    "UPA",
+    "UPA Unitopia",
     "20",
-    "10"
+    "10 UPA"
   ],
   [
-    "RMT",
+    "RMT SureRemit",
     "2000",
-    "150"
+    "150 RMT"
   ],
   [
-    "EON",
+    "EON Dimension Token",
     "199",
-    "400"
+    "20 - 400 EON"
   ],
   [
-    "BCR",
+    "BCR Bizcore token",
     "2000",
-    "1000"
+    "1000 BCR"
   ],
   [
-    "ULT",
+    "ULT Ultiledger Token",
     "100",
-    "3000"
+    "100 - 3000 ULT"
   ],
   [
-    "TRN",
+    "TRN Treelion Token",
     "20",
-    "2000"
+    "100 - 2000 TRN"
   ],
   [
-    "MTT",
+    "MTT MEETtoken",
     "500",
-    "500"
+    "10 - 500 MTT"
   ],
   [
-    "MATH",
+    "MATH MATH Token",
     "20",
-    "30"
+    "2 - 30 MATH"
   ],
   [
-    "LINK",
+    "LINK Chainlink",
     "1",
-    "22"
+    "0.65 - 2200 LINK"
   ],
   [
-    "BAT",
+    "BAT Basic Attention Token",
     "50",
-    "700"
+    "20 - 7000 BAT"
   ],
   [
-    "YAP",
+    "YAP YAP TOKEN",
     "10",
-    "5"
+    "5 YAP"
   ],
   [
-    "TWEE",
+    "TWEE Tweebaa",
     "2",
-    "1.8"
+    "1.8 TWEE"
   ],
   [
-    "ZEON",
+    "ZEON ZEON Network",
     "50000",
-    "100000"
+    "2000 - 100000 ZEON"
   ],
   [
-    "CRO",
+    "CRO Crypto.com",
     "100",
-    "4000"
+    "125 - 400000 CRO"
   ],
   [
-    "FRTS",
+    "FRTS Fruits Token",
     "200",
-    "400"
+    "20 - 400 FRTS"
   ],
   [
-    "MATIC",
-    "300",
-    "360"
+    "MATIC Polygon",
+    "50",
+    "10 - 360 MATIC"
   ],
   [
-    "REP",
+    "REP Augur v2",
     "1",
-    "2"
+    "0.1 - 2 REP"
   ],
   [
-    "CCTN",
+    "CCTN Connectchain Token",
     "10000",
-    "20000"
+    "500 - 20000 CCTN"
   ],
   [
-    "LOOM",
+    "LOOM Loom Network",
     "500",
-    "300"
+    "20 - 3000 LOOM"
   ],
   [
-    "HOT",
+    "HOT Holo",
     "5000",
-    "60000"
+    "2000 - 6000000 HOT"
   ],
   [
-    "LIT",
+    "LIT Literatur",
     "5000",
-    "5000"
+    "100 - 5000 LIT"
   ],
   [
-    "PRQ",
+    "PRQ Parsiq",
     "200",
-    "100"
+    "0.5 - 100 PRQ"
   ],
   [
-    "TERN",
+    "TERN Ternio",
     "20",
-    "10"
+    "10 TERN"
   ],
   [
-    "SNK",
+    "SNK SneakerCoin",
     "200",
-    "100"
+    "100 SNK"
   ],
   [
-    "XPT",
+    "XPT Cryptobuyer Token",
     "200",
-    "2000"
+    "100 - 2000 XPT"
   ],
   [
-    "QM",
+    "QM QuickMining Token",
     "2000",
-    "2000"
+    "50 - 2000 QM"
   ],
   [
-    "POCBGH",
+    "POCBGH POCBGH",
     "10",
-    "1"
+    "1 POCBGH"
   ],
   [
-    "FM",
+    "FM Future Mine",
     "10",
-    "10000"
+    "500 - 10000 FM"
   ],
   [
-    "BSYS",
+    "BSYS BSYS",
     "200",
-    "10000"
+    "200 - 10000 BSYS"
   ],
   [
-    "CPS",
+    "CPS Cash Per Scan",
     "100",
-    "50"
+    "50 CPS"
   ],
   [
-    "PCL",
+    "PCL Peculium",
     "8000",
-    "10000"
+    "1000 - 10000 PCL"
   ],
   [
-    "HEX",
+    "HEX HEX",
     "1000",
-    "2000"
+    "50 - 200000 HEX"
   ],
   [
-    "USDT-TRC20",
+    "USDT-TRC20 USDT-TRC20",
     "10",
-    "1"
+    "1 USDT-TRC20"
   ],
   [
-    "JST",
+    "JST JUST",
     "500",
-    "10"
+    "10 JST"
   ],
   [
-    "ABX",
+    "ABX Asobi Coin",
     "200",
-    "100"
+    "100 ABX"
   ],
   [
-    "XSR",
+    "XSR Xensor",
     "1000",
-    "10000"
+    "500 - 10000 XSR"
   ],
   [
-    "COMP",
+    "COMP Compound",
     "0.1",
-    "1.5"
+    "0.05 - 15 COMP"
   ],
   [
-    "BAL",
+    "BAL Balancer",
     "0.1",
-    "1"
+    "0.1 - 1 BAL"
   ],
   [
-    "RSR",
+    "RSR Reserve Rights",
     "300",
-    "16000"
+    "500 - 1600000 RSR"
   ],
   [
-    "CEL",
+    "CEL Celsius",
     "10",
-    "5"
+    "1 - 5 CEL"
   ],
   [
-    "VRA",
+    "VRA Verasity",
     "1500",
-    "30000"
+    "900 - 30000 VRA"
   ],
   [
-    "GBT",
+    "GBT GoldBeanToken",
     "100000",
-    "100000"
+    "5000 - 100000 GBT"
   ],
   [
-    "STS",
+    "STS Sbank",
     "80",
-    "300"
+    "20 - 300 STS"
   ],
   [
-    "WRX",
+    "WRX WazirX",
     "2",
-    "1"
+    "1 WRX"
   ],
   [
-    "SG",
+    "SG SocialGood",
     "5",
-    "10"
+    "1 - 10 SG"
   ],
   [
-    "CNC",
+    "CNC Cannachain",
     "50",
-    "50"
+    "50 CNC"
   ],
   [
-    "XDB",
+    "XDB DigitalBits",
     "1000",
-    "1000"
+    "100 - 1000 XDB"
   ],
   [
-    "HAI",
+    "HAI HackenAI",
     "200",
-    "100"
+    "100 HAI"
   ],
   [
-    "DIA",
+    "DIA Decentralised Information Asset",
     "50",
-    "20"
+    "0.5 - 20 DIA"
   ],
   [
-    "TMT",
+    "TMT TAMYtoken",
     "100",
-    "1000"
+    "50 - 1000 TMT"
   ],
   [
-    "XTP",
+    "XTP Tap Token",
     "200",
-    "4000"
+    "200 - 4000 XTP"
   ],
   [
-    "Proxi",
+    "Proxi PROXI",
     "10",
-    "5"
+    "5 Proxi"
   ],
   [
-    "WINR",
+    "WINR WINR",
     "5000",
-    "10000"
+    "100 - 10000 WINR"
   ],
   [
-    "BUY",
+    "BUY Burency",
     "160",
-    "15000"
+    "400 - 1500000 BUY"
   ],
   [
-    "OM",
+    "OM MANTRA DAO",
     "100",
-    "150"
+    "10 - 150 OM"
   ],
   [
-    "SWAP",
+    "SWAP TrustSwap",
     "20",
-    "20"
+    "1 - 20 SWAP"
   ],
   [
-    "mUSDC",
+    "mUSDC mToken",
     "2",
     "1 mUSDC"
   ],
   [
-    "RNO",
+    "RNO Earneo",
     "20",
-    "10"
+    "10 RNO"
   ],
   [
-    "SUSHI",
+    "SUSHI Sushi",
     "5",
-    "5"
+    "0.1 - 50 SUSHI"
   ],
   [
-    "ENJ",
+    "ENJ Enjin Coin",
     "10",
-    "400"
+    "10 - 4000 ENJ"
   ],
   [
-    "WNXM",
+    "WNXM Wrapped NXM",
     "0.5",
-    "1"
+    "0.04 - 1 WNXM"
   ],
   [
-    "TFD",
+    "TFD ETFDAO",
     "100",
-    "50"
+    "50 TFD"
   ],
   [
-    "PETRO",
+    "PETRO PETRO",
     "5",
-    "0.5"
+    "0.5 PETRO"
   ],
   [
-    "LRC",
+    "LRC Loopring",
     "100",
-    "60"
+    "2 - 600 LRC"
   ],
   [
-    "CUN",
+    "CUN CurrentCoin",
     "20000",
-    "20000"
+    "60 - 20000 CUN"
   ],
   [
-    "UNI",
+    "UNI Uniswap",
     "10",
-    "20"
+    "0.65 - 200 UNI"
   ],
   [
-    "EHRT",
+    "EHRT Eight Hours Token",
     "20",
-    "10"
+    "10 EHRT"
   ],
   [
-    "CPC",
+    "CPC CPCoin",
     "10",
-    "5"
+    "5 CPC"
   ],
   [
-    "CRU",
+    "CRU CRUST",
     "2",
-    "2"
+    "0.1 - 2 CRU"
   ],
   [
-    "GIX",
+    "GIX GoldFinX",
     "2",
-    "1000"
+    "1 - 100000 GIX"
   ],
   [
-    "WOO",
+    "WOO Wootrade Network",
     "200",
-    "1000"
+    "20 - 1000 WOO"
   ],
   [
-    "SAND",
-    "50",
-    "1000"
+    "SAND SAND",
+    "20",
+    "2 - 400 SAND"
   ],
   [
-    "WTK",
+    "WTK WadzPay",
     "30",
-    "2000"
+    "30 - 2000 WTK"
   ],
   [
-    "LTX",
+    "LTX Lattice Exchange",
     "20",
-    "10"
+    "10 LTX"
   ],
   [
-    "SWAG",
+    "SWAG SWAG",
     "100",
-    "1000"
+    "10 - 1000 SWAG"
   ],
   [
-    "SHAKE",
+    "SHAKE MilkShake Coin",
     "0.01",
-    "1000"
+    "0.001 - 1000 SHAKE"
   ],
   [
-    "HMR",
+    "HMR Homeros",
     "20",
-    "1000"
+    "10 - 1000 HMR"
   ],
   [
-    "INJ",
+    "INJ Injective Protocol",
     "1",
-    "2"
+    "0.1 - 20 INJ"
   ],
   [
-    "BUP",
+    "BUP BuildUP",
     "100",
-    "70"
+    "5 - 70 BUP"
   ],
   [
-    "CORX",
+    "CORX CorionX",
     "2000",
-    "4000"
+    "200 - 4000 CORX"
   ],
   [
-    "OVR",
+    "OVR OVRGLOBAL OÜ",
     "50",
-    "50"
+    "2 - 50 OVR"
   ],
   [
-    "TOP",
+    "TOP TokenSwap",
     "500",
-    "500"
+    "20 - 500 TOP"
   ],
   [
-    "QRX",
+    "QRX QuiverX",
     "300",
-    "1200"
+    "60 - 1200 QRX"
   ],
   [
-    "YFI",
+    "YFI yearn.finance",
     "0.001",
-    "0.001"
+    "0.0001 - 0.001 YFI"
   ],
   [
-    "NEXO",
+    "NEXO Nexo",
     "15",
-    "240"
+    "10 - 240 NEXO"
   ],
   [
-    "SNX",
+    "SNX Synthetix",
     "2",
-    "4"
+    "0.2 - 4 SNX"
   ],
   [
-    "UMA",
+    "UMA UMA",
     "3",
-    "2.5"
+    "0.15 - 2.5 UMA"
   ],
   [
-    "AAVE",
+    "AAVE Aave",
     "0.25",
-    "1.6"
+    "0.05 - 16 AAVE"
   ],
   [
-    "eRSDL",
+    "eRSDL unFederalReserve",
     "450",
-    "3000 eRSDL"
+    "90 - 3000 eRSDL"
   ],
   [
-    "GRT",
+    "GRT The Graph",
     "40",
-    "800"
+    "25 - 800 GRT"
   ],
   [
-    "LON",
+    "LON Tokenlon",
     "4",
-    "3"
+    "0.2 - 3 LON"
   ],
   [
-    "REV",
+    "REV Revain",
     "2000",
-    "45000"
+    "1500 - 45000 REV"
   ],
   [
-    "1INCH",
+    "1INCH 1inch",
     "10",
-    "170 1INCH"
+    "5 - 1700 1INCH"
   ],
   [
-    "BXTB",
+    "BXTB BXTB",
     "700",
-    "700"
+    "40 - 700 BXTB"
   ],
   [
-    "$KING",
+    "$KING Kingswap",
     "50",
-    "200 $KING"
+    "10 - 200 $KING"
   ],
   [
-    "POLS",
+    "POLS Polkastarter",
     "30",
-    "30"
+    "2 - 30 POLS"
   ],
   [
-    "ELT",
+    "ELT Elite Swap",
     "5000",
-    "200000"
+    "1000 - 200000 ELT"
   ],
   [
-    "AMR",
+    "AMR Ammbr",
     "250",
-    "1000"
+    "50 - 1000 AMR"
   ],
   [
-    "LIEN",
+    "LIEN Lien",
     "1",
-    "0.5"
+    "0.02 - 0.5 LIEN"
   ],
   [
-    "TFUEL",
+    "TFUEL Tfuel",
     "60",
-    "5"
+    "5 TFUEL"
   ],
   [
-    "BTU",
+    "BTU BTU Protocol",
     "9",
-    "35"
+    "9 - 35 BTU"
   ],
   [
-    "SFUEL",
+    "SFUEL SparkPoint Fuel",
     "200",
-    "20"
+    "26 SFUEL"
   ],
   [
-    "RFI",
+    "RFI reflect.finance",
     "20",
-    "20"
+    "1 - 20 RFI"
   ],
   [
-    "CRV",
+    "CRV Curve DAO Token",
     "10",
-    "8"
+    "0.5 - 8 CRV"
   ],
   [
-    "SWRV",
+    "SWRV Swerve",
     "5",
-    "4"
+    "0.4 - 4 SWRV"
   ],
   [
-    "KP3RB",
+    "KP3RB Keep3r BSC Network",
     "2",
-    "0.1"
+    "0.26 KP3RB"
   ],
   [
-    "JULD",
+    "JULD JulSwap(JULD)",
     "100",
-    "10"
+    "13 JULD"
   ],
   [
-    "JULB",
+    "JULB JustLiquidity",
     "0.5",
-    "0.01"
+    "0.01 JULB"
   ],
   [
-    "PLU",
+    "PLU Pluton",
     "4",
-    "3"
+    "0.2 - 3 PLU"
   ],
   [
-    "BSP",
+    "BSP BallSwap",
     "10000",
-    "80000"
+    "2000 - 80000 BSP"
   ],
   [
-    "MIR",
+    "MIR Mirror Protocol",
     "5",
-    "8"
+    "0.5 - 8 MIR"
   ],
   [
-    "REN",
+    "REN Republic Protocol",
     "50",
-    "40"
+    "1 - 40 REN"
   ],
   [
-    "ARTH",
+    "ARTH ARTH",
     "10",
-    "10"
+    "2 - 10 ARTH"
   ],
   [
-    "SRM",
+    "SRM Serum",
     "1",
-    "8"
+    "0.5 - 8 SRM"
   ],
   [
-    "DPI",
+    "DPI DeFiPulse Index",
     "0.013",
-    "0.053"
+    "0.0027 - 0.053 DPI"
   ],
   [
-    "HAKKA",
+    "HAKKA Hakka Finance",
     "200",
-    "500"
+    "25 - 500 HAKKA"
   ],
   [
-    "MAHA",
+    "MAHA MahaDAO",
     "1",
-    "1"
+    "0.04 - 1 MAHA"
   ],
   [
-    "CAKE",
+    "CAKE PancakeSwap",
     "1",
-    "0.03"
+    "0.039 CAKE"
   ],
   [
-    "MANA",
+    "MANA MANA",
     "100",
-    "700"
+    "20 - 700 MANA"
   ],
   [
-    "WORLD",
+    "WORLD WORLD",
     "400",
-    "2200"
+    "800 - 2200 WORLD"
   ],
   [
-    "CHZ",
+    "CHZ Chiliz",
     "200",
-    "200"
+    "10 - 200 CHZ"
   ],
   [
-    "BSCX",
+    "BSCX BSCEX",
     "2",
-    "0.2"
+    "2 BSCX"
   ],
   [
-    "PWAY",
+    "PWAY PWay",
     "4",
-    "8"
+    "0.4 - 8 PWAY"
   ],
   [
-    "TMCN",
+    "TMCN TimeCoinProtocol",
     "0.2",
-    "0.3"
+    "0.02 - 0.3 TMCN"
   ],
   [
-    "SKL",
+    "SKL SKALE",
     "40",
-    "1660"
+    "50 - 1660 SKL"
   ],
   [
-    "MVEDA",
+    "MVEDA MedicalVeda",
     "300",
-    "500"
+    "30 - 500 MVEDA"
   ],
   [
-    "VOX",
+    "VOX VOX Finance",
     "0.1",
-    "0.2"
+    "0.01 - 0.2 VOX"
   ],
   [
-    "DEGO",
+    "DEGO Dego Finance",
     "1",
-    "2"
+    "0.1 - 2 DEGO"
   ],
   [
-    "SHDC",
+    "SHDC SHDCash",
     "1000",
-    "50"
+    "50 SHDC"
   ],
   [
-    "UMB",
+    "UMB Umbrella Network",
     "15",
-    "40"
+    "2 - 40 UMB"
   ],
   [
-    "YNI",
+    "YNI Yearnyfi Network",
     "0.2",
-    "0.2"
+    "0.01 - 0.2 YNI"
   ],
   [
-    "CELR",
+    "CELR Celer Network",
     "400",
-    "800"
+    "40 - 80000 CELR"
   ],
   [
-    "ANC",
+    "ANC Anchor Protocol",
     "6",
-    "15"
+    "0.8 - 15 ANC"
   ],
   [
-    "RLY",
+    "RLY Rally",
     "20",
-    "40"
+    "1 - 40 RLY"
   ],
   [
-    "TFF",
+    "TFF Tuttifrutti",
     "200",
-    "10"
+    "26 TFF"
   ],
   [
-    "ECELL",
+    "ECELL CellETF",
     "400",
-    "800"
+    "20 - 800 ECELL"
   ],
   [
-    "PROPEL",
+    "PROPEL Propel",
     "10000",
-    "2000"
+    "2600 PROPEL"
   ],
   [
-    "BERRY",
+    "BERRY BERRY",
     "1000",
-    "100"
+    "130 BERRY"
   ],
   [
-    "STORJ",
+    "STORJ STORJ",
     "20",
-    "100"
+    "2 - 100 STORJ"
   ],
   [
-    "DORA",
+    "DORA Dora Factory",
     "1",
-    "2"
+    "0.1 - 2 DORA"
   ],
   [
-    "BREW",
+    "BREW CafeSwap Finance",
     "10",
-    "1"
+    "1.3 BREW"
   ],
   [
-    "ORE",
+    "ORE Oreo Defi Finance",
     "2000",
-    "100"
+    "130 ORE"
   ],
   [
-    "ANY",
+    "ANY Anyswap",
     "8",
-    "0.4"
+    "0.4 ANY"
   ],
   [
-    "XDNA",
+    "XDNA extraDNA",
     "30000",
-    "60000"
+    "2000 - 60000 XDNA"
   ],
   [
-    "ZCK",
+    "ZCK Polkazeck",
     "400",
-    "800"
+    "400 - 800 ZCK"
   ],
   [
-    "SAFEMOON",
+    "SAFEMOON Safemoon",
     "5000000",
-    "1000000"
+    "1000000 SAFEMOON"
   ],
   [
-    "BIFI",
+    "BIFI Beefy.Finance",
     "0.01",
-    "0.005"
+    "0.0065 BIFI"
   ],
   [
-    "WHIRL",
+    "WHIRL Whirl Finance",
     "4000",
-    "400"
+    "400 WHIRL"
   ],
   [
-    "SXP",
+    "SXP Swipe",
     "5",
-    "10"
+    "0.5 - 10 SXP"
   ],
   [
-    "DODO",
+    "DODO DODO",
     "10",
-    "10"
+    "0.5 - 100 DODO"
   ],
   [
-    "BAND",
+    "BAND Band Protocol",
     "0.33",
-    "1.33"
+    "0.067 - 1.33 BAND"
   ],
   [
-    "BEC",
+    "BEC Betherchip",
     "0.42",
-    "1.67"
+    "0.083 - 1.67 BEC"
   ],
   [
-    "GSX",
+    "GSX Gold Secured Currency",
     "100",
-    "100"
+    "100 GSX"
   ],
   [
-    "SATOZ",
+    "SATOZ Satozhi",
     "400",
-    "2"
+    "52 SATOZ"
   ],
   [
-    "DMS",
+    "DMS DimSum",
     "6000000",
-    "300000"
+    "390000 DMS"
   ],
   [
-    "MOONSHOT",
+    "MOONSHOT MOONSHOT",
     "5000000000",
-    "400000000"
+    "400000000 MOONSHOT"
   ],
   [
-    "LABS",
+    "LABS LABS Group",
     "1000",
-    "10000"
+    "10 - 10000 LABS"
   ],
   [
-    "ZEP",
+    "ZEP Zeppelin.dao",
     "10000000000",
-    "140000000"
+    "140000000 ZEP"
   ],
   [
-    "PDAO",
+    "PDAO Pandadao",
     "500000",
-    "100000"
+    "100000 PDAO"
   ],
   [
-    "RIT20",
+    "RIT20 Uberstate RIT 2.0",
     "20",
-    "40"
+    "1 - 40 RIT20"
   ],
   [
-    "SHIB",
-    "10000000",
-    "80000000"
+    "SHIB Shiba Inu",
+    "500000",
+    "2200000 - 800000000 SHIB"
   ],
   [
-    "NAUT",
+    "NAUT Astronaut",
     "100",
-    "10"
+    "10 NAUT"
   ],
   [
-    "HOG",
-    "0.2",
-    "0.01"
+    "HOG HOG Finance",
+    "0.26",
+    "0.01 HOG"
   ],
   [
-    "USDT-BSC",
+    "USDT-BSC USDT-BSC",
     "20",
-    "1"
+    "1 USDT-BSC"
   ],
   [
-    "FET",
+    "FET Fetch.ai",
     "40",
-    "80"
+    "2 - 80 FET"
   ],
   [
-    "EPK",
+    "EPK EpiK Protocol",
     "70",
-    "140"
+    "3 - 140 EPK"
   ],
   [
-    "FOX",
+    "FOX Fox Finance",
     "2000000000",
-    "200000000"
+    "200000000 FOX"
   ],
   [
-    "LAYER",
-    "1",
-    "2"
+    "LAYER UniLayer",
+    "30",
+    "0.05 - 200 LAYER"
   ],
   [
-    "GFX",
+    "GFX GamyFi Platform",
     "6",
-    "0.1"
+    "0.13 GFX"
   ],
   [
-    "$FTS",
+    "FTS Fortress Lending",
     "5",
-    "0.25"
+    "0.65 FTS"
   ],
   [
-    "EARNX",
+    "EARNX EARNX",
     "20000000",
-    "2000000"
+    "2000000 EARNX"
   ],
   [
-    "L3P",
+    "L3P Lepricon",
     "800",
-    "1500"
+    "30 - 1500 L3P"
   ],
   [
-    "GFX-ERC20",
+    "GFX-ERC20 GamyFi Platform",
     "6",
-    "15"
+    "0.5 - 15 GFX-ERC20"
   ],
   [
-    "SAFESTAR",
+    "SAFESTAR SAFESTAR",
     "2000000000",
-    "500000000"
+    "500000000 SAFESTAR"
   ],
   [
-    "HOGL",
+    "HOGL Hogl Finance",
     "1000000",
-    "320000"
+    "320000 HOGL"
   ],
   [
-    "NWC",
+    "NWC Newscrypto Coin",
     "10",
-    "0.1"
+    "0.1 NWC"
   ],
   [
-    "SAFESUN",
+    "SAFESUN SAFESUN PROTOCOL",
     "1000000",
-    "360000"
+    "360000 SAFESUN"
   ],
   [
-    "FLY",
+    "FLY Franklin",
     "100",
-    "200"
+    "10 - 200 FLY"
   ],
   [
-    "STARS",
+    "STARS Mogul Productions",
     "600",
-    "1000"
+    "50 - 1000 STARS"
   ],
   [
-    "ARES",
+    "ARES Ares Protocol",
     "400",
-    "60000"
+    "20 - 60000 ARES"
   ],
   [
-    "SAFEMARS",
+    "SAFEMARS SafeMars",
     "100000000",
-    "56000000"
+    "56000000 SAFEMARS"
   ],
   [
-    "SAFEEARTH",
+    "SAFEEARTH SafeEarth",
     "10000000000",
-    "1000000000000"
+    "2500000000 - 1000000000000 SAFEEARTH"
   ],
   [
-    "VANCAT",
+    "VANCAT VANCAT",
     "2000000000",
-    "200000000"
+    "200000000 VANCAT"
   ],
   [
-    "XDNA-BSC",
+    "XDNA-BSC extraDNA",
     "30000",
-    "1000"
+    "1000 XDNA-BSC"
   ],
   [
-    "AFEN",
+    "AFEN AFEN Blockchain",
     "300",
-    "10"
+    "13 AFEN"
   ],
   [
-    "STRI",
+    "STRI Strite Finance",
     "20",
-    "1"
+    "2.6 STRI"
   ],
   [
-    "NCT",
+    "NCT PolySwarm",
     "2000",
-    "4000"
+    "100 - 4000 NCT"
   ],
   [
-    "DEVE",
+    "DEVE Divert Finance",
     "0.1",
-    "0.2"
+    "0.005 - 0.2 DEVE"
   ],
   [
-    "PAPEL",
+    "PAPEL PAPEL",
     "100000000",
-    "34000000"
+    "34000000 PAPEL"
   ],
   [
-    "OCEAN",
+    "OCEAN Ocean Protocol",
     "20",
-    "40"
+    "1 - 40 OCEAN"
   ],
   [
-    "FTM",
+    "FTM Fantom",
     "60",
-    "120"
+    "2 - 12000 FTM"
   ],
   [
-    "TRU",
+    "TRU Truebit Protocol",
     "40",
-    "80"
+    "2 - 80 TRU"
   ],
   [
-    "ELONGATE",
+    "ELONGATE ELONGATE",
     "100000000",
-    "30000000"
+    "30000000 ELONGATE"
   ],
   [
-    "SOTA",
+    "SOTA SOTA Finance",
     "100",
-    "300"
+    "10 - 300 SOTA"
   ],
   [
-    "SOTA-BEP20",
+    "SOTA-BEP20 SOTA Finance",
     "100",
-    "1"
+    "1 SOTA-BEP20"
   ],
   [
-    "GEN",
+    "GEN Evolution",
     "2",
-    "0.1"
+    "0.26 GEN"
   ],
   [
-    "PIG",
+    "PIG Pig Finance",
     "50000000",
-    "15000000"
+    "15000000 PIG"
   ],
   [
-    "OCC",
+    "OCC OccamFi",
     "1",
-    "2"
+    "0.1 - 2 OCC"
   ],
   [
-    "BCVT",
+    "BCVT BitcoinVend",
     "200",
-    "40"
+    "10 - 40 BCVT"
   ],
   [
-    "FULLSEND",
+    "FULLSEND Full Send",
     "2000000000",
-    "150000000"
+    "150000000 FULLSEND"
   ],
   [
-    "ASS",
+    "ASS Australian Safe Shepherd",
     "10000000000",
-    "250000000"
+    "250000000 ASS"
   ],
   [
-    "AKITA",
+    "AKITA Akita Inu",
     "2000000",
-    "350000000"
+    "10000000 - 35000000000 AKITA"
   ],
   [
-    "VCC",
+    "VCC 28VCC",
     "5000",
-    "10000"
+    "240 - 10000 VCC"
   ],
   [
-    "FEG",
+    "FEG FEG Token",
     "99999999",
-    "1000000000"
+    "300000000 - 1000000000 FEG"
   ],
   [
-    "MOMA",
+    "MOMA Mochi.Market",
     "60",
-    "100"
+    "2 - 100 MOMA"
   ],
   [
-    "KLV",
+    "KLV Klever",
     "200",
-    "10"
+    "10 KLV"
   ],
   [
-    "ELON",
-    "3000000",
-    "5000000000"
+    "ELON Dogelon Mars",
+    "11834320",
+    "1183432 - 2366863900 ELON"
   ],
   [
-    "EDDA",
+    "EDDA EDDASwap",
     "0.01",
-    "0.02"
+    "0.001 - 0.02 EDDA"
   ],
   [
-    "TRAC",
+    "TRAC OriginTrail",
     "30",
-    "60"
+    "2 - 6000 TRAC"
   ],
   [
-    "VCEGG",
+    "VCEGG VANCAT Egg Token",
     "10",
-    "1"
+    "1 VCEGG"
   ],
   [
-    "VCSPERM",
+    "VCSPERM Vancat Sperm token",
     "99999999",
-    "100000000"
+    "100000000 VCSPERM"
   ],
   [
-    "FFA",
+    "FFA Cryptofifa",
     "300",
-    "1"
+    "36 FFA"
   ],
   [
-    "RFOX",
+    "RFOX RedFOX Labs",
     "200",
-    "400"
+    "8 - 400 RFOX"
   ],
   [
-    "SAFESPACE",
+    "SAFESPACE SafeSpace Protocol",
     "1000000000",
-    "200000000"
+    "200000000 SAFESPACE"
   ],
   [
-    "BAKE",
+    "BAKE BakerySwap",
     "5",
-    "0.2"
+    "0.26 BAKE"
   ],
   [
-    "SGE",
+    "SGE Society of Galactic Exploration",
     "99999999",
-    "99999999"
+    "99999999 SGE"
   ],
   [
-    "EGR",
+    "EGR Egoras Rights",
     "10000",
-    "20000"
+    "1000 - 20000 EGR"
   ],
   [
-    "WENMOON",
+    "WENMOON WenMoon Protocol",
     "30000000",
-    "3000000"
+    "3000000 WENMOON"
   ],
   [
-    "ATM",
+    "ATM Africa to Mars",
     "40",
-    "80"
+    "2 - 80 ATM"
   ],
   [
-    "ROCKI",
+    "ROCKI ROCKI",
     "20",
-    "40"
+    "1 - 40 ROCKI"
   ],
   [
-    "MOK",
+    "MOK MOCKTAILSWAP FINANCE",
     "40",
-    "1"
+    "5.2 MOK"
   ],
   [
-    "LEXI",
+    "LEXI LEXIT",
     "20",
-    "1"
+    "2.6 LEXI"
   ],
   [
-    "SMG",
+    "SMG Smaugs NFT",
     "200",
-    "1"
+    "26 SMG"
   ],
   [
-    "FINE",
+    "FINE Refinable",
     "30",
-    "1"
+    "3.3 FINE"
   ],
   [
-    "GMR",
+    "GMR GMR Finance",
     "100000000",
-    "10000000"
+    "10000000 GMR"
   ],
   [
-    "ZOE",
+    "ZOE ZOE CASH",
     "400",
-    "10"
+    "10 ZOE"
   ],
   [
-    "ZOE-BEP20",
+    "ZOE-BEP20 ZOE CASH",
     "400",
-    "10"
+    "10 ZOE-BEP20"
   ],
   [
-    "AMA",
+    "AMA MrWeb Finance",
     "300",
-    "30"
+    "30 AMA"
   ],
   [
-    "AQUAGOAT",
+    "AQUAGOAT AquaGoat",
     "2000000000",
-    "200000000"
+    "200000000 AQUAGOAT"
   ],
   [
-    "COSHI",
+    "COSHI CoShi Inu",
     "99999999",
-    "99999999"
+    "99999999 - 99999999 COSHI"
   ],
   [
-    "$FTS",
+    "$FTS Footballstars",
     "1500000",
-    "50000"
+    "65000 $FTS"
   ],
   [
-    "HUGO",
+    "HUGO HugoFinance",
     "15000",
-    "1000"
+    "1000 HUGO"
   ],
   [
-    "EGR-BEP20",
+    "EGR-BEP20 Egoras Rights",
     "200",
-    "20"
+    "20 EGR-BEP20"
   ],
   [
-    "POLK",
+    "POLK Polkamarkets",
     "40",
-    "80"
+    "2 - 80 POLK"
   ],
   [
-    "CBY",
+    "CBY CBerry",
     "50",
-    "1"
+    "1.3 CBY"
   ],
   [
-    "KHC",
+    "KHC KoHo Chain",
     "150",
-    "6"
+    "19.5 KHC"
   ],
   [
-    "MNI",
+    "MNI Manaio",
     "20",
-    "0.5"
+    "2.6 MNI"
   ],
   [
-    "PNIXS",
+    "PNIXS Phoenix Defi Swap",
     "100",
-    "2"
+    "2.5 PNIXS"
   ],
   [
-    "MOZ",
+    "MOZ Mozik",
     "1000",
-    "2000"
+    "100 - 2000 MOZ"
   ],
   [
-    "NFTA",
+    "NFTA NFTA.Finance",
     "100",
-    "200"
+    "5 - 200 NFTA"
   ],
   [
-    "NFTA-BEP20",
+    "NFTA-BEP20 NFTA.Finance",
     "100",
-    "5"
+    "5 NFTA-BEP20"
   ],
   [
-    "FUEL",
+    "FUEL Jetfuel Finance",
     "0.2",
-    "0.012"
+    "0.012 FUEL"
   ],
   [
-    "BBT",
+    "BBT BitBook",
     "1000",
-    "200"
+    "260 BBT"
   ],
   [
-    "WPP",
+    "WPP WPP Energy",
     "1000",
-    "2000"
+    "100 - 2000 WPP"
   ],
   [
-    "SCRT",
+    "SCRT Secret",
     "20",
-    "40"
+    "1 - 40 SCRT"
   ],
   [
-    "BONDLY",
+    "BONDLY Bondly",
     "20",
-    "40"
+    "5 - 400 BONDLY"
   ],
   [
-    "WSB",
+    "WSB WallStreetBets Dapp",
     "400",
-    "20"
+    "26 WSB"
   ],
   [
-    "WSG",
+    "WSG Wall Street Games",
     "100",
-    "10"
+    "13 WSG"
   ],
   [
-    "MOONSTAR",
+    "MOONSTAR Moonstar",
     "100000000",
-    "300000000"
+    "300000000 MOONSTAR"
   ],
   [
-    "HAPPY",
+    "HAPPY HappyCoin",
     "1000000000",
-    "100000000"
+    "100000000 HAPPY"
   ],
   [
-    "LAS",
+    "LAS Alaska Inu",
     "100000000",
-    "10000000"
+    "10000000 LAS"
   ],
   [
-    "MIL",
+    "MIL Military Finance Token",
     "1000000",
-    "200000"
+    "200000 MIL"
   ],
   [
-    "CTT",
+    "CTT CryptoTycoon",
     "0.5",
-    "0.02"
+    "0.02 CTT"
   ],
   [
-    "MAKI",
+    "MAKI MakiSwap",
     "40",
-    "4"
+    "4 MAKI"
   ],
   [
-    "UNN",
+    "UNN UNION Protocol Governance Token",
     "2000",
-    "4000"
+    "100 - 4000 UNN"
   ],
   [
-    "USDT-SPL",
+    "USDT-SPL USDT-SPL",
     "20",
-    "1"
+    "1 USDT-SPL"
   ],
   [
-    "USDC-SPL",
+    "USDC-SPL USDC-SPL",
     "20",
-    "1"
+    "1 USDC-SPL"
   ],
   [
-    "GALA",
+    "GALA Gala Games",
     "2000",
-    "4000"
+    "20 - 4000 GALA"
   ],
   [
-    "AMP",
+    "AMP Amp",
     "200",
-    "400"
+    "20 - 400 AMP"
   ],
   [
-    "OYT",
+    "OYT OxyDev",
     "400",
-    "800"
+    "40 - 800 OYT"
   ],
   [
-    "OMT",
+    "OMT Official Mars Token",
     "1000",
-    "2000"
+    "100 - 2000 OMT"
   ],
   [
-    "HOD",
+    "HOD HoDooi",
     "200",
-    "10"
+    "13 HOD"
   ],
   [
-    "YUMMY",
+    "YUMMY Yummy",
     "1000000",
-    "40000"
+    "40000 YUMMY"
   ],
   [
-    "MRCR",
+    "MRCR Mercor Finance",
     "200",
-    "10"
+    "26 MRCR"
   ],
   [
-    "100X",
-    "1000000000",
-    "80000000"
-  ],
-  [
-    "STOPELON",
+    "STOPELON Stopelon",
     "10000000",
-    "800000"
+    "800000 STOPELON"
   ],
   [
-    "RTTv2",
+    "RTTv2 Real Trump Token",
     "100000",
-    "5000"
+    "5000 RTTv2"
   ],
   [
-    "KAREN",
+    "KAREN KarenCoin",
     "100000000",
-    "5000000"
+    "5000000 KAREN"
   ],
   [
-    "PORNROCKET",
+    "PORNROCKET PornRocket",
     "30000000",
-    "6500000"
+    "6500000 PORNROCKET"
   ],
   [
-    "BONDLY-BEP20",
+    "BONDLY-BEP20 Bondly",
     "20",
-    "5"
+    "5 BONDLY-BEP20"
   ],
   [
-    "REVV",
+    "REVV REVV",
     "400",
-    "800"
+    "20 - 800 REVV"
   ],
   [
-    "GOAL",
+    "GOAL GOAL TOKEN",
     "10",
-    "0.5"
+    "0.65 GOAL"
   ],
   [
-    "BTCN",
+    "BTCN Bitcoin Networks",
     "4",
-    "0.25"
+    "0.25 BTCN"
   ],
   [
-    "SGO",
+    "SGO Sportemon Go",
     "2000000000",
-    "100000000"
+    "100000000 SGO"
   ],
   [
-    "LPT",
+    "LPT Livepeer",
     "1",
-    "2"
+    "0.05 - 2 LPT"
   ],
   [
-    "AXC",
+    "AXC AXIA COIN",
     "20",
-    "40"
+    "1 - 40 AXC"
   ],
   [
-    "O3",
+    "O3 O3 Swap",
     "4",
-    "8"
+    "0.2 - 8 O3"
   ],
   [
-    "RAY",
+    "RAY Raydium",
     "5",
-    "0.2"
+    "0.2 RAY"
   ],
   [
-    "BITE",
+    "BITE DragonBite",
     "1500",
-    "3000"
+    "100 - 3000 BITE"
   ],
   [
-    "TRAIL",
+    "TRAIL Polkatrail",
     "500",
-    "30"
+    "65 TRAIL"
   ],
   [
-    "GERA",
+    "GERA Gera Coin",
     "30",
-    "60"
+    "1 - 60 GERA"
   ],
   [
-    "QUICK",
+    "QUICK QuickSwap",
     "0.04",
-    "0.002"
+    "0.002 QUICK"
   ],
   [
-    "YETU",
+    "YETU Yetucoin",
     "500",
-    "25"
+    "33 YETU"
   ],
   [
-    "AUR",
+    "AUR Aurum",
     "5000",
-    "500"
+    "500 AUR"
   ],
   [
-    "NAFTY",
+    "NAFTY NAFTY",
     "300000",
-    "800"
+    "800 NAFTY"
   ],
   [
-    "ALPACA",
+    "ALPACA Alpaca Finance",
     "40",
-    "2"
+    "2.6 ALPACA"
   ],
   [
-    "SNOOP",
+    "SNOOP Snoop Coin",
     "50",
-    "10"
+    "10 SNOOP"
   ],
   [
-    "DCN",
+    "DCN Dentacoin",
     "1000000",
-    "2000000"
+    "100000 - 2000000 DCN"
   ],
   [
-    "TCT",
+    "TCT TacoCat Token",
     "4000000",
-    "200000"
+    "200000 TCT"
   ],
   [
-    "CLU",
+    "CLU CluCoin",
     "500000000",
-    "25000000"
+    "33000000 CLU"
   ],
   [
-    "ARTEX",
+    "ARTEX Artex",
     "1000",
-    "100"
+    "130 ARTEX"
   ],
   [
-    "AXS",
+    "AXS Axie Infinity",
     "1",
-    "2"
+    "0.1 - 2 AXS"
   ],
   [
-    "SLP",
+    "SLP Smooth Love Potion",
     "100",
-    "200"
+    "10 - 200 SLP"
   ],
   [
-    "LANC",
+    "LANC Lanceria",
     "1500",
-    "100"
+    "195 LANC"
   ],
   [
-    "GMEE",
+    "GMEE GAMEE",
     "200",
-    "400"
+    "20 - 400 GMEE"
   ],
   [
-    "STA",
+    "STA DeFi STOA",
     "100",
-    "200"
+    "10 - 200 STA"
   ],
   [
-    "AMC",
+    "AMC AMC FIGHT NIGHTS",
     "10",
-    "20"
+    "1 - 20 AMC"
   ],
   [
-    "AMC-BEP20",
+    "AMC-BEP20 AMC FIGHT NIGHTS",
     "10",
-    "1"
+    "1 AMC-BEP20"
   ],
   [
-    "CFXT",
+    "CFXT Chainflix",
     "400",
-    "800"
+    "40 - 800 CFXT"
   ],
   [
-    "BABYBNB",
+    "BABYBNB BABYBNB",
     "3000000000",
-    "400000000"
+    "460000000 BABYBNB"
   ],
   [
-    "SCONEX",
+    "SCONEX SPORTCASHONE",
     "1000",
-    "100"
+    "100 SCONEX"
   ],
   [
-    "USDC-TRC20",
+    "USDC-TRC20 USD Coin",
     "20",
-    "1"
+    "1 USDC-TRC20"
   ],
   [
-    "PRP",
+    "PRP PharmaPay Coin",
     "10",
-    "20"
+    "1 - 20 PRP"
   ],
   [
-    "ENERGYX",
+    "ENERGYX SAFE ENERGY",
     "5000000000",
-    "1500000000"
+    "1500000000 ENERGYX"
   ],
   [
-    "DEFC",
+    "DEFC DeFi Coin",
     "30",
-    "2"
+    "2 DEFC"
   ],
   [
-    "HERO",
+    "HERO Metahero",
     "200",
-    "20"
+    "20 HERO"
   ],
   [
-    "MCONTENT",
+    "MCONTENT Mcontent",
     "10000000000",
-    "100000000"
+    "100000000 MCONTENT"
   ],
   [
-    "COOP",
+    "COOP The Coop Network",
     "0",
-    "2000"
+    "100 - 2000 COOP"
   ],
   [
-    "CHA",
+    "CHA Charity coin",
     "10000",
-    "300"
+    "300 CHA"
   ],
   [
-    "ILV",
+    "ILV Illuvium",
     "0.2",
-    "0.4"
+    "0.01 - 0.4 ILV"
   ],
   [
-    "PYE",
+    "PYE Creampye",
     "2000000000",
-    "100000000"
+    "100000000 PYE"
   ],
   [
-    "MINIDOGE",
+    "MINIDOGE MiniDOGE",
     "500000000",
-    "25000000"
+    "25000000 MINIDOGE"
   ],
   [
-    "Yinbi",
+    "Yinbi Yinbi",
     "100",
-    "10"
+    "10 Yinbi"
   ],
   [
-    "GDT",
+    "GDT Gorilla Diamond",
     "1000000000",
-    "100000000"
+    "100000000 GDT"
   ],
   [
-    "KOM",
+    "KOM Kommunitas",
     "10000",
-    "1000"
+    "400 KOM"
   ],
   [
-    "BABYDOGE",
+    "BABYDOGE Baby Doge Coin",
     "10000000000",
-    "1000000000"
+    "1000000000 BABYDOGE"
   ],
   [
-    "DPET",
+    "DPET My DeFi Pet",
     "3",
-    "1"
+    "1.3 DPET"
   ],
   [
-    "iBNB_OLD",
-    "20000000000",
-    "2000000000 iBNB_OLD"
-  ],
-  [
-    "LOVELY",
+    "LOVELY LOVELY INU FINANCE",
     "10000",
-    "1000"
+    "1300 LOVELY"
   ],
   [
-    "HODL",
+    "HODL HODL",
     "1000000000",
-    "100000000"
+    "100000000 HODL"
   ],
   [
-    "DAPSW",
+    "DAPSW Daps Coin",
     "1000000",
-    "100000"
+    "130000 DAPSW"
   ],
   [
-    "SUM",
+    "SUM SumSwap",
     "10",
-    "20"
+    "2 - 20 SUM"
   ],
   [
-    "KISHU",
+    "KISHU Kishu Inu",
     "20000000000",
-    "40000000000"
+    "2000000000 - 40000000000 KISHU"
   ],
   [
-    "ALICE",
+    "ALICE My Neighbor Alice",
     "2",
-    "0.2"
+    "0.28 ALICE"
   ],
   [
-    "ANKR",
+    "ANKR Ankr",
     "200",
-    "20"
+    "26 ANKR"
   ],
   [
-    "MGT",
+    "MGT Megatech",
     "800",
-    "100"
+    "100 MGT"
   ],
   [
-    "LIKE",
+    "LIKE Only1",
     "150",
-    "15"
+    "15 LIKE"
   ],
   [
-    "TOWER",
+    "TOWER TOWER",
     "500",
-    "1000"
+    "100 - 1000 TOWER"
   ],
   [
-    "DEFX",
+    "DEFX DeFinity",
     "200",
-    "400"
+    "20 - 400 DEFX"
   ],
   [
-    "OUD",
+    "OUD OUD TOKEN",
     "300",
-    "25"
+    "39 OUD"
   ],
   [
-    "MBX",
+    "MBX MobieCoin",
     "2000",
-    "200"
+    "200 MBX"
   ],
   [
-    "HMT",
+    "HMT HUMAN Protocol",
     "30",
-    "60"
+    "2 - 60 HMT"
   ],
   [
-    "CART",
+    "CART CryptoArt.Ai",
     "200",
-    "400"
+    "20 - 400 CART"
   ],
   [
-    "ZCX",
+    "ZCX Unizen",
     "10",
-    "20"
+    "1 - 20 ZCX"
   ],
   [
-    "SMD",
+    "SMD SMD COIN",
     "100",
-    "10"
+    "10 SMD"
   ],
   [
-    "TORG",
+    "TORG TORG",
     "20000",
-    "40000"
+    "2000 - 40000 TORG"
   ],
   [
-    "LITH",
+    "LITH Lithium Finance",
     "2000",
-    "4000"
+    "200 - 4000 LITH"
   ],
   [
-    "REEF",
+    "REEF Reef Finance",
     "1000",
-    "2000"
+    "100 - 2000 REEF"
   ],
   [
-    "REEF-BEP20",
+    "REEF-BEP20 Reef Finance",
     "1000",
-    "100"
+    "100 REEF-BEP20"
   ],
   [
-    "MVP",
+    "MVP MVP Coin",
     "1000",
-    "100"
+    "130 MVP"
   ],
   [
-    "NDC",
+    "NDC Nano Dogecoin",
     "2000000000",
-    "200000000"
+    "200000000 NDC"
   ],
   [
-    "LEOS",
+    "LEOS Leonicorn Swap",
     "50",
-    "5"
+    "5 LEOS"
   ],
   [
-    "BLP",
+    "BLP BullPerks",
     "200",
-    "20"
+    "26 BLP"
   ],
   [
-    "NABOX",
+    "NABOX Nabox",
     "1000000",
-    "2000000"
+    "10000 - 2000000 NABOX"
   ],
   [
-    "NABOX-BEP20",
+    "NABOX-BEP20 Nabox",
     "1000000",
-    "100000"
+    "100000 NABOX-BEP20"
   ],
   [
-    "ALLEY",
+    "ALLEY NFT Alley",
     "20",
-    "2"
+    "2.6 ALLEY"
   ],
   [
-    "UNIC",
+    "UNIC Unicly",
     "0.2",
-    "0.4"
+    "0.01 - 0.4 UNIC"
   ],
   [
-    "ESW",
-    "200",
-    "400"
-  ],
-  [
-    "ZOON",
+    "ZOON CryptoZoon",
     "800",
-    "80"
+    "104 ZOON"
   ],
   [
-    "BIT",
+    "BIT BitDAO",
     "20",
-    "40"
+    "1 - 40 BIT"
   ],
   [
-    "$CRDN",
+    "$CRDN Cardence",
     "400",
-    "40"
+    "52 $CRDN"
   ],
   [
-    "DADDYDOGE",
+    "DADDYDOGE Daddy Doge",
     "2000000000",
-    "200000000"
+    "200000000 DADDYDOGE"
   ],
   [
-    "DYZ",
+    "DYZ Dyzrupt",
     "4",
-    "0.4"
+    "0.4 DYZ"
   ],
   [
-    "TLM",
+    "TLM Alien Worlds",
     "100",
-    "200"
+    "10 - 200 TLM"
   ],
   [
-    "$LORDZ",
+    "$LORDZ Meme Lordz",
     "150",
-    "15"
+    "20 $LORDZ"
   ],
   [
-    "TASTE",
+    "TASTE TasteNFT",
     "500000000",
-    "50000000"
+    "50000000 TASTE"
   ],
   [
-    "GFCE",
+    "GFCE GFORCE V2",
     "10",
-    "1"
+    "1 GFCE"
   ],
   [
-    "FUSE",
+    "FUSE Fuse Network",
     "300",
-    "600"
+    "30 - 600 FUSE"
   ],
   [
-    "BUGG",
+    "BUGG BUGG Finance V2",
     "500",
-    "50"
+    "65 BUGG"
   ],
   [
-    "DRSL",
+    "DRSL Dr Skull",
     "70000",
-    "7000"
+    "9100 DRSL"
   ],
   [
-    "ERIS",
+    "ERIS Eris Network",
     "20",
-    "2"
+    "2.6 ERIS"
   ],
   [
-    "CHESS",
+    "CHESS Tranchess",
     "4",
-    "0.4"
+    "0.52 CHESS"
   ],
   [
-    "ETHOS",
+    "ETHOS Ethos Project",
     "200",
-    "20"
+    "26 ETHOS"
   ],
   [
-    "FORM",
+    "FORM Formation.Fi",
     "100",
-    "200"
+    "10 - 200 FORM"
   ],
   [
-    "MINE",
+    "MINE Mine",
     "10",
-    "1"
+    "1 MINE"
   ],
   [
-    "XAVA",
+    "XAVA Avalaunch",
     "5",
-    "0.1"
+    "0.1 XAVA"
   ],
   [
-    "QI",
+    "QI BENQI",
     "200",
-    "1"
+    "1 QI"
   ],
   [
-    "BSFM",
+    "BSFM BabySafeMoon",
     "1000",
-    "100"
+    "100 BSFM"
   ],
   [
-    "UBX",
+    "UBX UBIX.Network",
     "30000",
-    "60000"
+    "3000 - 60000 UBX"
   ],
   [
-    "MANGA",
+    "MANGA Manga Token",
     "20000",
-    "2000"
+    "2600 MANGA"
   ],
   [
-    "RARE",
+    "RARE SuperRare",
     "10",
-    "20"
+    "1 - 20 RARE"
   ],
   [
-    "RARI",
+    "RARI Rarible",
     "1",
-    "2"
+    "0.1 - 2 RARI"
   ],
   [
-    "$HERO",
+    "$HERO StepHero",
     "10",
-    "1"
+    "1.3 $HERO"
   ],
   [
-    "DNF",
+    "DNF DNFT Protocol",
     "30",
-    "60"
+    "2 - 60 DNF"
   ],
   [
-    "DNF-BEP20",
+    "DNF-BEP20 DNFT Protocol",
     "30",
-    "2"
+    "2 DNF-BEP20"
   ],
   [
-    "ARX",
+    "ARX ARCS",
     "300",
-    "600"
+    "20 - 600 ARX"
   ],
   [
-    "SUB",
+    "SUB Subme",
     "1500",
-    "150"
+    "200 SUB"
   ],
   [
-    "FREE",
+    "FREE FREE coin",
     "10000000",
-    "1000000"
+    "1300000 FREE"
   ],
   [
-    "10SET",
+    "10SET TENSET",
     "20",
-    "40 10SET"
+    "2 - 40 10SET"
   ],
   [
-    "PKR",
+    "PKR Polker",
     "500",
-    "1000"
+    "50 - 100000 PKR"
   ],
   [
-    "PKR-BEP20",
+    "PKR-BEP20 Polker",
     "500",
-    "50"
+    "50 PKR-BEP20"
   ],
   [
-    "$TOP",
+    "$TOP TokenPlay",
     "3000",
     "300 $TOP"
   ],
   [
-    "$TOP-BEP20",
+    "$TOP-BEP20 TokenPlay",
     "3000",
     "300 $TOP-BEP20"
   ],
   [
-    "WRK",
+    "WRK BlockWRK",
     "20",
-    "40"
+    "2 - 40 WRK"
   ],
   [
-    "WILD",
+    "WILD Wilder World",
     "10",
-    "20"
+    "1 - 20 WILD"
   ],
   [
-    "OPS",
-    "100",
-    "8"
-  ],
-  [
-    "CIRUS",
+    "CIRUS Cirus",
     "30",
-    "60"
+    "3 - 60 CIRUS"
   ],
   [
-    "EVAI",
+    "EVAI Evai.io",
     "40",
-    "80"
+    "4 - 80 EVAI"
   ],
   [
-    "DIAMONDS",
-    "30000000",
-    "3000000"
+    "DIAMONDS Black Diamond",
+    "0",
+    "3000000 DIAMONDS"
   ],
   [
-    "ISP",
+    "ISP Ispolink",
     "4000",
-    "8000"
+    "400 - 8000 ISP"
   ],
   [
-    "VLTY",
+    "VLTY Vaulty",
     "30",
-    "3"
+    "3.9 VLTY"
   ],
   [
-    "FTT",
+    "FTT FTX Token",
     "0.5",
-    "1"
+    "0.03 - 1 FTT"
   ],
   [
-    "UST",
+    "UST TerraUSD",
     "20",
-    "20"
+    "2 - 20 UST"
   ],
   [
-    "PLENTYCOIN",
+    "PLENTYCOIN PLENTYCOIN",
     "100",
-    "10"
+    "13 PLENTYCOIN"
   ],
   [
-    "BABY",
+    "BABY BabySwap Finance",
     "20",
-    "2"
+    "2.6 BABY"
   ],
   [
-    "NORD",
+    "NORD NORD Finance",
     "10",
-    "20"
+    "1 - 20 NORD"
   ],
   [
-    "PETG",
+    "PETG PET GAMES",
     "10000",
-    "1000"
+    "1300 PETG"
   ],
   [
-    "FEAR",
+    "FEAR Fear NFTs",
     "20",
-    "40"
+    "2 - 40 FEAR"
   ],
   [
-    "AUDIO",
+    "AUDIO Audius",
     "10",
-    "20"
+    "1 - 20 AUDIO"
   ],
   [
-    "DBZ",
+    "DBZ Diamond Boyz Coin",
     "1000",
-    "60"
+    "78 DBZ"
   ],
   [
-    "XET",
+    "XET Xfinite Entertainment Token",
     "100",
-    "10"
+    "10 XET"
   ],
   [
-    "YCO",
+    "YCO Y Coin",
     "1500",
-    "3000"
+    "100 - 3000 YCO"
   ],
   [
-    "DYDX",
+    "DYDX dYdX",
     "100",
-    "200"
+    "10 - 200 DYDX"
   ],
   [
-    "TRAVA",
+    "TRAVA TravaFinance",
     "2500",
-    "200"
+    "260 TRAVA"
   ],
   [
-    "SAUNA",
+    "SAUNA SaunaFinance",
     "50",
-    "5"
+    "6.5 SAUNA"
   ],
   [
-    "PAYA",
+    "PAYA PapayaSwap",
     "100000",
-    "10000"
+    "13000 PAYA"
   ],
   [
-    "DBX",
+    "DBX DBX Digital Ecosystem",
     "400",
-    "800"
+    "40 - 800 DBX"
   ],
   [
-    "JADE",
+    "JADE Jade Currency",
     "100",
-    "10"
+    "13 JADE"
   ],
   [
-    "iZOBi",
+    "iZOBi iZOBi",
     "20",
-    "2 iZOBi"
+    "2.6 iZOBi"
   ],
   [
-    "PAID",
+    "PAID PAID Network",
     "30",
-    "60"
+    "3 - 60 PAID"
   ],
   [
-    "SBR",
+    "SBR Saber Protocol",
     "40",
-    "4"
+    "4 SBR"
   ],
   [
-    "VSP",
+    "VSP Vesper",
     "3",
-    "6"
+    "0.2 - 6 VSP"
   ],
   [
-    "LARIX",
+    "LARIX LARIX",
     "400",
-    "20"
+    "20 LARIX"
   ],
   [
-    "ZKS",
+    "ZKS ZKSwap",
     "40",
-    "80"
+    "4 - 800 ZKS"
   ],
   [
-    "LIFE",
+    "LIFE Life Crypto",
     "3000",
-    "6000"
+    "300 - 6000 LIFE"
   ],
   [
-    "$PAC",
+    "$PAC PAC PROTOCOL",
     "2000",
     "1 $PAC"
   ],
   [
-    "AKN",
+    "AKN Akoin",
     "80",
-    "1"
+    "1 AKN"
   ],
   [
-    "SHIELD",
+    "SHIELD Shield Protocol",
     "4",
-    "0.3"
+    "0.52 SHIELD"
   ],
   [
-    "CART-BEP20",
+    "CART-BEP20 CryptoArt.Ai",
     "300",
-    "20"
+    "20 CART-BEP20"
   ],
   [
-    "LUNA",
+    "LUNA Terra",
     "1",
-    "0.05"
+    "0.05 LUNA"
   ],
   [
-    "ALTRUCOIN",
+    "ALTRUCOIN Altrucoin",
     "10000000000",
-    "1000000000"
+    "1000000000 ALTRUCOIN"
   ],
   [
-    "STR",
+    "STR Solster",
     "10",
-    "1"
+    "1 STR"
   ],
   [
-    "LYD",
+    "LYD Lydia Finance",
     "1000",
-    "10"
+    "10 LYD"
   ],
   [
-    "OCT",
+    "OCT Octopus Network",
     "10",
-    "20"
+    "1 - 200 OCT"
   ],
   [
-    "HBAR",
+    "HBAR Hedera Hashgraph",
     "100",
-    "10"
+    "10 HBAR"
   ],
   [
-    "FXF",
+    "FXF Finxflo",
     "40",
-    "80"
+    "4 - 80 FXF"
   ],
   [
-    "XLPG",
+    "XLPG StellarPayGlobal",
     "5",
-    "0.2"
+    "0.2 XLPG"
   ],
   [
-    "BETU",
+    "BETU BETU",
     "150",
-    "15"
+    "15 BETU"
   ],
   [
-    "VEMP",
+    "VEMP vEmpire Gamer",
     "300",
-    "600"
+    "30 - 600 VEMP"
   ],
   [
-    "CIV",
+    "CIV Civilization",
     "300",
-    "600"
+    "30 - 600 CIV"
   ],
   [
-    "AXIS",
+    "AXIS AXIS",
     "400",
-    "800"
+    "40 - 8000 AXIS"
   ],
   [
-    "XCAD",
+    "XCAD XCAD Network",
     "10",
-    "20"
+    "1 - 20 XCAD"
   ],
   [
-    "EPIC",
+    "EPIC Epic Cash",
     "50",
-    "100"
+    "5 - 100 EPIC"
   ],
   [
-    "BUST",
+    "BUST BUSTA",
     "8000",
-    "800"
+    "1040 BUST"
   ],
   [
-    "PNG",
+    "PNG Pangolin",
     "10",
-    "1"
+    "1 PNG"
   ],
   [
-    "BERS",
+    "BERS Berith",
     "259",
-    "26"
+    "26 BERS"
   ],
   [
-    "SAIL",
+    "SAIL SolanaSail",
     "47",
-    "5"
+    "5 SAIL"
   ],
   [
-    "GEC",
+    "GEC Gecko",
     "20",
-    "0.5"
+    "0.65 GEC"
   ],
   [
-    "HIDEOUS",
+    "HIDEOUS Hideous",
     "200000000",
-    "20000000"
+    "26000000 HIDEOUS"
   ],
   [
-    "BANKER",
+    "BANKER BankerDoge",
     "3557",
-    "356"
+    "469 BANKER"
   ],
   [
-    "ITGR",
+    "ITGR Integral",
     "27",
-    "54"
+    "3 - 54 ITGR"
   ],
   [
-    "PERP",
+    "PERP Perpetual Protocol",
     "2",
-    "4"
+    "1 - 4 PERP"
   ],
   [
-    "GHD",
+    "GHD Giftedhands",
     "20000",
-    "1000"
+    "2600 GHD"
   ],
   [
-    "TORII",
+    "TORII Torii",
     "0.011",
-    "0.0011"
+    "0.0014 TORII"
   ],
   [
-    "PORNFTCOIN",
+    "PORNFTCOIN PORNFT COIN",
     "2500",
-    "250"
+    "300 PORNFTCOIN"
   ],
   [
-    "BME",
+    "BME BitcoMine",
     "1215806",
-    "121581"
+    "158055 BME"
   ],
   [
-    "SST",
+    "SST SIMBA Storage Token",
     "20",
-    "40"
+    "2 - 40 SST"
   ],
   [
-    "WIVA",
+    "WIVA WIVA",
     "181",
-    "360"
+    "18 - 360 WIVA"
   ],
   [
-    "CERES",
+    "CERES Ceres",
     "0.14",
-    "0.27"
+    "0.014 - 0.27 CERES"
   ],
   [
-    "ATLAS",
+    "ATLAS Star Atlas",
     "310",
-    "155"
+    "155 ATLAS"
   ],
   [
-    "UOS",
+    "UOS Ultra",
     "36",
-    "88"
+    "4 - 88 UOS"
   ],
   [
-    "E$P",
+    "E$P E$P",
     "416666",
-    "833333"
+    "41666 - 833333 E$P"
   ],
   [
-    "POLY",
+    "POLY Polymath",
     "45",
-    "55"
+    "2.5 - 55 POLY"
   ],
   [
-    "DAWN",
+    "DAWN Dawn",
     "12",
-    "15"
+    "0.6 - 15 DAWN"
   ],
   [
-    "SYP",
+    "SYP Sypool",
     "481",
-    "120"
+    "120 SYP"
   ],
   [
-    "ARV",
+    "ARV Ariva",
     "20000",
-    "2000"
+    "2600 ARV"
   ],
   [
-    "CDTC",
+    "CDTC Credit Coin",
     "400",
-    "40"
+    "52 CDTC"
   ],
   [
-    "NAOS",
+    "NAOS NAOS Finance",
     "15",
-    "2"
+    "2.6 NAOS"
   ],
   [
-    "NAOS_ERC20",
+    "NAOS_ERC20 NAOS Finance",
     "15",
-    "30"
+    "2 - 30 NAOS_ERC20"
   ],
   [
-    "ZPTC",
+    "ZPTC Zeptagram",
     "40",
-    "4"
+    "4 ZPTC"
   ],
   [
-    "LIST",
+    "LIST Klist Protocol",
     "134",
-    "267"
+    "14 - 267 LIST"
   ],
   [
-    "VAB",
+    "VAB Vabble",
     "494",
-    "988"
+    "50 - 988 VAB"
   ],
   [
-    "KOL",
+    "KOL Kollect",
     "125",
-    "250"
+    "13 - 250 KOL"
   ],
   [
-    "FLNS",
+    "FLNS Falcons",
     "200",
-    "20"
+    "20 FLNS"
   ],
   [
-    "BSR",
+    "BSR BinStarter",
     "12",
-    "2"
+    "2 BSR"
   ],
   [
-    "VLTY_OLD",
+    "VLTY_OLD Vaulty_OLD",
     "30",
-    "3"
+    "3 VLTY_OLD"
   ],
   [
-    "DOGE2",
+    "DOGE2 Dogecoin 2.0",
     "182",
-    "20"
+    "20 DOGE2"
   ],
   [
-    "WGC",
+    "WGC Green Climate World",
     "20",
-    "2"
+    "2 WGC"
   ],
   [
-    "DAOVC",
+    "DAOVC DAO.vc",
     "294",
-    "589"
+    "29 - 589 DAOVC"
   ],
   [
-    "ULTI",
+    "ULTI ULTI Coin",
     "13334",
-    "1334"
+    "1334 ULTI"
   ],
   [
-    "ANN",
+    "ANN Annex",
     "40",
-    "4"
+    "5.2 ANN"
   ],
   [
-    "CMCX",
+    "CMCX CORE MultiChain Token",
     "2778",
-    "5556"
+    "228 - 5556 CMCX"
   ],
   [
-    "CMCX_TRC",
+    "CMCX_TRC CORE MultiChain Token",
     "2778",
-    "278"
+    "278 CMCX_TRC"
   ],
   [
-    "TLOS",
+    "TLOS TLOS",
+    "20",
+    "2 TLOS"
+  ],
+  [
+    "ZPTC_TLOS Zeptacoin",
     "1",
-    "0.1"
+    "0.1 ZPTC_TLOS"
   ],
   [
-    "ZPTC_TLOS",
-    "1",
-    "0.1"
-  ],
-  [
-    "GMD",
+    "GMD Coop Network",
     "667",
-    "67"
+    "67 GMD"
   ],
   [
-    "CMCX_BSC",
+    "CMCX_BSC CORE MultiChain Token",
     "2778",
-    "278"
+    "278 CMCX_BSC"
   ],
   [
-    "YGG",
+    "YGG Yield Guild Games Token",
     "4",
-    "7"
+    "1 - 7 YGG"
   ],
   [
-    "WTON",
+    "WTON Wrapped TON Crystal",
     "56",
-    "112"
+    "6 - 112 WTON"
   ],
   [
-    "HCT",
+    "HCT Hurricane Token",
     "98",
-    "10"
+    "10 HCT"
   ],
   [
-    "FTB",
+    "FTB Fit&Beat",
     "667",
-    "1334"
+    "67 - 1334 FTB"
   ],
   [
-    "STACK",
+    "STACK StackOS",
     "557",
-    "56"
+    "70 STACK"
   ],
   [
-    "STACK_ERC",
+    "STACK_ERC StackOS",
     "557",
-    "1114"
+    "56 - 1114 STACK_ERC"
   ],
   [
-    "MORA",
+    "MORA Meliora",
     "76",
-    "153"
+    "8 - 153 MORA"
   ],
   [
-    "DOGEBULL",
+    "DOGEBULL DogeBull",
     "670691",
-    "67070"
+    "67070 DOGEBULL"
   ],
   [
-    "PIZA",
-    "500000",
-    "50000"
+    "PIZA Half Pizza",
+    "47000",
+    "4700 PIZA"
   ],
   [
-    "TABOO",
+    "TABOO TABOO TOKE",
     "1538",
-    "154"
+    "154 TABOO"
   ],
   [
-    "MONI",
+    "MONI Monsta Infinite Token",
     "6",
-    "1"
+    "1.3 MONI"
   ],
   [
-    "LOCUS",
+    "LOCUS Locus Chain",
     "588",
-    "1177"
+    "59 - 1177 LOCUS"
   ],
   [
-    "DATE",
+    "DATE SolDate(DATE) Token",
     "20",
-    "2"
+    "2 DATE"
   ],
   [
-    "STMX",
+    "STMX StormX",
     "661",
-    "1321"
+    "66 - 1321 STMX"
   ],
   [
-    "DFC",
+    "DFC DefiConnect",
     "35087720",
-    "3508772"
+    "3900000 DFC"
   ],
   [
-    "KAI",
+    "KAI KARDIACHAIN",
     "0",
-    "5"
+    "5 KAI"
   ],
   [
-    "DPET_KRC",
+    "DPET_KRC MyDeFiPet",
     "3",
-    "1"
+    "1 DPET_KRC"
   ],
   [
-    "AAA",
+    "AAA MoonRabbit",
     "694445",
-    "140000"
+    "69445 - 140000 AAA"
   ],
   [
-    "PLANETS",
+    "PLANETS PLANET",
     "58",
-    "6"
+    "6 PLANETS"
   ],
   [
-    "DMTR",
+    "DMTR Dimitra Token",
     "8",
-    "16"
+    "1 - 16 DMTR"
   ],
   [
-    "THN",
+    "THN Throne",
     "5",
-    "10"
+    "1 - 10 THN"
   ],
   [
-    "BP",
+    "BP Beyond Protocol",
     "1",
-    "2"
+    "1 - 2 BP"
   ],
   [
-    "BASEREWARD",
+    "BASEREWARD BASE REWARD TOKEN",
     "100",
-    "10"
+    "10 BASEREWARD"
   ],
   [
-    "REVU",
-    "18",
-    "1"
-  ],
-  [
-    "BAGEL",
+    "BAGEL BAGEL",
     "48",
-    "5"
+    "5 BAGEL"
   ],
   [
-    "PUNK",
+    "PUNK Punk-BSC",
     "200",
-    "20"
+    "26 PUNK"
   ],
   [
-    "REV(RHOC)",
+    "$REV RChain",
     "5",
-    "1"
+    "1 $REV"
   ],
   [
-    "WELD",
+    "WELD Weld.Money",
     "160",
-    "320"
+    "16 - 320 WELD"
   ],
   [
-    "EVA",
+    "EVA Evanesco Network",
     "445",
-    "889"
+    "45 - 889 EVA"
   ],
   [
-    "DOGECOLA",
+    "DOGECOLA DogeCola",
     "2127659575",
-    "212765958"
+    "212765958 DOGECOLA"
   ],
   [
-    "RVF",
+    "RVF Rocket Vault",
     "404",
-    "807"
+    "41 - 807 RVF"
   ],
   [
-    "WEMP",
+    "WEMP Women Empowerment Token",
     "1428571500",
-    "2857142858"
+    "142857150 - 2857142858 WEMP"
   ],
   [
-    "SPE",
+    "SPE SavePlanetEarth v2",
     "1000",
-    "100"
+    "100 SPE"
   ],
   [
-    "PIKACHU",
+    "PIKACHU Pikachu Inu",
     "1226993865",
-    "2453987730"
+    "122699387 - 2453987730 PIKACHU"
   ],
   [
-    "LUFFY",
+    "LUFFY Luffy Inu",
     "8695652174",
-    "17391304348"
+    "869565218 - 1739130434800 LUFFY"
   ],
   [
-    "PETS",
+    "PETS PETS Token",
     "20",
-    "40"
+    "2 - 40 PETS"
   ],
   [
-    "SAITAMA",
-    "2000000000",
-    "50000000000"
-  ],
-  [
-    "WELD_BSC",
-    "167",
-    "17"
-  ],
-  [
-    "XWG",
-    "170",
-    "17"
-  ],
-  [
-    "DVDX",
-    "320",
-    "32"
-  ],
-  [
-    "DES",
-    "62.5",
-    "125"
-  ],
-  [
-    "DES_BSC",
-    "62.5",
-    "32"
-  ],
-  [
-    "LED",
-    "223",
-    "23"
-  ],
-  [
-    "LEASH",
-    "0.01",
-    "0.02"
-  ],
-  [
-    "SPELL",
-    "1000",
-    "2000"
-  ],
-  [
-    "SSB",
-    "769230770",
-    "76923077"
-  ],
-  [
-    "APP",
-    "667",
-    "67"
-  ],
-  [
-    "VERA",
-    "162",
-    "324"
-  ],
-  [
-    "VERA_BSC",
-    "162",
-    "17"
-  ],
-  [
-    "PBR",
-    "18",
-    "36"
-  ],
-  [
-    "MELLO",
-    "1000",
-    "100"
-  ],
-  [
-    "BPAY",
-    "1274",
-    "127"
-  ],
-  [
-    "BTSL",
-    "67",
-    "7"
-  ],
-  [
-    "STRX",
-    "133",
-    "13"
-  ],
-  [
-    "STARSHIP",
-    "5",
-    "1"
-  ],
-  [
-    "HYFI",
-    "267",
-    "534"
-  ],
-  [
-    "MPLAY",
-    "2",
-    "1"
-  ],
-  [
-    "USELESS",
+    "SAITAMA Saitama Inu",
     "500000000",
-    "50000000"
+    "100000000 - 5000000000 SAITAMA"
   ],
   [
-    "KINGSHIB",
+    "WELD_BSC Weld.Money",
+    "167",
+    "17 WELD_BSC"
+  ],
+  [
+    "XWG XWG",
+    "170",
+    "22.1 XWG"
+  ],
+  [
+    "DVDX Derived",
+    "320",
+    "32 DVDX"
+  ],
+  [
+    "DES DeSpace Protocol",
+    "62.5",
+    "7 - 125 DES"
+  ],
+  [
+    "DES_BSC DeSpace Protocol",
+    "62.5",
+    "32 DES_BSC"
+  ],
+  [
+    "LED Ledgis",
+    "223",
+    "23 LED"
+  ],
+  [
+    "PLAY_invalue PolyPlay",
+    "2",
+    "1 PLAY_invalue"
+  ],
+  [
+    "LEASH DOGE KILLER",
+    "0.01",
+    "0.001 - 0.02 LEASH"
+  ],
+  [
+    "SPELL Spell Token",
+    "1000",
+    "100 - 2000 SPELL"
+  ],
+  [
+    "SSB SatoshiStreetBets Token",
+    "769230770",
+    "76923077 SSB"
+  ],
+  [
+    "APP Sappchat",
+    "667",
+    "67 APP"
+  ],
+  [
+    "VERA Vera",
+    "162",
+    "17 - 324 VERA"
+  ],
+  [
+    "VERA_BSC Vera",
+    "162",
+    "17 VERA_BSC"
+  ],
+  [
+    "PBR PolkaBridge",
+    "18",
+    "2 - 3600 PBR"
+  ],
+  [
+    "MELLO MelloToken",
+    "1000",
+    "100 MELLO"
+  ],
+  [
+    "BPAY BNBPay",
+    "1274",
+    "127 BPAY"
+  ],
+  [
+    "BTSL Bitsol Finance",
+    "67",
+    "7 BTSL"
+  ],
+  [
+    "STRX StrikeX",
+    "133",
+    "17 STRX"
+  ],
+  [
+    "STARSHIP StarShip",
+    "5",
+    "1 STARSHIP"
+  ],
+  [
+    "HYFI hyfi.token",
+    "267",
+    "27 - 534 HYFI"
+  ],
+  [
+    "MPLAY MetaPlay",
+    "2",
+    "1 MPLAY"
+  ],
+  [
+    "USELESS Useless",
+    "500000000",
+    "50000000 USELESS"
+  ],
+  [
+    "KINGSHIB KING SHIBA",
     "171",
-    "17"
+    "17 KINGSHIB"
   ],
   [
-    "PINU",
+    "PINU Piccolo Inu",
     "7616146",
-    "15232292"
+    "761615 - 15232292 PINU"
+  ],
+  [
+    "FUSE_Chain Fuse Network",
+    "200",
+    "20 FUSE_Chain"
+  ],
+  [
+    "iBNB iBNB",
+    "10000",
+    "1000 iBNB"
+  ],
+  [
+    "MASK Mask Network",
+    "2",
+    "0.2 - 40 MASK"
+  ],
+  [
+    "FUKU FuruKuru.io",
+    "13986",
+    "1800 FUKU"
+  ],
+  [
+    "ALTB Altbase",
+    "2000",
+    "200 ALTB"
+  ],
+  [
+    "FLOKIN Flokinomics",
+    "16000",
+    "1600 FLOKIN"
+  ],
+  [
+    "GODS Gods Unchained",
+    "4",
+    "0.5 - 8 GODS"
+  ],
+  [
+    "IMX Immutable X",
+    "4",
+    "0.4 - 8000 IMX"
+  ],
+  [
+    "LXF LuxFi",
+    "181",
+    "18 - 364 LXF"
+  ],
+  [
+    "FLOKI FLOKI",
+    "74074",
+    "7407 FLOKI"
+  ],
+  [
+    "FLOKI_ERC FLOKI",
+    "74074",
+    "7407 - 1481480 FLOKI_ERC"
+  ],
+  [
+    "GOC GoCrypto",
+    "308",
+    "40 GOC"
+  ],
+  [
+    "SHIBAROCKET ShibaRocket",
+    "6431",
+    "643 SHIBAROCKET"
+  ],
+  [
+    "TLOS_ETH pTokens TLOS",
+    "20",
+    "2 - 40 TLOS_ETH"
+  ],
+  [
+    "TLOS_BSC pTokens TLOS",
+    "20",
+    "10 TLOS_BSC"
+  ],
+  [
+    "METACAT MetaCat",
+    "1428",
+    "143 - 2857 METACAT"
+  ],
+  [
+    "SMGTO SMG.TO",
+    "2000",
+    "200 SMGTO"
+  ],
+  [
+    "GHC Galaxy Heroes Coin",
+    "222222222",
+    "22222222 GHC"
+  ],
+  [
+    "ETERNAL CryptoMines Eternal",
+    "0.15",
+    "0.02 ETERNAL"
+  ],
+  [
+    "TZKI Tsuzuki Inu",
+    "0",
+    "40000000000000 - 100000000000000 TZKI"
+  ],
+  [
+    "MIM MIM",
+    "10000",
+    "1000 MIM"
+  ],
+  [
+    "JRIT JeritEx",
+    "20",
+    "2.6 JRIT"
+  ],
+  [
+    "KALAM Kalamint",
+    "20",
+    "2 KALAM"
+  ],
+  [
+    "RTC Reltime",
+    "2000",
+    "200 - 4000 RTC"
+  ],
+  [
+    "OPS Octopus Protocol",
+    "263",
+    "34 OPS"
+  ],
+  [
+    "GM GM",
+    "22727",
+    "2273 - 45454 GM"
+  ],
+  [
+    "BRISE Bitrise Token",
+    "56194613",
+    "5619461 BRISE"
+  ],
+  [
+    "YOOSHI YOOSHI",
+    "8826125",
+    "882613 YOOSHI"
+  ],
+  [
+    "DCB Decubate Token",
+    "328",
+    "43 DCB"
+  ],
+  [
+    "AMA_BSC MRWEB",
+    "465",
+    "46 AMA_BSC"
+  ],
+  [
+    "NIFT Niftify",
+    "57",
+    "5.7 - 114.3 NIFT"
+  ],
+  [
+    "REDFLOKI Red Floki",
+    "3591309032",
+    "359130903 REDFLOKI"
+  ],
+  [
+    "LILFLOKI Lil Floki",
+    "2875142857",
+    "373768572 LILFLOKI"
+  ],
+  [
+    "WSIENNA Sienna",
+    "1",
+    "0.07 - 2 WSIENNA"
+  ],
+  [
+    "BHC Billion Happiness",
+    "0.07",
+    "0.009 BHC"
+  ],
+  [
+    "RAINBOW RainbowToken",
+    "38461538462",
+    "3846153846 RAINBOW"
+  ],
+  [
+    "CHECK Paycheck",
+    "45941",
+    "5973 CHECK"
+  ],
+  [
+    "EGC EverGrow Coin",
+    "9302326",
+    "930233 EGC"
+  ],
+  [
+    "TRADE Polytrade",
+    "31",
+    "3 - 62 TRADE"
+  ],
+  [
+    "UFO THE TRUTH",
+    "1000000",
+    "100000 - 200000000 UFO"
+  ],
+  [
+    "ENS Ethereum Name Service",
+    "0.5",
+    "0.1 - 10 ENS"
+  ],
+  [
+    "WQT Work Quest Token",
+    "100",
+    "10 - 200 WQT"
+  ],
+  [
+    "WQT_BSC Work Quest Token",
+    "100",
+    "10 WQT_BSC"
+  ],
+  [
+    "MRXB Wrapped Metrix",
+    "30321",
+    "4000 MRXB"
+  ],
+  [
+    "REUM Rewardeum",
+    "25974025974",
+    "2597402597 REUM"
+  ],
+  [
+    "SHILL Project SEED Token",
+    "20",
+    "2 SHILL"
+  ],
+  [
+    "ULTGG UltimoGG",
+    "3636363636",
+    "363636363 ULTGG"
+  ],
+  [
+    "DANA DANA",
+    "20",
+    "2 DANA"
+  ],
+  [
+    "HOFF Hoff Coin",
+    "20",
+    "2 - 40 HOFF"
+  ],
+  [
+    "BUCU ButterCup",
+    "20000000",
+    "2000000 BUCU"
+  ],
+  [
+    "AVN AVNRich Token",
+    "1667",
+    "218 AVN"
+  ],
+  [
+    "IMC i Money Crypto",
+    "44",
+    "4.4 - 88.9 IMC"
+  ],
+  [
+    "SHARPEI Shar Pei",
+    "188679",
+    "25000 SHARPEI"
+  ],
+  [
+    "SKEY skey.network",
+    "1176",
+    "117.6 - 2352.9 SKEY"
+  ],
+  [
+    "RACA Radio Caca V2",
+    "125000",
+    "1600 RACA"
+  ],
+  [
+    "AURORA Aurora",
+    "1.4",
+    "0.1 - 2.8 AURORA"
+  ],
+  [
+    "SHIRYOINU Shiryo-Inu",
+    "222222222222",
+    "22222222222 - 4444444444440 SHIRYOINU"
+  ],
+  [
+    "ACU Agricultural Unions",
+    "80",
+    "8 - 160 ACU"
+  ],
+  [
+    "BDOG Big Dog Coin",
+    "200000000",
+    "20000000 BDOG"
+  ],
+  [
+    "BLXM bloXmove Token",
+    "3",
+    "0.3 - 6 BLXM"
+  ],
+  [
+    "BOBA Boba Token",
+    "4",
+    "0.4 - 8 BOBA"
+  ],
+  [
+    "QUACK RichQUACK.com",
+    "3333333333",
+    "333333333 QUACK"
+  ],
+  [
+    "POKERMANIA PokerMania",
+    "80",
+    "8 POKERMANIA"
+  ],
+  [
+    "BHAX Bhax Token",
+    "1000",
+    "100 BHAX"
+  ],
+  [
+    "BLOVELY Baby Lovely Inu",
+    "400000000",
+    "40000000 BLOVELY"
+  ],
+  [
+    "BMFLOKI Baby Moon Floki",
+    "333333333333",
+    "33333333333 BMFLOKI"
+  ],
+  [
+    "GMEX Game Coin",
+    "2000",
+    "200 GMEX"
+  ],
+  [
+    "CHN Chain",
+    "0.2",
+    "0.02 - 0.4 CHN"
+  ],
+  [
+    "LFW LFW Token",
+    "100",
+    "13 LFW"
+  ],
+  [
+    "DEVO DeVolution",
+    "281",
+    "35 DEVO"
+  ],
+  [
+    "MONS Monsters Clan Token",
+    "133",
+    "13 MONS"
+  ],
+  [
+    "$APENFT $APENFT",
+    "1",
+    "1 $APENFT"
+  ],
+  [
+    "SIMP SIMP Token",
+    "7377352",
+    "737735 SIMP"
+  ],
+  [
+    "CATGIRL CatGirl",
+    "4129671691",
+    "536857320 CATGIRL"
+  ],
+  [
+    "XBN XBN",
+    "1",
+    "0 XBN"
+  ],
+  [
+    "MBET MoonBet",
+    "266667",
+    "34666 MBET"
+  ],
+  [
+    "KAINET KAINET",
+    "12500",
+    "1250 KAINET"
+  ],
+  [
+    "HUMP Hump Po",
+    "32446095",
+    "3244610 HUMP"
+  ],
+  [
+    "PAF Pacific",
+    "400",
+    "40 - 800 PAF"
+  ],
+  [
+    "EFI Efinity Token",
+    "10",
+    "1 - 4 EFI"
+  ],
+  [
+    "BondDex BondDex",
+    "1",
+    "1 BondDex"
+  ],
+  [
+    "GAIA GAIA Everworld",
+    "20",
+    "2 GAIA"
+  ],
+  [
+    "NFT APENFT",
+    "5000000",
+    "500000 NFT"
+  ],
+  [
+    "PEOPLE ConstitutionDAO",
+    "400",
+    "20 - 5000 PEOPLE"
+  ],
+  [
+    "ATRI AtariToken",
+    "80",
+    "8 - 160 ATRI"
+  ],
+  [
+    "WOLVERINU WOLVERINU",
+    "666666666667",
+    "66666666667 - 1333333333333 WOLVERINU"
+  ],
+  [
+    "BSHEESHA Sheesha Finance",
+    "0.68",
+    "0.07 BSHEESHA"
+  ],
+  [
+    "CIND CINDRUM",
+    "159",
+    "16 - 318 CIND"
+  ],
+  [
+    "WFAIR WFAIR Token",
+    "250",
+    "25 - 500 WFAIR"
+  ],
+  [
+    "ESHEESHA Sheesha Finance",
+    "0.68",
+    "0.07 ESHEESHA"
+  ],
+  [
+    "GLD Goldario",
+    "20",
+    "2 GLD"
+  ],
+  [
+    "NASADOGE Nasa Doge",
+    "198236",
+    "19825 NASADOGE"
+  ],
+  [
+    "ESW EmiSwap",
+    "500",
+    "50 ESW"
+  ],
+  [
+    "BALA SHAMBALA",
+    "200000000",
+    "20000000 BALA"
+  ],
+  [
+    "BLOK BLOK",
+    "1538",
+    "154 BLOK"
+  ],
+  [
+    "PLASTIK PLASTIK Token",
+    "2000",
+    "260 PLASTIK"
+  ],
+  [
+    "ZINU Zombie Inu",
+    "184977941",
+    "18497794.1 - 369955882.8 ZINU"
+  ],
+  [
+    "WELT FABWELT",
+    "1250",
+    "125 WELT"
+  ],
+  [
+    "DRUG DopeWarz",
+    "667",
+    "87 DRUG"
+  ],
+  [
+    "HOGE hoge.finance",
+    "54795",
+    "5479 - 109589 HOGE"
+  ],
+  [
+    "DBD Day By Day Token",
+    "133",
+    "13 DBD"
+  ],
+  [
+    "DKC Duke Coin",
+    "5882",
+    "588 DKC"
+  ],
+  [
+    "POPO Pop On",
+    "20000000",
+    "2000000 POPO"
+  ],
+  [
+    "PKT PKT Network",
+    "1",
+    "3 PKT"
+  ],
+  [
+    "BICO Biconomy",
+    "1.4",
+    "0.36 - 2.8 BICO"
+  ],
+  [
+    "STARS(BSC) Mogul Stars",
+    "130",
+    "13 STARS(BSC)"
+  ],
+  [
+    "ZENITH Zenith Coin",
+    "50",
+    "5 ZENITH"
+  ],
+  [
+    "KRL Kart Racing League",
+    "667",
+    "67 KRL"
+  ],
+  [
+    "SHIBAPUP ShibaPup",
+    "20",
+    "2 SHIBAPUP"
+  ],
+  [
+    "IHC Inflation Hedging Coin",
+    "10000",
+    "1000 IHC"
+  ],
+  [
+    "SPIN SPINADA",
+    "1000",
+    "100 SPIN"
+  ],
+  [
+    "AFIN Asian Fintech",
+    "109",
+    "11 AFIN"
+  ],
+  [
+    "DOOR DOOR",
+    "1000",
+    "100 - 2000 DOOR"
+  ],
+  [
+    "QRDO Qredo Token",
+    "89",
+    "9 - 178 QRDO"
   ]
 ]

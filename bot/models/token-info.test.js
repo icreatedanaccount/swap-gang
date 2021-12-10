@@ -45,7 +45,6 @@ describe('Token Info', () => {
     'PORNROCKET',
     new BigNumber(5),
     new BigNumber(6),
-    new BigNumber(6),
     0.1,
     new TOKENORDERS.TokenOrders(BM_ORDERS),
     null
