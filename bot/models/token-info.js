@@ -20,16 +20,21 @@ class TokenInfo {
                bitmartAskPrice,
                tax,
                bitMartOrders,
-               currencyInfo) {
+               currencyInfo,
+               exchange) {
     this.symbolShort = symbol
     this.symbol = symbol + '_USDT'
     this.pancakePrice = pancakePrice
     this.bitmartAskPrice = bitmartAskPrice
     this.bitMartOrders = bitMartOrders
+    this.exchange = exchange
 
     if (currencyInfo != null) {
       this.withdrawEnabled = currencyInfo.withdraw_enabled
       this.depositEnabled = currencyInfo.deposit_enabled
+    } else {
+      this.withdrawEnabled = true
+      this.depositEnabled = true
     }
 
     // FEES & TAXES
@@ -78,7 +83,7 @@ class TokenInfo {
 
     return [
       this.symbolShort,
-      'Bitmart',
+      this.exchange,
       TokenInfo.getSwapType(isProfitable, isReverseProfitable),
       this.pancakePrice ? this.pancakePrice.toExponential(6) : '?',
       this.getFormattedExchangePrice(isProfitable, isReverseProfitable),
@@ -182,7 +187,7 @@ class TokenInfo {
       this.forwardProfitRatio = this.forwardPancakeUSDValue.isZero() ? 0 : this.forwardProfit.dividedBy(this.forwardPancakeUSDValue)
     }
     else {
-      throw 'No Forward Swap Ratio defined for: ' + this.symbol
+      throw 'No Forward Swap Ratio defined for: ' + this.symbolShort
     }
   }
 
@@ -208,7 +213,7 @@ class TokenInfo {
       this.reverseProfitRatio = this.reversePancakeUSDValue.isZero() ? 0 : this.reverseProfit.dividedBy(this.reversePancakeUSDValue)
     }
     else {
-      throw 'No Reverse Swap Ratio defined for: ' + this.symbol
+      throw 'No Reverse Swap Ratio defined for: ' + this.symbolShort
     }
   }
 
