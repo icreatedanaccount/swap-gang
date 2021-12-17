@@ -44,7 +44,6 @@ describe('Token Info', () => {
   const TOKEN = new TokenInfo(
     'PORNROCKET',
     new BigNumber(5),
-    new BigNumber(6),
     0.1,
     new TOKENORDERS.TokenOrders(BM_ORDERS),
     null
@@ -75,6 +74,6 @@ describe('Token Info', () => {
   })
 
   test('should load bitmart withdraw fees', () => {
-    expect(TOKEN.bitmartWithdrawFeesInTokens).toEqual(6500000)
+    expect(TOKEN.withdrawFeesInTokens).toEqual(6500000)
   })
 })

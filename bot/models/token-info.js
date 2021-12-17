@@ -4,6 +4,7 @@ const REVERSE_SWAP_RATIOS = require('./reverse-swap-ratios')
 const BigNumber = require('../lib/bignumber')
 const BM_WITHDRAW_FEES = require('./fees')
 const TOKEN_ORDERS = require('./token-orders')
+const EXCHANGES = require('./exchanges')
 
 class TokenInfo {
 
@@ -17,16 +18,15 @@ class TokenInfo {
 
   constructor (symbol,
                pancakePrice,
-               bitmartAskPrice,
                tax,
-               bitMartOrders,
+               orders,
                currencyInfo,
                exchange) {
     this.symbolShort = symbol
     this.symbol = symbol + '_USDT'
     this.pancakePrice = pancakePrice
-    this.bitmartAskPrice = bitmartAskPrice
-    this.bitMartOrders = bitMartOrders
+    this.bestAskPrice = orders.getBestSellOrderPrice()
+    this.bitMartOrders = orders
     this.exchange = exchange
 
     if (currencyInfo != null) {
@@ -43,24 +43,28 @@ class TokenInfo {
     this.inverseAfterTaxRate = 1 / this.afterTaxRate
     this.forwardFeesBuyingWithUSD = undefined
     this.forwardFeesSellingOnExchange = undefined
-    this.bitmartWithdrawFeesInTokens = BM_WITHDRAW_FEES.fees.has(this.symbolShort) ? BM_WITHDRAW_FEES.fees.get(this.symbolShort) : 0
+    if (this.exchange === EXCHANGES.Exchanges.BITMART) {
+      this.withdrawFeesInTokens = BM_WITHDRAW_FEES.fees.has(this.symbolShort) ? BM_WITHDRAW_FEES.fees.get(this.symbolShort) : 0
+    } else {
+      this.withdrawFeesInTokens = 0
+    }
     this.forwardTotalFees = undefined
     this.forwardSwapRatio = FORWARD_SWAP_RATIOS.lowSwapRatios.get(this.tax)
     this.reverseSwapRatio = REVERSE_SWAP_RATIOS.lowSwapRatios.get(this.tax)
 
     // FORWARD SWAP
-    this.minBitmartBidPrice = undefined
-    this.forwardProfitableBitmartVolume = undefined
-    this.forwardProfitableBitmartUSDVolume = undefined
+    this.minBidPrice = undefined
+    this.forwardProfitableVolume = undefined
+    this.forwardProfitableUSDVolume = undefined
     this.forwardTokensBoughtOnPancake = undefined
     this.forwardPancakeUSDValue = undefined
     this.forwardProfit = undefined
     this.forwardProfitRatio = undefined
 
     // REVERSE SWAP
-    this.maxBitmartAskPrice = undefined
-    this.reverseProfitableBitmartVolume = undefined
-    this.reverseProfitableBitmartUSDVolume = undefined
+    this.maxAskPrice = undefined
+    this.reverseProfitableVolume = undefined
+    this.reverseProfitableUSDVolume = undefined
     this.reverseTokensSoldOnPancake = undefined
     this.reversePancakeUSDValue = undefined
     this.reverseWithdrawlFeeUSD = undefined
@@ -172,18 +176,18 @@ class TokenInfo {
    */
   computeForwardSwapVolumeProfit () {
     if (this.forwardSwapRatio) {
-      this.minBitmartBidPrice = this.pancakePrice.multipliedBy(this.forwardSwapRatio)
-      const profitableBuyOrders = this.bitMartOrders.getProfitableBuyOrders(this.minBitmartBidPrice)
-      this.forwardProfitableBitmartVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersVolume(this.minBitmartBidPrice, profitableBuyOrders))
-      this.forwardProfitableBitmartUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersUSDVolume(this.minBitmartBidPrice, profitableBuyOrders))
-      this.forwardTokensBoughtOnPancake = this.forwardProfitableBitmartVolume.multipliedBy(Math.pow(this.inverseAfterTaxRate, TokenInfo.FORWARD_TIMES_MOVED))
+      this.minBidPrice = this.pancakePrice.multipliedBy(this.forwardSwapRatio)
+      const profitableBuyOrders = this.bitMartOrders.getProfitableBuyOrders(this.minBidPrice)
+      this.forwardProfitableVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersVolume(this.minBidPrice, profitableBuyOrders))
+      this.forwardProfitableUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersUSDVolume(this.minBidPrice, profitableBuyOrders))
+      this.forwardTokensBoughtOnPancake = this.forwardProfitableVolume.multipliedBy(Math.pow(this.inverseAfterTaxRate, TokenInfo.FORWARD_TIMES_MOVED))
       this.forwardPancakeUSDValue = this.pancakePrice.multipliedBy(this.forwardTokensBoughtOnPancake)
       // Fees calculations
       this.forwardFeesBuyingWithUSD = this.forwardPancakeUSDValue.multipliedBy(0.5 / 100)
-      this.forwardFeesSellingOnExchange = this.forwardProfitableBitmartUSDVolume.multipliedBy(0.25 / 100)
+      this.forwardFeesSellingOnExchange = this.forwardProfitableUSDVolume.multipliedBy(0.25 / 100)
       this.forwardTotalFees = this.forwardFeesBuyingWithUSD.plus(this.forwardFeesSellingOnExchange)
       // Profit-related calculations
-      this.forwardProfit = this.forwardProfitableBitmartUSDVolume.minus(this.forwardPancakeUSDValue).minus(this.forwardTotalFees)
+      this.forwardProfit = this.forwardProfitableUSDVolume.minus(this.forwardPancakeUSDValue).minus(this.forwardTotalFees)
       this.forwardProfitRatio = this.forwardPancakeUSDValue.isZero() ? 0 : this.forwardProfit.dividedBy(this.forwardPancakeUSDValue)
     }
     else {
@@ -197,19 +201,19 @@ class TokenInfo {
    */
   computeReverseSwapVolumeProfit () {
     if (this.reverseSwapRatio) {
-      this.maxBitmartAskPrice = this.pancakePrice.multipliedBy(this.reverseSwapRatio)
-      const profitableSellOrders = this.bitMartOrders.getProfitableSellOrders(this.maxBitmartAskPrice)
-      this.reverseProfitableBitmartVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersVolume(this.maxBitmartAskPrice, profitableSellOrders))
-      this.reverseProfitableBitmartUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersUSDVolume(this.maxBitmartAskPrice, profitableSellOrders))
-      this.reverseTokensSoldOnPancake = this.reverseProfitableBitmartVolume.multipliedBy(Math.pow(this.inverseAfterTaxRate, TokenInfo.REVERSE_TIMES_MOVED))
+      this.maxAskPrice = this.pancakePrice.multipliedBy(this.reverseSwapRatio)
+      const profitableSellOrders = this.bitMartOrders.getProfitableSellOrders(this.maxAskPrice)
+      this.reverseProfitableVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersVolume(this.maxAskPrice, profitableSellOrders))
+      this.reverseProfitableUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersUSDVolume(this.maxAskPrice, profitableSellOrders))
+      this.reverseTokensSoldOnPancake = this.reverseProfitableVolume.multipliedBy(Math.pow(this.inverseAfterTaxRate, TokenInfo.REVERSE_TIMES_MOVED))
       this.reversePancakeUSDValue = this.pancakePrice.multipliedBy(this.reverseTokensSoldOnPancake)
       // Fees calculations
-      this.reverseWithdrawlFeeUSD = this.bitmartAskPrice.multipliedBy(this.bitmartWithdrawFeesInTokens)
-      this.reverseFeesBuyingWithUSD = this.reverseProfitableBitmartUSDVolume.multipliedBy(0.25 / 100)
+      this.reverseWithdrawlFeeUSD = this.bestAskPrice.multipliedBy(this.withdrawFeesInTokens)
+      this.reverseFeesBuyingWithUSD = this.reverseProfitableUSDVolume.multipliedBy(0.25 / 100)
       this.reverseFeesSellingOnPancake = this.reversePancakeUSDValue.multipliedBy(0.5 / 100)
       this.reverseTotalFees = this.reverseFeesBuyingWithUSD.plus(this.reverseFeesSellingOnPancake).plus(this.reverseWithdrawlFeeUSD)
       // Profit-related calculations
-      this.reverseProfit = this.reversePancakeUSDValue.minus(this.reverseProfitableBitmartUSDVolume).minus(this.reverseTotalFees)
+      this.reverseProfit = this.reversePancakeUSDValue.minus(this.reverseProfitableUSDVolume).minus(this.reverseTotalFees)
       this.reverseProfitRatio = this.reversePancakeUSDValue.isZero() ? 0 : this.reverseProfit.dividedBy(this.reversePancakeUSDValue)
     }
     else {
@@ -234,17 +238,17 @@ class TokenInfo {
    * @returns {string}
    */
   getFormattedExchangePrice (isProfitable, isReverseProfitable) {
-    const minBitmartBidPrice = this.minBitmartBidPrice ? this.minBitmartBidPrice.toExponential(6) : '?'
-    const maxBitmartAskPrice = this.maxBitmartAskPrice ? this.maxBitmartAskPrice.toExponential(6) : '?'
+    const minBidPrice = this.minBidPrice ? this.minBidPrice.toExponential(6) : '?'
+    const maxAskPrice = this.maxAskPrice ? this.maxAskPrice.toExponential(6) : '?'
     if (isProfitable) {
-      return minBitmartBidPrice
+      return minBidPrice
     }
     else if (isReverseProfitable) {
-      return maxBitmartAskPrice
+      return maxAskPrice
     }
     else {
-      return `${minBitmartBidPrice}
-${maxBitmartAskPrice}`
+      return `${minBidPrice}
+${maxAskPrice}`
     }
   }
 
@@ -274,10 +278,10 @@ ${maxBitmartAskPrice}`
    */
   getProfitableTokenVolume (isProfitable, isReverseProfitable) {
     if (isProfitable) {
-      return this.forwardProfitableBitmartVolume.toFixed(0)
+      return this.forwardProfitableVolume.toFixed(0)
     }
     else if (isReverseProfitable) {
-      return this.reverseProfitableBitmartVolume.toFixed(0)
+      return this.reverseProfitableVolume.toFixed(0)
     }
     else {
       return 0
@@ -292,10 +296,10 @@ ${maxBitmartAskPrice}`
    */
   getProfitableUSDVolume (isProfitable, isReverseProfitable) {
     if (isProfitable) {
-      return this.forwardProfitableBitmartUSDVolume.toFixed(2)
+      return this.forwardProfitableUSDVolume.toFixed(2)
     }
     else if (isReverseProfitable) {
-      return this.reverseProfitableBitmartUSDVolume.toFixed(2)
+      return this.reverseProfitableUSDVolume.toFixed(2)
     }
     else {
       return 0
@@ -429,7 +433,7 @@ ${maxBitmartAskPrice}`
    * @returns {boolean}
    */
   pricesSet () {
-    return !isNaN(this.pancakePrice) && !isNaN(this.bitmartAskPrice)
+    return !isNaN(this.pancakePrice) && !isNaN(this.bestAskPrice)
   }
 
   /**

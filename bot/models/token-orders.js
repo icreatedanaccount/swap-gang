@@ -1,4 +1,5 @@
 const TOKEN_ORDER = require('./token-order')
+const BigNumber = require('../lib/bignumber')
 
 class TokenOrders {
 
@@ -22,11 +23,11 @@ class TokenOrders {
   }
 
   /**
-   * Returns the best sell order (ask_1)
-   * @return {TokenOrder | null}
+   * Returns the best sell order price (ask_1)
+   * @return {Number | NaN}
    */
-  getBestSellOrder() {
-    return this.sellOrders && this.sellOrders.length > 0 ? this.sellOrders[0] : null
+  getBestSellOrderPrice() {
+    return this.sellOrders && this.sellOrders.length > 0 ? new BigNumber(this.sellOrders[0].price) : NaN
   }
 
   static getProfitableBuyOrdersVolume (minimumPrice, profitableBuyOrders) {

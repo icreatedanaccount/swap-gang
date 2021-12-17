@@ -12,8 +12,8 @@ class TokenOrdersFactory {
     let buyOrders = []
     let sellOrders = []
     if (orders && orders.bids && orders.asks) {
-      buyOrders = orders.bids.map(order => new TOKEN_ORDER_FACTORY.TokenOrderFactory.fromHotbitTokenOrder(order))
-      sellOrders = orders.asks.map(order => new TOKEN_ORDER_FACTORY.TokenOrderFactory.fromHotbitTokenOrder(order))
+      buyOrders = orders.bids.map(order => TOKEN_ORDER_FACTORY.TokenOrderFactory.fromHotbitTokenOrder(order))
+      sellOrders = orders.asks.map(order => TOKEN_ORDER_FACTORY.TokenOrderFactory.fromHotbitTokenOrder(order))
     }
 
     return new TOKEN_ORDERS.TokenOrders({buys: buyOrders, sells: sellOrders})

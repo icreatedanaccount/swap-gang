@@ -42,10 +42,10 @@ class DiscordBot {
 💱 Exchange = Bitmart
 💰 Profit = $${token.forwardProfit.toFixed(2)}
 ➗ Profit Ratio = ${token.forwardProfitRatio.toFixed(2)}
-💴 Minimum Bid Price = $${token.minBitmartBidPrice.toExponential(6)}
+💴 Minimum Bid Price = $${token.minBidPrice.toExponential(6)}
 💴 Pancake Price = $${token.pancakePrice.toExponential(6)}
-📈 Bid Volume = ${token.forwardProfitableBitmartVolume.toFormat()}
-💸 Bid USD Volume = $${token.forwardProfitableBitmartUSDVolume.toFixed(2)}
+📈 Bid Volume = ${token.forwardProfitableVolume.toFormat()}
+💸 Bid USD Volume = $${token.forwardProfitableUSDVolume.toFixed(2)}
 💸 Pancake USD Value = $${token.forwardPancakeUSDValue.toFixed(2)}
 \`\`\``
   }
@@ -58,10 +58,10 @@ class DiscordBot {
 💰 Reverse Profit = $${token.reverseProfit.toFixed(2)}
 🧾 Withdrawal Fee = $${token.reverseWithdrawlFeeUSD.toFixed(2)}
 ➗ Reverse Profit Ratio = ${token.reverseProfitRatio.toFixed(2)}
-💴 Max Ask Price = $${token.maxBitmartAskPrice.toExponential(6)}
+💴 Max Ask Price = $${token.maxAskPrice.toExponential(6)}
 💴 Pancake Price = $${token.pancakePrice.toExponential(6)}
-📈 Ask Volume = ${token.reverseProfitableBitmartVolume.toFormat()}
-💸 Ask USD Volume = $${token.reverseProfitableBitmartUSDVolume.toFixed(2)}
+📈 Ask Volume = ${token.reverseProfitableVolume.toFormat()}
+💸 Ask USD Volume = $${token.reverseProfitableUSDVolume.toFixed(2)}
 💸 Pancake USD Value = $${token.reversePancakeUSDValue.toFixed(2)}
 \`\`\``
   }

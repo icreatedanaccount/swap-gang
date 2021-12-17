@@ -86,7 +86,6 @@ const EXCHANGES = require('./models/exchanges')
 const DISCORDBOTLIB = require('./discord/discord-bot')
 const NodeCache = require('node-cache')
 const Image = require('ascii-art-image')
-const BigNumber = require('./lib/bignumber')
 const Table = require('cli-table')
 const TOKENINFO = require('./models/token-info')
 const TOKENORDERS = require('./models/token-orders')
@@ -320,7 +319,7 @@ function printTokensTable (tokens, maxTokens = 20) {
     }
   })
   tokens = tokens.slice(0, maxTokens)
-  tokens.forEach(token => table.push(token.toArray()))
+  tokens.filter(token => !!token).forEach(token => table.push(token.toArray()))
   console.log(table.toString())
 }
 
@@ -390,12 +389,9 @@ async function getTokenInfo (onChainPriceLib, symbol, currencyList, tax, exchang
  * @return {Promise<TokenInfo>}
  */
 async function getBitmartTokenInfo (pancakePrice, symbol, currencyList, tax, symbolSuffix) {
-  let askPrice = NaN
   let orders = null
   try {
-    const bitMartTicker = await bitmartApi.getTicker(symbol + '_' + symbolSuffix)
     orders = await bitmartApi.getOrderBook(symbol + '_' + symbolSuffix)
-    askPrice = new BigNumber(bitMartTicker['ask_1'])
   }
   catch (e) {
     console.error('Error fetching ' + EXCHANGES.Exchanges.BITMART + ' prices for: ' + symbol)
@@ -406,7 +402,6 @@ async function getBitmartTokenInfo (pancakePrice, symbol, currencyList, tax, sym
   return new TOKENINFO.TokenInfo(
     symbol,
     pancakePrice,
-    askPrice,
     tax,
     new TOKENORDERS.TokenOrders(orders),
     getCurrencyInfo(symbol, currencyList),
@@ -422,7 +417,6 @@ async function getBitmartTokenInfo (pancakePrice, symbol, currencyList, tax, sym
  * @return {Promise<TokenInfo>}
  */
 async function getHotbitTokenInfo (pancakePrice, symbol, tax, symbolSuffix) {
-  let askPrice = NaN
   let orders = null
   try {
     orders = await hotbitApi.getOrderBook(symbol + '/' + symbolSuffix)
@@ -436,7 +430,6 @@ async function getHotbitTokenInfo (pancakePrice, symbol, tax, symbolSuffix) {
   return new TOKENINFO.TokenInfo(
     symbol,
     pancakePrice,
-    askPrice,
     tax,
     TOKENORDERSFACTORY.TokenOrdersFactory.fromHotbitTokenOrders(orders),
     null,
