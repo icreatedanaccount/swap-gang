@@ -19,7 +19,6 @@ const LOVELYLIB = require('./lib/token-lib/lovely.js')
 const FOXLIB = require('./lib/token-lib/fox.js')
 const PAPELLIB = require('./lib/token-lib/papel.js')
 const SGOLIB = require('./lib/token-lib/sgo.js')
-const MOONSTAR = require('./lib/token-lib/moonstar.js')
 const CLULIB = require('./lib/token-lib/clu.js')
 const HOGLLIB = require('./lib/token-lib/hogl.js')
 const GFCELIB = require('./lib/token-lib/gfce.js')
@@ -42,7 +41,6 @@ const CRDBLIB = require('./lib/token-lib/crdn')
 const AFENLIB = require('./lib/token-lib/afen')
 const ALICELIB = require('./lib/token-lib/alice')
 const ALLEYLIB = require('./lib/token-lib/alley')
-const ALTRUCOINLIB = require('./lib/token-lib/altrucoin')
 const AMCLIB = require('./lib/token-lib/amc')
 const ANYLIB = require('./lib/token-lib/any')
 const BBTLIB = require('./lib/token-lib/bbt')
@@ -51,7 +49,6 @@ const WSBLIB = require('./lib/token-lib/wsb')
 const VCSPERMLIB = require('./lib/token-lib/vcsperm')
 const DBZLIB = require('./lib/token-lib/dbz')
 const MRCRLIB = require('./lib/token-lib/mrcr')
-const FTSLIB = require('./lib/token-lib/fts')
 const ETERNALLIB = require('./lib/token-lib/eternal')
 const GOALLIB = require('./lib/token-lib/goal')
 const DFCLIB = require('./lib/token-lib/dfc')
@@ -93,6 +90,7 @@ const BigNumber = require('./lib/bignumber')
 const Table = require('cli-table')
 const TOKENINFO = require('./models/token-info')
 const TOKENORDERS = require('./models/token-orders')
+const TOKENORDERSFACTORY = require('./models/token-orders.factory')
 const COLUMNS = require('./models/columns')
 const allSettled = require('promise.allsettled')
 
@@ -133,7 +131,6 @@ const lovelyPrice = new LOVELYLIB.LovelyPrice()
 const foxPrice = new FOXLIB.FoxPrice()
 const papelPrice = new PAPELLIB.PapelPrice()
 const sgoPrice = new SGOLIB.SgoPrice()
-const moonstarPrice = new MOONSTAR.MoonstarPrice()
 const cluPrice = new CLULIB.CluPrice()
 const hoglPrice = new HOGLLIB.HoglPrice()
 const gfcePrice = new GFCELIB.GfcePrice()
@@ -156,7 +153,6 @@ const crdnPrice = new CRDBLIB.CrdnPrice()
 const afenPrice = new AFENLIB.AfenPrice()
 const alicePrice = new ALICELIB.AlicePrice()
 const alleyPrice = new ALLEYLIB.AlleyPrice()
-const altrucoinPrice = new ALTRUCOINLIB.AltrucoinPrice()
 const amcPrice = new AMCLIB.AmcPrice()
 const anyPrice = new ANYLIB.AnyPrice()
 const bbtPrice = new BBTLIB.BbtPrice()
@@ -165,7 +161,6 @@ const wsbPrice = new WSBLIB.WsbPrice()
 const vcspermPrice = new VCSPERMLIB.VcspermPrice()
 const dbzPrice = new DBZLIB.DbzPrice()
 const mrcrPrice = new MRCRLIB.MrcrPrice()
-const ftsPrice = new FTSLIB.FtsPrice()
 const eternalPrice = new ETERNALLIB.EternalPrice()
 const goalPrice = new GOALLIB.GoalPrice()
 const dfcPrice = new DFCLIB.DfcPrice()
@@ -220,7 +215,6 @@ function infiniteLoop () {
         getTokenInfo(safeStarPrice, 'SAFESTAR', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(yummyPrice, 'YUMMY', bitmartCurrencyList, 0.09, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(vancatPrice, 'VANCAT', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
-        // getTokenInfo(gmrPrice, 'GMR', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(milPrice, 'MIL', bitmartCurrencyList, 0.08, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(assPrice, 'ASS', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(daddydogePrice, 'DADDYDOGE', bitmartCurrencyList, 0.09, [EXCHANGES.Exchanges.BITMART]),
@@ -232,10 +226,8 @@ function infiniteLoop () {
         getTokenInfo(foxPrice, 'FOX', bitmartCurrencyList, 0.12, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(papelPrice, 'PAPEL', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(sgoPrice, 'SGO', bitmartCurrencyList, 0.12, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(moonstarPrice, 'MOONSTAR', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(cluPrice, 'CLU', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(hoglPrice, 'HOGL', bitmartCurrencyList, 0.06, [EXCHANGES.Exchanges.BITMART]),
-        // getTokenInfo(whirlPrice, 'WHIRL', bitmartCurrencyList, 0.02, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(gfcePrice, 'GFCE', bitmartCurrencyList, 0.02, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(bsfmPrice, 'BSFM', bitmartCurrencyList, 0.15, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(leosPrice, 'LEOS', bitmartCurrencyList, 0.02, [EXCHANGES.Exchanges.BITMART]),
@@ -256,7 +248,6 @@ function infiniteLoop () {
         getTokenInfo(afenPrice, 'AFEN', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(alicePrice, 'ALICE', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(alleyPrice, 'ALLEY', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(altrucoinPrice, 'ALTRUCOIN', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(amcPrice, 'AMC', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(anyPrice, 'ANY', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(bbtPrice, 'BBT', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
@@ -265,15 +256,12 @@ function infiniteLoop () {
         getTokenInfo(vcspermPrice, 'VCSPERM', bitmartCurrencyList, .1, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(dbzPrice, 'DBZ', bitmartCurrencyList, 0.04, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(mrcrPrice, 'MRCR', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(ftsPrice, '$FTS', bitmartCurrencyList, 0.06, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(eternalPrice, 'ETERNAL', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(goalPrice, 'GOAL', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(dfcPrice, 'DFC', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        // getTokenInfo(xwgPrice, 'XWG', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(cttPrice, 'CTT', bitmartCurrencyList, 0.05, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(bmePrice, 'BME', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(bondlyPrice, 'BONDLY', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        // getTokenInfo(bpayPrice, 'BPAY', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(bustPrice, 'BUST', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(desPrice, 'DES', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(dvdxPrice, 'DVDX', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
@@ -293,7 +281,6 @@ function infiniteLoop () {
         getTokenInfo(lancPrice, 'LANC', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(mokPrice, 'MOK', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(moniPrice, 'MONI', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        // getTokenInfo(naboxPrice, 'NABOX', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(naosPrice, 'NAOS', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(pizaPrice, 'PIZA', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(pkrPrice, 'PKR', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
@@ -438,9 +425,7 @@ async function getHotbitTokenInfo (pancakePrice, symbol, tax, symbolSuffix) {
   let askPrice = NaN
   let orders = null
   try {
-    // const bitMartTicker = await hotbitApi.getTicker(symbol + '_' + symbolSuffix)
     orders = await hotbitApi.getOrderBook(symbol + '/' + symbolSuffix)
-    // askPrice = new BigNumber(bitMartTicker['ask_1'])
   }
   catch (e) {
     console.error('Error fetching ' + EXCHANGES.Exchanges.HOTBIT + ' prices for: ' + symbol)
@@ -453,7 +438,7 @@ async function getHotbitTokenInfo (pancakePrice, symbol, tax, symbolSuffix) {
     pancakePrice,
     askPrice,
     tax,
-    new TOKENORDERS.TokenOrders(orders),
+    TOKENORDERSFACTORY.TokenOrdersFactory.fromHotbitTokenOrders(orders),
     null,
     EXCHANGES.Exchanges.HOTBIT)
 }

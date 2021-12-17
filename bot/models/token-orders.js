@@ -21,6 +21,14 @@ class TokenOrders {
     return this.sellOrders.filter(order => order.isSellingProfitable(minimumPrice))
   }
 
+  /**
+   * Returns the best sell order (ask_1)
+   * @return {TokenOrder | null}
+   */
+  getBestSellOrder() {
+    return this.sellOrders && this.sellOrders.length > 0 ? this.sellOrders[0] : null
+  }
+
   static getProfitableBuyOrdersVolume (minimumPrice, profitableBuyOrders) {
     if (profitableBuyOrders.length === 0) {
       return 0
