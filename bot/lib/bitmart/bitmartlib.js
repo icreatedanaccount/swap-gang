@@ -1,6 +1,4 @@
-const {BitmartRestApi} = require('bitmart-api')
 const axios = require('axios')
-const client = new BitmartRestApi()
 
 class BitMartApi {
 
@@ -17,12 +15,22 @@ class BitMartApi {
     }
   }
 
-  getTicker = async function (symbol) {
-    return client.getTicker(symbol)
-  }
-
   getOrderBook = async function (symbol, precision = null) {
-    return client.getOrderBook(symbol, precision)
+    if (!symbol) {
+      throw new Error('No symbol provided!');
+    }
+    let endpoint = `symbols/book?symbol=${symbol}`;
+    if (precision) {
+      endpoint += `&precision=${precision}`;
+    }
+    const response = await axios.get(BitMartApi.V1_BASE_URL + endpoint)
+    if (response && response.status === 200) {
+      return response.data.data
+    }
+    else {
+      console.error('Unable to fetch bitmart order book for ' + symbol +'...')
+      return []
+    }
   }
 }
 
