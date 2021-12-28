@@ -15,6 +15,7 @@
     "axios": "^0.21.1",
     "bignumber": "^1.1.0",
     "cli-table": "^0.3.9",
+    "cli": ">=1.0.0",
     "discord.js": "^13.1.0",
     "dotenv": "^10.0.0",
     "node-cache": "^5.1.2",
