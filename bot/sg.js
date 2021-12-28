@@ -231,7 +231,7 @@ function infiniteLoop () {
         getTokenInfo(bsfmPrice, 'BSFM', bitmartCurrencyList, 0.15, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(leosPrice, 'LEOS', bitmartCurrencyList, 0.02, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(wsgPrice, 'WSG', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(gdtPrice, 'GDT', bitmartCurrencyList, 0.11, [EXCHANGES.Exchanges.BITMART]),
+        // getTokenInfo(gdtPrice, 'GDT', bitmartCurrencyList, 0.11, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(blpPrice, 'BLP', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(tctPrice, 'TCT', bitmartCurrencyList, 0.09, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(lordzPrice, '$LORDZ', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
