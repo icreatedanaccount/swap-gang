@@ -1,6 +1,7 @@
 const TOKENORDERS = require('./token-orders')
 const {TokenInfo} = require('./token-info')
 const BigNumber = require('../lib/bignumber');
+const EXCHANGES = require('./exchanges');
 
 describe('Token Info', () => {
 
@@ -46,7 +47,8 @@ describe('Token Info', () => {
     new BigNumber(5),
     0.1,
     new TOKENORDERS.TokenOrders(BM_ORDERS),
-    null
+    null,
+      EXCHANGES.Exchanges.BITMART
   )
 
   test('should have a token symbol', () => {

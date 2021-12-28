@@ -2,7 +2,7 @@ const colors = require('colors')
 const FORWARD_SWAP_RATIOS = require('./forward-swap-ratios')
 const REVERSE_SWAP_RATIOS = require('./reverse-swap-ratios')
 const BigNumber = require('../lib/bignumber')
-const BM_WITHDRAW_FEES = require('./fees')
+const BM_WITHDRAW_FEES = require('../lib/bitmart/fees')
 const TOKEN_ORDERS = require('./token-orders')
 const EXCHANGES = require('./exchanges')
 
