@@ -77,6 +77,7 @@ const MONILIB = require('./lib/token-lib/moni')
 const NAOSLIB = require('./lib/token-lib/naos')
 const PIZALIB = require('./lib/token-lib/piza')
 const PKRLIB = require('./lib/token-lib/pkr')
+const ACXLIB = require('./lib/token-lib/acx')
 
 const BITMARTLIB = require('./lib/bitmart/bitmartlib')
 const HOTBITLIB = require('./lib/hotbit/hotbit')
@@ -164,7 +165,6 @@ const eternalPrice = new ETERNALLIB.EternalPrice()
 const goalPrice = new GOALLIB.GoalPrice()
 const dfcPrice = new DFCLIB.DfcPrice()
 const cttPrice = new CTTLIB.CttPrice()
-const bmePrice = new BMELIB.BmePrice()
 const bondlyPrice = new BONDLYLIB.BondlyPrice()
 const bustPrice = new BUSTLIB.BustPrice()
 const desPrice = new DESLIB.DesPrice()
@@ -188,6 +188,7 @@ const moniPrice = new MONILIB.MoniPrice()
 const naosPrice = new NAOSLIB.NaosPrice()
 const pizaPrice = new PIZALIB.PizaPrice()
 const pkrPrice = new PKRLIB.PkrPrice()
+const acxPrice = new ACXLIB.AmcPrice()
 
 // BITMART API
 const bitmartApi = new BITMARTLIB.BitMartApi()
@@ -281,6 +282,7 @@ function infiniteLoop () {
         getTokenInfo(naosPrice, 'NAOS', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(pizaPrice, 'PIZA', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(pkrPrice, 'PKR', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
+        getTokenInfo(acxPrice, 'ACX', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT])
       ]
       allSettled(tokens).then(results => {
         const tokenValues = results.map(r => r.value).flat()
@@ -316,7 +318,7 @@ function printTokensTable (tokens, maxTokens = 20) {
       return isFinite(a.getMaxProfit()) ? -1 : 1
     }
   })
-  tokens = tokens.slice(0, maxTokens)
+  tokens = tokens.slice(0, !debugEnabled ? maxTokens : Number.MAX_VALUE)
   tokens.filter(token => !!token).forEach(token => table.push(token.toArray()))
   console.log(table.toString())
 }
