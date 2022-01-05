@@ -2,7 +2,7 @@ const FEES = require('./fees')
 
 describe('Fees', () => {
 
-  const fees = FEES.fees
+  const fees = FEES.bitmartFees
 
   test('should get fees for BTC', () => {
     const actual = fees.get('BTC')

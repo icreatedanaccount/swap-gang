@@ -3,6 +3,7 @@ const FORWARD_SWAP_RATIOS = require('./forward-swap-ratios')
 const REVERSE_SWAP_RATIOS = require('./reverse-swap-ratios')
 const BigNumber = require('../lib/bignumber')
 const BM_WITHDRAW_FEES = require('../lib/bitmart/fees')
+const HB_WITHDRAW_FEES = require('../lib/hotbit/fees')
 const TOKEN_ORDERS = require('./token-orders')
 const EXCHANGES = require('./exchanges')
 
@@ -44,8 +45,11 @@ class TokenInfo {
     this.forwardFeesBuyingWithUSD = undefined
     this.forwardFeesSellingOnExchange = undefined
     if (this.exchange === EXCHANGES.Exchanges.BITMART) {
-      this.withdrawFeesInTokens = BM_WITHDRAW_FEES.fees.has(this.symbolShort) ? BM_WITHDRAW_FEES.fees.get(this.symbolShort) : 0
-    } else {
+      this.withdrawFeesInTokens = BM_WITHDRAW_FEES.bitmartFees.has(this.symbolShort) ? BM_WITHDRAW_FEES.bitmartFees.get(this.symbolShort) : 0
+    } else if (this.exchange === EXCHANGES.Exchanges.HOTBIT) {
+      this.withdrawFeesInTokens = HB_WITHDRAW_FEES.hotbitFees.has(this.symbolShort) ? HB_WITHDRAW_FEES.hotbitFees.get(this.symbolShort) : 0
+    }
+    else {
       this.withdrawFeesInTokens = 0
     }
     this.forwardTotalFees = undefined

@@ -1,6 +1,6 @@
 // Generated using https://planetcalc.com/6675/ (fees.json)
 const FEES_JSON = require('./fees.json')
-const fees = new Map(FEES_JSON.map(row => [extractTokenName(row[0]), extractFee(row[2])]));
+const bitmartFees = new Map(FEES_JSON.map(row => [extractTokenName(row[0]), extractFee(row[2])]));
 
 /**
  * Extracts the fee data from third column: https://www.bitmart.com/fee/en
@@ -31,6 +31,6 @@ function extractTokenName(rawData) {
   return rawData.split(' ')[0]
 }
 
-module.exports.fees = fees
+module.exports.bitmartFees = bitmartFees
 
 
