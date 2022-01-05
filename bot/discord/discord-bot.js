@@ -39,7 +39,7 @@ class DiscordBot {
 📀 Coin Name = ${token.symbol}
 👉 Direction = Forward
 📫 Deposit = ${token.formatDepositEnabled()}
-💱 Exchange = Bitmart
+💱 Exchange = ${token.exchange}
 💰 Profit = $${token.forwardProfit.toFixed(2)}
 ➗ Profit Ratio = ${token.forwardProfitRatio.toFixed(2)}
 💴 Minimum Bid Price = $${token.minBidPrice.toExponential(6)}
