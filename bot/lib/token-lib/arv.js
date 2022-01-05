@@ -1,6 +1,6 @@
 const ADDRESS_COIN = '0x6679eB24F59dFe111864AEc72B443d1Da666B360';
-const abi = require('../../abis/arv.json');
 const PANCAKESWAP_FACTORY_ADDR_V2 = '0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73';
+const abi = require('../../abis/arv.json');
 const ADDRESS_BNB = '0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c';
 const ADDRESS_USDT = '0xe9e7cea3dedca5984780bafc599bd69add087d56';
 const BigNumber = require('../bignumber.js');
@@ -24,7 +24,7 @@ class ArvPrice {
   }
 
   init = async function() {
-    this.decimals = 0;
+    this.decimals = 10;
     this.contractPairsA = [];
     this.contractPairsB = [];
       this.contractPairsA.push(

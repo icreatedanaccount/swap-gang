@@ -24,7 +24,7 @@ class BabyshibaPrice {
   }
 
   init = async function() {
-    this.decimals = 0;
+    this.decimals = await tokenContract.methods.decimals().call();
     this.contractPairsA = [];
     this.contractPairsB = [];
       this.contractPairsA.push(

@@ -75,6 +75,44 @@ const NAOSLIB = require('./lib/token-lib/naos')
 const PIZALIB = require('./lib/token-lib/piza')
 const PKRLIB = require('./lib/token-lib/pkr')
 const ACXLIB = require('./lib/token-lib/acx')
+const ALPHALIB = require('./lib/token-lib/alpha')
+const ARVLIB = require('./lib/token-lib/arv')
+const BABYSHIBALIB = require('./lib/token-lib/babyshiba')
+const BASEREWARDLIB = require('./lib/token-lib/basereward')
+const BELTLIB = require('./lib/token-lib/belt')
+const BFILIB = require('./lib/token-lib/bfi')
+const BPRIVALIB = require('./lib/token-lib/bpriva')
+// const BRYLIB = require('./lib/token-lib/acx')
+// const C98LIB = require('./lib/token-lib/acx')
+// const CARMALIB = require('./lib/token-lib/acx')
+// const CATGIRLLIB = require('./lib/token-lib/acx')
+// const CORGILIB = require('./lib/token-lib/acx')
+// const DBTLIB = require('./lib/token-lib/acx')
+// const DFTBSCLIB = require('./lib/token-lib/acx')
+// const DFYLIB = require('./lib/token-lib/acx')
+// const ECTLIB = require('./lib/token-lib/acx')
+// const EPSLIB = require('./lib/token-lib/acx')
+// const GREEDLIB = require('./lib/token-lib/acx')
+// const JINDLIB = require('./lib/token-lib/acx')
+// const KABOSDULIB = require('./lib/token-lib/acx')
+// const LILFLOKILIB = require('./lib/token-lib/acx')
+// const MOONLIGHTLIB = require('./lib/token-lib/acx')
+// const NASADOGELIB = require('./lib/token-lib/acx')
+// const ODDZLIB = require('./lib/token-lib/acx')
+// const PABLOLIB = require('./lib/token-lib/acx')
+// const PPOLLIB = require('./lib/token-lib/acx')
+// const PSWAPLIB = require('./lib/token-lib/acx')
+// const REFILIB = require('./lib/token-lib/acx')
+// const RYTHMLIB = require('./lib/token-lib/')
+// const SFPLIB = require('./lib/token-lib/')
+// const SHIBACASHLIB = require('./lib/token-lib/')
+// const TABOOLIB = require('./lib/token-lib/')
+// const TKOLIB = require('./lib/token-lib/')
+// const WAIVLIB = require('./lib/token-lib/')
+// const WOWLIB = require('./lib/token-lib/')
+// const XIASILIB = require('./lib/token-lib/')
+// const XMNLIB = require('./lib/token-lib/')
+// const ALPACALIB = require('./lib/token-lib/')
 
 const BITMARTLIB = require('./lib/bitmart/bitmartlib')
 const HOTBITLIB = require('./lib/hotbit/hotbit')
@@ -104,7 +142,7 @@ if (discordBotEnabled) {
 const image = new Image({filepath: './images/swapgang.png'})
 image.write(function (err, rendered) {
   console.log(rendered)
-  console.log('(almost) HOTBIT ready')
+  console.log('LIVE HOTBIT TOKENS!')
 })
 
 // TOKENS LIBRARIES
@@ -184,6 +222,13 @@ const naosPrice = new NAOSLIB.NaosPrice()
 const pizaPrice = new PIZALIB.PizaPrice()
 const pkrPrice = new PKRLIB.PkrPrice()
 const acxPrice = new ACXLIB.AmcPrice()
+const alphaPrice = new ALPHALIB.AlphaPrice()
+const arvPrice = new ARVLIB.ArvPrice()
+const babyShibaPrice = new BABYSHIBALIB.BabyshibaPrice()
+const baseRewardPrice = new BASEREWARDLIB.BaserewardPrice()
+const beltPrice = new BELTLIB.BeltPrice()
+const bfiPrice = new BFILIB.BfiPrice()
+const bprivaPrice = new BPRIVALIB.BprivaPrice()
 
 // BITMART API
 const bitmartApi = new BITMARTLIB.BitMartApi()
@@ -276,7 +321,15 @@ function infiniteLoop () {
         getTokenInfo(naosPrice, 'NAOS', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(pizaPrice, 'PIZA', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(pkrPrice, 'PKR', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(acxPrice, 'ACX', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT])
+        getTokenInfo(acxPrice, 'ACX', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(alphaPrice, 'ALPHA', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(arvPrice, 'ARV', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(babyShibaPrice, 'BABYSHIBA', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(baseRewardPrice, 'BASEREWARD', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(beltPrice, 'BELT', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(bfiPrice, 'BFI', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(bprivaPrice, 'BPRIVA', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
+
       ]
       allSettled(tokens).then(results => {
         const tokenValues = results.map(r => r.value).flat()
