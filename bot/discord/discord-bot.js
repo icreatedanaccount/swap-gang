@@ -55,6 +55,7 @@ class DiscordBot {
 📀 Coin Name = ${token.symbol}
 👈 Direction = Reverse
 📫 Withdrawal = ${token.formatWithdrawEnabled()}
+💱 Exchange = ${token.exchange}
 💰 Reverse Profit = $${token.reverseProfit.toFixed(2)}
 🧾 Withdrawal Fee = $${token.reverseWithdrawlFeeUSD.toFixed(2)}
 ➗ Reverse Profit Ratio = ${token.reverseProfitRatio.toFixed(2)}
