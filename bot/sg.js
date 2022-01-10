@@ -82,17 +82,17 @@ const BASEREWARDLIB = require('./lib/token-lib/basereward')
 const BELTLIB = require('./lib/token-lib/belt')
 const BFILIB = require('./lib/token-lib/bfi')
 const BPRIVALIB = require('./lib/token-lib/bpriva')
-// const BRYLIB = require('./lib/token-lib/acx')
-// const C98LIB = require('./lib/token-lib/acx')
-// const CARMALIB = require('./lib/token-lib/acx')
-// const CATGIRLLIB = require('./lib/token-lib/acx')
-// const CORGILIB = require('./lib/token-lib/acx')
-// const DBTLIB = require('./lib/token-lib/acx')
-// const DFTBSCLIB = require('./lib/token-lib/acx')
-// const DFYLIB = require('./lib/token-lib/acx')
-// const ECTLIB = require('./lib/token-lib/acx')
-// const EPSLIB = require('./lib/token-lib/acx')
-// const GREEDLIB = require('./lib/token-lib/acx')
+const BRYLIB = require('./lib/token-lib/bry')
+const C98LIB = require('./lib/token-lib/c98')
+const CARMALIB = require('./lib/token-lib/carma')
+const CATGIRLLIB = require('./lib/token-lib/catgirl')
+const CORGILIB = require('./lib/token-lib/corgi')
+const DBTLIB = require('./lib/token-lib/dbt')
+const DFTBSCLIB = require('./lib/token-lib/dftbsc')
+const DFYLIB = require('./lib/token-lib/dfy')
+const ECTLIB = require('./lib/token-lib/ect')
+const EPSLIB = require('./lib/token-lib/eps')
+const GREEDLIB = require('./lib/token-lib/greed')
 // const JINDLIB = require('./lib/token-lib/acx')
 // const KABOSDULIB = require('./lib/token-lib/acx')
 // const LILFLOKILIB = require('./lib/token-lib/acx')
@@ -229,6 +229,18 @@ const baseRewardPrice = new BASEREWARDLIB.BaserewardPrice()
 const beltPrice = new BELTLIB.BeltPrice()
 const bfiPrice = new BFILIB.BfiPrice()
 const bprivaPrice = new BPRIVALIB.BprivaPrice()
+const bryPrice = new BRYLIB.BryPrice()
+const c98Price = new C98LIB.C98Price()
+const carmaPrice = new CARMALIB.CarmaPrice()
+const catgirlPrice = new CATGIRLLIB.CatgirlPrice()
+const corgiPrice = new CORGILIB.CorgiPrice()
+const dbtPrice = new DBTLIB.DbtPrice()
+const dftbscPrice = new DFTBSCLIB.DftbscPrice()
+const dfyPrice = new DFYLIB.DfyPrice()
+const ectPrice = new ECTLIB.EctPrice()
+const epsPrice = new EPSLIB.EpsPrice()
+const greedPrice = new GREEDLIB.GreedPrice()
+
 
 // BITMART API
 const bitmartApi = new BITMARTLIB.BitMartApi()
@@ -324,11 +336,22 @@ function infiniteLoop () {
         getTokenInfo(acxPrice, 'ACX', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
         getTokenInfo(alphaPrice, 'ALPHA', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
         getTokenInfo(arvPrice, 'ARV', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(babyShibaPrice, 'BABYSHIBA', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(babyShibaPrice, 'BABYSHIBA', bitmartCurrencyList, 0.11, [EXCHANGES.Exchanges.HOTBIT]),
         getTokenInfo(baseRewardPrice, 'BASEREWARD', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
         getTokenInfo(beltPrice, 'BELT', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
         getTokenInfo(bfiPrice, 'BFI', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
         getTokenInfo(bprivaPrice, 'BPRIVA', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(bryPrice, 'BRY', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(c98Price, 'C98', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(carmaPrice, 'CARMA', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(catgirlPrice, 'CATGIRL', bitmartCurrencyList, 0.05, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(corgiPrice, 'CORGI', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(dbtPrice, 'DBT', bitmartCurrencyList, 0.12, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(dftbscPrice, 'DFTBSC', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(dfyPrice, 'DFY', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(ectPrice, 'ECT', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(epsPrice, 'EPS', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(greedPrice, 'GREED', bitmartCurrencyList, 0.15, [EXCHANGES.Exchanges.HOTBIT]),
 
       ]
       allSettled(tokens).then(results => {
