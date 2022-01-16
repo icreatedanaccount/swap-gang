@@ -69,7 +69,6 @@ const JADELIB = require('./lib/token-lib/jade')
 const JULDLIB = require('./lib/token-lib/juld')
 const KINGSHIBLIB = require('./lib/token-lib/kingshib')
 const LANCLIB = require('./lib/token-lib/lanc')
-const MOKLIB = require('./lib/token-lib/mok')
 const MONILIB = require('./lib/token-lib/moni')
 const NAOSLIB = require('./lib/token-lib/naos')
 const PIZALIB = require('./lib/token-lib/piza')
@@ -93,16 +92,16 @@ const DFYLIB = require('./lib/token-lib/dfy')
 const ECTLIB = require('./lib/token-lib/ect')
 const EPSLIB = require('./lib/token-lib/eps')
 const GREEDLIB = require('./lib/token-lib/greed')
-// const JINDLIB = require('./lib/token-lib/acx')
-// const KABOSDULIB = require('./lib/token-lib/acx')
-// const LILFLOKILIB = require('./lib/token-lib/acx')
-// const MOONLIGHTLIB = require('./lib/token-lib/acx')
-// const NASADOGELIB = require('./lib/token-lib/acx')
-// const ODDZLIB = require('./lib/token-lib/acx')
-// const PABLOLIB = require('./lib/token-lib/acx')
-// const PPOLLIB = require('./lib/token-lib/acx')
-// const PSWAPLIB = require('./lib/token-lib/acx')
-// const REFILIB = require('./lib/token-lib/acx')
+const JINDLIB = require('./lib/token-lib/jind')
+const KABOSDULIB = require('./lib/token-lib/kabosu')
+const LILFLOKILIB = require('./lib/token-lib/lilfloki')
+const MOONLIGHTLIB = require('./lib/token-lib/moonlight')
+const NASADOGELIB = require('./lib/token-lib/nasadoge')
+const ODDZLIB = require('./lib/token-lib/oddz')
+const PABLOLIB = require('./lib/token-lib/pablo')
+const PPOLLIB = require('./lib/token-lib/ppol')
+const PSWAPLIB = require('./lib/token-lib/pswap')
+const REFILIB = require('./lib/token-lib/refi')
 // const RYTHMLIB = require('./lib/token-lib/')
 // const SFPLIB = require('./lib/token-lib/')
 // const SHIBACASHLIB = require('./lib/token-lib/')
@@ -142,7 +141,7 @@ if (discordBotEnabled) {
 const image = new Image({filepath: './images/swapgang.png'})
 image.write(function (err, rendered) {
   console.log(rendered)
-  console.log('LIVE HOTBIT TOKENS!')
+  console.log('We HAWT!')
 })
 
 // TOKENS LIBRARIES
@@ -216,7 +215,6 @@ const jadePrice = new JADELIB.JadePrice()
 const juldPrice = new JULDLIB.JuldPrice()
 const kingshibPrice = new KINGSHIBLIB.KingshibPrice()
 const lancPrice = new LANCLIB.LancPrice()
-const mokPrice = new MOKLIB.MokPrice()
 const moniPrice = new MONILIB.MoniPrice()
 const naosPrice = new NAOSLIB.NaosPrice()
 const pizaPrice = new PIZALIB.PizaPrice()
@@ -240,7 +238,16 @@ const dfyPrice = new DFYLIB.DfyPrice()
 const ectPrice = new ECTLIB.EctPrice()
 const epsPrice = new EPSLIB.EpsPrice()
 const greedPrice = new GREEDLIB.GreedPrice()
-
+const jindPrice = new JINDLIB.JindPrice()
+const kabosuPrice = new KABOSDULIB.KabosuPrice()
+const lilflokiPrice = new LILFLOKILIB.LilflokiPrice()
+const moonlightPrice = new MOONLIGHTLIB.MoonlightPrice()
+const nasadogePrice = new NASADOGELIB.NasaDogePrice()
+const oddzPrice = new ODDZLIB.OddzPrice()
+const pabloPrice = new PABLOLIB.PabloPrice()
+const ppolPrice = new PPOLLIB.PpolPrice()
+const pswapPrice = new PSWAPLIB.PswapPrice()
+// const refiPrice = new REFILIB.RefiPrice()
 
 // BITMART API
 const bitmartApi = new BITMARTLIB.BitMartApi()
@@ -328,7 +335,6 @@ function infiniteLoop () {
         getTokenInfo(juldPrice, 'JULD', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(kingshibPrice, 'KINGSHIB', bitmartCurrencyList, 0.12, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(lancPrice, 'LANC', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(mokPrice, 'MOK', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(moniPrice, 'MONI', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(naosPrice, 'NAOS', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(pizaPrice, 'PIZA', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
@@ -352,7 +358,16 @@ function infiniteLoop () {
         getTokenInfo(ectPrice, 'ECT', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.HOTBIT]),
         getTokenInfo(epsPrice, 'EPS', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
         getTokenInfo(greedPrice, 'GREED', bitmartCurrencyList, 0.15, [EXCHANGES.Exchanges.HOTBIT]),
-
+        getTokenInfo(jindPrice, 'JIND', bitmartCurrencyList, 0.03, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(kabosuPrice, 'KABOSU', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(lilflokiPrice, 'LILFLOKI', bitmartCurrencyList, 0.13, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(moonlightPrice, 'MOONLIGHT', bitmartCurrencyList, 0.07, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(nasadogePrice, 'NASADOGE', bitmartCurrencyList, 0.13, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(oddzPrice, 'ODDZ', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(pabloPrice, 'PABLO', bitmartCurrencyList, 0.11, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(ppolPrice, 'PPOL', bitmartCurrencyList, 0.10, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(pswapPrice, 'PSWAP', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(refiPrice, 'REFI', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
       ]
       allSettled(tokens).then(results => {
         const tokenValues = results.map(r => r.value).flat()
