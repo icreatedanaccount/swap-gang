@@ -367,7 +367,7 @@ function infiniteLoop () {
         getTokenInfo(pabloPrice, 'PABLO', bitmartCurrencyList, 0.11, [EXCHANGES.Exchanges.HOTBIT]),
         getTokenInfo(ppolPrice, 'PPOL', bitmartCurrencyList, 0.10, [EXCHANGES.Exchanges.HOTBIT]),
         getTokenInfo(pswapPrice, 'PSWAP', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(refiPrice, 'REFI', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
+        // getTokenInfo(refiPrice, 'REFI', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
       ]
       allSettled(tokens).then(results => {
         const tokenValues = results.map(r => r.value).flat()
