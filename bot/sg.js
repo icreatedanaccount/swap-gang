@@ -432,7 +432,7 @@ function printTokensTable (tokens, maxTokens = 20) {
 }
 
 function getProfitableTokens (tokens, threshold = Number(process.env.PROFITTHRESHOLD)) {
-  return tokens.filter(token => token.isProfitableAndRatioProfitable(threshold))
+  return tokens.filter(token => !!token && token.isProfitableAndRatioProfitable(threshold))
 }
 
 function getForwardProfitableMovableTokens (tokens, threshold = Number(process.env.PROFITTHRESHOLD)) {
