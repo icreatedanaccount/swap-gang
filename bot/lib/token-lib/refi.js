@@ -1,7 +1,7 @@
 // A PornRocket library for common on-chain data. Currently just price data.
 const PANCAKESWAP_FACTORY_ADDR_V1 = '0xBCfCcbde45cE874adCB698cC183deBcF17952812';
 const PANCAKESWAP_FACTORY_ADDR_V2 = '0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73';
-const ADDRESS_BNB = '0xc196E98F3D0c2e973A33B0f7768Ee501dec43350';
+const ADDRESS_BNB = '0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c';
 const ADDRESS_COIN = '0x641a6dc991a49f7be9fe3c72c5d0fbb223edb12f';
 const ADDRESS_USDT = '0xe9e7cea3dedca5984780bafc599bd69add087d56';
 const ENABLE_PANCAKESWAP_V1 = false;
@@ -32,7 +32,7 @@ class RefiPrice {
   }
 
   init = async function() {
-    this.decimals = await tokenContract.methods.decimals().call();
+    this.decimals = 0;
     this.contractPairsA = [];
     this.contractPairsB = [];
 

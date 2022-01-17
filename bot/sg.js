@@ -102,16 +102,16 @@ const PABLOLIB = require('./lib/token-lib/pablo')
 const PPOLLIB = require('./lib/token-lib/ppol')
 const PSWAPLIB = require('./lib/token-lib/pswap')
 const REFILIB = require('./lib/token-lib/refi')
-// const RYTHMLIB = require('./lib/token-lib/')
-// const SFPLIB = require('./lib/token-lib/')
-// const SHIBACASHLIB = require('./lib/token-lib/')
-// const TABOOLIB = require('./lib/token-lib/')
-// const TKOLIB = require('./lib/token-lib/')
-// const WAIVLIB = require('./lib/token-lib/')
-// const WOWLIB = require('./lib/token-lib/')
-// const XIASILIB = require('./lib/token-lib/')
-// const XMNLIB = require('./lib/token-lib/')
-// const ALPACALIB = require('./lib/token-lib/')
+const RYTHMLIB = require('./lib/token-lib/rythm')
+const SFPLIB = require('./lib/token-lib/sfp')
+const SHIBACASHLIB = require('./lib/token-lib/shibacash')
+const TABOOLIB = require('./lib/token-lib/taboo')
+const TKOLIB = require('./lib/token-lib/tko')
+const WAIVLIB = require('./lib/token-lib/waiv')
+const WOWLIB = require('./lib/token-lib/wow')
+const XIASILIB = require('./lib/token-lib/xiasi')
+const XMNLIB = require('./lib/token-lib/xmn')
+const ALPACALIB = require('./lib/token-lib/alpaca')
 
 const BITMARTLIB = require('./lib/bitmart/bitmartlib')
 const HOTBITLIB = require('./lib/hotbit/hotbit')
@@ -247,7 +247,17 @@ const oddzPrice = new ODDZLIB.OddzPrice()
 const pabloPrice = new PABLOLIB.PabloPrice()
 const ppolPrice = new PPOLLIB.PpolPrice()
 const pswapPrice = new PSWAPLIB.PswapPrice()
-// const refiPrice = new REFILIB.RefiPrice()
+const refiPrice = new REFILIB.RefiPrice()
+const rythmPrice = new RYTHMLIB.RythmPrice()
+const sfpPrice = new SFPLIB.SfpPrice()
+const shibacashPrice = new SHIBACASHLIB.ShibacashPrice()
+const tabooPrice = new TABOOLIB.TabooPrice()
+const tkoPrice = new TKOLIB.TkoPrice()
+const waivPrice = new WAIVLIB.WaivPrice()
+const wowPrice = new WOWLIB.WowPrice()
+const xiasiPrice = new XIASILIB.XiasiPrice()
+const xmnPrice = new XMNLIB.XmnPrice()
+const alpacaPrice = new ALPACALIB.AlpacaPrice()
 
 // BITMART API
 const bitmartApi = new BITMARTLIB.BitMartApi()
@@ -367,7 +377,20 @@ function infiniteLoop () {
         getTokenInfo(pabloPrice, 'PABLO', bitmartCurrencyList, 0.11, [EXCHANGES.Exchanges.HOTBIT]),
         getTokenInfo(ppolPrice, 'PPOL', bitmartCurrencyList, 0.10, [EXCHANGES.Exchanges.HOTBIT]),
         getTokenInfo(pswapPrice, 'PSWAP', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
-        // getTokenInfo(refiPrice, 'REFI', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(refiPrice, 'REFI', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(rythmPrice, 'RYTHM', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(sfpPrice, 'SFP', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(shibacashPrice, 'SHIBACASH', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(tabooPrice, 'TABOO', bitmartCurrencyList, 0.07, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(tkoPrice, 'TKO', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(waivPrice, 'WAIV', bitmartCurrencyList, 0.008, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(wowPrice, 'WOW', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(xiasiPrice, 'XIASI', bitmartCurrencyList, 0.08, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(xmnPrice, 'XMN', bitmartCurrencyList, 0.08, [EXCHANGES.Exchanges.HOTBIT]),
+        getTokenInfo(alpacaPrice, 'ALPACA', bitmartCurrencyList, 0, [
+          EXCHANGES.Exchanges.BITMART,
+          EXCHANGES.Exchanges.HOTBIT
+        ]),
       ]
       allSettled(tokens).then(results => {
         const tokenValues = results.map(r => r.value).flat()
