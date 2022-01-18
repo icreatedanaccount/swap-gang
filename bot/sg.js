@@ -141,7 +141,7 @@ if (discordBotEnabled) {
 const image = new Image({filepath: './images/swapgang.png'})
 image.write(function (err, rendered) {
   console.log(rendered)
-  console.log('Full Hotbit Support')
+  console.log('Full Hotbit Support!')
 })
 
 // TOKENS LIBRARIES
