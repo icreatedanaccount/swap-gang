@@ -141,7 +141,7 @@ if (discordBotEnabled) {
 const image = new Image({filepath: './images/swapgang.png'})
 image.write(function (err, rendered) {
   console.log(rendered)
-  console.log('We HAWT!')
+  console.log('Full Hotbit Support')
 })
 
 // TOKENS LIBRARIES
@@ -277,22 +277,34 @@ function infiniteLoop () {
         getTokenInfo(energyxPrice, 'ENERGYX', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(karenPrice, 'KAREN', bitmartCurrencyList, 0.08, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(mcontentPrice, 'MCONTENT', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(moonshotPrice, 'MOONSHOT', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
+        getTokenInfo(moonshotPrice, 'MOONSHOT', bitmartCurrencyList, 0.1, [
+          EXCHANGES.Exchanges.BITMART,
+          EXCHANGES.Exchanges.HOTBIT
+        ]),
         getTokenInfo(naftyPrice, 'NAFTY', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(safeMarsPrice, 'SAFEMARS', bitmartCurrencyList, 0.04, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(safeMoonPrice, 'SAFEMOON', bitmartCurrencyList, 0.12, [EXCHANGES.Exchanges.BITMART]),
+        getTokenInfo(safeMoonPrice, 'SAFEMOON', bitmartCurrencyList, 0.12, [
+          EXCHANGES.Exchanges.BITMART,
+          EXCHANGES.Exchanges.HOTBIT
+        ]),
         getTokenInfo(safeStarPrice, 'SAFESTAR', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(yummyPrice, 'YUMMY', bitmartCurrencyList, 0.09, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(vancatPrice, 'VANCAT', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(milPrice, 'MIL', bitmartCurrencyList, 0.08, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(assPrice, 'ASS', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
+        getTokenInfo(assPrice, 'ASS', bitmartCurrencyList, 0.1, [
+          EXCHANGES.Exchanges.BITMART,
+          EXCHANGES.Exchanges.HOTBIT
+        ]),
         getTokenInfo(daddydogePrice, 'DADDYDOGE', bitmartCurrencyList, 0.09, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(pigPrice, 'PIG', bitmartCurrencyList, 0.05, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(lovelyPrice, 'LOVELY', bitmartCurrencyList, 0, [
           EXCHANGES.Exchanges.BITMART,
           EXCHANGES.Exchanges.HOTBIT
         ]),
-        getTokenInfo(foxPrice, 'FOX', bitmartCurrencyList, 0.12, [EXCHANGES.Exchanges.BITMART]),
+        getTokenInfo(foxPrice, 'FOX', bitmartCurrencyList, 0.12, [
+          EXCHANGES.Exchanges.BITMART,
+          EXCHANGES.Exchanges.HOTBIT
+        ]),
         getTokenInfo(papelPrice, 'PAPEL', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(cluPrice, 'CLU', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(hoglPrice, 'HOGL', bitmartCurrencyList, 0.06, [EXCHANGES.Exchanges.BITMART]),
@@ -301,7 +313,10 @@ function infiniteLoop () {
         getTokenInfo(leosPrice, 'LEOS', bitmartCurrencyList, 0.02, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(wsgPrice, 'WSG', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(blpPrice, 'BLP', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(tctPrice, 'TCT', bitmartCurrencyList, 0.09, [EXCHANGES.Exchanges.BITMART]),
+        getTokenInfo(tctPrice, 'TCT', bitmartCurrencyList, 0.09, [
+          EXCHANGES.Exchanges.BITMART,
+          EXCHANGES.Exchanges.HOTBIT
+        ]),
         getTokenInfo(lordzPrice, '$LORDZ', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(stopelonPrice, 'STOPELON', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(lexiPrice, 'LEXI', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
@@ -309,14 +324,20 @@ function infiniteLoop () {
         getTokenInfo(tastePrice, 'TASTE', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(heroPrice, '$HERO', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(propelPrice, 'PROPEL', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(babyPrice, 'BABY', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
+        getTokenInfo(babyPrice, 'BABY', bitmartCurrencyList, 0, [
+          EXCHANGES.Exchanges.BITMART,
+          EXCHANGES.Exchanges.HOTBIT
+        ]),
         getTokenInfo(betuPrice, 'BETU', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(crdnPrice, '$CRDN', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(afenPrice, 'AFEN', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(alicePrice, 'ALICE', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(alleyPrice, 'ALLEY', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(amcPrice, 'AMC', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(anyPrice, 'ANY', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
+        getTokenInfo(anyPrice, 'ANY', bitmartCurrencyList, 0, [
+          EXCHANGES.Exchanges.BITMART,
+          EXCHANGES.Exchanges.HOTBIT
+        ]),
         getTokenInfo(bbtPrice, 'BBT', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(buggPrice, 'BUGG', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(wsbPrice, 'WSB', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
@@ -337,17 +358,26 @@ function infiniteLoop () {
         getTokenInfo(finePrice, 'FINE', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(fuelPrice, 'FUEL', bitmartCurrencyList, 0.02, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(fukuPrice, 'FUKU', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(ghcPrice, 'GHC', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
+        getTokenInfo(ghcPrice, 'GHC', bitmartCurrencyList, 0.1, [
+          EXCHANGES.Exchanges.BITMART,
+          EXCHANGES.Exchanges.HOTBIT
+        ]),
         getTokenInfo(ghdPrice, 'GHD', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(hodPrice, 'HOD', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(hugoPrice, 'HUGO', bitmartCurrencyList, 0.02, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(jadePrice, 'JADE', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
+        getTokenInfo(jadePrice, 'JADE', bitmartCurrencyList, 0, [
+          EXCHANGES.Exchanges.BITMART,
+          EXCHANGES.Exchanges.HOTBIT
+        ]),
         getTokenInfo(juldPrice, 'JULD', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(kingshibPrice, 'KINGSHIB', bitmartCurrencyList, 0.12, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(lancPrice, 'LANC', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(moniPrice, 'MONI', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(naosPrice, 'NAOS', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(pizaPrice, 'PIZA', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
+        getTokenInfo(pizaPrice, 'PIZA', bitmartCurrencyList, 0, [
+          EXCHANGES.Exchanges.BITMART,
+          EXCHANGES.Exchanges.HOTBIT
+        ]),
         getTokenInfo(pkrPrice, 'PKR', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
         getTokenInfo(acxPrice, 'ACX', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
         getTokenInfo(alphaPrice, 'ALPHA', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
