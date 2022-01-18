@@ -450,8 +450,8 @@ function getReverseProfitableMovableTokens (tokens, threshold = Number(process.e
 }
 
 function sendNotifications (tokens, cache, threshold = Number(process.env.PROFITTHRESHOLD)) {
-  tokens.filter(token => !cache.get(token.symbol)).forEach(token => {
-    cache.set(token.symbol, token)
+  tokens.filter(token => !cache.get(token.symbol + token.exchange)).forEach(token => {
+    cache.set(token.symbol + token.exchange, token)
     discordBot.sendTokenNotification(token, threshold)
   })
 }
