@@ -278,7 +278,7 @@ let tokenConfigurations = []
 
 initTokenConfigurations()
 initBitmartWebSocketStream()
-infiniteLoop()
+// infiniteLoop()
 
 /**
  * Main loop. Will call getTokenInfo for all tokens and wait for all Promises
@@ -561,7 +561,7 @@ async function getTokenInfo (onChainPriceLib, symbol, currencyList, tax, exchang
     }
   }
   if (exchanges.includes(EXCHANGES.Exchanges.BITMART)) {
-    tokenInfos.push(await getBitmartTokenInfo(pancakePrice, symbol, currencyList, tax, symbolSuffix))
+    tokenInfos.push(getBitmartTokenInfo(pancakePrice, symbol, currencyList, tax, symbolSuffix))
   }
   if (exchanges.includes(EXCHANGES.Exchanges.HOTBIT)) {
     tokenInfos.push(await getHotbitTokenInfo(pancakePrice, symbol, tax, symbolSuffix))
