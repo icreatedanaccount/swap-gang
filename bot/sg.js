@@ -278,7 +278,7 @@ let tokenConfigurations = []
 
 initTokenConfigurations()
 initBitmartWebSocketStream()
-// infiniteLoop()
+infiniteLoop()
 
 /**
  * Main loop. Will call getTokenInfo for all tokens and wait for all Promises

@@ -101,10 +101,7 @@ class WebsocketClient {
       else {
         try {
           msg = pako.inflateRaw(message.data, {to: 'string'})
-          if (!msg) {
-            console.log('empty payload, skipping...')
-          }
-          else {
+          if(msg) {
             callback(JSON.parse(msg))
           }
         }
