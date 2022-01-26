@@ -3,11 +3,13 @@ class TokenConfiguration {
   constructor (chainLib,
                symbol,
                tax,
-               exchanges) {
+               exchanges,
+               disabledReverseExchanges = []) {
     this.chainLib = chainLib
     this.symbol = symbol
     this.tax = tax
     this.exchanges = exchanges
+    this.disabledReverseExchanges = disabledReverseExchanges
   }
 }
 

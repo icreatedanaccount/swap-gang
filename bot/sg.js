@@ -125,7 +125,6 @@ const Image = require('ascii-art-image')
 const Table = require('cli-table')
 const TokenConfig = require('./models/token-configuration')
 const TokenInfo = require('./models/token-info')
-const TokenOrders = require('./models/token-orders')
 const TokenOrdersFactory = require('./models/token-orders.factory')
 const BitmartOrdersService = require('./lib/bitmart/bitmart-orders.service')
 const COLUMNS = require('./models/columns')
@@ -292,13 +291,7 @@ function infiniteLoop () {
 
       const tokenPromises = tokenConfigurations
         .filter(tokenConfig => tokenConfig != null)
-        .map(tokenConfig => getTokenInfo(
-          tokenConfig.chainLib,
-          tokenConfig.symbol,
-          bitmartCurrencyList,
-          tokenConfig.tax,
-          tokenConfig.exchanges,
-        ))
+        .map(tokenConfig => getTokenInfo(tokenConfig, bitmartCurrencyList))
 
       allSettled(tokenPromises).then(results => {
         const tokenValues = results.map(r => r.value).flat()
@@ -412,7 +405,7 @@ function initTokenConfigurations () {
     new TokenConfig.TokenConfiguration(tctPrice, 'TCT', 0.09, [
       EXCHANGES.Exchanges.BITMART,
       EXCHANGES.Exchanges.HOTBIT
-    ]),
+    ], [EXCHANGES.Exchanges.HOTBIT]),
     new TokenConfig.TokenConfiguration(lordzPrice, '$LORDZ', 0, [EXCHANGES.Exchanges.BITMART]),
     new TokenConfig.TokenConfiguration(stopelonPrice, 'STOPELON', 0.1, [EXCHANGES.Exchanges.BITMART]),
     new TokenConfig.TokenConfiguration(lexiPrice, 'LEXI', 0, [EXCHANGES.Exchanges.BITMART]),
@@ -540,31 +533,28 @@ function initBitmartWebSocketStream () {
 
 /**
  *
- * @param onChainPriceLib
- * @param symbol
+ * @param tokenConfig {TokenConfiguration}
  * @param currencyList
- * @param tax
- * @param exchanges
  * @param symbolSuffix
  * @return {Promise<Array>}
  */
-async function getTokenInfo (onChainPriceLib, symbol, currencyList, tax, exchanges, symbolSuffix = 'USDT') {
+async function getTokenInfo (tokenConfig, currencyList, symbolSuffix = 'USDT') {
   let pancakePrice = NaN
   const tokenInfos = []
   try {
-    pancakePrice = await onChainPriceLib.getLatestPrice()
+    pancakePrice = await tokenConfig.chainLib.getLatestPrice()
   }
   catch (e) {
-    console.error('Error fetching prices on chain for: ' + symbol)
+    console.error('Error fetching prices on chain for: ' + tokenConfig.symbol)
     if (debugEnabled) {
       console.error(e)
     }
   }
-  if (exchanges.includes(EXCHANGES.Exchanges.BITMART)) {
-    tokenInfos.push(getBitmartTokenInfo(pancakePrice, symbol, currencyList, tax, symbolSuffix))
+  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.BITMART)) {
+    tokenInfos.push(getBitmartTokenInfo(pancakePrice, tokenConfig.symbol, currencyList, tokenConfig.tax, symbolSuffix))
   }
-  if (exchanges.includes(EXCHANGES.Exchanges.HOTBIT)) {
-    tokenInfos.push(await getHotbitTokenInfo(pancakePrice, symbol, tax, symbolSuffix))
+  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.HOTBIT)) {
+    tokenInfos.push(await getHotbitTokenInfo(pancakePrice, tokenConfig, symbolSuffix))
   }
   return tokenInfos
 }
@@ -599,28 +589,30 @@ function getBitmartTokenInfo (pancakePrice, symbol, currencyList, tax, symbolSuf
 /**
  * Create and return a {EXCHANGES.Exchange.HOTBIT} TokenInfo
  * @param pancakePrice
- * @param symbol
- * @param tax
+ * @param tokenConfig {TokenConfiguration}
  * @param symbolSuffix
  * @return {Promise<TokenInfo>}
  */
-async function getHotbitTokenInfo (pancakePrice, symbol, tax, symbolSuffix) {
+async function getHotbitTokenInfo (pancakePrice, tokenConfig, symbolSuffix) {
   let orders = null
   try {
-    orders = await hotbitApi.getOrderBook(symbol + '/' + symbolSuffix)
+    orders = await hotbitApi.getOrderBook(tokenConfig.symbol + '/' + symbolSuffix)
   }
   catch (e) {
-    console.error('Error fetching ' + EXCHANGES.Exchanges.HOTBIT + ' prices for: ' + symbol)
+    console.error('Error fetching ' + EXCHANGES.Exchanges.HOTBIT + ' prices for: ' + tokenConfig.symbol)
     if (debugEnabled) {
       console.error(e)
     }
   }
   return new TokenInfo.TokenInfo(
-    symbol,
+    tokenConfig.symbol,
     pancakePrice,
-    tax,
+    tokenConfig.tax,
     TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders),
-    null,
+    {
+      withdraw_enabled:
+        !tokenConfig.disabledReverseExchanges.includes(EXCHANGES.Exchanges.HOTBIT)
+    },
     EXCHANGES.Exchanges.HOTBIT)
 }
 
