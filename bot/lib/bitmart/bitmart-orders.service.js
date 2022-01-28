@@ -1,11 +1,10 @@
-const TokenOrders =  require('../../models/token-orders')
+const TokenOrders = require('../../models/token-orders')
 const NodeCache = require('node-cache')
 
 class BitmartOrdersService {
 
-  constructor() {
+  constructor () {
     this.symbolToOrdersCache = new NodeCache({stdTTL: parseInt(30)})
-
   }
 
   /**
@@ -13,7 +12,7 @@ class BitmartOrdersService {
    * @param symbol string
    * @param orders TokenOrders
    */
-  addOrders(symbol, orders) {
+  addOrders (symbol, orders) {
     this.symbolToOrdersCache.set(symbol, orders)
   }
 
@@ -22,8 +21,16 @@ class BitmartOrdersService {
    * @param symbol
    * @return {TokenOrders}
    */
-  getOrders(symbol) {
+  getOrders (symbol) {
     return this.symbolToOrdersCache.get(symbol)
+  }
+
+  /**
+   * Returns a list of cached symbols
+   * @return {string[]}
+   */
+  getSymbols () {
+    return this.symbolToOrdersCache.keys()
   }
 
 }
