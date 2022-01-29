@@ -18,7 +18,6 @@ class WebsocketClient {
     this.SYMBOL_PRECISIONS_MAP = {}
     this.socket = null
     this.accessToken = null
-    this.isSocketOpen = true
   }
 
   async login () {
@@ -115,7 +114,7 @@ class WebsocketClient {
     this.socket.onclose = () => {
       console.log(`[correlationId=${this.correlationId}] ${EXCHANGE} connection closed`)
       clearInterval(pingInterval)
-      this.isSocketOpen = false
+      this.subscribe(subscription, callback)
     }
 
     this.socket.onerror = (error) => {

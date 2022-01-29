@@ -294,10 +294,8 @@ function infiniteLoop () {
         .map(tokenConfig => getTokenInfo(tokenConfig, bitmartCurrencyList))
 
       allSettled(tokenPromises).then(results => {
-        if (debugEnabled) {
-          console.log('BM CACHED SYMBOLS: ' + bitmartOrdersService.getSymbols())
-          console.log(bitmartWebSocket.isSocketOpen ? 'BM WEBSOCKET OPEN' : 'BM WEBSOCCKET CLOSED')
-        }
+        console.log('BM CACHED SYMBOLS: ' + bitmartOrdersService.getSymbols())
+        console.log(bitmartWebSocket.socket.OPEN ? 'BM WEBSOCKET OPEN' : 'BM WEBSOCCKET CLOSED')
         const tokenValues = results.map(r => r.value).flat()
         printTokensTable(tokenValues)
         if (discordBotEnabled) {
