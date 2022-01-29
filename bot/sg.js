@@ -7,7 +7,7 @@ const MCONTENTLIB = require('./lib/token-lib/mcontent.js')
 const MOONSHOTLIB = require('./lib/token-lib/moonshot.js')
 const NAFTYLIB = require('./lib/token-lib/nafty.js')
 const SAFEMARSLIB = require('./lib/token-lib/safemars.js')
-const SAFEMOONLIB = require('./lib/token-lib/safemoon.js')
+const SAFEMOONLIB = require('./lib/token-lib/sfm.js')
 const SAFESTARLIB = require('./lib/token-lib/safestar.js')
 const YUMMYLIB = require('./lib/token-lib/yummy.js')
 const VANCATLIB = require('./lib/token-lib/vancat.js')
@@ -159,7 +159,7 @@ const mcontentPrice = new MCONTENTLIB.McontentPrice()
 const moonshotPrice = new MOONSHOTLIB.MoonshotPrice()
 const naftyPrice = new NAFTYLIB.NaftyPrice()
 const safeMarsPrice = new SAFEMARSLIB.SafeMarsPrice()
-const safeMoonPrice = new SAFEMOONLIB.SafeMoonPrice()
+const sfmPrice = new SAFEMOONLIB.SFMPrice()
 const safeStarPrice = new SAFESTARLIB.SafeStarPrice()
 const yummyPrice = new YUMMYLIB.YummyPrice()
 const vancatPrice = new VANCATLIB.VancatPrice()
@@ -373,11 +373,7 @@ function initTokenConfigurations () {
     ]),
     new TokenConfig.TokenConfiguration(naftyPrice, 'NAFTY', 0.1, [EXCHANGES.Exchanges.BITMART]),
     new TokenConfig.TokenConfiguration(safeMarsPrice, 'SAFEMARS', 0.04, [EXCHANGES.Exchanges.BITMART]),
-    // TODO UPDATE TO SFM
-    // new TokenConfig.TokenConfiguration(safeMoonPrice, 'SAFEMOON',  0.12, [
-    //   EXCHANGES.Exchanges.BITMART,
-    //   EXCHANGES.Exchanges.HOTBIT
-    // ]),
+    new TokenConfig.TokenConfiguration(sfmPrice, 'SFM',  0.0740866, [EXCHANGES.Exchanges.BITMART]),
     new TokenConfig.TokenConfiguration(safeStarPrice, 'SAFESTAR', 0.1, [EXCHANGES.Exchanges.BITMART]),
     new TokenConfig.TokenConfiguration(yummyPrice, 'YUMMY', 0.09, [EXCHANGES.Exchanges.BITMART]),
     new TokenConfig.TokenConfiguration(vancatPrice, 'VANCAT', 0.1, [EXCHANGES.Exchanges.BITMART]),
