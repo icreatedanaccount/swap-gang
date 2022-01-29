@@ -1,6 +1,5 @@
 const WebSocket = require('ws')
 const axios = require('axios')
-const CryptoJS = require('crypto-js')
 const pako = require('pako')
 const WS_UTILS = require('./utils')
 
@@ -74,6 +73,7 @@ class WebsocketClient {
     this.socket.onclose = () => {
       console.log(`[correlationId=${this.correlationId}] ${EXCHANGE} connection closed`)
       clearInterval(pingInterval)
+      // reconnect
       this.subscribe(subscription, callback)
     }
 
