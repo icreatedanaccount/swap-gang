@@ -1,15 +1,15 @@
 Pre-requisites:
 - git
 - nodejs
-- A discord bot configured
+- A discord bot configured (optional)
 
 Setup in a nut shell
 ```
 git clone https://github.com/icreatedanaccount/swap-gang.git sg
-cd sg/bot
-npm install
 mkdir secrets
 echo BOTTOKEN="YOURSECRETTGTOKENHERE" > ./secrets/.env
+cd sg/bot
+npm install
 node sg.js
 ```
 
