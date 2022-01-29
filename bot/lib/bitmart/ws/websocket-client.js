@@ -2,7 +2,6 @@ const WebSocket = require('ws')
 const axios = require('axios')
 const pako = require('pako')
 const WS_UTILS = require('./utils')
-
 const WEBSOCKET_URI = 'wss://ws-manager-compress.bitmart.com/api?protocol=1.1'
 const BASE_URL = 'https://api-cloud.bitmart.com/'
 const PRECISIONS_ENDPOINT = `${BASE_URL}spot/v1/symbols/details`
@@ -36,7 +35,7 @@ class WebsocketClient {
     let pingInterval
 
     this.socket.onopen = () => {
-      console.log(`[correlationId=${this.correlationId}] ${EXCHANGE} connection open`)
+      console.log(`[correlationId=${this.correlationId}] ${EXCHANGE} web socket connection open`)
       subscription.forEach((sub) => {
         this.socket.send(JSON.stringify(sub))
       })
@@ -71,14 +70,14 @@ class WebsocketClient {
     }
 
     this.socket.onclose = () => {
-      console.log(`[correlationId=${this.correlationId}] ${EXCHANGE} connection closed`)
+      console.log(`[correlationId=${this.correlationId}] ${EXCHANGE} web socket connection closed`)
       clearInterval(pingInterval)
       // reconnect
       this.subscribe(subscription, callback)
     }
 
     this.socket.onerror = (error) => {
-      console.log(`[correlationId=${this.correlationId}] error with ${EXCHANGE} connection because`, error)
+      console.log(`[correlationId=${this.correlationId}] web socket error with ${EXCHANGE} connection because`, error)
 
       // reconnect if error
       this.subscribe(subscription, callback)
@@ -101,13 +100,13 @@ class WebsocketClient {
 
       this.subscribe(subscription, (msg) => {
         const {
-          table, data: orders, errorCode,
+          table, data: orders, errorCode, errorMessage, event
         } = msg
         if (table === CHANNEL && errorCode == null) {
           callback(Object.assign(orders, {pair: orders.symbol}))
           return
         }
-        console.log(`[correlationId=${this.correlationId}] ${EXCHANGE} subscription error: ${WS_UTILS.WEBSOCKET_STATUS[errorCode]}`)
+        console.log(`[correlationId=${this.correlationId}] ${EXCHANGE} web socket subscription error: ${errorMessage} (${event})`)
       })
     })
   }
