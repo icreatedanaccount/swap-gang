@@ -1,15 +1,11 @@
-// A PornRocket library for common on-chain data. Currently just price data.
 const PANCAKESWAP_FACTORY_ADDR_V1 = '0xBCfCcbde45cE874adCB698cC183deBcF17952812';
 const PANCAKESWAP_FACTORY_ADDR_V2 = '0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73';
 const ADDRESS_BNB = '0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c';
-// TODO Map these from symbol name
-const ADDRESS_COIN = '0x42981d0bfbaf196529376ee702f2a9eb9092fcb5';
 const ADDRESS_USDT = '0xe9e7cea3dedca5984780bafc599bd69add087d56';
-const ENABLE_PANCAKESWAP_V1 = false;
-const ENABLE_PANCAKESWAP_V2 = true;
 const BigNumber = require('../bignumber');
 const Web3 = require('web3');
 const web3 = new Web3('https://bsc-dataseed1.binance.org:443');
+const CoinService = require('../../coin.service')
 // TODO LOCAL IMPORT FOR ABIS AT GETPRICE TIME
 const abi = require('../../abis/sfm.json');
 // TODO Handle in a Map
@@ -18,7 +14,8 @@ const tokenContract = new web3.eth.Contract(
   ADDRESS_COIN,
 );
 
-class ChainTokenService {
+
+class ChainService {
   pancakeswapFactoryAbi = require('../../abis/PancakeFactoryV2.json');
   pancakeswapPairAbi = require('../../abis/PancakePair.json');
   pancakeswapFactoryV1 = new web3.eth.Contract(
@@ -35,30 +32,23 @@ class ChainTokenService {
   }
 
   init = async function() {
-    this.decimals = 9
-    this.contractPairsA = [];
-    this.contractPairsB = [];
+    this.coinService = new CoinService.CoinService()
+    this.symbolContracts = new Map()
+    const symbols = this.coinService.getSymbols()
+    for (const symbol of symbols) {
+      const contractPairsA = [];
+      const contractPairsB = [];
 
-    if (ENABLE_PANCAKESWAP_V1) {
-      this.contractPairsA.push(
-        await this.getContractPair(this.pancakeswapFactoryV1, ADDRESS_COIN,
-          ADDRESS_BNB));
+      contractPairsA.push(
+        await this.getContractPair(this.pancakeswapFactoryV2, this.coinService.getAddress(symbol),
+        ADDRESS_BNB));
 
-      this.contractPairsB.push(
-        await this.getContractPair(this.pancakeswapFactoryV1, ADDRESS_BNB,
-          ADDRESS_USDT));
-    }
-
-    if (ENABLE_PANCAKESWAP_V2) {
-      this.contractPairsA.push(
-        await this.getContractPair(this.pancakeswapFactoryV2, ADDRESS_COIN,
-          ADDRESS_BNB));
-
-      this.contractPairsB.push(
+      contractPairsB.push(
         await this.getContractPair(this.pancakeswapFactoryV2, ADDRESS_BNB,
-          ADDRESS_USDT));
-    }
+        ADDRESS_USDT));
 
+      this.symbolContracts.set(symbol, {contractPairsA, contractPairsB})
+    }
   };
 
   getContractPair = async function(factory, address0, address1) {
@@ -125,14 +115,22 @@ class ChainTokenService {
     });
   };
 
-  getLatestPrice = async function() {
+  /**
+   * Gets the latest price from chain.
+   * @param symbol {string}
+   * @return {Promise<void>}
+   */
+  getLatestPrice = async function(symbol) {
+    if (!this.symbolContracts.has(symbol)) {
+      return null
+    }
     const reservesResultsA = await this.batchCalls(
-      this.contractPairsA.map(
+      this.symbolContracts.get(symbol).contractPairsA.map(
         (cp) => ({call: cp.methods.getReserves(), contract: cp})),
     );
 
     const reservesResultsB = await this.batchCalls(
-      this.contractPairsB.map(
+      this.symbolContracts.get(symbol).contractPairsB.map(
         (cp) => ({call: cp.methods.getReserves(), contract: cp})),
     );
 
@@ -142,9 +140,9 @@ class ChainTokenService {
     // Multiply pair A by pair B to get the USD value
     let price = pairPriceA.multipliedBy(pairPriceB);
 
-    // number is still a whole number, apply the proper decimal places from the contract (9)
-    return price.dividedBy(Math.pow(10, this.decimals));
+    // number is still a whole number, apply the proper decimal places from the contract
+    return price.dividedBy(Math.pow(10, this.coinService.getDecimals(symbol)));
   };
 }
 
-module.exports.ChainTokenService = ChainTokenService;
+module.exports.ChainTokenService = ChainService;
