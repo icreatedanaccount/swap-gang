@@ -127,10 +127,24 @@ const TokenConfig = require('./models/token-configuration')
 const TokenInfo = require('./models/token-info')
 const TokenOrdersFactory = require('./models/token-orders.factory')
 const BitmartOrdersService = require('./lib/bitmart/bitmart-orders.service')
+const CoinService = require('./lib/coin.service')
 const COLUMNS = require('./models/columns')
 const allSettled = require('promise.allsettled')
 
 const debugEnabled = process.env.DEBUG === 'true'
+
+// HOTBIT
+const hotbitApi = new HOTBITLIB.HotBitApi()
+
+// BITMART
+const bitmartApi = new BITMARTLIB.BitMartApi()
+const bitmartWebSocket = new BITMARTWS.WebsocketClient(1)
+const bitmartOrdersService = new BitmartOrdersService.BitmartOrdersService()
+
+// MISC SERVICES
+let coinService = null
+
+let tokenConfigurations = []
 
 // DISCORD
 const discordBotEnabled = process.env.BOTTOKEN != null
@@ -148,6 +162,9 @@ const image = new Image({filepath: './images/swapgang.png'})
 image.write(function (err, rendered) {
   console.log(rendered)
   console.log('Full Hotbit Support!')
+  console.log('--------------------')
+  console.log('')
+  coinService = new CoinService.CoinService()
 })
 
 // TOKENS LIBRARIES
@@ -264,16 +281,6 @@ const wowPrice = new WOWLIB.WowPrice()
 const xiasiPrice = new XIASILIB.XiasiPrice()
 const xmnPrice = new XMNLIB.XmnPrice()
 const alpacaPrice = new ALPACALIB.AlpacaPrice()
-
-// HOTBIT API
-const hotbitApi = new HOTBITLIB.HotBitApi()
-
-// BITMART API
-const bitmartApi = new BITMARTLIB.BitMartApi()
-const bitmartWebSocket = new BITMARTWS.WebsocketClient(1)
-const bitmartOrdersService = new BitmartOrdersService.BitmartOrdersService()
-
-let tokenConfigurations = []
 
 initTokenConfigurations()
 initBitmartWebSocketStream()
