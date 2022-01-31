@@ -437,7 +437,8 @@ ${maxAskPrice}`
    * @returns {boolean}
    */
   pricesSet () {
-    return !isNaN(this.pancakePrice) && !isNaN(this.bestAskPrice)
+    return this.pancakePrice != null && !isNaN(this.pancakePrice) &&
+      this.bestAskPrice != null && !isNaN(this.bestAskPrice)
   }
 
   /**
