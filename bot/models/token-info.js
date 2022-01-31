@@ -26,7 +26,7 @@ class TokenInfo {
     this.symbolShort = symbol
     this.symbol = symbol + '_USDT'
     this.pancakePrice = pancakePrice
-    this.bestAskPrice = orders.getBestSellOrderPrice()
+    this.bestAskPrice = orders ? orders.getBestSellOrderPrice() : NaN
     this.bitMartOrders = orders
     this.exchange = exchange
 

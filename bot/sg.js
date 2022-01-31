@@ -7,7 +7,7 @@ const MCONTENTLIB = require('./lib/token-lib/mcontent.js')
 const MOONSHOTLIB = require('./lib/token-lib/moonshot.js')
 const NAFTYLIB = require('./lib/token-lib/nafty.js')
 const SAFEMARSLIB = require('./lib/token-lib/safemars.js')
-const SAFEMOONLIB = require('./lib/token-lib/safemoon.js')
+const SAFEMOONLIB = require('./lib/token-lib/sfm.js')
 const SAFESTARLIB = require('./lib/token-lib/safestar.js')
 const YUMMYLIB = require('./lib/token-lib/yummy.js')
 const VANCATLIB = require('./lib/token-lib/vancat.js')
@@ -114,6 +114,7 @@ const XMNLIB = require('./lib/token-lib/xmn')
 const ALPACALIB = require('./lib/token-lib/alpaca')
 
 const BITMARTLIB = require('./lib/bitmart/bitmartlib')
+const BITMARTWS = require('./lib/bitmart/ws/websocket-client')
 const HOTBITLIB = require('./lib/hotbit/hotbit')
 
 // OTHER LIBRARIES AND MODELS
@@ -122,13 +123,30 @@ const DISCORDBOTLIB = require('./discord/discord-bot')
 const NodeCache = require('node-cache')
 const Image = require('ascii-art-image')
 const Table = require('cli-table')
-const TOKENINFO = require('./models/token-info')
-const TOKENORDERS = require('./models/token-orders')
-const TOKENORDERSFACTORY = require('./models/token-orders.factory')
+const TokenConfig = require('./models/token-configuration')
+const TokenInfo = require('./models/token-info')
+const TokenOrdersFactory = require('./models/token-orders.factory')
+const BitmartOrdersService = require('./lib/bitmart/bitmart-orders.service')
+const ChainService = require('./lib/token-lib/chain/chain.service')
 const COLUMNS = require('./models/columns')
 const allSettled = require('promise.allsettled')
 
 const debugEnabled = process.env.DEBUG === 'true'
+
+// HOTBIT
+const hotbitApi = new HOTBITLIB.HotBitApi()
+
+// BITMART
+const bitmartApi = new BITMARTLIB.BitMartApi()
+const bitmartWebSocket = new BITMARTWS.WebsocketClient(1)
+const bitmartOrdersService = new BitmartOrdersService.BitmartOrdersService()
+
+// CHAIN
+let chainService = null
+
+let tokenConfigurations = []
+
+// DISCORD
 const discordBotEnabled = process.env.BOTTOKEN != null
 let discordBot = null
 let profitNotificationCache = null
@@ -138,11 +156,7 @@ if (discordBotEnabled) {
   profitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
   reverseProfitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
 }
-const image = new Image({filepath: './images/swapgang.png'})
-image.write(function (err, rendered) {
-  console.log(rendered)
-  console.log('Full Hotbit Support!')
-})
+
 
 // TOKENS LIBRARIES
 const prPrice = new PORNROCKETLIB.PornRocketPrice()
@@ -153,7 +167,7 @@ const mcontentPrice = new MCONTENTLIB.McontentPrice()
 const moonshotPrice = new MOONSHOTLIB.MoonshotPrice()
 const naftyPrice = new NAFTYLIB.NaftyPrice()
 const safeMarsPrice = new SAFEMARSLIB.SafeMarsPrice()
-const safeMoonPrice = new SAFEMOONLIB.SafeMoonPrice()
+const sfmPrice = new SAFEMOONLIB.SFMPrice()
 const safeStarPrice = new SAFESTARLIB.SafeStarPrice()
 const yummyPrice = new YUMMYLIB.YummyPrice()
 const vancatPrice = new VANCATLIB.VancatPrice()
@@ -259,170 +273,38 @@ const xiasiPrice = new XIASILIB.XiasiPrice()
 const xmnPrice = new XMNLIB.XmnPrice()
 const alpacaPrice = new ALPACALIB.AlpacaPrice()
 
-// BITMART API
-const bitmartApi = new BITMARTLIB.BitMartApi()
 
-// HOTBIT API
-const hotbitApi = new HOTBITLIB.HotBitApi()
+// IMAGE
+const image = new Image({filepath: './images/swapgang.png'})
+image.write(function (err, rendered) {
+  console.log(rendered)
+  console.log('WEB (3) SOCKETS')
+  console.log('--------------------')
+  console.log('')
+  chainService = new ChainService.ChainService()
+  chainService.init(() => {
+    initTokenConfigurations()
+    initBitmartWebSocketStream()
+    infiniteLoop()
+  })
+})
 
+
+/**
+ * Main loop. Will call getTokenInfo for all tokens and wait for all Promises
+ * to settle to then print and send discord notifications (if enabled).
+ */
 function infiniteLoop () {
   setTimeout(async () => {
     try {
       // Get currencies list
       const bitmartCurrencyList = await bitmartApi.getCurrencies()
 
-      const tokens = [
-        getTokenInfo(prPrice, 'PORNROCKET', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(elongatePrice, 'ELONGATE', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(energyxPrice, 'ENERGYX', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(karenPrice, 'KAREN', bitmartCurrencyList, 0.08, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(mcontentPrice, 'MCONTENT', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(moonshotPrice, 'MOONSHOT', bitmartCurrencyList, 0.1, [
-          EXCHANGES.Exchanges.BITMART,
-          EXCHANGES.Exchanges.HOTBIT
-        ]),
-        getTokenInfo(naftyPrice, 'NAFTY', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(safeMarsPrice, 'SAFEMARS', bitmartCurrencyList, 0.04, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(safeMoonPrice, 'SAFEMOON', bitmartCurrencyList, 0.12, [
-          EXCHANGES.Exchanges.BITMART,
-          EXCHANGES.Exchanges.HOTBIT
-        ]),
-        getTokenInfo(safeStarPrice, 'SAFESTAR', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(yummyPrice, 'YUMMY', bitmartCurrencyList, 0.09, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(vancatPrice, 'VANCAT', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(milPrice, 'MIL', bitmartCurrencyList, 0.08, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(assPrice, 'ASS', bitmartCurrencyList, 0.1, [
-          EXCHANGES.Exchanges.BITMART,
-          EXCHANGES.Exchanges.HOTBIT
-        ]),
-        getTokenInfo(daddydogePrice, 'DADDYDOGE', bitmartCurrencyList, 0.09, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(pigPrice, 'PIG', bitmartCurrencyList, 0.05, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(lovelyPrice, 'LOVELY', bitmartCurrencyList, 0, [
-          EXCHANGES.Exchanges.BITMART,
-          EXCHANGES.Exchanges.HOTBIT
-        ]),
-        getTokenInfo(foxPrice, 'FOX', bitmartCurrencyList, 0.12, [
-          EXCHANGES.Exchanges.BITMART,
-          EXCHANGES.Exchanges.HOTBIT
-        ]),
-        getTokenInfo(papelPrice, 'PAPEL', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(cluPrice, 'CLU', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(hoglPrice, 'HOGL', bitmartCurrencyList, 0.06, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(gfcePrice, 'GFCE', bitmartCurrencyList, 0.02, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(bsfmPrice, 'BSFM', bitmartCurrencyList, 0.15, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(leosPrice, 'LEOS', bitmartCurrencyList, 0.02, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(wsgPrice, 'WSG', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(blpPrice, 'BLP', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(tctPrice, 'TCT', bitmartCurrencyList, 0.09, [
-          EXCHANGES.Exchanges.BITMART,
-          EXCHANGES.Exchanges.HOTBIT
-        ]),
-        getTokenInfo(lordzPrice, '$LORDZ', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(stopelonPrice, 'STOPELON', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(lexiPrice, 'LEXI', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(freePrice, 'FREE', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(tastePrice, 'TASTE', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(heroPrice, '$HERO', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(propelPrice, 'PROPEL', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(babyPrice, 'BABY', bitmartCurrencyList, 0, [
-          EXCHANGES.Exchanges.BITMART,
-          EXCHANGES.Exchanges.HOTBIT
-        ]),
-        getTokenInfo(betuPrice, 'BETU', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(crdnPrice, '$CRDN', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(afenPrice, 'AFEN', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(alicePrice, 'ALICE', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(alleyPrice, 'ALLEY', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(amcPrice, 'AMC', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(anyPrice, 'ANY', bitmartCurrencyList, 0, [
-          EXCHANGES.Exchanges.BITMART,
-          EXCHANGES.Exchanges.HOTBIT
-        ]),
-        getTokenInfo(bbtPrice, 'BBT', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(buggPrice, 'BUGG', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(wsbPrice, 'WSB', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(vcspermPrice, 'VCSPERM', bitmartCurrencyList, .1, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(dbzPrice, 'DBZ', bitmartCurrencyList, 0.04, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(mrcrPrice, 'MRCR', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(eternalPrice, 'ETERNAL', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(goalPrice, 'GOAL', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(dfcPrice, 'DFC', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(cttPrice, 'CTT', bitmartCurrencyList, 0.05, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(bondlyPrice, 'BONDLY', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(bustPrice, 'BUST', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(desPrice, 'DES', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(dvdxPrice, 'DVDX', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(egrPrice, 'EGR', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(stackPrice, 'STACK', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(uselessPrice, 'USELESS', bitmartCurrencyList, 0.08, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(finePrice, 'FINE', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(fuelPrice, 'FUEL', bitmartCurrencyList, 0.02, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(fukuPrice, 'FUKU', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(ghcPrice, 'GHC', bitmartCurrencyList, 0.1, [
-          EXCHANGES.Exchanges.BITMART,
-          EXCHANGES.Exchanges.HOTBIT
-        ]),
-        getTokenInfo(ghdPrice, 'GHD', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(hodPrice, 'HOD', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(hugoPrice, 'HUGO', bitmartCurrencyList, 0.02, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(jadePrice, 'JADE', bitmartCurrencyList, 0, [
-          EXCHANGES.Exchanges.BITMART,
-          EXCHANGES.Exchanges.HOTBIT
-        ]),
-        getTokenInfo(juldPrice, 'JULD', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(kingshibPrice, 'KINGSHIB', bitmartCurrencyList, 0.12, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(lancPrice, 'LANC', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(moniPrice, 'MONI', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(naosPrice, 'NAOS', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(pizaPrice, 'PIZA', bitmartCurrencyList, 0, [
-          EXCHANGES.Exchanges.BITMART,
-          EXCHANGES.Exchanges.HOTBIT
-        ]),
-        getTokenInfo(pkrPrice, 'PKR', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.BITMART]),
-        getTokenInfo(acxPrice, 'ACX', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(alphaPrice, 'ALPHA', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(arvPrice, 'ARV', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(babyShibaPrice, 'BABYSHIBA', bitmartCurrencyList, 0.11, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(baseRewardPrice, 'BASEREWARD', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(beltPrice, 'BELT', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(bfiPrice, 'BFI', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(bprivaPrice, 'BPRIVA', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(bryPrice, 'BRY', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(c98Price, 'C98', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(carmaPrice, 'CARMA', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(catgirlPrice, 'CATGIRL', bitmartCurrencyList, 0.05, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(corgiPrice, 'CORGI', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(dbtPrice, 'DBT', bitmartCurrencyList, 0.12, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(dftbscPrice, 'DFTBSC', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(dfyPrice, 'DFY', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(ectPrice, 'ECT', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(epsPrice, 'EPS', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(greedPrice, 'GREED', bitmartCurrencyList, 0.15, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(jindPrice, 'JIND', bitmartCurrencyList, 0.03, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(kabosuPrice, 'KABOSU', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(lilflokiPrice, 'LILFLOKI', bitmartCurrencyList, 0.13, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(moonlightPrice, 'MOONLIGHT', bitmartCurrencyList, 0.07, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(nasadogePrice, 'NASADOGE', bitmartCurrencyList, 0.13, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(oddzPrice, 'ODDZ', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(pabloPrice, 'PABLO', bitmartCurrencyList, 0.11, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(ppolPrice, 'PPOL', bitmartCurrencyList, 0.10, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(pswapPrice, 'PSWAP', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(refiPrice, 'REFI', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(rythmPrice, 'RYTHM', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(sfpPrice, 'SFP', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(shibacashPrice, 'SHIBACASH', bitmartCurrencyList, 0.1, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(tabooPrice, 'TABOO', bitmartCurrencyList, 0.07, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(tkoPrice, 'TKO', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(waivPrice, 'WAIV', bitmartCurrencyList, 0.008, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(wowPrice, 'WOW', bitmartCurrencyList, 0, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(xiasiPrice, 'XIASI', bitmartCurrencyList, 0.08, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(xmnPrice, 'XMN', bitmartCurrencyList, 0.08, [EXCHANGES.Exchanges.HOTBIT]),
-        getTokenInfo(alpacaPrice, 'ALPACA', bitmartCurrencyList, 0, [
-          EXCHANGES.Exchanges.BITMART,
-          EXCHANGES.Exchanges.HOTBIT
-        ]),
-      ]
-      allSettled(tokens).then(results => {
+      const tokenPromises = tokenConfigurations
+        .filter(tokenConfig => tokenConfig != null)
+        .map(tokenConfig => getTokenInfo(tokenConfig, bitmartCurrencyList))
+
+      allSettled(tokenPromises).then(results => {
         const tokenValues = results.map(r => r.value).flat()
         printTokensTable(tokenValues)
         if (discordBotEnabled) {
@@ -439,8 +321,6 @@ function infiniteLoop () {
     infiniteLoop()
   }, 5000)
 }
-
-infiniteLoop()
 
 function printTokensTable (tokens, maxTokens = 20) {
   const table = new Table({head: COLUMNS.COLUMN_NAMES, colWidths: COLUMNS.COLUMN_SIZES})
@@ -487,32 +367,201 @@ function sendNotifications (tokens, cache, threshold = Number(process.env.PROFIT
 }
 
 /**
+ * Initializes token configurations.
+ */
+function initTokenConfigurations () {
+  tokenConfigurations = [
+    new TokenConfig.TokenConfiguration(prPrice, 'PORNROCKET', 0.1, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(elongatePrice, 'ELONGATE', 0.1, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(energyxPrice, 'ENERGYX', 0.1, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(karenPrice, 'KAREN', 0.08, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(mcontentPrice, 'MCONTENT', 0.1, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(moonshotPrice, 'MOONSHOT', 0.1, [
+      EXCHANGES.Exchanges.BITMART,
+      EXCHANGES.Exchanges.HOTBIT
+    ]),
+    new TokenConfig.TokenConfiguration(naftyPrice, 'NAFTY', 0.1, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(safeMarsPrice, 'SAFEMARS', 0.04, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(sfmPrice, 'SFM',  0.0740866, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(safeStarPrice, 'SAFESTAR', 0.1, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(yummyPrice, 'YUMMY', 0.09, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(vancatPrice, 'VANCAT', 0.1, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(milPrice, 'MIL', 0.08, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(assPrice, 'ASS', 0.1, [
+      EXCHANGES.Exchanges.BITMART,
+      EXCHANGES.Exchanges.HOTBIT
+    ]),
+    new TokenConfig.TokenConfiguration(daddydogePrice, 'DADDYDOGE', 0.09, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(pigPrice, 'PIG', 0.05, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(lovelyPrice, 'LOVELY', 0, [
+      EXCHANGES.Exchanges.BITMART,
+      EXCHANGES.Exchanges.HOTBIT
+    ]),
+    new TokenConfig.TokenConfiguration(foxPrice, 'FOX', 0.12, [
+      EXCHANGES.Exchanges.BITMART,
+      EXCHANGES.Exchanges.HOTBIT
+    ]),
+    new TokenConfig.TokenConfiguration(papelPrice, 'PAPEL', 0.1, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(cluPrice, 'CLU', 0.1, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(hoglPrice, 'HOGL', 0.06, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(gfcePrice, 'GFCE', 0.02, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(bsfmPrice, 'BSFM', 0.15, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(leosPrice, 'LEOS', 0.02, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(wsgPrice, 'WSG', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(blpPrice, 'BLP', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(tctPrice, 'TCT', 0.09, [
+      EXCHANGES.Exchanges.BITMART,
+      EXCHANGES.Exchanges.HOTBIT
+    ], [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(lordzPrice, '$LORDZ', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(stopelonPrice, 'STOPELON', 0.1, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(lexiPrice, 'LEXI', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(freePrice, 'FREE', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(tastePrice, 'TASTE', 0.1, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(heroPrice, '$HERO', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(propelPrice, 'PROPEL', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(babyPrice, 'BABY', 0, [
+      EXCHANGES.Exchanges.BITMART,
+      EXCHANGES.Exchanges.HOTBIT
+    ]),
+    new TokenConfig.TokenConfiguration(betuPrice, 'BETU', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(crdnPrice, '$CRDN', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(afenPrice, 'AFEN', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(alicePrice, 'ALICE', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(alleyPrice, 'ALLEY', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(amcPrice, 'AMC', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(anyPrice, 'ANY', 0, [
+      EXCHANGES.Exchanges.BITMART,
+      EXCHANGES.Exchanges.HOTBIT
+    ]),
+    new TokenConfig.TokenConfiguration(bbtPrice, 'BBT', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(buggPrice, 'BUGG', 0.1, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(wsbPrice, 'WSB', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(vcspermPrice, 'VCSPERM', .1, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(dbzPrice, 'DBZ', 0.04, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(mrcrPrice, 'MRCR', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(eternalPrice, 'ETERNAL', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(goalPrice, 'GOAL', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(dfcPrice, 'DFC', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(cttPrice, 'CTT', 0.05, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(bondlyPrice, 'BONDLY', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(bustPrice, 'BUST', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(desPrice, 'DES', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(dvdxPrice, 'DVDX', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(egrPrice, 'EGR', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(stackPrice, 'STACK', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(uselessPrice, 'USELESS', 0.08, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(finePrice, 'FINE', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(fuelPrice, 'FUEL', 0.02, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(fukuPrice, 'FUKU', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(ghcPrice, 'GHC', 0.1, [
+      EXCHANGES.Exchanges.BITMART,
+      EXCHANGES.Exchanges.HOTBIT
+    ]),
+    new TokenConfig.TokenConfiguration(ghdPrice, 'GHD', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(hodPrice, 'HOD', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(hugoPrice, 'HUGO', 0.02, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(jadePrice, 'JADE', 0, [
+      EXCHANGES.Exchanges.BITMART,
+      EXCHANGES.Exchanges.HOTBIT
+    ]),
+    new TokenConfig.TokenConfiguration(juldPrice, 'JULD', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(kingshibPrice, 'KINGSHIB', 0.12, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(lancPrice, 'LANC', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(moniPrice, 'MONI', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(naosPrice, 'NAOS', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(pizaPrice, 'PIZA', 0, [
+      EXCHANGES.Exchanges.BITMART,
+      EXCHANGES.Exchanges.HOTBIT
+    ]),
+    new TokenConfig.TokenConfiguration(pkrPrice, 'PKR', 0, [EXCHANGES.Exchanges.BITMART]),
+    new TokenConfig.TokenConfiguration(acxPrice, 'ACX', 0, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(alphaPrice, 'ALPHA', 0, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(arvPrice, 'ARV', 0, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(babyShibaPrice, 'BABYSHIBA', 0.11, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(baseRewardPrice, 'BASEREWARD', 0, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(beltPrice, 'BELT', 0, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(bfiPrice, 'BFI', 0, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(bprivaPrice, 'BPRIVA', 0, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(bryPrice, 'BRY', 0, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(c98Price, 'C98', 0, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(carmaPrice, 'CARMA', 0.1, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(catgirlPrice, 'CATGIRL', 0.05, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(corgiPrice, 'CORGI', 0, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(dbtPrice, 'DBT', 0.12, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(dftbscPrice, 'DFTBSC', 0, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(dfyPrice, 'DFY', 0, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(ectPrice, 'ECT', 0.1, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(epsPrice, 'EPS', 0, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(greedPrice, 'GREED', 0.15, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(jindPrice, 'JIND', 0.03, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(kabosuPrice, 'KABOSU', 0.1, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(lilflokiPrice, 'LILFLOKI', 0.13, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(moonlightPrice, 'MOONLIGHT', 0.07, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(nasadogePrice, 'NASADOGE', 0.13, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(oddzPrice, 'ODDZ', 0, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(pabloPrice, 'PABLO', 0.11, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(ppolPrice, 'PPOL', 0.10, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(pswapPrice, 'PSWAP', 0, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(refiPrice, 'REFI', 0, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(rythmPrice, 'RYTHM', 0.1, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(sfpPrice, 'SFP', 0, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(shibacashPrice, 'SHIBACASH', 0.1, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(tabooPrice, 'TABOO', 0.07, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(tkoPrice, 'TKO', 0, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(waivPrice, 'WAIV', 0.008, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(wowPrice, 'WOW', 0, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(xiasiPrice, 'XIASI', 0.08, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(xmnPrice, 'XMN', 0.08, [EXCHANGES.Exchanges.HOTBIT]),
+    new TokenConfig.TokenConfiguration(alpacaPrice, 'ALPACA', 0, [
+      EXCHANGES.Exchanges.BITMART,
+      EXCHANGES.Exchanges.HOTBIT
+    ]),
+  ]
+}
+
+/**
+ * Initializes the Bitmart web socket stream to fetch order books.
+ */
+function initBitmartWebSocketStream () {
+  bitmartWebSocket.subscribeOrders(
+    tokenConfigurations
+      .filter(token => token.exchanges.includes(EXCHANGES.Exchanges.BITMART))
+      .map(token => token.symbol), (orders) => {
+      orders.forEach(o =>
+        bitmartOrdersService.addOrders(
+          o.symbol,
+          TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(o)
+        )
+      )
+    }
+  )
+}
+
+/**
  *
- * @param onChainPriceLib
- * @param symbol
+ * @param tokenConfig {TokenConfiguration}
  * @param currencyList
- * @param tax
- * @param exchanges
  * @param symbolSuffix
  * @return {Promise<Array>}
  */
-async function getTokenInfo (onChainPriceLib, symbol, currencyList, tax, exchanges, symbolSuffix = 'USDT') {
+async function getTokenInfo (tokenConfig, currencyList, symbolSuffix = 'USDT') {
   let pancakePrice = NaN
   const tokenInfos = []
   try {
-    pancakePrice = await onChainPriceLib.getLatestPrice()
+    pancakePrice = await tokenConfig.chainLib.getLatestPrice()
   }
   catch (e) {
-    console.error('Error fetching prices on chain for: ' + symbol)
+    console.error('Error fetching prices on chain for: ' + tokenConfig.symbol)
     if (debugEnabled) {
       console.error(e)
     }
   }
-  if (exchanges.includes(EXCHANGES.Exchanges.BITMART)) {
-    tokenInfos.push(await getBitmartTokenInfo(pancakePrice, symbol, currencyList, tax, symbolSuffix))
+  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.BITMART)) {
+    tokenInfos.push(getBitmartTokenInfo(pancakePrice, tokenConfig.symbol, currencyList, tokenConfig.tax, symbolSuffix))
   }
-  if (exchanges.includes(EXCHANGES.Exchanges.HOTBIT)) {
-    tokenInfos.push(await getHotbitTokenInfo(pancakePrice, symbol, tax, symbolSuffix))
+  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.HOTBIT)) {
+    tokenInfos.push(await getHotbitTokenInfo(pancakePrice, tokenConfig, symbolSuffix))
   }
   return tokenInfos
 }
@@ -526,10 +575,15 @@ async function getTokenInfo (onChainPriceLib, symbol, currencyList, tax, exchang
  * @param symbolSuffix
  * @return {Promise<TokenInfo>}
  */
-async function getBitmartTokenInfo (pancakePrice, symbol, currencyList, tax, symbolSuffix) {
-  let orders = null
+function getBitmartTokenInfo (pancakePrice, symbol, currencyList, tax, symbolSuffix) {
   try {
-    orders = await bitmartApi.getOrderBook(symbol + '_' + symbolSuffix)
+    return new TokenInfo.TokenInfo(
+      symbol,
+      pancakePrice,
+      tax,
+      bitmartOrdersService.getOrders(symbol + '_' + 'USDT'),
+      getCurrencyInfo(symbol, currencyList),
+      EXCHANGES.Exchanges.BITMART)
   }
   catch (e) {
     console.error('Error fetching ' + EXCHANGES.Exchanges.BITMART + ' prices for: ' + symbol)
@@ -537,40 +591,35 @@ async function getBitmartTokenInfo (pancakePrice, symbol, currencyList, tax, sym
       console.error(e)
     }
   }
-  return new TOKENINFO.TokenInfo(
-    symbol,
-    pancakePrice,
-    tax,
-    new TOKENORDERS.TokenOrders(orders),
-    getCurrencyInfo(symbol, currencyList),
-    EXCHANGES.Exchanges.BITMART)
 }
 
 /**
  * Create and return a {EXCHANGES.Exchange.HOTBIT} TokenInfo
  * @param pancakePrice
- * @param symbol
- * @param tax
+ * @param tokenConfig {TokenConfiguration}
  * @param symbolSuffix
  * @return {Promise<TokenInfo>}
  */
-async function getHotbitTokenInfo (pancakePrice, symbol, tax, symbolSuffix) {
+async function getHotbitTokenInfo (pancakePrice, tokenConfig, symbolSuffix) {
   let orders = null
   try {
-    orders = await hotbitApi.getOrderBook(symbol + '/' + symbolSuffix)
+    orders = await hotbitApi.getOrderBook(tokenConfig.symbol + '/' + symbolSuffix)
   }
   catch (e) {
-    console.error('Error fetching ' + EXCHANGES.Exchanges.HOTBIT + ' prices for: ' + symbol)
+    console.error('Error fetching ' + EXCHANGES.Exchanges.HOTBIT + ' prices for: ' + tokenConfig.symbol)
     if (debugEnabled) {
       console.error(e)
     }
   }
-  return new TOKENINFO.TokenInfo(
-    symbol,
+  return new TokenInfo.TokenInfo(
+    tokenConfig.symbol,
     pancakePrice,
-    tax,
-    TOKENORDERSFACTORY.TokenOrdersFactory.fromHotbitTokenOrders(orders),
-    null,
+    tokenConfig.tax,
+    TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders),
+    {
+      withdraw_enabled:
+        !tokenConfig.disabledReverseExchanges.includes(EXCHANGES.Exchanges.HOTBIT)
+    },
     EXCHANGES.Exchanges.HOTBIT)
 }
 
