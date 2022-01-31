@@ -127,7 +127,7 @@ const TokenConfig = require('./models/token-configuration')
 const TokenInfo = require('./models/token-info')
 const TokenOrdersFactory = require('./models/token-orders.factory')
 const BitmartOrdersService = require('./lib/bitmart/bitmart-orders.service')
-const CoinService = require('./lib/coin.service')
+const ChainService = require('./lib/token-lib/chain/chain.service')
 const COLUMNS = require('./models/columns')
 const allSettled = require('promise.allsettled')
 
@@ -141,8 +141,8 @@ const bitmartApi = new BITMARTLIB.BitMartApi()
 const bitmartWebSocket = new BITMARTWS.WebsocketClient(1)
 const bitmartOrdersService = new BitmartOrdersService.BitmartOrdersService()
 
-// MISC SERVICES
-let coinService = null
+// CHAIN
+let chainService = null
 
 let tokenConfigurations = []
 
@@ -157,15 +157,6 @@ if (discordBotEnabled) {
   reverseProfitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
 }
 
-// IMAGE
-const image = new Image({filepath: './images/swapgang.png'})
-image.write(function (err, rendered) {
-  console.log(rendered)
-  console.log('Full Hotbit Support!')
-  console.log('--------------------')
-  console.log('')
-  coinService = new CoinService.CoinService()
-})
 
 // TOKENS LIBRARIES
 const prPrice = new PORNROCKETLIB.PornRocketPrice()
@@ -282,9 +273,22 @@ const xiasiPrice = new XIASILIB.XiasiPrice()
 const xmnPrice = new XMNLIB.XmnPrice()
 const alpacaPrice = new ALPACALIB.AlpacaPrice()
 
-initTokenConfigurations()
-initBitmartWebSocketStream()
-infiniteLoop()
+
+// IMAGE
+const image = new Image({filepath: './images/swapgang.png'})
+image.write(function (err, rendered) {
+  console.log(rendered)
+  console.log('Full Hotbit Support!')
+  console.log('--------------------')
+  console.log('')
+  chainService = new ChainService.ChainService()
+  chainService.init(() => {
+    initTokenConfigurations()
+    initBitmartWebSocketStream()
+    infiniteLoop()
+  })
+})
+
 
 /**
  * Main loop. Will call getTokenInfo for all tokens and wait for all Promises
@@ -301,8 +305,6 @@ function infiniteLoop () {
         .map(tokenConfig => getTokenInfo(tokenConfig, bitmartCurrencyList))
 
       allSettled(tokenPromises).then(results => {
-        console.log('BM CACHED SYMBOLS: ' + bitmartOrdersService.getSymbols())
-        console.log(bitmartWebSocket.socket.OPEN ? 'BM WEBSOCKET OPEN' : 'BM WEBSOCCKET CLOSED')
         const tokenValues = results.map(r => r.value).flat()
         printTokensTable(tokenValues)
         if (discordBotEnabled) {
