@@ -104,10 +104,6 @@ class ChainService {
         this.getAddress(symbol),
       )
 
-      if (symbol === 'YUMMY') {
-        console.log('e')
-      }
-
       this.symbolDecimalsMap.set(symbol,
         !!coin[DECIMALS_COLUMN] ?
           coin[DECIMALS_COLUMN] : tokenContract.methods && typeof tokenContract.methods.decimals === 'function' ?
@@ -149,10 +145,10 @@ class ChainService {
     if (coin[IS_BITMART_EXCHANGE_COLUMN] === 'YES') {
       exchanges.push(EXCHANGES.Exchanges.BITMART)
     }
-    if (coin[IS_HOTBIT_EXCHANGE_COLUMN === 'YES']) {
+    if (coin[IS_HOTBIT_EXCHANGE_COLUMN] === 'YES') {
       exchanges.push(EXCHANGES.Exchanges.HOTBIT)
     }
-    if (coin[IS_LATOKEN_EXCHANGE_COLUMN === 'YES']) {
+    if (coin[IS_LATOKEN_EXCHANGE_COLUMN] === 'YES') {
       exchanges.push(EXCHANGES.Exchanges.LATOKEN)
     }
     this.symbolExchanges.set(symbol, exchanges)

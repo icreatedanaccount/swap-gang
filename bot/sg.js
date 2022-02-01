@@ -35,11 +35,6 @@ const discordBotEnabled = process.env.BOTTOKEN != null
 let discordBot = null
 let profitNotificationCache = null
 let reverseProfitNotificationCache = null
-if (discordBotEnabled) {
-  discordBot = new DISCORDBOTLIB.DiscordBot()
-  profitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
-  reverseProfitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
-}
 
 // IMAGE
 const image = new Image({filepath: './images/swapgang.png'})
@@ -50,6 +45,11 @@ image.write(function (err, rendered) {
   console.log('')
   chainService = new ChainService.ChainService()
   chainService.init(() => {
+    if (discordBotEnabled) {
+      discordBot = new DISCORDBOTLIB.DiscordBot()
+      profitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
+      reverseProfitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
+    }
     tokenConfigurations = chainService.getTokenConfigurations()
     initBitmartWebSocketStream()
     infiniteLoop()
