@@ -19,6 +19,7 @@ const TAX_COLUMN = 'Tax %'
 const CONTRACT_ADDRESS_COLUMN = 'Contract Address'
 const DECIMALS_COLUMN = 'Decimals'
 const ABI_COLUMN = 'contract ABIS'
+const IS_REMOVED_COLUMN = 'Removed'
 const IS_BITMART_EXCHANGE_COLUMN = 'Bitmart Exchange'
 const IS_HOTBIT_EXCHANGE_COLUMN = 'Hotbit Exchange'
 const IS_LATOKEN_EXCHANGE_COLUMN = 'Latoken Exchange'
@@ -55,7 +56,11 @@ class ChainService {
     console.log('Loading coin data from: ' + dataPath + ' ...')
     fs.createReadStream(dataPath)
       .pipe(csv())
-      .on('data', (data) => !!data[TOKEN_NAME_COLUMN] ? this.coins.push(data) : null)
+      .on('data', (data) => {
+        if (!!data[TOKEN_NAME_COLUMN] && data[IS_REMOVED_COLUMN] === 'NO') {
+          this.coins.push(data)
+        }
+      })
       .on('end', () => this.populateMappings(this.coins, callback))
   }
 
@@ -98,6 +103,10 @@ class ChainService {
         this.getABI(symbol),
         this.getAddress(symbol),
       )
+
+      if (symbol === 'YUMMY') {
+        console.log('e')
+      }
 
       this.symbolDecimalsMap.set(symbol,
         !!coin[DECIMALS_COLUMN] ?
