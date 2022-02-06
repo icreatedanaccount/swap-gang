@@ -41,6 +41,7 @@ class ChainService {
     this.symbolAddressMap = new Map()
     this.symbolTaxMap = new Map()
     this.symbolDecimalsMap = new Map()
+    this.symbolContractDecimalsMap = new Map()
     this.symbolABIMap = new Map()
     this.symbolContracts = new Map()
     this.symbolExchanges = new Map()
@@ -104,11 +105,14 @@ class ChainService {
         this.getAddress(symbol),
       )
 
+      const contractDecimals = tokenContract.methods && typeof tokenContract.methods.decimals === 'function' ?
+        await tokenContract.methods.decimals().call() : 0
+
       this.symbolDecimalsMap.set(symbol,
         !!coin[DECIMALS_COLUMN] ?
-          coin[DECIMALS_COLUMN] : tokenContract.methods && typeof tokenContract.methods.decimals === 'function' ?
-          await tokenContract.methods.decimals().call() : 0
+          coin[DECIMALS_COLUMN] : contractDecimals
       )
+      this.symbolContractDecimalsMap.set(symbol, contractDecimals)
 
       this.populateCoinExchanges(coin, symbol)
     }
@@ -243,6 +247,25 @@ class ChainService {
     return reserve1.dividedBy(reserve0)
   }
 
+  /**
+   * Gets reserves for a contract.
+   * @param callContractAndResultList
+   * @return {*[]}
+   */
+  getReserves (callContractAndResultList) {
+    const reserve0 = callContractAndResultList.reduce(
+      (a, b) => a.plus(new BigNumber(
+        b.result[b.contract.addressOrderReversed ? '1' : '0'])),
+      new BigNumber(0),
+    )
+    const reserve1 = callContractAndResultList.reduce(
+      (a, b) => a.plus(new BigNumber(
+        b.result[b.contract.addressOrderReversed ? '0' : '1'])),
+      new BigNumber(0),
+    )
+    return [reserve0, reserve1]
+  }
+
   // web3.eth.BatchRequest allows us to batch requests, but each of the requests
   // have their own callback and return individually. It makes it a little hard to manage like this.
   // This is just a Promise that returns the entire result once they've all completed.
@@ -280,11 +303,50 @@ class ChainService {
   }
 
   /**
+   * Gets the reserve of BNB.
+   * @param symbol
+   * @return {Promise<BigNumber>}
+   */
+  async getReserveBNB (symbol) {
+    const reservesResultsA = await this.batchCalls(
+      this.symbolContracts.get(symbol).contractPairsA.map(
+        (cp) => ({call: cp.methods.getReserves(), contract: cp})),
+    )
+
+    // BNB decimals (18)
+    return this.getReserves(reservesResultsA)[1].dividedBy(Math.pow(10, 18))
+  }
+
+  /**
+   * Gets the latest BNB price.
+   * @param symbol
+   * @return {Promise<BigNumber>}
+   */
+  async getLatestBNBPrice (symbol) {
+    const reservesResultsB = await this.batchCalls(
+      this.symbolContracts.get(symbol).contractPairsB.map(
+        (cp) => ({call: cp.methods.getReserves(), contract: cp})),
+    )
+    return this.getAveragedPriceFromReserves(reservesResultsB)
+  }
+
+  /**
+   * Gets the latest pancake BNB liquidity.
+   * @param symbol
+   * @return {Promise<BigNumber>}
+   */
+  async getPancakeBNBLiquidity (symbol) {
+    const reserve = await this.getReserveBNB(symbol)
+    const bnbPrice = await this.getLatestBNBPrice(symbol)
+    return reserve.multipliedBy(bnbPrice)
+  }
+
+  /**
    * Gets the latest price from chain.
    * @param symbol {string}
    * @return {Promise<void>}
    */
-  getLatestPrice = async function (symbol) {
+  async getLatestPrice (symbol) {
     if (!this.symbolContracts.has(symbol)) {
       return null
     }
