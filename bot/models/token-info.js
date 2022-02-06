@@ -19,6 +19,7 @@ class TokenInfo {
 
   constructor (symbol,
                pancakePrice,
+               pancakeBnbLiquidity,
                tax,
                orders,
                currencyInfo,
@@ -26,6 +27,7 @@ class TokenInfo {
     this.symbolShort = symbol
     this.symbol = symbol + '_USDT'
     this.pancakePrice = pancakePrice
+    this.pancakeBnbLiquidity = pancakeBnbLiquidity
     this.bestAskPrice = orders ? orders.getBestSellOrderPrice() : NaN
     this.bitMartOrders = orders
     this.exchange = exchange
@@ -99,6 +101,7 @@ class TokenInfo {
       this.getProfitableUSDVolume(isProfitable, isReverseProfitable),
       this.getPancakeTokenVolume(isProfitable, isReverseProfitable),
       this.getPancakeUSDVolume(isProfitable, isReverseProfitable),
+      this.getFormattedLiquidity(),
       this.getTotalFees(isProfitable, isReverseProfitable),
       this.getProfit(isProfitable, isReverseProfitable),
       this.getProfitRatio(isProfitable, isReverseProfitable),
@@ -465,6 +468,14 @@ ${maxAskPrice}`
     else {
       return this.withdrawEnabled ? 'Enabled' : 'Disabled'
     }
+  }
+
+  /**
+   * Gets a formatted liquidity string.
+   * @return {string}
+   */
+  getFormattedLiquidity() {
+    return this.pancakeBnbLiquidity ? this.pancakeBnbLiquidity.toFixed(2) : '?'
   }
 }
 

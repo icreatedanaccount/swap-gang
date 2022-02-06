@@ -27,11 +27,16 @@ class DiscordBot {
 
   sendTokenNotification (token, threshold) {
     const isReverse = token.isReverseProfitable(threshold)
-    if (isReverse && token.symbolShort === 'HODL') {
-      return
-    }
     const message = isReverse ? DiscordBot.getReverseMessage(token) : DiscordBot.getForwardMessage(token)
     this.sendMessage(message)
+  }
+
+  /**
+   * Sends a notification for liquidity if it is below a threshold.
+   * @param token
+   */
+  sendLiquidityNotification (token) {
+    this.sendMessage(`⚠ Liquidity for ${token.symbol} is $${token.getFormattedLiquidity()}.Please investigate.`)
   }
 
   static getForwardMessage (token) {

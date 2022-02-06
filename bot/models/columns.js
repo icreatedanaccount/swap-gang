@@ -13,6 +13,8 @@ VOLUME`, 15],
 VOLUME`, 18],
   [`PANCAKE USD 
 VOLUME`, 18],
+  [`PANCAKE 
+LIQUIDITY`, 18],
   [`FEES`, 15],
   [`PROFIT`, 15],
   [`P.R.`, 15],

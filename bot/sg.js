@@ -35,12 +35,13 @@ const discordBotEnabled = process.env.BOTTOKEN != null
 let discordBot = null
 let profitNotificationCache = null
 let reverseProfitNotificationCache = null
+let liquidityNotificationCache = null
 
 // IMAGE
 const image = new Image({filepath: './images/swapgang.png'})
 image.write(function (err, rendered) {
   console.log(rendered)
-  console.log('WEB (3) SOCKETS')
+  console.log('LIQUIDITYYYYYYY.')
   console.log('--------------------')
   console.log('')
   chainService = new ChainService.ChainService()
@@ -49,6 +50,7 @@ image.write(function (err, rendered) {
       discordBot = new DISCORDBOTLIB.DiscordBot()
       profitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
       reverseProfitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
+      liquidityNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKEN_LIQUIDITY_COOLDOWN)})
     }
     tokenConfigurations = chainService.getTokenConfigurations()
     initBitmartWebSocketStream()
@@ -160,9 +162,11 @@ function initBitmartWebSocketStream () {
  */
 async function getTokenInfo (tokenConfig, currencyList, symbolSuffix = 'USDT') {
   let pancakePrice = NaN
-  const tokenInfos = []
+  let pancakeBnbLiquidity = NaN
+  const tokenInformation = []
   try {
     pancakePrice = await chainService.getLatestPrice(tokenConfig.symbol)
+    pancakeBnbLiquidity = await chainService.getPancakeBNBLiquidity(tokenConfig.symbol)
   }
   catch (e) {
     console.error('Error fetching prices on chain for: ' + tokenConfig.symbol)
@@ -171,28 +175,30 @@ async function getTokenInfo (tokenConfig, currencyList, symbolSuffix = 'USDT') {
     }
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.BITMART)) {
-    tokenInfos.push(getBitmartTokenInfo(pancakePrice, tokenConfig.symbol, currencyList, tokenConfig.tax, symbolSuffix))
+    tokenInformation.push(getBitmartTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig.symbol, currencyList, tokenConfig.tax, symbolSuffix))
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.HOTBIT)) {
-    tokenInfos.push(await getHotbitTokenInfo(pancakePrice, tokenConfig, symbolSuffix))
+    tokenInformation.push(await getHotbitTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
   }
-  return tokenInfos
+  return tokenInformation
 }
 
 /**
  * Create and return a {EXCHANGES.Exchange.BITMART} TokenInfo
  * @param pancakePrice
+ * @param pancakeBnbLiquidity
  * @param symbol
  * @param currencyList
  * @param tax
  * @param symbolSuffix
  * @return {Promise<TokenInfo>}
  */
-function getBitmartTokenInfo (pancakePrice, symbol, currencyList, tax, symbolSuffix) {
+function getBitmartTokenInfo (pancakePrice, pancakeBnbLiquidity, symbol, currencyList, tax, symbolSuffix) {
   try {
     return new TokenInfo.TokenInfo(
       symbol,
       pancakePrice,
+      pancakeBnbLiquidity,
       tax,
       bitmartOrdersService.getOrders(symbol + '_' + 'USDT'),
       getCurrencyInfo(symbol, currencyList),
@@ -209,11 +215,12 @@ function getBitmartTokenInfo (pancakePrice, symbol, currencyList, tax, symbolSuf
 /**
  * Create and return a {EXCHANGES.Exchange.HOTBIT} TokenInfo
  * @param pancakePrice
+ * @param pancakeBnbLiquidity
  * @param tokenConfig {TokenConfiguration}
  * @param symbolSuffix
  * @return {Promise<TokenInfo>}
  */
-async function getHotbitTokenInfo (pancakePrice, tokenConfig, symbolSuffix) {
+async function getHotbitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   let orders = null
   try {
     orders = await hotbitApi.getOrderBook(tokenConfig.symbol + '/' + symbolSuffix)
@@ -227,6 +234,7 @@ async function getHotbitTokenInfo (pancakePrice, tokenConfig, symbolSuffix) {
   return new TokenInfo.TokenInfo(
     tokenConfig.symbol,
     pancakePrice,
+    pancakeBnbLiquidity,
     tokenConfig.tax,
     TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders),
     {
