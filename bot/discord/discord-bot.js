@@ -9,7 +9,7 @@ class DiscordBot {
 
   constructor () {
     this.client.on('ready', () => this.readyDiscord())
-    this.client.login(process.env.BOTTOKEN)
+    this.client.login(process.env.BOT_TOKEN)
   }
 
   readyDiscord () {
@@ -19,7 +19,7 @@ class DiscordBot {
 
   sendMessage (message) {
     if (this.ready) {
-      this.client.channels.fetch(process.env.CHANNELID)
+      this.client.channels.fetch(process.env.CHANNEL_ID)
         .then(channel => channel.send(message))
         .catch(console.error)
     }

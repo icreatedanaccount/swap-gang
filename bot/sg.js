@@ -31,7 +31,7 @@ let chainService = null
 let tokenConfigurations = []
 
 // DISCORD
-const discordBotEnabled = process.env.BOTTOKEN != null
+const discordBotEnabled = process.env.BOT_TOKEN != null
 let discordBot = null
 let profitNotificationCache = null
 let reverseProfitNotificationCache = null
@@ -48,8 +48,8 @@ image.write(function (err, rendered) {
   chainService.init(() => {
     if (discordBotEnabled) {
       discordBot = new DISCORDBOTLIB.DiscordBot()
-      profitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
-      reverseProfitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKENNOTIFCOOLDOWN)})
+      profitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKEN_NOTIFICATION_COOLDOWN)})
+      reverseProfitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKEN_NOTIFICATION_COOLDOWN)})
       liquidityNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKEN_LIQUIDITY_COOLDOWN)})
     }
     tokenConfigurations = chainService.getTokenConfigurations()

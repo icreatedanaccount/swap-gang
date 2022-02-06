@@ -6,11 +6,8 @@ Pre-requisites:
 Setup in a nut shell
 ```
 git clone https://github.com/icreatedanaccount/swap-gang.git sg
-mkdir secrets
-echo BOTTOKEN="YOURSECRETTGTOKENHERE" > ./secrets/.env
+cp secrets/template.env secrets/.env
 cd sg/bot
 npm install
 node sg.js
 ```
-
-Note: If you use Linux, I'd recommend running the node script as a "screen" so that the session can be detached and continue running after you logout, etc.
