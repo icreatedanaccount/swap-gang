@@ -58,7 +58,6 @@ image.write(function (err, rendered) {
   })
 })
 
-
 /**
  * Main loop. Will call getTokenInfo for all tokens and wait for all Promises
  * to settle to then print and send discord notifications (if enabled).
@@ -79,8 +78,8 @@ function infiniteLoop () {
         if (discordBotEnabled) {
           const forwardProfitableTokens = getForwardProfitableMovableTokens(tokenValues)
           const reverseProfitableTokens = getReverseProfitableMovableTokens(tokenValues)
-          sendNotifications(forwardProfitableTokens, profitNotificationCache)
-          sendNotifications(reverseProfitableTokens, reverseProfitNotificationCache)
+          sendProfitNotifications(forwardProfitableTokens, profitNotificationCache)
+          sendProfitNotifications(reverseProfitableTokens, reverseProfitNotificationCache)
         }
       })
     }
@@ -128,11 +127,29 @@ function getReverseProfitableMovableTokens (tokens, threshold = Number(process.e
     token.isMovable(false))
 }
 
-function sendNotifications (tokens, cache, threshold = Number(process.env.PROFITTHRESHOLD)) {
-  tokens.filter(token => !cache.get(token.symbol + token.exchange)).forEach(token => {
-    cache.set(token.symbol + token.exchange, token)
-    discordBot.sendTokenNotification(token, threshold)
-  })
+function isLowLiquidity (token, liquidityThreshold = Number(process.env.TOKEN_LIQUIDITY_THRESHOLD)) {
+  return !!token && token.isLowLiquidity(liquidityThreshold)
+}
+
+/**
+ * Sends discord notifications for profitable tokens with good liquidity.
+ * Also sends warning notifications for low liquidity tokens.
+ * @param tokens
+ * @param cache
+ * @param threshold
+ */
+function sendProfitNotifications (tokens, cache, threshold = Number(process.env.PROFITTHRESHOLD)) {
+  tokens.filter(token => !cache.get(token.symbol + token.exchange) && !isLowLiquidity(token))
+    .forEach(token => {
+      cache.set(token.symbol + token.exchange, token)
+      discordBot.sendTokenProfitNotification(token, threshold)
+    })
+
+  tokens.filter(token => !liquidityNotificationCache.get(token.symbol + token.exchange) && isLowLiquidity(token))
+    .forEach(token => {
+      liquidityNotificationCache.set(token.symbol + token.exchange, token)
+      discordBot.sendLiquidityNotification(token)
+    })
 }
 
 /**

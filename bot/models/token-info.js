@@ -477,6 +477,15 @@ ${maxAskPrice}`
   getFormattedLiquidity() {
     return this.pancakeBnbLiquidity ? this.pancakeBnbLiquidity.toFixed(2) : '?'
   }
+
+  /**
+   * Returns true if the liquidity is lower than the threshold.
+   * @param threshold
+   * @return {boolean}
+   */
+  isLowLiquidity(threshold) {
+    return this.pancakeBnbLiquidity < threshold
+  }
 }
 
 module.exports.TokenInfo = TokenInfo
