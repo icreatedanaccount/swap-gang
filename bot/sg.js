@@ -27,7 +27,6 @@ const bitmartOrdersService = new BitmartOrdersService.BitmartOrdersService()
 
 // CHAIN
 let chainService = null
-
 let tokenConfigurations = []
 
 // DISCORD
@@ -39,30 +38,56 @@ let liquidityNotificationCache = null
 
 // IMAGE
 const image = new Image({filepath: './images/swapgang.png'})
-image.write(function (err, rendered) {
+
+main()
+
+/**
+ * Main function.
+ */
+function main () {
+  image.write(function (err, rendered) {
+    printBannerAndWelcomeMessage(rendered)
+    chainService = new ChainService.ChainService()
+    chainService.init(() => {
+      if (discordBotEnabled) {
+        discordBot = new DISCORDBOTLIB.DiscordBot()
+        initNotificationCaches()
+      }
+      tokenConfigurations = chainService.getTokenConfigurations()
+      initBitmartWebSocketStream()
+      mainLoop()
+    })
+  })
+
+}
+
+/**
+ * Prints the SG logo and a welcome message.
+ * @param rendered
+ */
+function printBannerAndWelcomeMessage (rendered) {
   console.log(rendered)
   console.log('LIQUIDITYYYYYYY.')
   console.log('--------------------')
   console.log('')
-  chainService = new ChainService.ChainService()
-  chainService.init(() => {
-    if (discordBotEnabled) {
-      discordBot = new DISCORDBOTLIB.DiscordBot()
-      profitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKEN_NOTIFICATION_COOLDOWN)})
-      reverseProfitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKEN_NOTIFICATION_COOLDOWN)})
-      liquidityNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKEN_LIQUIDITY_COOLDOWN)})
-    }
-    tokenConfigurations = chainService.getTokenConfigurations()
-    initBitmartWebSocketStream()
-    infiniteLoop()
-  })
-})
+}
+
+/**
+ * Handles notifications dispatching to the discord bot.
+ * @param tokenValues
+ */
+function handleNotifications (tokenValues) {
+  const forwardProfitableTokens = getForwardProfitableMovableTokens(tokenValues)
+  const reverseProfitableTokens = getReverseProfitableMovableTokens(tokenValues)
+  sendProfitNotifications(forwardProfitableTokens, profitNotificationCache)
+  sendProfitNotifications(reverseProfitableTokens, reverseProfitNotificationCache)
+}
 
 /**
  * Main loop. Will call getTokenInfo for all tokens and wait for all Promises
  * to settle to then print and send discord notifications (if enabled).
  */
-function infiniteLoop () {
+function mainLoop () {
   setTimeout(async () => {
     try {
       // Get currencies list
@@ -76,20 +101,22 @@ function infiniteLoop () {
         const tokenValues = results.map(r => r.value).flat()
         printTokensTable(tokenValues)
         if (discordBotEnabled) {
-          const forwardProfitableTokens = getForwardProfitableMovableTokens(tokenValues)
-          const reverseProfitableTokens = getReverseProfitableMovableTokens(tokenValues)
-          sendProfitNotifications(forwardProfitableTokens, profitNotificationCache)
-          sendProfitNotifications(reverseProfitableTokens, reverseProfitNotificationCache)
+          handleNotifications(tokenValues)
         }
       })
     }
     catch (e) {
       console.error(e)
     }
-    infiniteLoop()
+    mainLoop()
   }, 10000)
 }
 
+/**
+ * Prints the token table to console.
+ * @param tokens
+ * @param maxTokens
+ */
 function printTokensTable (tokens, maxTokens = 20) {
   const table = new Table({head: COLUMNS.COLUMN_NAMES, colWidths: COLUMNS.COLUMN_SIZES})
 
@@ -109,10 +136,22 @@ function printTokensTable (tokens, maxTokens = 20) {
   console.log(table.toString())
 }
 
+/**
+ * Gets profitable tokens.
+ * @param tokens
+ * @param threshold
+ * @return {TokenInfo[]}
+ */
 function getProfitableTokens (tokens, threshold = Number(process.env.PROFIT_THRESHOLD)) {
   return tokens.filter(token => !!token && token.isProfitableAndRatioProfitable(threshold))
 }
 
+/**
+ * Gets forward profitable tokens using a profit threshold and token ratios.
+ * @param tokens
+ * @param threshold
+ * @return {TokenInfo[]}
+ */
 function getForwardProfitableMovableTokens (tokens, threshold = Number(process.env.PROFIT_THRESHOLD)) {
   return tokens.filter(token => !!token &&
     token.isForwardProfitable(threshold) &&
@@ -120,6 +159,12 @@ function getForwardProfitableMovableTokens (tokens, threshold = Number(process.e
     token.isMovable(true))
 }
 
+/**
+ * Gets reverse profitable tokens using a profit threshold and token ratios.
+ * @param tokens
+ * @param threshold
+ * @return {TokenInfo[]}
+ */
 function getReverseProfitableMovableTokens (tokens, threshold = Number(process.env.PROFIT_THRESHOLD)) {
   return tokens.filter(token => !!token &&
     token.isReverseProfitable(threshold) &&
@@ -127,6 +172,12 @@ function getReverseProfitableMovableTokens (tokens, threshold = Number(process.e
     token.isMovable(false))
 }
 
+/**
+ * Returns true if the liquidity of a token is lower than a threshold.
+ * @param token
+ * @param liquidityThreshold
+ * @return {boolean}
+ */
 function isLowLiquidity (token, liquidityThreshold = Number(process.env.TOKEN_LIQUIDITY_THRESHOLD)) {
   return !!token && token.isLowLiquidity(liquidityThreshold)
 }
@@ -171,11 +222,20 @@ function initBitmartWebSocketStream () {
 }
 
 /**
- *
+ * Initializes caches.
+ */
+function initNotificationCaches () {
+  profitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKEN_NOTIFICATION_COOLDOWN)})
+  reverseProfitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKEN_NOTIFICATION_COOLDOWN)})
+  liquidityNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKEN_LIQUIDITY_COOLDOWN)})
+}
+
+/**
+ * Gets token information using a {TokenConfiguration} object.
  * @param tokenConfig {TokenConfiguration}
  * @param currencyList
  * @param symbolSuffix
- * @return {Promise<Array>}
+ * @return {Promise<Array<TokenInfo>>}
  */
 async function getTokenInfo (tokenConfig, currencyList, symbolSuffix = 'USDT') {
   let pancakePrice = NaN
