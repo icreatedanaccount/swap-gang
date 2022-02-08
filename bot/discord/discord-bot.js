@@ -42,6 +42,7 @@ class DiscordBot {
   static getForwardMessage (token) {
     return `\`\`\`
 📀 Coin Name = ${token.symbol}
+⛓ Blockchain = ${token.blockchain}
 👉 Direction = Forward
 📫 Deposit = ${token.formatDepositEnabled()}
 💱 Exchange = ${token.exchange}
@@ -58,6 +59,7 @@ class DiscordBot {
   static getReverseMessage (token) {
     return `\`\`\`
 📀 Coin Name = ${token.symbol}
+⛓ Blockchain = ${token.blockchain}
 👈 Direction = Reverse
 📫 Withdrawal = ${token.formatWithdrawEnabled()}
 💱 Exchange = ${token.exchange}
