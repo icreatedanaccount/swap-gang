@@ -1,8 +1,6 @@
 // LIBS
 const EXCHANGES = require('../../models/exchanges')
 const BigNumber = require('../bignumber')
-const Web3 = require('web3')
-const web3 = new Web3('https://bsc-dataseed1.binance.org:443')
 const csv = require('csv-parser')
 const fs = require('fs')
 const path = require('path')
@@ -29,13 +27,6 @@ const IS_LATOKEN_EXCHANGE_COLUMN = 'Latoken Exchange'
 const disableReverseOnExchanges = new Map([['TCT', [EXCHANGES.Exchanges.HOTBIT]]])
 
 class ChainService {
-  pancakeswapFactoryAbi = require('../../abis/PancakeFactoryV2.json')
-  pancakeswapPairAbi = require('../../abis/PancakePair.json')
-  pancakeswapFactoryV2 = new web3.eth.Contract(
-    this.pancakeswapFactoryAbi,
-    PANCAKESWAP_FACTORY_ADDR_V2,
-  )
-
   constructor () {
     this.coins = []
     this.symbolAddressMap = new Map()
@@ -45,6 +36,8 @@ class ChainService {
     this.symbolABIMap = new Map()
     this.symbolContracts = new Map()
     this.symbolExchanges = new Map()
+    this.web3Map = new Map()
+    this.pancakeSwapFactoryMap = new Map()
   }
 
   /**
@@ -72,9 +65,15 @@ class ChainService {
    */
   async populateMappings (coins, callback) {
     for (const coin of coins) {
+      const Web3 = require('web3')
       const symbol = coin[TOKEN_NAME_COLUMN]
       this.symbolAddressMap.set(symbol, coin[CONTRACT_ADDRESS_COLUMN])
       this.symbolTaxMap.set(symbol, Number(coin[TAX_COLUMN]))
+      this.web3Map.set(symbol, new Web3('https://bsc-dataseed1.binance.org:443'))
+      this.pancakeSwapFactoryMap.set(symbol, new (this.web3Map.get(symbol)).eth.Contract(
+        require('../../abis/PancakeFactoryV2.json'),
+        PANCAKESWAP_FACTORY_ADDR_V2,
+      ))
 
       try {
         this.symbolABIMap.set(symbol, JSON.parse(coin[ABI_COLUMN]))
@@ -83,12 +82,12 @@ class ChainService {
         const contractPairsB = []
 
         contractPairsA.push(
-          await this.getContractPair(this.pancakeswapFactoryV2, this.getAddress(symbol),
+          await this.getContractPair(this.web3Map.get(symbol), this.pancakeSwapFactoryMap.get(symbol), this.getAddress(symbol),
             ADDRESS_BNB)
         )
 
         contractPairsB.push(
-          await this.getContractPair(this.pancakeswapFactoryV2, ADDRESS_BNB,
+          await this.getContractPair(this.web3Map.get(symbol), this.pancakeSwapFactoryMap.get(symbol), ADDRESS_BNB,
             ADDRESS_USDT)
         )
 
@@ -100,7 +99,7 @@ class ChainService {
         console.log('Could not parse ABI for: ' + symbol)
       }
 
-      const tokenContract = new web3.eth.Contract(
+      const tokenContract = new (this.web3Map.get(symbol)).eth.Contract(
         this.getABI(symbol),
         this.getAddress(symbol),
       )
@@ -220,10 +219,10 @@ class ChainService {
     return Array.from(this.symbolAddressMap.keys())
   }
 
-  getContractPair = async function (factory, address0, address1) {
+  getContractPair = async function (web3, factory, address0, address1) {
     const pairAddress = await factory.methods.getPair(address0, address1).call()
 
-    const contract = new web3.eth.Contract(this.pancakeswapPairAbi,
+    const contract = new web3.eth.Contract(require('../../abis/PancakePair.json'),
       pairAddress)
     const token0 = await contract.methods.token0().call()
     contract.addressOrderReversed = token0.toLowerCase() !==
@@ -269,7 +268,7 @@ class ChainService {
   // web3.eth.BatchRequest allows us to batch requests, but each of the requests
   // have their own callback and return individually. It makes it a little hard to manage like this.
   // This is just a Promise that returns the entire result once they've all completed.
-  batchCalls = function (callAndContractList) {
+  batchCalls = function (web3, callAndContractList) {
     return new Promise((resolve, reject) => {
       let operations = callAndContractList.map((c) => ({
         call: c.call,
@@ -308,7 +307,7 @@ class ChainService {
    * @return {Promise<BigNumber>}
    */
   async getReserveBNB (symbol) {
-    const reservesResultsA = await this.batchCalls(
+    const reservesResultsA = await this.batchCalls(this.web3Map.get(symbol),
       this.symbolContracts.get(symbol).contractPairsA.map(
         (cp) => ({call: cp.methods.getReserves(), contract: cp})),
     )
@@ -324,6 +323,7 @@ class ChainService {
    */
   async getLatestBNBPrice (symbol) {
     const reservesResultsB = await this.batchCalls(
+      this.web3Map.get(symbol),
       this.symbolContracts.get(symbol).contractPairsB.map(
         (cp) => ({call: cp.methods.getReserves(), contract: cp})),
     )
@@ -351,11 +351,13 @@ class ChainService {
       return null
     }
     const reservesResultsA = await this.batchCalls(
+      this.web3Map.get(symbol),
       this.symbolContracts.get(symbol).contractPairsA.map(
         (cp) => ({call: cp.methods.getReserves(), contract: cp})),
     )
 
     const reservesResultsB = await this.batchCalls(
+      this.web3Map.get(symbol),
       this.symbolContracts.get(symbol).contractPairsB.map(
         (cp) => ({call: cp.methods.getReserves(), contract: cp})),
     )

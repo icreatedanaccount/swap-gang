@@ -87,7 +87,7 @@ function infiniteLoop () {
       console.error(e)
     }
     infiniteLoop()
-  }, 5000)
+  }, 10000)
 }
 
 function printTokensTable (tokens, maxTokens = 20) {
@@ -109,18 +109,18 @@ function printTokensTable (tokens, maxTokens = 20) {
   console.log(table.toString())
 }
 
-function getProfitableTokens (tokens, threshold = Number(process.env.PROFITTHRESHOLD)) {
+function getProfitableTokens (tokens, threshold = Number(process.env.PROFIT_THRESHOLD)) {
   return tokens.filter(token => !!token && token.isProfitableAndRatioProfitable(threshold))
 }
 
-function getForwardProfitableMovableTokens (tokens, threshold = Number(process.env.PROFITTHRESHOLD)) {
+function getForwardProfitableMovableTokens (tokens, threshold = Number(process.env.PROFIT_THRESHOLD)) {
   return tokens.filter(token => !!token &&
     token.isForwardProfitable(threshold) &&
     token.isForwardRatioProfitable() &&
     token.isMovable(true))
 }
 
-function getReverseProfitableMovableTokens (tokens, threshold = Number(process.env.PROFITTHRESHOLD)) {
+function getReverseProfitableMovableTokens (tokens, threshold = Number(process.env.PROFIT_THRESHOLD)) {
   return tokens.filter(token => !!token &&
     token.isReverseProfitable(threshold) &&
     token.isReverseRatioProfitable() &&
@@ -138,7 +138,7 @@ function isLowLiquidity (token, liquidityThreshold = Number(process.env.TOKEN_LI
  * @param cache
  * @param threshold
  */
-function sendProfitNotifications (tokens, cache, threshold = Number(process.env.PROFITTHRESHOLD)) {
+function sendProfitNotifications (tokens, cache, threshold = Number(process.env.PROFIT_THRESHOLD)) {
   tokens.filter(token => !cache.get(token.symbol + token.exchange) && !isLowLiquidity(token))
     .forEach(token => {
       cache.set(token.symbol + token.exchange, token)
