@@ -18,6 +18,7 @@ class TokenInfo {
   static DISABLED = 'DISABLED'
 
   constructor (symbol,
+               blockchain,
                pancakePrice,
                pancakeBnbLiquidity,
                tax,
@@ -26,6 +27,7 @@ class TokenInfo {
                exchange) {
     this.symbolShort = symbol
     this.symbol = symbol + '_USDT'
+    this.blockchain = blockchain
     this.pancakePrice = pancakePrice
     this.pancakeBnbLiquidity = pancakeBnbLiquidity
     this.bestAskPrice = orders ? orders.getBestSellOrderPrice() : NaN
@@ -93,6 +95,7 @@ class TokenInfo {
 
     return [
       this.symbolShort,
+      this.blockchain,
       this.exchange,
       TokenInfo.getSwapType(isProfitable, isReverseProfitable),
       this.pancakePrice ? this.pancakePrice.toExponential(6) : '?',

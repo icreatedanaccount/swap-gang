@@ -1,18 +1,20 @@
 const COLUMN_MAP = new Map([
   ['TOKEN', 20],
-  ['EXCHANGE', 15],
+  ['BLOCKCHAIN', 15],
+  ['EXC NAME', 15],
   ['SWAP TYPE', 15],
-  [`PANCAKE 
+  [`BLOCKCHAIN 
 PRICE`, 15],
   [`EXCHANGE 
 PRICE`, 15],
-  [`TOKEN 
-VOLUME`, 15],
-  [`USD VOLUME`, 18],
-  [`PANCAKE TOKEN
-VOLUME`, 18],
-  [`PANCAKE USD 
-VOLUME`, 18],
+  [`EXC TOKEN 
+VOL`, 15],
+  [`EXC TOTAL
+USD`, 18],
+  [`BLOCKCHAIN
+TOKEN VOL`, 18],
+  [`BLOCKCHAIN
+TOTAL USD`, 18],
   [`TOKEN 
 LIQUIDITY`, 18],
   [`FEES`, 15],

@@ -1,6 +1,7 @@
 class TokenConfiguration {
 
   constructor (symbol,
+               blockchain,
                tax,
                decimals,
                address,
@@ -9,6 +10,7 @@ class TokenConfiguration {
                exchanges,
                disabledReverseExchanges = []) {
     this.symbol = symbol
+    this.blockchain = blockchain
     this.tax = tax
     this.decimals = decimals
     this.address = address

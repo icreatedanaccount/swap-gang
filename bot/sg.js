@@ -252,7 +252,7 @@ async function getTokenInfo (tokenConfig, currencyList, symbolSuffix = 'USDT') {
     }
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.BITMART)) {
-    tokenInformation.push(getBitmartTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig.symbol, currencyList, tokenConfig.tax, symbolSuffix))
+    tokenInformation.push(getBitmartTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, currencyList, symbolSuffix))
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.HOTBIT)) {
     tokenInformation.push(await getHotbitTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
@@ -264,25 +264,25 @@ async function getTokenInfo (tokenConfig, currencyList, symbolSuffix = 'USDT') {
  * Create and return a {EXCHANGES.Exchange.BITMART} TokenInfo
  * @param pancakePrice
  * @param pancakeBnbLiquidity
- * @param symbol
+ * @param tokenConfig {TokenConfiguration}
  * @param currencyList
- * @param tax
  * @param symbolSuffix
  * @return {Promise<TokenInfo>}
  */
-function getBitmartTokenInfo (pancakePrice, pancakeBnbLiquidity, symbol, currencyList, tax, symbolSuffix) {
+function getBitmartTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, currencyList, symbolSuffix) {
   try {
     return new TokenInfo.TokenInfo(
-      symbol,
+      tokenConfig.symbol,
+      tokenConfig.blockchain,
       pancakePrice,
       pancakeBnbLiquidity,
-      tax,
-      bitmartOrdersService.getOrders(symbol + '_' + 'USDT'),
-      getCurrencyInfo(symbol, currencyList),
+      tokenConfig.tax,
+      bitmartOrdersService.getOrders(tokenConfig.symbol + '_' + 'USDT'),
+      getCurrencyInfo(tokenConfig.symbol, currencyList),
       EXCHANGES.Exchanges.BITMART)
   }
   catch (e) {
-    console.error('Error fetching ' + EXCHANGES.Exchanges.BITMART + ' prices for: ' + symbol)
+    console.error('Error fetching ' + EXCHANGES.Exchanges.BITMART + ' prices for: ' + tokenConfig.symbol)
     if (debugEnabled) {
       console.error(e)
     }

@@ -127,6 +127,7 @@ class ChainService {
   getTokenConfigurations () {
     return this.getSymbols().map(symbol => new TokenConfiguration.TokenConfiguration(
       symbol,
+      'BSC',
       this.getTax(symbol),
       this.getDecimals(symbol),
       this.getAddress(symbol),

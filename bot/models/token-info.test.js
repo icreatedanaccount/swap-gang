@@ -44,7 +44,9 @@ describe('Token Info', () => {
 
   const TOKEN = new TokenInfo(
     'PORNROCKET',
+    'BSC',
     new BigNumber(5),
+    new BigNumber(10000),
     0.1,
     new TOKENORDERS.TokenOrders(BM_ORDERS),
     null,
