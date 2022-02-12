@@ -5,29 +5,19 @@ const csv = require('csv-parser')
 const fs = require('fs')
 const path = require('path')
 const TokenConfiguration = require('../../models/token-configuration')
+const COLUMNS = require('./data-columns')
 
 // ADDRESSES
 const PANCAKESWAP_FACTORY_ADDR_V2 = '0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73'
 const ADDRESS_BNB = '0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c'
 const ADDRESS_USDT = '0xe9e7cea3dedca5984780bafc599bd69add087d56'
 
-// CSV COLUMNS
-const TOKEN_NAME_COLUMN = 'Token Name'
-const TAX_COLUMN = 'Tax %'
-const BLOCKCHAIN_COLUMN = 'Block Chain'
-const CONTRACT_ADDRESS_COLUMN = 'Contract Address'
-const DECIMALS_COLUMN = 'Decimals'
-const ABI_COLUMN = 'contract ABIS'
-const IS_REMOVED_COLUMN = 'Removed'
-const IS_BITMART_EXCHANGE_COLUMN = 'Bitmart Exchange'
-const IS_HOTBIT_EXCHANGE_COLUMN = 'Hotbit Exchange'
-const IS_LATOKEN_EXCHANGE_COLUMN = 'Latoken Exchange'
-
 // CONFIG
 // TODO MOVE THIS TO .ENV?
 const disableReverseOnExchanges = new Map([['TCT', [EXCHANGES.Exchanges.HOTBIT]]])
 
 class ChainService {
+
   constructor () {
     this.coins = []
     this.symbolAddressMap = new Map()
@@ -53,7 +43,7 @@ class ChainService {
     fs.createReadStream(dataPath)
       .pipe(csv())
       .on('data', (data) => {
-        if (!!data[TOKEN_NAME_COLUMN] && data[IS_REMOVED_COLUMN] === 'NO') {
+        if (!!data[COLUMNS.TOKEN_NAME_COLUMN] && data[COLUMNS.IS_REMOVED_COLUMN] === 'NO') {
           this.coins.push(data)
         }
       })
@@ -68,11 +58,11 @@ class ChainService {
   async populateMappings (coins, callback) {
     for (const coin of coins) {
       const Web3 = require('web3')
-      const symbol = coin[TOKEN_NAME_COLUMN]
-      const blockchain = coin[BLOCKCHAIN_COLUMN]
+      const symbol = coin[COLUMNS.TOKEN_NAME_COLUMN]
+      const blockchain = coin[COLUMNS.BLOCKCHAIN_COLUMN]
       this.symbolBlockMap.set(symbol, blockchain)
-      this.symbolAddressMap.set(symbol, coin[CONTRACT_ADDRESS_COLUMN])
-      this.symbolTaxMap.set(symbol, Number(coin[TAX_COLUMN]))
+      this.symbolAddressMap.set(symbol, coin[COLUMNS.CONTRACT_ADDRESS_COLUMN])
+      this.symbolTaxMap.set(symbol, Number(coin[COLUMNS.TAX_COLUMN]))
       this.web3Map.set(symbol, new Web3('https://bsc-dataseed1.binance.org:443'))
       this.pancakeSwapFactoryMap.set(symbol, new (this.web3Map.get(symbol)).eth.Contract(
         require('../../abis/PancakeFactoryV2.json'),
@@ -80,7 +70,7 @@ class ChainService {
       ))
 
       try {
-        this.symbolABIMap.set(symbol, JSON.parse(coin[ABI_COLUMN]))
+        this.symbolABIMap.set(symbol, JSON.parse(coin[COLUMNS.ABI_COLUMN]))
 
         const contractPairsA = []
         const contractPairsB = []
@@ -112,8 +102,8 @@ class ChainService {
         await tokenContract.methods.decimals().call() : 0
 
       this.symbolDecimalsMap.set(symbol,
-        !!coin[DECIMALS_COLUMN] ?
-          coin[DECIMALS_COLUMN] : contractDecimals
+        !!coin[COLUMNS.DECIMALS_COLUMN] ?
+          coin[COLUMNS.DECIMALS_COLUMN] : contractDecimals
       )
       this.symbolContractDecimalsMap.set(symbol, contractDecimals)
 
@@ -150,13 +140,13 @@ class ChainService {
    */
   populateCoinExchanges (coin, symbol) {
     const exchanges = []
-    if (coin[IS_BITMART_EXCHANGE_COLUMN] === 'YES') {
+    if (coin[COLUMNS.IS_BITMART_EXCHANGE_COLUMN] === 'YES') {
       exchanges.push(EXCHANGES.Exchanges.BITMART)
     }
-    if (coin[IS_HOTBIT_EXCHANGE_COLUMN] === 'YES') {
+    if (coin[COLUMNS.IS_HOTBIT_EXCHANGE_COLUMN] === 'YES') {
       exchanges.push(EXCHANGES.Exchanges.HOTBIT)
     }
-    if (coin[IS_LATOKEN_EXCHANGE_COLUMN] === 'YES') {
+    if (coin[COLUMNS.IS_LATOKEN_EXCHANGE_COLUMN] === 'YES') {
       exchanges.push(EXCHANGES.Exchanges.LATOKEN)
     }
     this.symbolExchanges.set(symbol, exchanges)
