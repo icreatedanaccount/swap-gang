@@ -14,6 +14,7 @@ const ADDRESS_USDT = '0xe9e7cea3dedca5984780bafc599bd69add087d56'
 // CSV COLUMNS
 const TOKEN_NAME_COLUMN = 'Token Name'
 const TAX_COLUMN = 'Tax %'
+const BLOCKCHAIN_COLUMN = 'Block Chain'
 const CONTRACT_ADDRESS_COLUMN = 'Contract Address'
 const DECIMALS_COLUMN = 'Decimals'
 const ABI_COLUMN = 'contract ABIS'
@@ -31,6 +32,7 @@ class ChainService {
     this.coins = []
     this.symbolAddressMap = new Map()
     this.symbolTaxMap = new Map()
+    this.symbolBlockMap = new Map()
     this.symbolDecimalsMap = new Map()
     this.symbolContractDecimalsMap = new Map()
     this.symbolABIMap = new Map()
@@ -67,6 +69,8 @@ class ChainService {
     for (const coin of coins) {
       const Web3 = require('web3')
       const symbol = coin[TOKEN_NAME_COLUMN]
+      const blockchain = coin[BLOCKCHAIN_COLUMN]
+      this.symbolBlockMap.set(symbol, blockchain)
       this.symbolAddressMap.set(symbol, coin[CONTRACT_ADDRESS_COLUMN])
       this.symbolTaxMap.set(symbol, Number(coin[TAX_COLUMN]))
       this.web3Map.set(symbol, new Web3('https://bsc-dataseed1.binance.org:443'))
@@ -127,7 +131,7 @@ class ChainService {
   getTokenConfigurations () {
     return this.getSymbols().map(symbol => new TokenConfiguration.TokenConfiguration(
       symbol,
-      'BSC',
+      this.getBlockchain(symbol),
       this.getTax(symbol),
       this.getDecimals(symbol),
       this.getAddress(symbol),
@@ -210,6 +214,15 @@ class ChainService {
    */
   getTax (symbol) {
     return this.symbolTaxMap.get(symbol)
+  }
+
+  /**
+   * Gets a coin's blockchain using its symbol.
+   * @param symbol
+   * @return {string}
+   */
+  getBlockchain (symbol) {
+    return this.symbolBlockMap.get(symbol)
   }
 
   /**
