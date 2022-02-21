@@ -30,7 +30,7 @@ class TokenInfo {
     this.blockchain = blockchain
     this.pancakePrice = pancakePrice
     this.pancakeBnbLiquidity = pancakeBnbLiquidity
-    this.bestAskPrice = orders ? orders.getBestSellOrderPrice() : NaN
+    this.bestAskPrice = orders != null ? orders.getBestSellOrderPrice() : NaN
     this.bitMartOrders = orders
     this.exchange = exchange
 

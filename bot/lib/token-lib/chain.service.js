@@ -93,19 +93,24 @@ class ChainService {
         console.log('Could not parse ABI for: ' + symbol)
       }
 
-      const tokenContract = new (this.web3Map.get(symbol)).eth.Contract(
-        this.getABI(symbol),
-        this.getAddress(symbol),
-      )
+      try {
+        const tokenContract = new (this.web3Map.get(symbol)).eth.Contract(
+          this.getABI(symbol),
+          this.getAddress(symbol),
+        )
+        const contractDecimals = tokenContract.methods && typeof tokenContract.methods.decimals === 'function' ?
+          await tokenContract.methods.decimals().call() : 0
 
-      const contractDecimals = tokenContract.methods && typeof tokenContract.methods.decimals === 'function' ?
-        await tokenContract.methods.decimals().call() : 0
-
-      this.symbolDecimalsMap.set(symbol,
-        !!coin[COLUMNS.DECIMALS_COLUMN] ?
-          coin[COLUMNS.DECIMALS_COLUMN] : contractDecimals
-      )
-      this.symbolContractDecimalsMap.set(symbol, contractDecimals)
+        this.symbolDecimalsMap.set(symbol,
+          !!coin[COLUMNS.DECIMALS_COLUMN] ?
+            coin[COLUMNS.DECIMALS_COLUMN] : contractDecimals
+        )
+        this.symbolContractDecimalsMap.set(symbol, contractDecimals)
+      }
+      catch (e) {
+        console.log('Could not create token contract for: ' + symbol)
+        console.error(e)
+      }
 
       this.populateCoinExchanges(coin, symbol)
     }

@@ -310,6 +310,7 @@ async function getHotbitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
   }
   return new TokenInfo.TokenInfo(
     tokenConfig.symbol,
+    tokenConfig.blockchain,
     pancakePrice,
     pancakeBnbLiquidity,
     tokenConfig.tax,
