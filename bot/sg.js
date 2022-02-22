@@ -22,7 +22,7 @@ const hotbitApi = new HOTBITLIB.HotBitApi()
 
 // BITMART
 const bitmartApi = new BITMARTLIB.BitMartApi()
-const bitmartWebSocket = new BITMARTWS.WebsocketClient(1)
+const bitmartWebSocket = new BITMARTWS.BitmartWebSocketClient()
 const bitmartOrdersService = new BitmartOrdersService.BitmartOrdersService()
 
 // CHAIN
