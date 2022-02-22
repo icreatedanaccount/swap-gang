@@ -63,7 +63,7 @@ class ChainService {
       this.symbolBlockMap.set(symbol, blockchain)
       this.symbolAddressMap.set(symbol, coin[COLUMNS.CONTRACT_ADDRESS_COLUMN])
       this.symbolTaxMap.set(symbol, Number(coin[COLUMNS.TAX_COLUMN]))
-      this.web3Map.set(symbol, new Web3('https://bsc-dataseed1.binance.org:443'))
+      this.web3Map.set(symbol, new Web3('https://bscrpc.com'))
       this.pancakeSwapFactoryMap.set(symbol, new (this.web3Map.get(symbol)).eth.Contract(
         require('../../abis/PancakeFactoryV2.json'),
         PANCAKESWAP_FACTORY_ADDR_V2,
