@@ -1,5 +1,6 @@
 const BITMARTLIB = require('./lib/bitmart/bitmartlib')
 const BITMARTWS = require('./lib/bitmart/ws/websocket-client')
+const LBANKTWS = require('./lib/lbank/websocket-client')
 const HOTBITLIB = require('./lib/hotbit/hotbit')
 
 // OTHER LIBRARIES AND MODELS
@@ -24,6 +25,9 @@ const hotbitApi = new HOTBITLIB.HotBitApi()
 const bitmartApi = new BITMARTLIB.BitMartApi()
 const bitmartWebSocket = new BITMARTWS.BitmartWebSocketClient()
 const bitmartOrdersService = new BitmartOrdersService.BitmartOrdersService()
+
+// LBANK
+const lbankWebSocket = new LBANKTWS.LBankWebSocketClient()
 
 // CHAIN
 let chainService = null
@@ -55,6 +59,7 @@ function main () {
       }
       tokenConfigurations = chainService.getTokenConfigurations()
       initBitmartWebSocketStream()
+      initLBankWebSocketStream()
       mainLoop()
     })
   })
@@ -216,6 +221,22 @@ function initBitmartWebSocketStream () {
           o.symbol,
           TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(o)
         )
+      )
+    }
+  )
+}
+
+/**
+ * Initializes the LBank web socket stream to fetch order books.
+ */
+function initLBankWebSocketStream () {
+  lbankWebSocket.subscribeOrders(
+    tokenConfigurations
+      .filter(token => token.exchanges.includes(EXCHANGES.Exchanges.LBANK))
+      .map(token => token.symbol), (orders) => {
+      orders.forEach(o => {
+        // TODO: Add LBANK orders service (like BM)
+        }
       )
     }
   )
