@@ -12,6 +12,7 @@ const Table = require('cli-table')
 const TokenInfo = require('./models/token-info')
 const TokenOrdersFactory = require('./models/token-orders.factory')
 const BitmartOrdersService = require('./lib/bitmart/bitmart-orders.service')
+const LBankOrdersService = require('./lib/lbank/lbank-orders.service')
 const ChainService = require('./lib/token-lib/chain.service')
 const COLUMNS = require('./models/columns')
 const allSettled = require('promise.allsettled')
@@ -28,6 +29,7 @@ const bitmartOrdersService = new BitmartOrdersService.BitmartOrdersService()
 
 // LBANK
 const lbankWebSocket = new LBANKTWS.LBankWebSocketClient()
+const lbankOrdersService = new LBankOrdersService.LBankOrdersService()
 
 // CHAIN
 let chainService = null
@@ -235,7 +237,10 @@ function initLBankWebSocketStream () {
       .filter(token => token.exchanges.includes(EXCHANGES.Exchanges.LBANK))
       .map(token => token.symbol), (orders) => {
       orders.forEach(o => {
-        // TODO: Add LBANK orders service (like BM)
+        lbankOrdersService.addOrders(
+          o.symbol,
+          TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(o)
+        )
         }
       )
     }

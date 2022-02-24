@@ -26,7 +26,7 @@ class LBankWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     this.socket.onmessage = (message) => {
       let msg
 
-      if (BaseWebSocketClient.isJson(message.data)) {
+      if (BaseWebSocketClient.BaseWebSocketClient.isJson(message.data)) {
         msg = JSON.parse(message.data)
         // Keep connection alive by replying
         if (msg && msg.action === 'ping' && !!msg.ping) {
