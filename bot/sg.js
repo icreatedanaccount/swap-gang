@@ -219,7 +219,7 @@ function initBitmartWebSocketStream () {
       .filter(token => token.exchanges.includes(EXCHANGES.Exchanges.BITMART))
       .map(token => token.symbol), (orders) => {
       orders.forEach(o =>
-        bitmartOrdersService.addOrders(
+        bitmartOrdersService.setOrders(
           o.symbol,
           TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(o)
         )
@@ -236,12 +236,9 @@ function initLBankWebSocketStream () {
     tokenConfigurations
       .filter(token => token.exchanges.includes(EXCHANGES.Exchanges.LBANK))
       .map(token => token.symbol), (orders) => {
-      orders.forEach(o => {
-        lbankOrdersService.addOrders(
-          o.symbol,
-          TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(o)
-        )
-        }
+      lbankOrdersService.setOrders(
+        orders.symbol,
+        TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)
       )
     }
   )
@@ -282,6 +279,9 @@ async function getTokenInfo (tokenConfig, currencyList, symbolSuffix = 'USDT') {
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.HOTBIT)) {
     tokenInformation.push(await getHotbitTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
+  }
+  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.LBANK)) {
+    tokenInformation.push(getLbankTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
   }
   return tokenInformation
 }
@@ -346,6 +346,34 @@ async function getHotbitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
         !tokenConfig.disabledReverseExchanges.includes(EXCHANGES.Exchanges.HOTBIT)
     },
     EXCHANGES.Exchanges.HOTBIT)
+}
+
+/**
+ * Create and return a {EXCHANGES.Exchange.LBANK} TokenInfo
+ * @param pancakePrice
+ * @param pancakeBnbLiquidity
+ * @param tokenConfig {TokenConfiguration}
+ * @param symbolSuffix
+ * @return {Promise<TokenInfo>}
+ */
+function getLbankTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
+  try {
+    return new TokenInfo.TokenInfo(
+      tokenConfig.symbol,
+      tokenConfig.blockchain,
+      pancakePrice,
+      pancakeBnbLiquidity,
+      tokenConfig.tax,
+      lbankOrdersService.getOrders(tokenConfig.symbol + '_USDT'),
+      null,
+      EXCHANGES.Exchanges.LBANK)
+  }
+  catch (e) {
+    console.error('Error fetching ' + EXCHANGES.Exchanges.LBANK + ' prices for: ' + tokenConfig.symbol)
+    if (debugEnabled) {
+      console.error(e)
+    }
+  }
 }
 
 /**

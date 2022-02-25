@@ -12,8 +12,8 @@ class BaseOrdersService {
    * @param symbol string
    * @param orders TokenOrders
    */
-  addOrders (symbol, orders) {
-    this.symbolToOrdersCache.set(symbol, orders)
+  setOrders (symbol, orders) {
+    this.symbolToOrdersCache.set(symbol.toUpperCase(), orders)
   }
 
   /**
@@ -22,7 +22,7 @@ class BaseOrdersService {
    * @return {TokenOrders}
    */
   getOrders (symbol) {
-    return this.symbolToOrdersCache.get(symbol)
+    return this.symbolToOrdersCache.get(symbol.toUpperCase())
   }
 
   /**

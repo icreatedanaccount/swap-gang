@@ -114,7 +114,7 @@ class ChainService {
 
       this.populateCoinExchanges(coin, symbol)
     }
-    console.log(`Successfully loaded data from ${coins.length} coins`)
+    console.log(`Successfully loaded data from ${this.symbolContractDecimalsMap.size} coins`)
     callback.bind(this)()
   }
 
@@ -151,8 +151,8 @@ class ChainService {
     if (coin[COLUMNS.IS_HOTBIT_EXCHANGE_COLUMN] === 'YES') {
       exchanges.push(EXCHANGES.Exchanges.HOTBIT)
     }
-    if (coin[COLUMNS.IS_LATOKEN_EXCHANGE_COLUMN] === 'YES') {
-      exchanges.push(EXCHANGES.Exchanges.LATOKEN)
+    if (coin[COLUMNS.IS_LBANK_EXCHANGE_COLUMN] === 'YES') {
+      exchanges.push(EXCHANGES.Exchanges.LBANK)
     }
     this.symbolExchanges.set(symbol, exchanges)
   }

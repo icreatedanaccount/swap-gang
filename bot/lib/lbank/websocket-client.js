@@ -1,5 +1,6 @@
 const BaseWebSocketClient = require('../base-websocket-client')
 const pako = require('pako')
+const uuid = require('uuid')
 
 class LBankWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
@@ -16,11 +17,11 @@ class LBankWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
         this.socket.send(JSON.stringify(sub))
       })
 
-      // pingInterval = setInterval(() => {
-      //   if (this.socket && this.socket.readyState === this.socket.OPEN) {
-      //     this.socket.send('ping')
-      //   }
-      // }, 5000)
+      pingInterval = setInterval(() => {
+        if (this.socket && this.socket.readyState === this.socket.OPEN) {
+          this.socket.send(JSON.stringify({action: 'ping', ping: uuid.v4()}))
+        }
+      }, 5000)
     }
 
     this.socket.onmessage = (message) => {
@@ -32,7 +33,7 @@ class LBankWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
         if (msg && msg.action === 'ping' && !!msg.ping) {
           this.socket.send(JSON.stringify({action: 'pong', pong: msg.ping}))
         }
-        else {
+        else if (msg && msg.action !== 'pong') {
           callback(msg)
         }
       }
@@ -74,14 +75,18 @@ class LBankWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       action: 'subscribe',
       subscribe: 'depth',
       depth: '100',
-      pair: `${pair}_usdt`
+      pair: `${pair}_USDT`
     }))
 
     this.subscribe(subscription, (msg) => {
-      console.log(msg)
-      // TODO: Implement callback and data parsing
-      // TODO: Handle errors
-      // console.log(`${this.exchange} web socket subscription error: ${errorMessage} (${event})`)
+      const {
+        pair, depth, message, status
+      } = msg
+      if (status !== 'error') {
+        callback(Object.assign(depth, {symbol: pair.toUpperCase()}))
+        return
+      }
+      console.log(`${this.exchange} web socket subscription error: ${message}`)
     })
   }
 }
