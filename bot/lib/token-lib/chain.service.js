@@ -49,7 +49,7 @@ class ChainService {
     fs.createReadStream(dataPath)
       .pipe(csv())
       .on('data', (data) => {
-        if (!!data[COLUMNS.TOKEN_NAME_COLUMN] && data[COLUMNS.IS_REMOVED_COLUMN] === 'NO') {
+        if (!!data[COLUMNS.SYMBOL_COLUMN] && data[COLUMNS.IS_REMOVED_COLUMN] === 'NO') {
           this.coins.push(data)
         }
       })
@@ -63,7 +63,7 @@ class ChainService {
    */
   async populateMappings (coins, callback) {
     for (const coin of coins) {
-      const symbol = coin[COLUMNS.TOKEN_NAME_COLUMN]
+      const symbol = coin[COLUMNS.SYMBOL_COLUMN]
       const blockchain = coin[COLUMNS.BLOCKCHAIN_COLUMN]
       this.symbolBlockMap.set(symbol, blockchain)
       this.symbolAddressMap.set(symbol, coin[COLUMNS.CONTRACT_ADDRESS_COLUMN])

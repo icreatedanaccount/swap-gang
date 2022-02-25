@@ -1,5 +1,5 @@
 // CSV COLUMNS
-const TOKEN_NAME_COLUMN = 'Token Name'
+const SYMBOL_COLUMN = 'Symbol'
 const TAX_COLUMN = 'Tax %'
 const BLOCKCHAIN_COLUMN = 'Block Chain'
 const CONTRACT_ADDRESS_COLUMN = 'Contract Address'
@@ -10,7 +10,7 @@ const IS_BITMART_EXCHANGE_COLUMN = 'Bitmart Exchange'
 const IS_HOTBIT_EXCHANGE_COLUMN = 'Hotbit Exchange'
 const IS_LBANK_EXCHANGE_COLUMN = 'Lbank Exchange'
 
-module.exports.TOKEN_NAME_COLUMN = TOKEN_NAME_COLUMN
+module.exports.SYMBOL_COLUMN = SYMBOL_COLUMN
 module.exports.TAX_COLUMN = TAX_COLUMN
 module.exports.BLOCKCHAIN_COLUMN = BLOCKCHAIN_COLUMN
 module.exports.CONTRACT_ADDRESS_COLUMN = CONTRACT_ADDRESS_COLUMN
