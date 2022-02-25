@@ -106,6 +106,8 @@ class ChainService {
             coin[COLUMNS.DECIMALS_COLUMN] : contractDecimals
         )
         this.symbolContractDecimalsMap.set(symbol, contractDecimals)
+        // Displays all decimals
+        // console.log(symbol + ' ' + contractDecimals)
       }
       catch (e) {
         console.log('Could not create token contract for: ' + symbol)
