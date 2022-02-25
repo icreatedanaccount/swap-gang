@@ -74,7 +74,7 @@ class LBankWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     const subscription = pairs.map(pair => ({
       action: 'subscribe',
       subscribe: 'depth',
-      depth: '100',
+      depth: '20',
       pair: `${pair}_USDT`
     }))
 

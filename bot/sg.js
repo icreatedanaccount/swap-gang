@@ -116,7 +116,7 @@ function mainLoop () {
       console.error(e)
     }
     mainLoop()
-  }, 15000)
+  }, 10000)
 }
 
 /**
