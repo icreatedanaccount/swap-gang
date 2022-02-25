@@ -74,7 +74,7 @@ function main () {
  */
 function printBannerAndWelcomeMessage (rendered) {
   console.log(rendered)
-  console.log('LIQUIDITYYYYYYY.')
+  console.log('LBANK!')
   console.log('--------------------')
   console.log('')
 }
