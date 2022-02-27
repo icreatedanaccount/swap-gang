@@ -13,7 +13,7 @@ const TokenInfo = require('./models/token-info')
 const TokenOrdersFactory = require('./models/token-orders.factory')
 const BitmartOrdersService = require('./lib/bitmart/bitmart-orders.service')
 const LBankOrdersService = require('./lib/lbank/lbank-orders.service')
-const ChainService = require('./lib/token-lib/chain.service')
+const ChainService = require('./lib/token-lib/bsc.service')
 const COLUMNS = require('./models/columns')
 const allSettled = require('promise.allsettled')
 
@@ -53,7 +53,7 @@ main()
 function main () {
   image.write(function (err, rendered) {
     printBannerAndWelcomeMessage(rendered)
-    chainService = new ChainService.ChainService()
+    chainService = new ChainService.BscService()
     chainService.init(() => {
       if (discordBotEnabled) {
         discordBot = new DISCORDBOTLIB.DiscordBot()

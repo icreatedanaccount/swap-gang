@@ -8,17 +8,19 @@ const fs = require('fs')
 const path = require('path')
 const TokenConfiguration = require('../../models/token-configuration')
 const COLUMNS = require('./data-columns')
+const LPS = require('./lp')
 
 // ADDRESSES
 const PANCAKESWAP_FACTORY_ADDR_V2 = '0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73'
 const ADDRESS_BNB = '0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c'
+const ADDRESS_BUSDT = '0xe9e7CEA3DedcA5984780Bafc599bD69ADd087D56'
 const ADDRESS_USDT = '0xe9e7cea3dedca5984780bafc599bd69add087d56'
 
 // CONFIG
 // TODO MOVE THIS TO .ENV?
 const disableReverseOnExchanges = new Map([['TCT', [EXCHANGES.Exchanges.HOTBIT]]])
 
-class ChainService {
+class BscService {
   pancakeswapFactoryAbi = require('../../abis/PancakeFactoryV2.json')
   pancakeswapPairAbi = require('../../abis/PancakePair.json')
   pancakeswapFactoryV2 = new web3.eth.Contract(
@@ -34,6 +36,7 @@ class ChainService {
     this.symbolDecimalsMap = new Map()
     this.symbolContractDecimalsMap = new Map()
     this.symbolABIMap = new Map()
+    this.symbolLpMap = new Map()
     this.symbolContracts = new Map()
     this.symbolExchanges = new Map()
   }
@@ -68,22 +71,14 @@ class ChainService {
       this.symbolBlockMap.set(symbol, blockchain)
       this.symbolAddressMap.set(symbol, coin[COLUMNS.CONTRACT_ADDRESS_COLUMN])
       this.symbolTaxMap.set(symbol, Number(coin[COLUMNS.TAX_COLUMN]))
+      this.symbolLpMap.set(symbol, coin[COLUMNS.LP_COLUMN])
 
       try {
         this.symbolABIMap.set(symbol, JSON.parse(coin[COLUMNS.ABI_COLUMN]))
 
         const contractPairsA = []
         const contractPairsB = []
-
-        contractPairsA.push(
-          await this.getContractPair(this.pancakeswapFactoryV2, this.getAddress(symbol),
-            ADDRESS_BNB)
-        )
-
-        contractPairsB.push(
-          await this.getContractPair(this.pancakeswapFactoryV2, ADDRESS_BNB,
-            ADDRESS_USDT)
-        )
+        await this.createContracts(symbol, contractPairsA, contractPairsB)
 
         this.symbolContracts.set(symbol, {
           contractPairsA,
@@ -91,6 +86,7 @@ class ChainService {
         })
       } catch (e) {
         console.log('Could not parse ABI for: ' + symbol)
+        console.error(e)
       }
 
       try {
@@ -118,6 +114,39 @@ class ChainService {
     }
     console.log(`Successfully loaded data from ${this.symbolContractDecimalsMap.size} coins`)
     callback.bind(this)()
+  }
+
+  /**
+   * Creates contracts depending on the symbol's LP.
+   * @param symbol
+   * @param contractPairsA
+   * @param contractPairsB
+   * @return {Promise<void>}
+   */
+  async createContracts (symbol, contractPairsA, contractPairsB) {
+  // TODO: Implement single contract logic (TOKEN/USDT)
+    if (this.symbolLpMap.get(symbol) === LPS.Lp.BUSD) {
+      contractPairsA.push(
+        await this.getContractPair(this.pancakeswapFactoryV2, this.getAddress(symbol),
+          ADDRESS_BUSDT)
+      )
+
+      contractPairsB.push(
+        await this.getContractPair(this.pancakeswapFactoryV2, ADDRESS_BUSDT,
+          ADDRESS_USDT)
+      )
+    }
+    else {
+      contractPairsA.push(
+        await this.getContractPair(this.pancakeswapFactoryV2, this.getAddress(symbol),
+          ADDRESS_BNB)
+      )
+
+      contractPairsB.push(
+        await this.getContractPair(this.pancakeswapFactoryV2, ADDRESS_BNB,
+          ADDRESS_USDT)
+      )
+    }
   }
 
   /**
@@ -381,4 +410,4 @@ class ChainService {
   }
 }
 
-module.exports.ChainService = ChainService
+module.exports.BscService = BscService

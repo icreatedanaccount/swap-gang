@@ -1,7 +1,7 @@
-const CHAIN = require('./lib/token-lib/chain.service.js');
+const CHAIN = require('./lib/token-lib/bsc.service.js');
 
 (async function () {
-  const chainService = new CHAIN.ChainService()
+  const chainService = new CHAIN.BscService()
   chainService.init(() => {
     setInterval(async function () {
       coinPrint('PORNROCKET')
