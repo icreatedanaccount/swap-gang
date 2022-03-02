@@ -11,9 +11,9 @@ const CHAIN = require('./lib/token-lib/bsc.service.js');
   async function coinPrint (symbol) {
     console.log(`====== ON CHAIN SERVICE DATA FOR : ${symbol} ======`)
     const price = await chainService.getLatestPrice(symbol)
-    const bnbReserve = await chainService.getReserveBNB(symbol)
-    const bnbPrice = await chainService.getLatestBNBPrice(symbol)
-    const liquidity = await chainService.getPancakeBNBLiquidity(symbol)
+    const bnbReserve = await chainService.getLPReserve(symbol)
+    const bnbPrice = await chainService.getLatestLPTokenPrice(symbol)
+    const liquidity = await chainService.getPancakeLiquidity(symbol)
     console.log(`Contract decimals = ${chainService.symbolContractDecimalsMap.get(symbol)}`)
     console.log(`Set decimals = ${chainService.getDecimals(symbol)}`)
     console.log(`BNB Reserve = ${bnbReserve}`)

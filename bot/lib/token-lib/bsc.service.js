@@ -124,7 +124,7 @@ class BscService {
    * @return {Promise<void>}
    */
   async createContracts (symbol, contractPairsA, contractPairsB) {
-  // TODO: Implement single contract logic (TOKEN/USDT)
+    // TODO: Implement single contract logic (TOKEN/USDT)
     if (this.symbolLpMap.get(symbol) === LPS.Lp.BUSD) {
       contractPairsA.push(
         await this.getContractPair(this.pancakeswapFactoryV2, this.getAddress(symbol),
@@ -133,6 +133,12 @@ class BscService {
 
       contractPairsB.push(
         await this.getContractPair(this.pancakeswapFactoryV2, ADDRESS_BUSDT,
+          ADDRESS_USDT)
+      )
+    }
+    if (this.symbolLpMap.get(symbol) === LPS.Lp.USDT) {
+      contractPairsA.push(
+        await this.getContractPair(this.pancakeswapFactoryV2, this.getAddress(symbol),
           ADDRESS_USDT)
       )
     }
@@ -342,26 +348,26 @@ class BscService {
   }
 
   /**
-   * Gets the reserve of BNB.
+   * Gets the LP reserve.
    * @param symbol
    * @return {Promise<BigNumber>}
    */
-  async getReserveBNB (symbol) {
+  async getLPReserve (symbol) {
     const reservesResultsA = await this.batchCalls(
       this.symbolContracts.get(symbol).contractPairsA.map(
         (cp) => ({call: cp.methods.getReserves(), contract: cp})),
     )
 
-    // BNB decimals (18)
+    // BNB, BUSDT & USDT decimals are (18)
     return this.getReserves(reservesResultsA)[1].dividedBy(Math.pow(10, 18))
   }
 
   /**
-   * Gets the latest BNB price.
+   * Gets the latest LP Token (BUSD/BNB/USDT) price.
    * @param symbol
    * @return {Promise<BigNumber>}
    */
-  async getLatestBNBPrice (symbol) {
+  async getLatestLPTokenPrice (symbol) {
     const reservesResultsB = await this.batchCalls(
       this.symbolContracts.get(symbol).contractPairsB.map(
         (cp) => ({call: cp.methods.getReserves(), contract: cp})),
@@ -370,14 +376,19 @@ class BscService {
   }
 
   /**
-   * Gets the latest pancake BNB liquidity.
+   * Gets the latest pancake liquidity.
    * @param symbol
    * @return {Promise<BigNumber>}
    */
-  async getPancakeBNBLiquidity (symbol) {
-    const reserve = await this.getReserveBNB(symbol)
-    const bnbPrice = await this.getLatestBNBPrice(symbol)
-    return reserve.multipliedBy(bnbPrice)
+  async getPancakeLiquidity (symbol) {
+    const reserve = await this.getLPReserve(symbol)
+    if (this.symbolLpMap.get(symbol) === LPS.Lp.USDT) {
+      return reserve
+    }
+    else {
+      const bnbPrice = await this.getLatestLPTokenPrice(symbol)
+      return reserve.multipliedBy(bnbPrice)
+    }
   }
 
   /**
@@ -393,20 +404,26 @@ class BscService {
       this.symbolContracts.get(symbol).contractPairsA.map(
         (cp) => ({call: cp.methods.getReserves(), contract: cp})),
     )
-
-    const reservesResultsB = await this.batchCalls(
-      this.symbolContracts.get(symbol).contractPairsB.map(
-        (cp) => ({call: cp.methods.getReserves(), contract: cp})),
-    )
-
     const pairPriceA = this.getAveragedPriceFromReserves(reservesResultsA)
-    const pairPriceB = this.getAveragedPriceFromReserves(reservesResultsB)
 
-    // Multiply pair A by pair B to get the USD value
-    let price = pairPriceA.multipliedBy(pairPriceB)
+    if (this.symbolLpMap.get(symbol) === LPS.Lp.USDT) {
+      // number is still a whole number, apply the proper decimal places from the contract
+      return pairPriceA.dividedBy(Math.pow(10, this.getDecimals(symbol)))
+    }
+    else {
+      const reservesResultsB = await this.batchCalls(
+        this.symbolContracts.get(symbol).contractPairsB.map(
+          (cp) => ({call: cp.methods.getReserves(), contract: cp})),
+      )
 
-    // number is still a whole number, apply the proper decimal places from the contract
-    return price.dividedBy(Math.pow(10, this.getDecimals(symbol)))
+      const pairPriceB = this.getAveragedPriceFromReserves(reservesResultsB)
+
+      // Multiply pair A by pair B to get the USD value
+      let price = pairPriceA.multipliedBy(pairPriceB)
+
+      // number is still a whole number, apply the proper decimal places from the contract
+      return price.dividedBy(Math.pow(10, this.getDecimals(symbol)))
+    }
   }
 }
 

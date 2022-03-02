@@ -74,7 +74,7 @@ function main () {
  */
 function printBannerAndWelcomeMessage (rendered) {
   console.log(rendered)
-  console.log('LBANK!')
+  console.log('DYNAMIC LIQUIDITY POOLS')
   console.log('--------------------')
   console.log('')
 }
@@ -266,7 +266,7 @@ async function getTokenInfo (tokenConfig, currencyList, symbolSuffix = 'USDT') {
   const tokenInformation = []
   try {
     pancakePrice = await chainService.getLatestPrice(tokenConfig.symbol)
-    pancakeBnbLiquidity = await chainService.getPancakeBNBLiquidity(tokenConfig.symbol)
+    pancakeBnbLiquidity = await chainService.getPancakeLiquidity(tokenConfig.symbol)
   }
   catch (e) {
     console.error('Error fetching prices on chain for: ' + tokenConfig.symbol)
