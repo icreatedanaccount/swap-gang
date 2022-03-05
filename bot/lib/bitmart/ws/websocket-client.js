@@ -8,6 +8,7 @@ class BitmartWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
   exchange = 'BITMART'
   webSocketUri = 'wss://ws-manager-compress.bitmart.com/api?protocol=1.1'
+  static TOPICS_PER_SUBS_LIMIT = 20
 
   constructor (userConfig = {}) {
     super()
@@ -41,12 +42,9 @@ class BitmartWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       }
 
       const args = pairs.map(pair => CHANNEL + `:${pair}_USDT`)
-      const subscription = [{
-        op: 'subscribe',
-        args: args
-      }]
+      const subscriptions = BitmartWebSocketClient.batchSubscriptions(args)
 
-      this.subscribe(subscription, (msg) => {
+      this.subscribe(subscriptions, (msg) => {
         const {
           table, data: orders, errorCode, errorMessage, event
         } = msg
@@ -59,6 +57,32 @@ class BitmartWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     })
   }
 
+  /**
+   * Batches subscriptions using the Bitmart limits.
+   * @param args
+   * @return {Array}
+   */
+  static batchSubscriptions (args) {
+    const subscriptions = []
+    let batchedTopicsBuffer = []
+    for (let i = 0; i < args.length; i++) {
+      batchedTopicsBuffer.push(args[i])
+      if (i % BitmartWebSocketClient.TOPICS_PER_SUBS_LIMIT === 0) {
+        subscriptions.push({
+          op: 'subscribe',
+          args: batchedTopicsBuffer
+        })
+        batchedTopicsBuffer = []
+      }
+    }
+    if (batchedTopicsBuffer.length > 0) {
+      subscriptions.push({
+        op: 'subscribe',
+        args: batchedTopicsBuffer
+      })
+    }
+    return subscriptions
+  }
 }
 
 module.exports.BitmartWebSocketClient = BitmartWebSocketClient

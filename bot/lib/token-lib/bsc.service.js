@@ -102,8 +102,6 @@ class BscService {
             coin[COLUMNS.DECIMALS_COLUMN] : contractDecimals
         )
         this.symbolContractDecimalsMap.set(symbol, contractDecimals)
-        // Displays all decimals
-        // console.log(symbol + ' ' + contractDecimals)
       }
       catch (e) {
         console.log('Could not create token contract for: ' + symbol)
@@ -112,8 +110,28 @@ class BscService {
 
       this.populateCoinExchanges(coin, symbol)
     }
-    console.log(`Successfully loaded data from ${this.symbolContractDecimalsMap.size} coins`)
+    this.printTokenLoadStatistics()
     callback.bind(this)()
+  }
+
+  /**
+   * Prints general statistics about loaded tokens.
+   */
+  printTokenLoadStatistics () {
+    console.log(`Successfully loaded data from ${this.symbolContractDecimalsMap.size} coins`)
+    console.log(`---`)
+    const tokenAmountPerExchange = new Map()
+    for (const [key, value] of this.symbolExchanges.entries()) {
+      value.forEach(exchange => {
+        let tokenAmountForExchange = tokenAmountPerExchange.get(exchange)
+        tokenAmountPerExchange.set(exchange, !!tokenAmountForExchange ? tokenAmountForExchange + 1 : 1)
+      })
+    }
+
+    for (const [key, value] of tokenAmountPerExchange.entries()) {
+      console.log(`${value} ${key} tokens`)
+    }
+    console.log(`---`)
   }
 
   /**
@@ -124,7 +142,6 @@ class BscService {
    * @return {Promise<void>}
    */
   async createContracts (symbol, contractPairsA, contractPairsB) {
-    // TODO: Implement single contract logic (TOKEN/USDT)
     if (this.symbolLpMap.get(symbol) === LPS.Lp.BUSD) {
       contractPairsA.push(
         await this.getContractPair(this.pancakeswapFactoryV2, this.getAddress(symbol),
