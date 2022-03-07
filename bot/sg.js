@@ -74,7 +74,7 @@ function main () {
  */
 function printBannerAndWelcomeMessage (rendered) {
   console.log(rendered)
-  console.log('BATCHED BITMART TOKENS! (100 MAX FOR NOW)')
+  console.log('BACK IN BITMART')
   console.log('--------------------')
   console.log('')
 }
