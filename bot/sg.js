@@ -74,7 +74,7 @@ function main () {
  */
 function printBannerAndWelcomeMessage (rendered) {
   console.log(rendered)
-  console.log('DYNAMIC LIQUIDITY POOLS')
+  console.log('BATCHED BITMART TOKENS! (100 MAX FOR NOW)')
   console.log('--------------------')
   console.log('')
 }

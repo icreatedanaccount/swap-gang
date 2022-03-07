@@ -52,7 +52,7 @@ class BscService {
     fs.createReadStream(dataPath)
       .pipe(csv())
       .on('data', (data) => {
-        if (!!data[COLUMNS.SYMBOL_COLUMN] && data[COLUMNS.IS_REMOVED_COLUMN] === 'NO') {
+        if (!!data[COLUMNS.SYMBOL_COLUMN] && data[COLUMNS.IS_DISABLED_COLUMN] === 'NO') {
           this.coins.push(data)
         }
       })
