@@ -23,9 +23,8 @@ class BitmartWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     this.pingIntervals = []
   }
 
-
   subscribe (socketIndex, subscription, callback) {
-    const socket = this.sockets[socketIndex]
+    const socket = this.createSocket(socketIndex)
 
     socket.onopen = () => {
       console.log(`${this.exchange} web socket ${socketIndex + 1} connection open`)
@@ -88,17 +87,14 @@ class BitmartWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     }
   }
 
-
   /**
-   * Creates a number of sockets from subscriptions.
-   * @param subscriptions
+   * Creates a socket and returns it.
+   * @param index
    */
-  createSockets (subscriptions) {
-    const socketsAmount = Math.ceil(subscriptions.length / BitmartWebSocketClient.SUB_PER_CONNECTION_LIMIT)
-    for (let i = 0; i < socketsAmount; i++) {
-      this.sockets.push(new WebSocket(this.webSocketUri))
-      this.sockets[i].binaryType = 'arraybuffer'
-    }
+  createSocket (index) {
+    this.sockets[index] = new WebSocket(this.webSocketUri)
+    this.sockets[index].binaryType = 'arraybuffer'
+    return this.sockets[index]
   }
 
   subscribeOrders (pairs, callback) {
@@ -109,11 +105,10 @@ class BitmartWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       }
 
       const subscriptions = BitmartWebSocketClient.batchTopicsIntoSubs(pairs.map(pair => CHANNEL + `:${pair}_USDT`))
-      this.createSockets(subscriptions)
 
       let i, j, batchedSubs, chunk = BitmartWebSocketClient.SUB_PER_CONNECTION_LIMIT
-      for (i = 0,j = subscriptions.length; i < j; i += chunk) {
-        batchedSubs = subscriptions.slice(i, i + chunk);
+      for (i = 0, j = subscriptions.length; i < j; i += chunk) {
+        batchedSubs = subscriptions.slice(i, i + chunk)
         this.subscribe(Math.ceil(i / chunk), batchedSubs, (msg) => {
           const {
             table, data: orders, errorCode, errorMessage, event
@@ -159,7 +154,7 @@ class BitmartWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
    * Returns the state of the websocket as a string.
    * @return {string}
    */
-  getState() {
+  getState () {
     return this.sockets.map(socket => socket.readyState).toString()
   }
 }
