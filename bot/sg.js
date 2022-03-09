@@ -140,6 +140,7 @@ function printTokensTable (tokens, maxTokens = 20) {
   })
   tokens = tokens.slice(0, !debugEnabled ? maxTokens : Number.MAX_VALUE)
   tokens.filter(token => !!token).forEach(token => table.push(token.toArray()))
+  console.log('[BITMART][WS] State: ' + bitmartWebSocket.getState())
   console.log(table.toString())
 }
 
