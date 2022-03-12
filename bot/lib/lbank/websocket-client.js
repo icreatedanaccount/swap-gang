@@ -87,7 +87,7 @@ class LBankWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
         return
       }
       console.log(`${this.exchange} web socket subscription error: ${message}`)
-      errorCallback(message.substring(message.indexOf('[') + 1, message.lastIndexOf(']')))
+      errorCallback(message.substring(message.indexOf('[') + 1, message.lastIndexOf(']')).toUpperCase())
     })
   }
 }
