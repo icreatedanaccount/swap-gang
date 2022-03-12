@@ -97,7 +97,7 @@ class BitmartWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     return this.sockets[index]
   }
 
-  subscribeOrders (pairs, callback) {
+  subscribeOrders (pairs, callback, errorCallback) {
     this.populatePrecisionsMapping().then(() => {
       const CHANNEL = WS_UTILS.CHANNELS.ORDER_20
       if (!pairs) {
@@ -118,6 +118,7 @@ class BitmartWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
             return
           }
           console.log(`${this.exchange} web socket subscription error: ${errorMessage} (${event})`)
+          errorCallback(orders.symbol)
         })
       }
     })

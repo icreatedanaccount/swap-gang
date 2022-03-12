@@ -66,7 +66,7 @@ class LBankWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     return () => { this.socket.close() }
   }
 
-  subscribeOrders (pairs, callback) {
+  subscribeOrders (pairs, callback, errorCallback) {
     if (!pairs) {
       throw new Error('must provide pairs to subscribe to')
     }
@@ -87,6 +87,7 @@ class LBankWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
         return
       }
       console.log(`${this.exchange} web socket subscription error: ${message}`)
+      errorCallback(pair)
     })
   }
 }

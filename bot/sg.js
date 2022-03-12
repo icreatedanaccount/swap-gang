@@ -140,7 +140,6 @@ function printTokensTable (tokens, maxTokens = 20) {
   })
   tokens = tokens.slice(0, !debugEnabled ? maxTokens : Number.MAX_VALUE)
   tokens.filter(token => !!token).forEach(token => table.push(token.toArray()))
-  console.log('[BITMART][WS] State: ' + bitmartWebSocket.getState())
   console.log(table.toString())
 }
 
@@ -225,7 +224,8 @@ function initBitmartWebSocketStream () {
           TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(o)
         )
       )
-    }
+    },
+    (symbol) => discordBot.sendUnlistedNotification(EXCHANGES.Exchanges.BITMART, symbol)
   )
 }
 
@@ -241,7 +241,8 @@ function initLBankWebSocketStream () {
         orders.symbol,
         TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)
       )
-    }
+    },
+    (symbol) => discordBot.sendUnlistedNotification(EXCHANGES.Exchanges.LBANK, symbol)
   )
 }
 

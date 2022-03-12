@@ -39,6 +39,15 @@ class DiscordBot {
     this.sendMessage(`⚠ Liquidity for ${token.symbol} is $${token.getFormattedLiquidity()}. Please investigate.`)
   }
 
+  /**
+   * Sends a notification for unlisted token.
+   * @param symbol
+   * @param exchange
+   */
+  sendUnlistedNotification (symbol, exchange) {
+    this.sendMessage(`⚠ ${exchange} has disabled ${symbol} for trading. Remove token.`)
+  }
+
   static getForwardMessage (token) {
     return `\`\`\`
 📀 Coin Name = ${token.symbol}
