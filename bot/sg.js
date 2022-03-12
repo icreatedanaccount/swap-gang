@@ -225,7 +225,8 @@ function initBitmartWebSocketStream () {
         )
       )
     },
-    (symbol) => discordBot.sendUnlistedNotification(EXCHANGES.Exchanges.BITMART, symbol)
+    (symbol) => discordBotEnabled ?
+      discordBot.sendUnlistedNotification(symbol, EXCHANGES.Exchanges.BITMART) : null
   )
 }
 
@@ -242,7 +243,8 @@ function initLBankWebSocketStream () {
         TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)
       )
     },
-    (symbol) => discordBot.sendUnlistedNotification(EXCHANGES.Exchanges.LBANK, symbol)
+    (symbol) => discordBotEnabled ?
+      discordBot.sendUnlistedNotification(symbol, EXCHANGES.Exchanges.LBANK) : null
   )
 }
 

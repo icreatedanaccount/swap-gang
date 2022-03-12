@@ -150,14 +150,6 @@ class BitmartWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     }
     return subscriptions
   }
-
-  /**
-   * Returns the state of the websocket as a string.
-   * @return {string}
-   */
-  getState () {
-    return this.sockets.map(socket => socket.readyState).toString()
-  }
 }
 
 module.exports.BitmartWebSocketClient = BitmartWebSocketClient
