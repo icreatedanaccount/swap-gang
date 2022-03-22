@@ -396,7 +396,9 @@ class BscService {
    */
   async getPancakeLiquidity (symbol) {
     const reserve = await this.getLPReserve(symbol)
-    if (this.symbolLpMap.get(symbol) === LPS.Lp.USDT) {
+    if (this.symbolLpMap.get(symbol) === LPS.Lp.USDT ||
+      this.symbolLpMap.get(symbol) === LPS.Lp.BUSD
+    ) {
       return reserve
     }
     else {
