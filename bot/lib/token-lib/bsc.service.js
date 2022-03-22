@@ -2,7 +2,7 @@
 const EXCHANGES = require('../../models/exchanges')
 const BigNumber = require('../bignumber')
 const Web3 = require('web3')
-const web3 = new Web3('https://bscrpc.com')
+const web3 = new Web3('https://rpc.ankr.com/bsc/a8bf32ffd3b40137099b6233b46b9d00077bbe59e42fe1b019cbdafcd244dbaa')
 const csv = require('csv-parser')
 const fs = require('fs')
 const path = require('path')
