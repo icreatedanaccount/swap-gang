@@ -4,7 +4,7 @@ const NodeCache = require('node-cache')
 class BaseOrdersService {
 
   constructor () {
-    this.symbolToOrdersCache = new NodeCache({stdTTL: parseInt(30)})
+    this.symbolToOrdersCache = new NodeCache({stdTTL: parseInt(10)})
   }
 
   /**
