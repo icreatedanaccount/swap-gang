@@ -4,6 +4,7 @@ const REVERSE_SWAP_RATIOS = require('./reverse-swap-ratios')
 const BigNumber = require('../lib/bignumber')
 const BM_WITHDRAW_FEES = require('../lib/bitmart/fees')
 const HB_WITHDRAW_FEES = require('../lib/hotbit/fees')
+const GATEIO_WITHDRAW_FEES = require('../lib/gateio/fees')
 const TOKEN_ORDERS = require('./token-orders')
 const EXCHANGES = require('./exchanges')
 
@@ -52,6 +53,9 @@ class TokenInfo {
       this.withdrawFeesInTokens = BM_WITHDRAW_FEES.bitmartFees.has(this.symbolShort) ? BM_WITHDRAW_FEES.bitmartFees.get(this.symbolShort) : 0
     } else if (this.exchange === EXCHANGES.Exchanges.HOTBIT) {
       this.withdrawFeesInTokens = HB_WITHDRAW_FEES.hotbitFees.has(this.symbolShort) ? HB_WITHDRAW_FEES.hotbitFees.get(this.symbolShort) : 0
+    }
+    else if (this.exchange === EXCHANGES.Exchanges.GATEIO) {
+      this.withdrawFeesInTokens = GATEIO_WITHDRAW_FEES.gateIOFees.has(this.symbolShort) ? GATEIO_WITHDRAW_FEES.gateIOFees.get(this.symbolShort) : 0
     }
     else {
       this.withdrawFeesInTokens = 0
