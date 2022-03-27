@@ -1,5 +1,5 @@
 // CSV COLUMNS
-const SYMBOL_COLUMN = 'Symbol'
+const SYMBOL_COLUMN = 'Token Name'
 const TAX_COLUMN = 'Tax %'
 const BLOCKCHAIN_COLUMN = 'Block Chain'
 const CONTRACT_ADDRESS_COLUMN = 'Contract Address'
