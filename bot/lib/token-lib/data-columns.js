@@ -1,5 +1,9 @@
 // CSV COLUMNS
-const SYMBOL_COLUMN = 'Token Name'
+const SYMBOL_COLUMN = 'Universal Symbols'
+const BITMART_SYMBOL = 'Bitmart Symbols'
+const HOBIT_SYMBOL = 'Hotbit Symbols'
+const LBANK_SYMBOL = 'Lbank Symbols'
+const GATIO_SYMBOL = 'Gate.io Symbols'
 const TAX_COLUMN = 'Tax %'
 const BLOCKCHAIN_COLUMN = 'Block Chain'
 const CONTRACT_ADDRESS_COLUMN = 'Contract Address'
@@ -7,11 +11,16 @@ const DECIMALS_COLUMN = 'Decimals'
 const ABI_COLUMN = 'contract ABIS'
 const LP_COLUMN = 'LP'
 const IS_DISABLED_COLUMN = 'Disabled'
-const IS_BITMART_EXCHANGE_COLUMN = 'Bitmart Exchange'
-const IS_HOTBIT_EXCHANGE_COLUMN = 'Hotbit Exchange'
-const IS_LBANK_EXCHANGE_COLUMN = 'Lbank Exchange'
+const IS_BITMART_EXCHANGE_COLUMN = 'Bitmart Exch'
+const IS_HOTBIT_EXCHANGE_COLUMN = 'Hotbit Exch'
+const IS_LBANK_EXCHANGE_COLUMN = 'Lbank Exch'
+const IS_GATIO_EXCHANGE_COLUMN = 'Gate.io Exch'
 
 module.exports.SYMBOL_COLUMN = SYMBOL_COLUMN
+module.exports.BITMART_SYMBOL = BITMART_SYMBOL
+module.exports.HOBIT_SYMBOL = HOBIT_SYMBOL
+module.exports.LBANK_SYMBOL = LBANK_SYMBOL
+module.exports.GATIO_SYMBOL = GATIO_SYMBOL
 module.exports.TAX_COLUMN = TAX_COLUMN
 module.exports.BLOCKCHAIN_COLUMN = BLOCKCHAIN_COLUMN
 module.exports.CONTRACT_ADDRESS_COLUMN = CONTRACT_ADDRESS_COLUMN
@@ -22,5 +31,6 @@ module.exports.IS_DISABLED_COLUMN = IS_DISABLED_COLUMN
 module.exports.IS_BITMART_EXCHANGE_COLUMN = IS_BITMART_EXCHANGE_COLUMN
 module.exports.IS_HOTBIT_EXCHANGE_COLUMN = IS_HOTBIT_EXCHANGE_COLUMN
 module.exports.IS_LBANK_EXCHANGE_COLUMN = IS_LBANK_EXCHANGE_COLUMN
+module.exports.IS_GATIO_EXCHANGE_COLUMN = IS_GATIO_EXCHANGE_COLUMN
 
 

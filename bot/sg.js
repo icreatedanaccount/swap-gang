@@ -2,6 +2,7 @@ const BITMARTLIB = require('./lib/bitmart/bitmartlib')
 const BITMARTWS = require('./lib/bitmart/ws/websocket-client')
 const LBANKTWS = require('./lib/lbank/websocket-client')
 const HOTBITLIB = require('./lib/hotbit/hotbit')
+const GATEIOLIB = require('./lib/gateio/gateio')
 
 // OTHER LIBRARIES AND MODELS
 const EXCHANGES = require('./models/exchanges')
@@ -21,6 +22,9 @@ const debugEnabled = process.env.DEBUG === 'true'
 
 // HOTBIT
 const hotbitApi = new HOTBITLIB.HotBitApi()
+
+// GATEIO
+const gateIOApi = new GATEIOLIB.GateIOApi()
 
 // BITMART
 const bitmartApi = new BITMARTLIB.BitMartApi()
@@ -74,7 +78,7 @@ function main () {
  */
 function printBannerAndWelcomeMessage (rendered) {
   console.log(rendered)
-  console.log('BACK IN BITMART')
+  console.log('WHATEVER YOU FEEL LIKE')
   console.log('--------------------')
   console.log('')
 }
@@ -105,7 +109,7 @@ function mainLoop () {
         .map(tokenConfig => getTokenInfo(tokenConfig, bitmartCurrencyList))
 
       allSettled(tokenPromises).then(results => {
-        const tokenValues = results.map(r => r.value).flat()
+        const tokenValues = results.map(r => r.value).flat().filter(token => token != null)
         printTokensTable(tokenValues)
         if (discordBotEnabled) {
           handleNotifications(tokenValues)
@@ -287,6 +291,9 @@ async function getTokenInfo (tokenConfig, currencyList, symbolSuffix = 'USDT') {
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.LBANK)) {
     tokenInformation.push(getLbankTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
   }
+  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.GATEIO)) {
+    tokenInformation.push(await getGateIOTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
+  }
   return tokenInformation
 }
 
@@ -378,6 +385,39 @@ function getLbankTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symb
       console.error(e)
     }
   }
+}
+
+/**
+ * Create and return a {EXCHANGES.Exchange.GATEIO} TokenInfo
+ * @param pancakePrice
+ * @param pancakeBnbLiquidity
+ * @param tokenConfig {TokenConfiguration}
+ * @param symbolSuffix
+ * @return {Promise<TokenInfo>}
+ */
+async function getGateIOTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
+  let orders = null
+  try {
+    orders = await gateIOApi.getOrderBook(tokenConfig.symbol + '_USDT')
+  }
+  catch (e) {
+    console.error('Error fetching ' + EXCHANGES.Exchanges.GATEIO + ' prices for: ' + tokenConfig.symbol)
+    if (debugEnabled) {
+      console.error(e)
+    }
+  }
+  return new TokenInfo.TokenInfo(
+    tokenConfig.symbol,
+    tokenConfig.blockchain,
+    pancakePrice,
+    pancakeBnbLiquidity,
+    tokenConfig.tax,
+    TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders),
+    {
+      withdraw_enabled:
+        !tokenConfig.disabledReverseExchanges.includes(EXCHANGES.Exchanges.GATEIO)
+    },
+    EXCHANGES.Exchanges.GATEIO)
 }
 
 /**

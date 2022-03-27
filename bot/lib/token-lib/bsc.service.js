@@ -205,6 +205,9 @@ class BscService {
     if (coin[COLUMNS.IS_LBANK_EXCHANGE_COLUMN] === 'YES') {
       exchanges.push(EXCHANGES.Exchanges.LBANK)
     }
+    if (coin[COLUMNS.IS_GATIO_EXCHANGE_COLUMN] === 'YES') {
+      exchanges.push(EXCHANGES.Exchanges.GATEIO)
+    }
     this.symbolExchanges.set(symbol, exchanges)
   }
 
