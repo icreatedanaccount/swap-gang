@@ -5,15 +5,6 @@ class GateIOApi {
   static V4_BASE_URL = 'https://api.gateio.ws/api/v4'
   static ORDER_BOOK_URL = '/spot/order_book'
 
-  // TODO PARSE FEES AND RETURN
-  /**
-   * Gets fees.
-   * @return {Promise<void>}
-   */
-  async getFees () {
-
-  }
-
   /**
    * Gets order books.
    * @param currencyPair
