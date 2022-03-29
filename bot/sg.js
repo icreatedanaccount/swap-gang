@@ -3,6 +3,7 @@ const BITMARTWS = require('./lib/bitmart/ws/websocket-client')
 const LBANKTWS = require('./lib/lbank/websocket-client')
 const HOTBITLIB = require('./lib/hotbit/hotbit')
 const GATEIOLIB = require('./lib/gateio/gateio')
+const LATOKENLIB = require('./lib/latoken/latoken')
 
 // OTHER LIBRARIES AND MODELS
 const EXCHANGES = require('./models/exchanges')
@@ -25,6 +26,9 @@ const hotbitApi = new HOTBITLIB.HotBitApi()
 
 // GATEIO
 const gateIOApi = new GATEIOLIB.GateIOApi()
+
+// LATOKEN
+const latokenApi = new LATOKENLIB.LaTokenApi()
 
 // BITMART
 const bitmartApi = new BITMARTLIB.BitMartApi()
@@ -66,7 +70,7 @@ function main () {
       tokenConfigurations = chainService.getTokenConfigurations()
       initBitmartWebSocketStream()
       initLBankWebSocketStream()
-      mainLoop()
+      initServices(() => mainLoop())
     })
   })
 
@@ -81,6 +85,14 @@ function printBannerAndWelcomeMessage (rendered) {
   console.log('WHATEVER YOU FEEL LIKE')
   console.log('--------------------')
   console.log('')
+}
+
+/**
+ * Handles service initialization.
+ * @param callback
+ */
+function initServices (callback) {
+  latokenApi.populateCurrencyIds().then(() => callback())
 }
 
 /**

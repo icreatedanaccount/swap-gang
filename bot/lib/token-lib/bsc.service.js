@@ -208,6 +208,9 @@ class BscService {
     if (coin[COLUMNS.IS_GATIO_EXCHANGE_COLUMN] === 'YES') {
       exchanges.push(EXCHANGES.Exchanges.GATEIO)
     }
+    if (coin[COLUMNS.IS_LATOKEN_EXCHANGE_COLUMN] === 'YES') {
+      exchanges.push(EXCHANGES.Exchanges.LATOKEN)
+    }
     this.symbolExchanges.set(symbol, exchanges)
   }
 

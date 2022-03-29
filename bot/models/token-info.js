@@ -57,6 +57,7 @@ class TokenInfo {
     else if (this.exchange === EXCHANGES.Exchanges.GATEIO) {
       this.withdrawFeesInTokens = GATEIO_WITHDRAW_FEES.gateIOFees.has(this.symbolShort) ? GATEIO_WITHDRAW_FEES.gateIOFees.get(this.symbolShort) : 0
     }
+    // TODO: Add fees for LaToken
     else {
       this.withdrawFeesInTokens = 0
     }
