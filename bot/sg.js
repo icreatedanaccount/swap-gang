@@ -306,6 +306,9 @@ async function getTokenInfo (tokenConfig, currencyList, symbolSuffix = 'USDT') {
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.GATEIO)) {
     tokenInformation.push(await getGateIOTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
   }
+  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.LATOKEN)) {
+    tokenInformation.push(await getLaTokenTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
+  }
   return tokenInformation
 }
 
@@ -430,6 +433,40 @@ async function getGateIOTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
         !tokenConfig.disabledReverseExchanges.includes(EXCHANGES.Exchanges.GATEIO)
     },
     EXCHANGES.Exchanges.GATEIO)
+}
+
+
+/**
+ * Create and return a {EXCHANGES.Exchange.LATOKEN} TokenInfo
+ * @param pancakePrice
+ * @param pancakeBnbLiquidity
+ * @param tokenConfig {TokenConfiguration}
+ * @param symbolSuffix
+ * @return {Promise<TokenInfo>}
+ */
+async function getLaTokenTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
+  let orders = null
+  try {
+    orders = await latokenApi.getOrderBook(tokenConfig.symbol + '_' + symbolSuffix)
+  }
+  catch (e) {
+    console.error('Error fetching ' + EXCHANGES.Exchanges.LATOKEN + ' prices for: ' + tokenConfig.symbol)
+    if (debugEnabled) {
+      console.error(e)
+    }
+  }
+  return new TokenInfo.TokenInfo(
+    tokenConfig.symbol,
+    tokenConfig.blockchain,
+    pancakePrice,
+    pancakeBnbLiquidity,
+    tokenConfig.tax,
+    TokenOrdersFactory.TokenOrdersFactory.fromAskBidTokenOrders(orders),
+    {
+      withdraw_enabled:
+        !tokenConfig.disabledReverseExchanges.includes(EXCHANGES.Exchanges.LATOKEN)
+    },
+    EXCHANGES.Exchanges.LATOKEN)
 }
 
 /**

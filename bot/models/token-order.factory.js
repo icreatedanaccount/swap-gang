@@ -11,6 +11,15 @@ class TokenOrderFactory {
     return new TOKEN_ORDER.TokenOrder({price: order[0], amount: order[1]})
   }
 
+  /**
+   * Creates a {TokenOrder} from LATOKEN raw order depth response data.
+   * @param order
+   * @return {TokenOrder}
+   */
+  static fromLaTokenTokenOrder (order) {
+    return new TOKEN_ORDER.TokenOrder({price: order.price, amount: order.quantity})
+  }
+
 }
 
 module.exports.TokenOrderFactory = TokenOrderFactory

@@ -19,6 +19,23 @@ class TokenOrdersFactory {
     return new TOKEN_ORDERS.TokenOrders({buys: buyOrders, sells: sellOrders})
   }
 
+
+  /**
+   * Creates a {TokenOrders} from {ask: ..., bid: ...} depth object response data.
+   * @param orders
+   * @return {TokenOrder}
+   */
+  static fromAskBidTokenOrders (orders) {
+    let buyOrders = []
+    let sellOrders = []
+    if (orders && orders.bid && orders.ask) {
+      buyOrders = orders.bid.map(order => TOKEN_ORDER_FACTORY.TokenOrderFactory.fromLaTokenTokenOrder(order))
+      sellOrders = orders.ask.map(order => TOKEN_ORDER_FACTORY.TokenOrderFactory.fromLaTokenTokenOrder(order))
+    }
+
+    return new TOKEN_ORDERS.TokenOrders({buys: buyOrders, sells: sellOrders})
+  }
+
 }
 
 module.exports.TokenOrdersFactory = TokenOrdersFactory
