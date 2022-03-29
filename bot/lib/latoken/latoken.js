@@ -4,28 +4,48 @@ class LaTokenApi {
 
   static V4_BASE_URL = 'https://api.latoken.com/v2'
   static ORDER_BOOK_URL = '/book/'
+  static AVAILABLE_URL = '/currency/available'
+
+  constructor () {
+    this.currencyIdMap = new Map()
+    this.suffixCurrencyId = null
+  }
+
+  async populateCurrencyIds (suffix = 'USDT') {
+    const response = await axios.get(LaTokenApi.V4_BASE_URL + LaTokenApi.AVAILABLE_URL)
+    if (response && response.status === 200) {
+      response.data.forEach(currency => {
+        if (currency.tag === suffix) {
+          this.suffixCurrencyId = currency.id
+        }
+        else {
+          this.currencyIdMap.set(currency.tag + '_' + suffix, currency.id)
+        }
+      })
+    }
+    else {
+      console.error('Unable to fetch LATOKEN available currencies')
+    }
+  }
 
   /**
    * Gets order books.
-   * @param currencyPair
+   * @param currency
    * @return {Promise<void>}
    */
-  async getOrderBook (currencyPair) {
-    const response = await axios.get(LaTokenApi.V4_BASE_URL + LaTokenApi.ORDER_BOOK_URL,
-      {
-        params: {
-          currency_pair: currencyPair
-        }
-      })
+  async getOrderBook (currency) {
+    const response = await axios.get(
+      LaTokenApi.V4_BASE_URL +
+      LaTokenApi.ORDER_BOOK_URL +
+      this.currencyIdMap.get(currency) + '/' + this.suffixCurrencyId)
     if (response && response.status === 200) {
       return response.data
     }
     else {
-      console.error('Unable to fetch LATOKEN order book listings for ' + currencyPair + '...')
+      console.error('Unable to fetch LATOKEN order book listings for ' + currency + '...')
       return {asks: [], bids: []}
     }
   }
-
 }
 
 module.exports.LaTokenApi = LaTokenApi
