@@ -211,9 +211,10 @@ class BscService {
     if (coin[COLUMNS.IS_LATOKEN_EXCHANGE_COLUMN] === 'YES') {
       exchanges.push(EXCHANGES.Exchanges.LATOKEN)
     }
-    if (coin[COLUMNS.IS_MANDALA_EXCHANGE_COLUMN] === 'YES') {
-      exchanges.push(EXCHANGES.Exchanges.MANDALA)
-    }
+    // PRICES ARE BEHIND WHEN USING GETs, CONSIDER USING SOCKETS?
+    // if (coin[COLUMNS.IS_MANDALA_EXCHANGE_COLUMN] === 'YES') {
+    //   exchanges.push(EXCHANGES.Exchanges.MANDALA)
+    // }
     this.symbolExchanges.set(symbol, exchanges)
   }
 
