@@ -4,6 +4,7 @@ class Exchanges {
   static LBANK = 'Lbank'
   static GATEIO = 'Gate IO'
   static LATOKEN = 'LaToken'
+  static MANDALA = 'Mandala'
 }
 
 module.exports.Exchanges = Exchanges

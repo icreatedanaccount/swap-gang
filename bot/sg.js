@@ -4,6 +4,7 @@ const LBANKTWS = require('./lib/lbank/websocket-client')
 const HOTBITLIB = require('./lib/hotbit/hotbit')
 const GATEIOLIB = require('./lib/gateio/gateio')
 const LATOKENLIB = require('./lib/latoken/latoken')
+const MANDALALIB = require('./lib/mandala/mandala')
 
 // OTHER LIBRARIES AND MODELS
 const EXCHANGES = require('./models/exchanges')
@@ -21,14 +22,11 @@ const allSettled = require('promise.allsettled')
 
 const debugEnabled = process.env.DEBUG === 'true'
 
-// HOTBIT
+// MISC EXCHANGES API
 const hotbitApi = new HOTBITLIB.HotBitApi()
-
-// GATEIO
 const gateIOApi = new GATEIOLIB.GateIOApi()
-
-// LATOKEN
 const latokenApi = new LATOKENLIB.LaTokenApi()
+const mandalaApi = new MANDALALIB.MandalaApi()
 
 // BITMART
 const bitmartApi = new BITMARTLIB.BitMartApi()
@@ -309,6 +307,9 @@ async function getTokenInfo (tokenConfig, currencyList, symbolSuffix = 'USDT') {
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.LATOKEN)) {
     tokenInformation.push(await getLaTokenTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
   }
+  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.MANDALA)) {
+    tokenInformation.push(await getMandalaTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
+  }
   return tokenInformation
 }
 
@@ -435,7 +436,6 @@ async function getGateIOTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
     EXCHANGES.Exchanges.GATEIO)
 }
 
-
 /**
  * Create and return a {EXCHANGES.Exchange.LATOKEN} TokenInfo
  * @param pancakePrice
@@ -467,6 +467,39 @@ async function getLaTokenTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConf
         !tokenConfig.disabledReverseExchanges.includes(EXCHANGES.Exchanges.LATOKEN)
     },
     EXCHANGES.Exchanges.LATOKEN)
+}
+
+/**
+ * Create and return a {EXCHANGES.Exchange.MANDALA} TokenInfo
+ * @param pancakePrice
+ * @param pancakeBnbLiquidity
+ * @param tokenConfig {TokenConfiguration}
+ * @param symbolSuffix
+ * @return {Promise<TokenInfo>}
+ */
+async function getMandalaTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
+  let orders = null
+  try {
+    orders = await mandalaApi.getOrderBook(tokenConfig.symbol + '_' + symbolSuffix)
+  }
+  catch (e) {
+    console.error('Error fetching ' + EXCHANGES.Exchanges.MANDALA + ' prices for: ' + tokenConfig.symbol)
+    if (debugEnabled) {
+      console.error(e)
+    }
+  }
+  return new TokenInfo.TokenInfo(
+    tokenConfig.symbol,
+    tokenConfig.blockchain,
+    pancakePrice,
+    pancakeBnbLiquidity,
+    tokenConfig.tax,
+    TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders),
+    {
+      withdraw_enabled:
+        !tokenConfig.disabledReverseExchanges.includes(EXCHANGES.Exchanges.MANDALA)
+    },
+    EXCHANGES.Exchanges.MANDALA)
 }
 
 /**
