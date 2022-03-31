@@ -215,6 +215,9 @@ class BscService {
     // if (coin[COLUMNS.IS_MANDALA_EXCHANGE_COLUMN] === 'YES') {
     //   exchanges.push(EXCHANGES.Exchanges.MANDALA)
     // }
+    if (coin[COLUMNS.IS_WHITEBIT_EXCHANGE_COLUMN] === 'YES') {
+      exchanges.push(EXCHANGES.Exchanges.WHITEBIT)
+    }
     this.symbolExchanges.set(symbol, exchanges)
   }
 
