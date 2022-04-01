@@ -6,6 +6,7 @@ const GATEIOLIB = require('./lib/gateio/gateio')
 const LATOKENLIB = require('./lib/latoken/latoken')
 const MANDALALIB = require('./lib/mandala/mandala')
 const WHITEBITLIB = require('./lib/whitebit/whitebit')
+const MEXCLIB = require('./lib/mexc/mexc')
 
 // OTHER LIBRARIES AND MODELS
 const EXCHANGES = require('./models/exchanges')
@@ -29,6 +30,7 @@ const gateIOApi = new GATEIOLIB.GateIOApi()
 const latokenApi = new LATOKENLIB.LaTokenApi()
 const mandalaApi = new MANDALALIB.MandalaApi()
 const whiteBitApi = new WHITEBITLIB.WhiteBitApi()
+const mexcApi = new MEXCLIB.MexcApi()
 
 // BITMART
 const bitmartApi = new BITMARTLIB.BitMartApi()
@@ -315,6 +317,9 @@ async function getTokenInfo (tokenConfig, currencyList, symbolSuffix = 'USDT') {
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.WHITEBIT)) {
     tokenInformation.push(await getWhiteBitTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
   }
+  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.MEXC)) {
+    tokenInformation.push(await getMEXCTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
+  }
   return tokenInformation
 }
 
@@ -538,6 +543,39 @@ async function getWhiteBitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenCon
         !tokenConfig.disabledReverseExchanges.includes(EXCHANGES.Exchanges.WHITEBIT)
     },
     EXCHANGES.Exchanges.WHITEBIT)
+}
+
+/**
+ * Create and return a {EXCHANGES.Exchange.MEXC} TokenInfo
+ * @param pancakePrice
+ * @param pancakeBnbLiquidity
+ * @param tokenConfig {TokenConfiguration}
+ * @param symbolSuffix
+ * @return {Promise<TokenInfo>}
+ */
+async function getMEXCTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
+  let orders = null
+  try {
+    orders = await mexcApi.getOrderBook(tokenConfig.symbol + '_' + symbolSuffix)
+  }
+  catch (e) {
+    console.error('Error fetching ' + EXCHANGES.Exchanges.MEXC + ' prices for: ' + tokenConfig.symbol)
+    if (debugEnabled) {
+      console.error(e)
+    }
+  }
+  return new TokenInfo.TokenInfo(
+    tokenConfig.symbol,
+    tokenConfig.blockchain,
+    pancakePrice,
+    pancakeBnbLiquidity,
+    tokenConfig.tax,
+    TokenOrdersFactory.TokenOrdersFactory.fromMEXCAsksBidsTokenOrders(orders),
+    {
+      withdraw_enabled:
+        !tokenConfig.disabledReverseExchanges.includes(EXCHANGES.Exchanges.MEXC)
+    },
+    EXCHANGES.Exchanges.MEXC)
 }
 
 /**

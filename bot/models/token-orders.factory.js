@@ -29,8 +29,24 @@ class TokenOrdersFactory {
     let buyOrders = []
     let sellOrders = []
     if (orders && orders.bid && orders.ask) {
-      buyOrders = orders.bid.map(order => TOKEN_ORDER_FACTORY.TokenOrderFactory.fromLaTokenTokenOrder(order))
-      sellOrders = orders.ask.map(order => TOKEN_ORDER_FACTORY.TokenOrderFactory.fromLaTokenTokenOrder(order))
+      buyOrders = orders.bid.map(order => TOKEN_ORDER_FACTORY.TokenOrderFactory.fromPriceQuantityTokenOrder(order))
+      sellOrders = orders.ask.map(order => TOKEN_ORDER_FACTORY.TokenOrderFactory.fromPriceQuantityTokenOrder(order))
+    }
+
+    return new TOKEN_ORDERS.TokenOrders({buys: buyOrders, sells: sellOrders})
+  }
+
+  /**
+   * Creates a {TokenOrders} from MEXC depth object response data.
+   * @param orders
+   * @return {TokenOrder}
+   */
+  static fromMEXCAsksBidsTokenOrders (orders) {
+    let buyOrders = []
+    let sellOrders = []
+    if (orders && orders.bids && orders.asks) {
+      buyOrders = orders.bids.map(order => TOKEN_ORDER_FACTORY.TokenOrderFactory.fromPriceQuantityTokenOrder(order))
+      sellOrders = orders.asks.map(order => TOKEN_ORDER_FACTORY.TokenOrderFactory.fromPriceQuantityTokenOrder(order))
     }
 
     return new TOKEN_ORDERS.TokenOrders({buys: buyOrders, sells: sellOrders})

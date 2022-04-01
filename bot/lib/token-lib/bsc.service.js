@@ -218,6 +218,9 @@ class BscService {
     if (coin[COLUMNS.IS_WHITEBIT_EXCHANGE_COLUMN] === 'YES') {
       exchanges.push(EXCHANGES.Exchanges.WHITEBIT)
     }
+    if (coin[COLUMNS.IS_MEXC_EXCHANGE_COLUMN] === 'YES') {
+      exchanges.push(EXCHANGES.Exchanges.MEXC)
+    }
     this.symbolExchanges.set(symbol, exchanges)
   }
 

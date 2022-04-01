@@ -6,6 +6,7 @@ class Exchanges {
   static LATOKEN = 'LaToken'
   static MANDALA = 'Mandala'
   static WHITEBIT = 'WhiteBit'
+  static MEXC = 'MEXC'
 }
 
 module.exports.Exchanges = Exchanges

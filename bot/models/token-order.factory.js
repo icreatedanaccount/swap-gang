@@ -16,7 +16,7 @@ class TokenOrderFactory {
    * @param order
    * @return {TokenOrder}
    */
-  static fromLaTokenTokenOrder (order) {
+  static fromPriceQuantityTokenOrder (order) {
     return new TOKEN_ORDER.TokenOrder({price: order.price, amount: order.quantity})
   }
 
