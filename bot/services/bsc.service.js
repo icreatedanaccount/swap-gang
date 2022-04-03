@@ -9,6 +9,7 @@ const path = require('path')
 const TokenConfiguration = require('../models/token-configuration')
 const COLUMNS = require('../models/data-columns')
 const LPS = require('../models/lp')
+const ExchangesService = require('./exchanges.service')
 
 // ADDRESSES
 const PANCAKESWAP_FACTORY_ADDR_V2 = '0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73'
@@ -29,6 +30,7 @@ class BscService {
   )
 
   constructor () {
+    this.exchangeService = null
     this.coins = []
     this.symbolAddressMap = new Map()
     this.symbolTaxMap = new Map()
@@ -65,6 +67,7 @@ class BscService {
    * @param callback
    */
   async populateMappings (coins, callback) {
+    ExchangesService.ExchangesService.init(coins)
     for (const coin of coins) {
       const symbol = coin[COLUMNS.SYMBOL_COLUMN]
       const blockchain = coin[COLUMNS.BLOCKCHAIN_COLUMN]
