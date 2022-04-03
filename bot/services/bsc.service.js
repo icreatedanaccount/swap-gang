@@ -47,8 +47,8 @@ class BscService {
    * @param callback
    */
   async init (callback) {
-    const dataPath = path.join(__dirname, '..', 'data', '4.CoinABIS.xlsx - BSC Coin ABIs.csv')
-    console.log('Loading coin data from: ' + dataPath + ' ...')
+    const dataPath = path.join(__dirname, '..', 'data', 'Approved Token List.csv')
+    console.log('Loading coin data from: ' + dataPath + '...')
     fs.createReadStream(dataPath)
       .pipe(csv())
       .on('data', (data) => {
