@@ -1,14 +1,14 @@
 // LIBS
-const EXCHANGES = require('../../models/exchanges')
-const BigNumber = require('../bignumber')
+const EXCHANGES = require('../models/exchanges')
+const BigNumber = require('../lib/bignumber')
 const Web3 = require('web3')
 const web3 = new Web3('https://rpc.ankr.com/bsc/a8bf32ffd3b40137099b6233b46b9d00077bbe59e42fe1b019cbdafcd244dbaa')
 const csv = require('csv-parser')
 const fs = require('fs')
 const path = require('path')
-const TokenConfiguration = require('../../models/token-configuration')
-const COLUMNS = require('./data-columns')
-const LPS = require('./lp')
+const TokenConfiguration = require('../models/token-configuration')
+const COLUMNS = require('../models/data-columns')
+const LPS = require('../models/lp')
 
 // ADDRESSES
 const PANCAKESWAP_FACTORY_ADDR_V2 = '0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73'
@@ -21,8 +21,8 @@ const ADDRESS_USDT = '0x524bc91dc82d6b90ef29f76a3ecaabafffd490bc'
 const disableReverseOnExchanges = new Map([['TCT', [EXCHANGES.Exchanges.HOTBIT]]])
 
 class BscService {
-  pancakeswapFactoryAbi = require('../../abis/PancakeFactoryV2.json')
-  pancakeswapPairAbi = require('../../abis/PancakePair.json')
+  pancakeswapFactoryAbi = require('../abis/PancakeFactoryV2.json')
+  pancakeswapPairAbi = require('../abis/PancakePair.json')
   pancakeswapFactoryV2 = new web3.eth.Contract(
     this.pancakeswapFactoryAbi,
     PANCAKESWAP_FACTORY_ADDR_V2,
@@ -47,7 +47,7 @@ class BscService {
    * @param callback
    */
   async init (callback) {
-    const dataPath = path.join(__dirname, '..', '..', 'data', '4.CoinABIS.xlsx - BSC Coin ABIs.csv')
+    const dataPath = path.join(__dirname, '..', 'data', '4.CoinABIS.xlsx - BSC Coin ABIs.csv')
     console.log('Loading coin data from: ' + dataPath + ' ...')
     fs.createReadStream(dataPath)
       .pipe(csv())

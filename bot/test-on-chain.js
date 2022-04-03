@@ -1,4 +1,4 @@
-const CHAIN = require('./lib/token-lib/bsc.service.js');
+const CHAIN = require('./services/bsc.service.js');
 
 (async function () {
   const chainService = new CHAIN.BscService()

@@ -18,7 +18,7 @@ const TokenInfo = require('./models/token-info')
 const TokenOrdersFactory = require('./models/token-orders.factory')
 const BitmartOrdersService = require('./lib/bitmart/bitmart-orders.service')
 const LBankOrdersService = require('./lib/lbank/lbank-orders.service')
-const ChainService = require('./lib/token-lib/bsc.service')
+const ChainService = require('./services/bsc.service')
 const COLUMNS = require('./models/columns')
 const allSettled = require('promise.allsettled')
 
