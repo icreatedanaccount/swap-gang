@@ -334,6 +334,7 @@ async function getTokenInfo (tokenConfig, currencyList, symbolSuffix = 'USDT') {
  * @return {Promise<TokenInfo>}
  */
 function getBitmartTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, currencyList, symbolSuffix) {
+  const exchange = EXCHANGES.Exchanges.BITMART
   const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, EXCHANGES.Exchanges.BITMART) + '_' + 'USDT'
   try {
     return new TokenInfo.TokenInfo(
@@ -344,10 +345,10 @@ function getBitmartTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, cu
       tokenConfig.tax,
       bitmartOrdersService.getOrders(exchangeSpecificSymbol),
       getCurrencyInfo(exchangeSpecificSymbol, currencyList),
-      EXCHANGES.Exchanges.BITMART)
+      exchange)
   }
   catch (e) {
-    console.error('Error fetching ' + EXCHANGES.Exchanges.BITMART + ' prices for: ' + tokenConfig.symbol + '(' + exchangeSpecificSymbol + ')')
+    printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
     if (debugEnabled) {
       console.error(e)
     }
@@ -370,7 +371,7 @@ async function getHotbitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
     orders = await hotbitApi.getOrderBook(exchangeSpecificSymbol + '/' + symbolSuffix)
   }
   catch (e) {
-    console.error('Error fetching ' + exchange + ' prices for: ' + tokenConfig.symbol + '(' + exchangeSpecificSymbol + ')')
+    printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
     if (debugEnabled) {
       console.error(e)
     }
@@ -412,7 +413,7 @@ function getLbankTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symb
       exchange)
   }
   catch (e) {
-    console.error('Error fetching ' + exchange + ' prices for: ' + tokenConfig.symbol + '(' + exchangeSpecificSymbol + ')')
+    printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
     if (debugEnabled) {
       console.error(e)
     }
@@ -435,7 +436,7 @@ async function getGateIOTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
     orders = await gateIOApi.getOrderBook(exchangeSpecificSymbol)
   }
   catch (e) {
-    console.error('Error fetching ' + exchange + ' prices for: ' + tokenConfig.symbol + '(' + exchangeSpecificSymbol + ')')
+    printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
     if (debugEnabled) {
       console.error(e)
     }
@@ -470,7 +471,7 @@ async function getLaTokenTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConf
     orders = await latokenApi.getOrderBook(exchangeSpecificSymbol)
   }
   catch (e) {
-    console.error('Error fetching ' + exchange + ' prices for: ' + tokenConfig.symbol + '(' + exchangeSpecificSymbol + ')')
+    printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
     if (debugEnabled) {
       console.error(e)
     }
@@ -505,7 +506,7 @@ async function getMandalaTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConf
     orders = await mandalaApi.getOrderBook(exchangeSpecificSymbol)
   }
   catch (e) {
-    console.error('Error fetching ' + exchange + ' prices for: ' + tokenConfig.symbol + '(' + exchangeSpecificSymbol + ')')
+    printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
     if (debugEnabled) {
       console.error(e)
     }
@@ -540,7 +541,7 @@ async function getWhiteBitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenCon
     orders = await whiteBitApi.getOrderBook(exchangeSpecificSymbol)
   }
   catch (e) {
-    console.error('Error fetching ' + exchange + ' prices for: ' + tokenConfig.symbol + '(' + exchangeSpecificSymbol + ')')
+    printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
     if (debugEnabled) {
       console.error(e)
     }
@@ -575,7 +576,8 @@ async function getMEXCTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig,
     orders = await mexcApi.getOrderBook(exchangeSpecificSymbol)
   }
   catch (e) {
-    console.error('Error fetching ' + exchange + ' prices for: ' + tokenConfig.symbol + '(' + exchangeSpecificSymbol + ')')
+    // Disable errors for MEXC (low rate limit)
+    // printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
     if (debugEnabled) {
       console.error(e)
     }
@@ -601,5 +603,9 @@ async function getMEXCTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig,
  */
 function getCurrencyInfo (symbol, currencyList) {
   return currencyList.find(currency => currency['id'] === symbol)
+}
+
+function printExchangeErrorMessage (exchange, tokenConfig, exchangeSpecificSymbol) {
+  console.error('Error fetching ' + exchange + ' prices for: ' + tokenConfig.symbol + '(' + exchangeSpecificSymbol + ')')
 }
 
