@@ -578,9 +578,9 @@ async function getMEXCTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig,
   catch (e) {
     // Disable errors for MEXC (low rate limit)
     // printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
-    if (debugEnabled) {
-      console.error(e)
-    }
+    // if (debugEnabled) {
+    //   console.error(e)
+    // }
   }
   return new TokenInfo.TokenInfo(
     tokenConfig.symbol,
