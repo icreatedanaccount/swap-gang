@@ -15,8 +15,7 @@ USD`, 18],
 TOKEN VOL`, 18],
   [`BLOCKCHAIN
 TOTAL USD`, 18],
-  [`TOKEN 
-LIQUIDITY`, 18],
+  [`TAX`, 15],
   [`FEES`, 15],
   [`PROFIT`, 15],
   [`P.R.`, 15],

@@ -62,6 +62,7 @@ class DiscordBot {
 📈 Bid Volume = ${token.forwardProfitableVolume.toFormat()}
 💸 Bid USD Volume = $${token.forwardProfitableUSDVolume.toFixed(2)}
 💸 Pancake USD Value = $${token.forwardPancakeUSDValue.toFixed(2)}
+🧾 Tax = ${token.tax}
 \`\`\``
   }
 
@@ -80,6 +81,7 @@ class DiscordBot {
 📈 Ask Volume = ${token.reverseProfitableVolume.toFormat()}
 💸 Ask USD Volume = $${token.reverseProfitableUSDVolume.toFixed(2)}
 💸 Pancake USD Value = $${token.reversePancakeUSDValue.toFixed(2)}
+🧾 Tax = ${token.tax}
 \`\`\``
   }
 

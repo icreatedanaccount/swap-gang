@@ -109,7 +109,7 @@ class TokenInfo {
       this.getProfitableUSDVolume(isProfitable, isReverseProfitable),
       this.getPancakeTokenVolume(isProfitable, isReverseProfitable),
       this.getPancakeUSDVolume(isProfitable, isReverseProfitable),
-      this.getFormattedLiquidity(),
+      this.tax != null ? new BigNumber(this.tax).toFixed(4) : '?',
       this.getTotalFees(isProfitable, isReverseProfitable),
       this.getProfit(isProfitable, isReverseProfitable),
       this.getProfitRatio(isProfitable, isReverseProfitable),

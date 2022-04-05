@@ -30,7 +30,6 @@ class BscService {
   )
 
   constructor () {
-    this.exchangeService = null
     this.coins = []
     this.symbolAddressMap = new Map()
     this.symbolTaxMap = new Map()
