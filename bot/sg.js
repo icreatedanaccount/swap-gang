@@ -21,7 +21,6 @@ const LBankOrdersService = require('./lib/lbank/lbank-orders.service')
 const ChainService = require('./services/bsc.service')
 const COLUMNS = require('./models/columns')
 const allSettled = require('promise.allsettled')
-const ExchangesService = require('./services/exchanges.service')
 
 const debugEnabled = process.env.DEBUG === 'true'
 
@@ -334,8 +333,6 @@ async function getTokenInfo (tokenConfig, currencyList, symbolSuffix = 'USDT') {
  * @return {Promise<TokenInfo>}
  */
 function getBitmartTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, currencyList, symbolSuffix) {
-  const exchange = EXCHANGES.Exchanges.BITMART
-  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, EXCHANGES.Exchanges.BITMART) + '_' + 'USDT'
   try {
     return new TokenInfo.TokenInfo(
       tokenConfig.symbol,
@@ -343,12 +340,12 @@ function getBitmartTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, cu
       pancakePrice,
       pancakeBnbLiquidity,
       tokenConfig.tax,
-      bitmartOrdersService.getOrders(exchangeSpecificSymbol),
-      getCurrencyInfo(exchangeSpecificSymbol, currencyList),
-      exchange)
+      bitmartOrdersService.getOrders(tokenConfig.symbol + '_' + 'USDT'),
+      getCurrencyInfo(tokenConfig.symbol, currencyList),
+      EXCHANGES.Exchanges.BITMART)
   }
   catch (e) {
-    printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
+    console.error('Error fetching ' + EXCHANGES.Exchanges.BITMART + ' prices for: ' + tokenConfig.symbol)
     if (debugEnabled) {
       console.error(e)
     }
@@ -364,14 +361,12 @@ function getBitmartTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, cu
  * @return {Promise<TokenInfo>}
  */
 async function getHotbitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
-  const exchange = EXCHANGES.Exchanges.HOTBIT
-  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_' + 'USDT'
   let orders = null
   try {
-    orders = await hotbitApi.getOrderBook(exchangeSpecificSymbol + '/' + symbolSuffix)
+    orders = await hotbitApi.getOrderBook(tokenConfig.symbol + '/' + symbolSuffix)
   }
   catch (e) {
-    printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
+    console.error('Error fetching ' + EXCHANGES.Exchanges.HOTBIT + ' prices for: ' + tokenConfig.symbol)
     if (debugEnabled) {
       console.error(e)
     }
@@ -385,9 +380,9 @@ async function getHotbitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
     TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders),
     {
       withdraw_enabled:
-        !tokenConfig.disabledReverseExchanges.includes(exchange)
+        !tokenConfig.disabledReverseExchanges.includes(EXCHANGES.Exchanges.HOTBIT)
     },
-    exchange)
+    EXCHANGES.Exchanges.HOTBIT)
 }
 
 /**
@@ -399,8 +394,6 @@ async function getHotbitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
  * @return {Promise<TokenInfo>}
  */
 function getLbankTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
-  const exchange = EXCHANGES.Exchanges.LBANK
-  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_USDT'
   try {
     return new TokenInfo.TokenInfo(
       tokenConfig.symbol,
@@ -408,12 +401,12 @@ function getLbankTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symb
       pancakePrice,
       pancakeBnbLiquidity,
       tokenConfig.tax,
-      lbankOrdersService.getOrders(exchangeSpecificSymbol),
+      lbankOrdersService.getOrders(tokenConfig.symbol + '_USDT'),
       null,
-      exchange)
+      EXCHANGES.Exchanges.LBANK)
   }
   catch (e) {
-    printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
+    console.error('Error fetching ' + EXCHANGES.Exchanges.LBANK + ' prices for: ' + tokenConfig.symbol)
     if (debugEnabled) {
       console.error(e)
     }
@@ -429,14 +422,12 @@ function getLbankTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symb
  * @return {Promise<TokenInfo>}
  */
 async function getGateIOTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
-  const exchange = EXCHANGES.Exchanges.GATEIO
-  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_USDT'
   let orders = null
   try {
-    orders = await gateIOApi.getOrderBook(exchangeSpecificSymbol)
+    orders = await gateIOApi.getOrderBook(tokenConfig.symbol + '_USDT')
   }
   catch (e) {
-    printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
+    console.error('Error fetching ' + EXCHANGES.Exchanges.GATEIO + ' prices for: ' + tokenConfig.symbol)
     if (debugEnabled) {
       console.error(e)
     }
@@ -450,9 +441,9 @@ async function getGateIOTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
     TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders),
     {
       withdraw_enabled:
-        !tokenConfig.disabledReverseExchanges.includes(exchange)
+        !tokenConfig.disabledReverseExchanges.includes(EXCHANGES.Exchanges.GATEIO)
     },
-    exchange)
+    EXCHANGES.Exchanges.GATEIO)
 }
 
 /**
@@ -464,14 +455,12 @@ async function getGateIOTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
  * @return {Promise<TokenInfo>}
  */
 async function getLaTokenTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
-  const exchange = EXCHANGES.Exchanges.LATOKEN
-  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_' + symbolSuffix
   let orders = null
   try {
-    orders = await latokenApi.getOrderBook(exchangeSpecificSymbol)
+    orders = await latokenApi.getOrderBook(tokenConfig.symbol + '_' + symbolSuffix)
   }
   catch (e) {
-    printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
+    console.error('Error fetching ' + EXCHANGES.Exchanges.LATOKEN + ' prices for: ' + tokenConfig.symbol)
     if (debugEnabled) {
       console.error(e)
     }
@@ -485,9 +474,9 @@ async function getLaTokenTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConf
     TokenOrdersFactory.TokenOrdersFactory.fromAskBidTokenOrders(orders),
     {
       withdraw_enabled:
-        !tokenConfig.disabledReverseExchanges.includes(exchange)
+        !tokenConfig.disabledReverseExchanges.includes(EXCHANGES.Exchanges.LATOKEN)
     },
-    exchange)
+    EXCHANGES.Exchanges.LATOKEN)
 }
 
 /**
@@ -499,14 +488,12 @@ async function getLaTokenTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConf
  * @return {Promise<TokenInfo>}
  */
 async function getMandalaTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
-  const exchange = EXCHANGES.Exchanges.MANDALA
-  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_' + symbolSuffix
   let orders = null
   try {
-    orders = await mandalaApi.getOrderBook(exchangeSpecificSymbol)
+    orders = await mandalaApi.getOrderBook(tokenConfig.symbol + '_' + symbolSuffix)
   }
   catch (e) {
-    printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
+    console.error('Error fetching ' + EXCHANGES.Exchanges.MANDALA + ' prices for: ' + tokenConfig.symbol)
     if (debugEnabled) {
       console.error(e)
     }
@@ -520,9 +507,9 @@ async function getMandalaTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConf
     TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders),
     {
       withdraw_enabled:
-        !tokenConfig.disabledReverseExchanges.includes(exchange)
+        !tokenConfig.disabledReverseExchanges.includes(EXCHANGES.Exchanges.MANDALA)
     },
-    exchange)
+    EXCHANGES.Exchanges.MANDALA)
 }
 
 /**
@@ -534,14 +521,12 @@ async function getMandalaTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConf
  * @return {Promise<TokenInfo>}
  */
 async function getWhiteBitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
-  const exchange = EXCHANGES.Exchanges.WHITEBIT
-  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_' + symbolSuffix
   let orders = null
   try {
-    orders = await whiteBitApi.getOrderBook(exchangeSpecificSymbol)
+    orders = await whiteBitApi.getOrderBook(tokenConfig.symbol + '_' + symbolSuffix)
   }
   catch (e) {
-    printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
+    console.error('Error fetching ' + EXCHANGES.Exchanges.WHITEBIT + ' prices for: ' + tokenConfig.symbol)
     if (debugEnabled) {
       console.error(e)
     }
@@ -555,9 +540,9 @@ async function getWhiteBitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenCon
     TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders),
     {
       withdraw_enabled:
-        !tokenConfig.disabledReverseExchanges.includes(exchange)
+        !tokenConfig.disabledReverseExchanges.includes(EXCHANGES.Exchanges.WHITEBIT)
     },
-    exchange)
+    EXCHANGES.Exchanges.WHITEBIT)
 }
 
 /**
@@ -569,18 +554,15 @@ async function getWhiteBitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenCon
  * @return {Promise<TokenInfo>}
  */
 async function getMEXCTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
-  const exchange = EXCHANGES.Exchanges.MEXC
-  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_' + symbolSuffix
   let orders = null
   try {
-    orders = await mexcApi.getOrderBook(exchangeSpecificSymbol)
+    orders = await mexcApi.getOrderBook(tokenConfig.symbol + '_' + symbolSuffix)
   }
   catch (e) {
-    // Disable errors for MEXC (low rate limit)
-    // printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
-    // if (debugEnabled) {
-    //   console.error(e)
-    // }
+    console.error('Error fetching ' + EXCHANGES.Exchanges.MEXC + ' prices for: ' + tokenConfig.symbol)
+    if (debugEnabled) {
+      console.error(e)
+    }
   }
   return new TokenInfo.TokenInfo(
     tokenConfig.symbol,
@@ -591,9 +573,9 @@ async function getMEXCTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig,
     TokenOrdersFactory.TokenOrdersFactory.fromMEXCAsksBidsTokenOrders(orders),
     {
       withdraw_enabled:
-        !tokenConfig.disabledReverseExchanges.includes(exchange)
+        !tokenConfig.disabledReverseExchanges.includes(EXCHANGES.Exchanges.MEXC)
     },
-    exchange)
+    EXCHANGES.Exchanges.MEXC)
 }
 
 /**
