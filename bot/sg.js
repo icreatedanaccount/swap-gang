@@ -559,7 +559,7 @@ async function getMEXCTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig,
     orders = await mexcApi.getOrderBook(tokenConfig.symbol + '_' + symbolSuffix)
   }
   catch (e) {
-    // console.error('Error fetching ' + EXCHANGES.Exchanges.MEXC + ' prices for: ' + tokenConfig.symbol)
+    console.error('Error fetching ' + EXCHANGES.Exchanges.MEXC + ' prices for: ' + tokenConfig.symbol)
     if (debugEnabled) {
       console.error(e)
     }
