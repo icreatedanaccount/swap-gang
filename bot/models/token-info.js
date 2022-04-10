@@ -4,6 +4,7 @@ const REVERSE_SWAP_RATIOS = require('./reverse-swap-ratios')
 const BigNumber = require('../lib/bignumber')
 const BM_WITHDRAW_FEES = require('../lib/bitmart/fees')
 const HB_WITHDRAW_FEES = require('../lib/hotbit/fees')
+const LATOKEN_FEES = require('../lib/latoken/fees')
 const GATEIO_WITHDRAW_FEES = require('../lib/gateio/fees')
 const TOKEN_ORDERS = require('./token-orders')
 const EXCHANGES = require('./exchanges')
@@ -57,7 +58,9 @@ class TokenInfo {
     else if (this.exchange === EXCHANGES.Exchanges.GATEIO) {
       this.withdrawFeesInTokens = GATEIO_WITHDRAW_FEES.gateIOFees.has(this.symbolShort) ? GATEIO_WITHDRAW_FEES.gateIOFees.get(this.symbolShort) : 0
     }
-    // TODO: Add fees for LaToken
+    else if (this.exchange === EXCHANGES.Exchanges.LATOKEN) {
+      this.withdrawFeesInTokensPercentage = LATOKEN_FEES.laTokenPercentFee
+    }
     else {
       this.withdrawFeesInTokens = 0
     }
@@ -223,7 +226,12 @@ class TokenInfo {
       this.reverseTokensSoldOnPancake = this.reverseProfitableVolume.multipliedBy(Math.pow(this.inverseAfterTaxRate, TokenInfo.REVERSE_TIMES_MOVED))
       this.reversePancakeUSDValue = this.pancakePrice.multipliedBy(this.reverseTokensSoldOnPancake)
       // Fees calculations
-      this.reverseWithdrawlFeeUSD = this.bestAskPrice.multipliedBy(this.withdrawFeesInTokens)
+      if (this.withdrawFeesInTokensPercentage != null) {
+        this.reverseWithdrawlFeeUSD = this.reverseProfitableUSDVolume.multipliedBy(this.withdrawFeesInTokensPercentage)
+      }
+      else {
+        this.reverseWithdrawlFeeUSD = this.bestAskPrice.multipliedBy(this.withdrawFeesInTokens)
+      }
       this.reverseFeesBuyingWithUSD = this.reverseProfitableUSDVolume.multipliedBy(0.25 / 100)
       this.reverseFeesSellingOnPancake = this.reversePancakeUSDValue.multipliedBy(0.5 / 100)
       this.reverseTotalFees = this.reverseFeesBuyingWithUSD.plus(this.reverseFeesSellingOnPancake).plus(this.reverseWithdrawlFeeUSD)
@@ -482,7 +490,7 @@ ${maxAskPrice}`
    * Gets a formatted liquidity string.
    * @return {string}
    */
-  getFormattedLiquidity() {
+  getFormattedLiquidity () {
     return this.pancakeBnbLiquidity ? this.pancakeBnbLiquidity.toFixed(2) : '?'
   }
 
@@ -491,7 +499,7 @@ ${maxAskPrice}`
    * @param threshold
    * @return {boolean}
    */
-  isLowLiquidity(threshold) {
+  isLowLiquidity (threshold) {
     return this.pancakeBnbLiquidity < threshold
   }
 }
