@@ -22,6 +22,7 @@ const ChainService = require('./services/bsc.service')
 const COLUMNS = require('./models/columns')
 const allSettled = require('promise.allsettled')
 const ExchangesService = require('./services/exchanges.service')
+const cron = require('node-cron');
 
 const debugEnabled = process.env.DEBUG === 'true'
 
@@ -114,7 +115,7 @@ function handleNotifications (tokenValues) {
  * to settle to then print and send discord notifications (if enabled).
  */
 function mainLoop () {
-  setTimeout(async () => {
+  cron.schedule('*/10 * * * * *', async () => {
     try {
       // Get currencies list
       const bitmartCurrencyList = await bitmartApi.getCurrencies()
@@ -134,8 +135,7 @@ function mainLoop () {
     catch (e) {
       console.error(e)
     }
-    mainLoop()
-  }, 10000)
+  })
 }
 
 /**
