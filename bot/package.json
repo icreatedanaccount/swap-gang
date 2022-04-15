@@ -20,13 +20,15 @@
     "csv-parser": "^3.0.0",
     "discord.js": "^13.1.0",
     "dotenv": "^10.0.0",
+    "heapdump": "^0.3.15",
     "node-cache": "^5.1.2",
     "node-cron": "^3.0.0",
     "pako": "^2.0.4",
     "promise.allsettled": "^1.0.5",
     "uuid": "^3.4.0",
     "web3": "^1.7.0",
-    "ws": "8.4.2"
+    "ws": "8.4.2",
+    "yarn": "^1.22.18"
   },
   "devDependencies": {
     "jest": "^27.3.1"
