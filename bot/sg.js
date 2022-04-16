@@ -138,7 +138,7 @@ function mainLoop () {
     }
   })
 
-  cron.schedule('0 */3 * * *', () => {
+  cron.schedule('0 * * * *', () => {
     heapdump.writeSnapshot('../' + Date.now() + '.heapsnapshot');
   })
 }
