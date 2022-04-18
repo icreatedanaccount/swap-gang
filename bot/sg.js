@@ -121,7 +121,7 @@ function mainLoop () {
       // Get currencies list
       const bitmartCurrencyList = await bitmartApi.getCurrencies()
 
-      const tokenPromises = tokenConfigurations
+      let tokenPromises = tokenConfigurations
         .filter(tokenConfig => tokenConfig != null)
         .map(tokenConfig => getTokenInfo(tokenConfig, bitmartCurrencyList))
 
@@ -131,6 +131,8 @@ function mainLoop () {
         if (discordBotEnabled) {
           handleNotifications(tokenValues)
         }
+        tokenPromises = undefined
+        results = undefined
       })
     }
     catch (e) {
@@ -150,21 +152,23 @@ function mainLoop () {
  */
 function printTokensTable (tokens, maxTokens = 20) {
   const table = new Table({head: COLUMNS.COLUMN_NAMES, colWidths: COLUMNS.COLUMN_SIZES})
+  let tokensToPrint = []
 
   // Filter out non-profitable tokens
   if (!debugEnabled) {
-    tokens = getProfitableTokens(tokens)
+    tokensToPrint = getProfitableTokens(tokens)
   }
-  tokens.sort((a, b) => {
+  tokensToPrint = tokensToPrint.sort((a, b) => {
     if (isFinite(b.getMaxProfit() - a.getMaxProfit())) {
       return b.getMaxProfit() - a.getMaxProfit()
     } else {
       return isFinite(a.getMaxProfit()) ? -1 : 1
     }
   })
-  tokens = tokens.slice(0, !debugEnabled ? maxTokens : Number.MAX_VALUE)
-  tokens.filter(token => !!token).forEach(token => table.push(token.toArray()))
+  tokensToPrint = tokensToPrint.slice(0, !debugEnabled ? maxTokens : Number.MAX_VALUE)
+  tokensToPrint.filter(token => !!token).forEach(token => table.push(token.toArray()))
   console.log(table.toString())
+  tokensToPrint = undefined
 }
 
 /**
@@ -261,12 +265,8 @@ function initLBankWebSocketStream () {
   lbankWebSocket.subscribeOrders(
     tokenConfigurations
       .filter(token => token.exchanges.includes(EXCHANGES.Exchanges.LBANK))
-      .map(token => token.symbol), (orders) => {
-      lbankOrdersService.setOrders(
-        orders.symbol,
-        TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)
-      )
-    },
+      .map(token => token.symbol),
+    (orders) => lbankOrdersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)),
     (symbol) => discordBotEnabled ?
       discordBot.sendUnlistedNotification(symbol, EXCHANGES.Exchanges.LBANK) : null
   )
@@ -276,9 +276,10 @@ function initLBankWebSocketStream () {
  * Initializes caches.
  */
 function initNotificationCaches () {
-  profitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKEN_NOTIFICATION_COOLDOWN)})
-  reverseProfitNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKEN_NOTIFICATION_COOLDOWN)})
-  liquidityNotificationCache = new NodeCache({stdTTL: parseInt(process.env.TOKEN_LIQUIDITY_COOLDOWN)})
+  const notifCooldown = parseInt(process.env.TOKEN_NOTIFICATION_COOLDOWN)
+  profitNotificationCache = new NodeCache({stdTTL: notifCooldown, checkperiod: notifCooldown})
+  reverseProfitNotificationCache = new NodeCache({stdTTL: notifCooldown, checkperiod: notifCooldown})
+  liquidityNotificationCache = new NodeCache({stdTTL: notifCooldown, checkperiod: notifCooldown})
 }
 
 /**

@@ -33,7 +33,7 @@ class TokenInfo {
     this.pancakePrice = pancakePrice
     this.pancakeBnbLiquidity = pancakeBnbLiquidity
     this.bestAskPrice = orders != null ? orders.getBestSellOrderPrice() : NaN
-    this.bitMartOrders = orders
+    this.orders = orders
     this.exchange = exchange
 
     if (currencyInfo != null) {
@@ -95,6 +95,7 @@ class TokenInfo {
       this.computeReverseSwapVolumeProfit()
       this.computeForwardSwapVolumeProfit()
     }
+    this.orders = undefined
   }
 
   toArray () {
@@ -195,7 +196,7 @@ class TokenInfo {
   computeForwardSwapVolumeProfit () {
     if (this.forwardSwapRatio) {
       this.minBidPrice = this.pancakePrice.multipliedBy(this.forwardSwapRatio)
-      const profitableBuyOrders = this.bitMartOrders.getProfitableBuyOrders(this.minBidPrice)
+      const profitableBuyOrders = this.orders.getProfitableBuyOrders(this.minBidPrice)
       this.forwardProfitableVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersVolume(this.minBidPrice, profitableBuyOrders))
       this.forwardProfitableUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersUSDVolume(this.minBidPrice, profitableBuyOrders))
       this.forwardTokensBoughtOnPancake = this.forwardProfitableVolume.multipliedBy(Math.pow(this.inverseAfterTaxRate, TokenInfo.FORWARD_TIMES_MOVED))
@@ -220,7 +221,7 @@ class TokenInfo {
   computeReverseSwapVolumeProfit () {
     if (this.reverseSwapRatio) {
       this.maxAskPrice = this.pancakePrice.multipliedBy(this.reverseSwapRatio)
-      const profitableSellOrders = this.bitMartOrders.getProfitableSellOrders(this.maxAskPrice)
+      const profitableSellOrders = this.orders.getProfitableSellOrders(this.maxAskPrice)
       this.reverseProfitableVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersVolume(this.maxAskPrice, profitableSellOrders))
       this.reverseProfitableUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersUSDVolume(this.maxAskPrice, profitableSellOrders))
       this.reverseTokensSoldOnPancake = this.reverseProfitableVolume.multipliedBy(Math.pow(this.inverseAfterTaxRate, TokenInfo.REVERSE_TIMES_MOVED))
