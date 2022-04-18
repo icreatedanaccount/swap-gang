@@ -76,8 +76,8 @@ function main () {
         initNotificationCaches()
       }
       tokenConfigurations = chainService.getTokenConfigurations()
-      initBitmartWebSocketStream()
-      initLBankWebSocketStream()
+      // initBitmartWebSocketStream()
+      // initLBankWebSocketStream()
       initServices(() => isInitialized = true)
     })
   })
