@@ -132,7 +132,6 @@ function mainLoop () {
           handleNotifications(tokenValues)
         }
         tokenPromises = undefined
-        results = undefined
       })
     }
     catch (e) {
@@ -167,8 +166,8 @@ function printTokensTable (tokens, maxTokens = 20) {
   })
   tokensToPrint = tokensToPrint.slice(0, !debugEnabled ? maxTokens : Number.MAX_VALUE)
   tokensToPrint.filter(token => !!token).forEach(token => table.push(token.toArray()))
-  console.log(table.toString())
   tokensToPrint = undefined
+  console.log(table.toString())
 }
 
 /**

@@ -14,6 +14,13 @@ class TokenOrders {
     }
   }
 
+  destroy() {
+    this.buyOrders.forEach(order => order.destroy())
+    this.sellOrders.forEach(order => order.destroy())
+    this.buyOrders = undefined
+    this.sellOrders = undefined
+  }
+
   getProfitableBuyOrders (minimumPrice) {
     return this.buyOrders.filter(order => order.isBuyingProfitable(minimumPrice))
   }
