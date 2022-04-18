@@ -133,10 +133,10 @@ function mainLoop () {
 
       allSettled(tokenPromises).then(results => {
         const tokenValues = results.map(r => r.value).flat().filter(token => token != null)
-        printTokensTable(tokenValues)
-        if (discordBotEnabled) {
-          handleNotifications(tokenValues)
-        }
+        // printTokensTable(tokenValues)
+        // if (discordBotEnabled) {
+        //   handleNotifications(tokenValues)
+        // }
         tokenPromises = undefined
       })
     }
