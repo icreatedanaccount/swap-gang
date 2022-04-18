@@ -95,8 +95,12 @@ class TokenInfo {
       this.computeReverseSwapVolumeProfit()
       this.computeForwardSwapVolumeProfit()
     }
-    this.orders.destroy()
-    this.orders = undefined
+
+    // Destroy orders
+    if (this.orders != null) {
+      this.orders.destroy()
+      this.orders = undefined
+    }
   }
 
   toArray () {

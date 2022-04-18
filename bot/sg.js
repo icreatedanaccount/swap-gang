@@ -1,3 +1,5 @@
+'use strict';
+
 const BITMARTLIB = require('./lib/bitmart/bitmartlib')
 const BITMARTWS = require('./lib/bitmart/ws/websocket-client')
 const LBANKTWS = require('./lib/lbank/websocket-client')
@@ -25,6 +27,8 @@ const allSettled = require('promise.allsettled')
 const ExchangesService = require('./services/exchanges.service')
 const cron = require('node-cron');
 
+let isInitialized = false
+
 const debugEnabled = process.env.DEBUG === 'true'
 
 // MISC EXCHANGES API
@@ -45,7 +49,7 @@ const lbankWebSocket = new LBANKTWS.LBankWebSocketClient()
 const lbankOrdersService = new LBankOrdersService.LBankOrdersService()
 
 // CHAIN
-let chainService = null
+let chainService = new ChainService.BscService()
 let tokenConfigurations = []
 
 // DISCORD
@@ -66,7 +70,6 @@ main()
 function main () {
   image.write(function (err, rendered) {
     printBannerAndWelcomeMessage(rendered)
-    chainService = new ChainService.BscService()
     chainService.init(() => {
       if (discordBotEnabled) {
         discordBot = new DISCORDBOTLIB.DiscordBot()
@@ -75,10 +78,10 @@ function main () {
       tokenConfigurations = chainService.getTokenConfigurations()
       initBitmartWebSocketStream()
       initLBankWebSocketStream()
-      initServices(() => mainLoop())
+      initServices(() => isInitialized = true)
     })
   })
-
+  mainLoop()
 }
 
 /**
@@ -87,7 +90,7 @@ function main () {
  */
 function printBannerAndWelcomeMessage (rendered) {
   console.log(rendered)
-  console.log('WHATEVER YOU FEEL LIKE')
+  console.log('MEMORY IS LEAKING')
   console.log('--------------------')
   console.log('')
 }
@@ -117,6 +120,9 @@ function handleNotifications (tokenValues) {
  */
 function mainLoop () {
   cron.schedule('*/10 * * * * *', async () => {
+    if (!isInitialized) {
+      return;
+    }
     try {
       // Get currencies list
       const bitmartCurrencyList = await bitmartApi.getCurrencies()
