@@ -172,8 +172,8 @@ function printTokensTable (tokens, maxTokens = 20) {
   })
   tokensToPrint = tokensToPrint.slice(0, !debugEnabled ? maxTokens : Number.MAX_VALUE)
   tokensToPrint.filter(token => !!token).forEach(token => table.push(token.toArray()))
-  tokensToPrint = undefined
   console.log(table.toString())
+  tokensToPrint = undefined
 }
 
 /**
@@ -376,10 +376,10 @@ function getBitmartTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, cu
  */
 async function getHotbitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   const exchange = EXCHANGES.Exchanges.HOTBIT
-  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_' + 'USDT'
+  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '/' + 'USDT'
   let orders = null
   try {
-    orders = await hotbitApi.getOrderBook(exchangeSpecificSymbol + '/' + symbolSuffix)
+    orders = await hotbitApi.getOrderBook(exchangeSpecificSymbol)
   }
   catch (e) {
     printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
