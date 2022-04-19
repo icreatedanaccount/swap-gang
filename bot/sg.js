@@ -28,6 +28,7 @@ const ExchangesService = require('./services/exchanges.service')
 const cron = require('node-cron');
 
 let isInitialized = false
+let isMainLoopActive = false
 
 const debugEnabled = process.env.DEBUG === 'true'
 
@@ -120,10 +121,11 @@ function handleNotifications (tokenValues) {
  */
 function mainLoop () {
   cron.schedule('*/20 * * * * *', async () => {
-    if (!isInitialized) {
+    if (!isInitialized || isMainLoopActive) {
       return;
     }
     try {
+      isMainLoopActive = true
       // Get currencies list
       let bitmartCurrencyList = await bitmartApi.getCurrencies()
 
@@ -138,10 +140,12 @@ function mainLoop () {
           handleNotifications(tokenValues)
         }
         bitmartCurrencyList = undefined
+        isMainLoopActive = false
       })
     }
     catch (e) {
       console.error(e)
+      isMainLoopActive = false
     }
   })
 
