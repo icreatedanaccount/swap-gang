@@ -1,3 +1,5 @@
+'use strict';
+
 const axios = require('axios')
 
 class GateIOApi {
@@ -15,7 +17,8 @@ class GateIOApi {
       {
         params: {
           currency_pair: currencyPair
-        }
+        },
+        timeout: 2000
       })
     if (response && response.status === 200) {
       return response.data

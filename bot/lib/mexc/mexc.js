@@ -1,3 +1,5 @@
+'use strict';
+
 const axios = require('axios')
 
 class MexcApi {
@@ -16,7 +18,8 @@ class MexcApi {
         params: {
           symbol: currencyPair,
           depth: 100
-        }
+        },
+        timeout: 2000
       })
     if (response && response.status === 200 && response.data.code === 200) {
       return response.data.data

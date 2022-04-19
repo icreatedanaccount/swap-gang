@@ -1,3 +1,5 @@
+'use strict';
+
 // LIBS
 const EXCHANGES = require('../models/exchanges')
 const BigNumber = require('../lib/bignumber')

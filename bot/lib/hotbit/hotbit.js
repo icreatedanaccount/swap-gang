@@ -1,3 +1,5 @@
+'use strict';
+
 const axios = require('axios')
 
 class HotBitApi {
@@ -10,7 +12,8 @@ class HotBitApi {
         market: market,
         limit: 100,
         interval: 0.00000001
-      }
+      },
+      timeout: 2000
     })
     if (response && response.status === 200) {
       return response.data.result

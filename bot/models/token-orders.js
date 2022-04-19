@@ -1,3 +1,5 @@
+'use strict';
+
 const TOKEN_ORDER = require('./token-order')
 const BigNumber = require('../lib/bignumber')
 

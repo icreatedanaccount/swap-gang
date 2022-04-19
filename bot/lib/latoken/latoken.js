@@ -1,3 +1,5 @@
+'use strict';
+
 const axios = require('axios')
 
 class LaTokenApi {
@@ -37,7 +39,7 @@ class LaTokenApi {
     const response = await axios.get(
       LaTokenApi.V4_BASE_URL +
       LaTokenApi.ORDER_BOOK_URL +
-      this.currencyIdMap.get(currency) + '/' + this.suffixCurrencyId)
+      this.currencyIdMap.get(currency) + '/' + this.suffixCurrencyId, {timeout: 2000})
     if (response && response.status === 200) {
       return response.data
     }

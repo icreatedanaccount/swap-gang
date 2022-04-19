@@ -77,8 +77,8 @@ function main () {
         initNotificationCaches()
       }
       tokenConfigurations = chainService.getTokenConfigurations()
-      // initBitmartWebSocketStream()
-      // initLBankWebSocketStream()
+      initBitmartWebSocketStream()
+      initLBankWebSocketStream()
       initServices(() => isInitialized = true)
     })
   })
@@ -120,7 +120,7 @@ function handleNotifications (tokenValues) {
  * to settle to then print and send discord notifications (if enabled).
  */
 function mainLoop () {
-  cron.schedule('*/20 * * * * *', async () => {
+  cron.schedule('*/10 * * * * *', async () => {
     if (!isInitialized || isMainLoopActive) {
       return;
     }
@@ -167,7 +167,7 @@ function printTokensTable (tokens, maxTokens = 20) {
   if (!debugEnabled) {
     tokensToPrint = getProfitableTokens(tokens)
   }
-  tokensToPrint = tokensToPrint.sort((a, b) => {
+  tokensToPrint.sort((a, b) => {
     if (isFinite(b.getMaxProfit() - a.getMaxProfit())) {
       return b.getMaxProfit() - a.getMaxProfit()
     } else {

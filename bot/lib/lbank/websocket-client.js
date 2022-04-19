@@ -1,3 +1,5 @@
+'use strict';
+
 const BaseWebSocketClient = require('../base-websocket-client')
 const pako = require('pako')
 const uuid = require('uuid')

@@ -1,3 +1,5 @@
+'use strict';
+
 const BaseWebSocketClient = require('../../base-websocket-client')
 const axios = require('axios')
 const WS_UTILS = require('./utils')

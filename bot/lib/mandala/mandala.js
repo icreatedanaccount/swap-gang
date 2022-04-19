@@ -1,3 +1,5 @@
+'use strict';
+
 const axios = require('axios')
 
 class MandalaApi {
@@ -15,7 +17,8 @@ class MandalaApi {
       MandalaApi.V4_BASE_URL +
       MandalaApi.ORDER_BOOK_URL,
       {
-        params: {symbol}
+        params: {symbol},
+        timeout: 2000
       })
     if (response && response.status === 200) {
       return response.data.data

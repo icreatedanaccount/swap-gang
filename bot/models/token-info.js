@@ -1,3 +1,5 @@
+'use strict';
+
 const colors = require('colors')
 const FORWARD_SWAP_RATIOS = require('./forward-swap-ratios')
 const REVERSE_SWAP_RATIOS = require('./reverse-swap-ratios')

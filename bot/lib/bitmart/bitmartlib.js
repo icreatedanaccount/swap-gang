@@ -1,3 +1,5 @@
+'use strict';
+
 const axios = require('axios')
 
 class BitMartApi {
@@ -23,7 +25,7 @@ class BitMartApi {
     if (precision) {
       endpoint += `&precision=${precision}`;
     }
-    const response = await axios.get(BitMartApi.V1_BASE_URL + endpoint)
+    const response = await axios.get(BitMartApi.V1_BASE_URL + endpoint, {timeout: 2000})
     if (response && response.status === 200) {
       return response.data.data
     }

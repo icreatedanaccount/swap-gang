@@ -1,3 +1,4 @@
+'use strict';
 const TOKEN_ORDER = require('./token-order')
 
 class TokenOrderFactory {

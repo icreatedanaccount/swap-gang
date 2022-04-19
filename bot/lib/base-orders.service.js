@@ -1,3 +1,5 @@
+'use strict';
+
 const TokenOrders = require('../models/token-orders')
 const NodeCache = require('node-cache')
 
