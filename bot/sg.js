@@ -119,13 +119,13 @@ function handleNotifications (tokenValues) {
  * to settle to then print and send discord notifications (if enabled).
  */
 function mainLoop () {
-  cron.schedule('*/10 * * * * *', async () => {
+  cron.schedule('*/20 * * * * *', async () => {
     if (!isInitialized) {
       return;
     }
     try {
       // Get currencies list
-      const bitmartCurrencyList = await bitmartApi.getCurrencies()
+      let bitmartCurrencyList = await bitmartApi.getCurrencies()
 
       let tokenPromises = tokenConfigurations
         .filter(tokenConfig => tokenConfig != null)
@@ -137,8 +137,7 @@ function mainLoop () {
         if (discordBotEnabled) {
           handleNotifications(tokenValues)
         }
-        tokenValues = undefined
-        tokenPromises = undefined
+        bitmartCurrencyList = undefined
       })
     }
     catch (e) {
@@ -174,7 +173,6 @@ function printTokensTable (tokens, maxTokens = 20) {
   tokensToPrint = tokensToPrint.slice(0, !debugEnabled ? maxTokens : Number.MAX_VALUE)
   tokensToPrint.filter(token => !!token).forEach(token => table.push(token.toArray()))
   console.log(table.toString())
-  tokensToPrint = undefined
 }
 
 /**
