@@ -1,4 +1,4 @@
-'use strict';
+'use strict'
 
 const BITMARTLIB = require('./lib/bitmart/bitmartlib')
 const BITMARTWS = require('./lib/bitmart/ws/websocket-client')
@@ -8,7 +8,7 @@ const GATEIOLIB = require('./lib/gateio/gateio')
 const LATOKENLIB = require('./lib/latoken/latoken')
 const MANDALALIB = require('./lib/mandala/mandala')
 const WHITEBITLIB = require('./lib/whitebit/whitebit')
-const MEXCLIB = require('./lib/mexc/mexc')
+const MEXCWS = require('./lib/mexc/websocket-client')
 
 // OTHER LIBRARIES AND MODELS
 const EXCHANGES = require('./models/exchanges')
@@ -24,7 +24,8 @@ const ChainService = require('./services/bsc.service')
 const COLUMNS = require('./models/columns')
 const allSettled = require('promise.allsettled')
 const ExchangesService = require('./services/exchanges.service')
-const cron = require('node-cron');
+const cron = require('node-cron')
+const BaseOrderService = require('./lib/base-orders.service')
 
 let isInitialized = false
 let isMainLoopActive = false
@@ -37,7 +38,6 @@ const gateIOApi = new GATEIOLIB.GateIOApi()
 const latokenApi = new LATOKENLIB.LaTokenApi()
 const mandalaApi = new MANDALALIB.MandalaApi()
 const whiteBitApi = new WHITEBITLIB.WhiteBitApi()
-const mexcApi = new MEXCLIB.MexcApi()
 
 // BITMART
 const bitmartApi = new BITMARTLIB.BitMartApi()
@@ -47,6 +47,10 @@ const bitmartOrdersService = new BitmartOrdersService.BitmartOrdersService()
 // LBANK
 const lbankWebSocket = new LBANKTWS.LBankWebSocketClient()
 const lbankOrdersService = new LBankOrdersService.LBankOrdersService()
+
+// MEXC
+const mexcWebSocket = new MEXCWS.MexcWebSocketClient()
+const mexcOrdersService = new BaseOrderService.BaseOrdersService()
 
 // CHAIN
 let chainService = new ChainService.BscService()
@@ -63,7 +67,7 @@ let liquidityNotificationCache = null
 const image = new Image({filepath: './images/swapgang.png'})
 
 const rejectAfterDelay = ms => new Promise((_, reject) => {
-  setTimeout(reject, ms, new Error("timeout"))
+  setTimeout(reject, ms, new Error('timeout'))
 })
 
 main()
@@ -82,6 +86,7 @@ function main () {
       tokenConfigurations = chainService.getTokenConfigurations()
       initBitmartWebSocketStream()
       initLBankWebSocketStream()
+      initMexcWebSocketStream()
       initServices(() => isInitialized = true)
     })
   })
@@ -94,7 +99,7 @@ function main () {
  */
 function printBannerAndWelcomeMessage (rendered) {
   console.log(rendered)
-  console.log('MEMORY IS LEAKING')
+  console.log('MEXC WEBSOCKET FOUND!')
   console.log('--------------------')
   console.log('')
 }
@@ -125,7 +130,7 @@ function handleNotifications (tokenValues) {
 function mainLoop () {
   cron.schedule('*/10 * * * * *', async () => {
     if (!isInitialized || isMainLoopActive) {
-      return;
+      return
     }
     try {
       isMainLoopActive = true
@@ -160,7 +165,7 @@ function mainLoop () {
  */
 function printTokensTable (tokens, maxTokens = 20) {
   const table = new Table({head: COLUMNS.COLUMN_NAMES, colWidths: COLUMNS.COLUMN_SIZES})
-  let tokensToPrint = []
+  let tokensToPrint = tokens
 
   // Filter out non-profitable tokens
   if (!debugEnabled) {
@@ -280,6 +285,20 @@ function initLBankWebSocketStream () {
 }
 
 /**
+ * Initializes the MEXC web socket stream to fetch order books.
+ */
+function initMexcWebSocketStream () {
+  mexcWebSocket.subscribeOrders(
+    tokenConfigurations
+      .filter(token => token.exchanges.includes(EXCHANGES.Exchanges.MEXC))
+      .map(token => token.symbol),
+    (orders) => mexcOrdersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)),
+    (symbol) => discordBotEnabled ?
+      discordBot.sendUnlistedNotification(symbol, EXCHANGES.Exchanges.MEXC) : null
+  )
+}
+
+/**
  * Initializes caches.
  */
 function initNotificationCaches () {
@@ -332,7 +351,7 @@ async function getTokenInfo (tokenConfig, currencyList, symbolSuffix = 'USDT') {
     tokenInformation.push(await getWhiteBitTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.MEXC)) {
-    tokenInformation.push(await getMEXCTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
+    tokenInformation.push(getMEXCTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
   }
   return tokenInformation
 }
@@ -581,32 +600,29 @@ async function getWhiteBitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenCon
  * @param symbolSuffix
  * @return {Promise<TokenInfo>}
  */
-async function getMEXCTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
+function getMEXCTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   const exchange = EXCHANGES.Exchanges.MEXC
   const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_' + symbolSuffix
-  let orders = null
   try {
-    orders = await mexcApi.getOrderBook(exchangeSpecificSymbol)
+    return new TokenInfo.TokenInfo(
+      tokenConfig.symbol,
+      tokenConfig.blockchain,
+      pancakePrice,
+      pancakeBnbLiquidity,
+      tokenConfig.tax,
+      mexcOrdersService.getOrders(exchangeSpecificSymbol),
+      {
+        withdraw_enabled:
+          !tokenConfig.disabledReverseExchanges.includes(exchange)
+      },
+      exchange)
   }
   catch (e) {
-    // Disable errors for MEXC (low rate limit)
-    // printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
-    // if (debugEnabled) {
-    //   console.error(e)
-    // }
+    printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
+    if (debugEnabled) {
+      console.error(e)
+    }
   }
-  return new TokenInfo.TokenInfo(
-    tokenConfig.symbol,
-    tokenConfig.blockchain,
-    pancakePrice,
-    pancakeBnbLiquidity,
-    tokenConfig.tax,
-    TokenOrdersFactory.TokenOrdersFactory.fromMEXCAsksBidsTokenOrders(orders),
-    {
-      withdraw_enabled:
-        !tokenConfig.disabledReverseExchanges.includes(exchange)
-    },
-    exchange)
 }
 
 /**
