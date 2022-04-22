@@ -11,7 +11,6 @@ const WHITEBITLIB = require('./lib/whitebit/whitebit')
 const MEXCLIB = require('./lib/mexc/mexc')
 
 // OTHER LIBRARIES AND MODELS
-const heapdump = require('heapdump')
 const EXCHANGES = require('./models/exchanges')
 const DISCORDBOTLIB = require('./discord/discord-bot')
 const NodeCache = require('node-cache')
@@ -152,10 +151,6 @@ function mainLoop () {
       isMainLoopActive = false
     }
   })
-
-  // cron.schedule('0 * * * *', () => {
-  //   heapdump.writeSnapshot('../' + Date.now() + '.heapsnapshot');
-  // })
 }
 
 /**
