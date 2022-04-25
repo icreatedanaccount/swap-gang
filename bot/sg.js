@@ -53,7 +53,7 @@ const mexcWebSocket = new MEXCWS.MexcWebSocketClient()
 const mexcOrdersService = new BaseOrderService.BaseOrdersService()
 
 // CHAIN
-let chainService = new ChainService.BscService()
+let chainService = new ChainService.BscService(process.env.SHEET_ID)
 let tokenConfigurations = []
 
 // DISCORD

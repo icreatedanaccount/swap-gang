@@ -1,4 +1,4 @@
-'use strict';
+'use strict'
 
 // LIBS
 const EXCHANGES = require('../models/exchanges')
@@ -12,6 +12,9 @@ const TokenConfiguration = require('../models/token-configuration')
 const COLUMNS = require('../models/data-columns')
 const LPS = require('../models/lp')
 const ExchangesService = require('./exchanges.service')
+const GoogleSpreadSheet = require('google-spreadsheet')
+
+const serviceAccountCredentials = require('../../secrets/google-credentials')
 
 // ADDRESSES
 const PANCAKESWAP_FACTORY_ADDR_V2 = '0xcA143Ce32Fe78f1f7019d7d551a6402fC5350c73'
@@ -31,7 +34,8 @@ class BscService {
     PANCAKESWAP_FACTORY_ADDR_V2,
   )
 
-  constructor () {
+  constructor (sheetId) {
+    this.sheetId = sheetId
     this.coins = []
     this.symbolAddressMap = new Map()
     this.symbolTaxMap = new Map()
@@ -50,6 +54,37 @@ class BscService {
    * @param callback
    */
   async init (callback) {
+    if (this.sheetId != null && serviceAccountCredentials) {
+      await this.loadGoogleSheetData(callback)
+    }
+    else {
+      console.log('No Google Sheet ID specified. Proceeding with local data file...')
+      this.loadLocalCsv(callback)
+    }
+  }
+
+  /**
+   * Loads data from Google Sheet.
+   * @param callback
+   * @return {Promise<void>}
+   */
+  async loadGoogleSheetData (callback) {
+    console.log('Downloading data from Google Sheets...')
+    const doc = new GoogleSpreadSheet.GoogleSpreadsheet(this.sheetId)
+    await doc.useServiceAccountAuth(serviceAccountCredentials)
+    await doc.loadInfo()
+    const sheet = doc.sheetsByIndex[1]
+    let rows = await sheet.getRows({offset: 0})
+    console.log('Successfully downloaded "' + doc.title + '" (' + rows.length + ' rows)')
+    this.coins = rows.filter(row => !!row[COLUMNS.SYMBOL_COLUMN] && row[COLUMNS.IS_DISABLED_COLUMN] === 'NO')
+    this.populateMappings(this.coins, callback)
+  }
+
+  /**
+   * Loads data from local CSV.
+   * @param callback
+   */
+  loadLocalCsv (callback) {
     const dataPath = path.join(__dirname, '..', 'data', 'Approved Token List.csv')
     console.log('Loading coin data from: ' + dataPath + '...')
     fs.createReadStream(dataPath)
@@ -68,6 +103,7 @@ class BscService {
    * @param callback
    */
   async populateMappings (coins, callback) {
+    console.log('Beginning data parsing (should take a minute)...')
     ExchangesService.ExchangesService.init(coins)
     for (const coin of coins) {
       const symbol = coin[COLUMNS.SYMBOL_COLUMN]

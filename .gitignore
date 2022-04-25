@@ -72,6 +72,9 @@ typings/
 .env
 .env.test
 
+# secrets API keys
+google-credentials.json
+
 # parcel-bundler cache (https://parceljs.org/)
 .cache
 
