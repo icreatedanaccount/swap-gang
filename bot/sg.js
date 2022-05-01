@@ -9,6 +9,7 @@ const LATOKENLIB = require('./lib/latoken/latoken')
 const MANDALALIB = require('./lib/mandala/mandala')
 const WHITEBITLIB = require('./lib/whitebit/whitebit')
 const MEXCWS = require('./lib/mexc/websocket-client')
+const XTWS = require('./lib/xt/websocket-client')
 
 // OTHER LIBRARIES AND MODELS
 const EXCHANGES = require('./models/exchanges')
@@ -52,6 +53,10 @@ const lbankOrdersService = new LBankOrdersService.LBankOrdersService()
 const mexcWebSocket = new MEXCWS.MexcWebSocketClient()
 const mexcOrdersService = new BaseOrderService.BaseOrdersService()
 
+// XT
+const xtWebSocket = new XTWS.XtWebSocketClient()
+const xtOrdersService = new BaseOrderService.BaseOrdersService()
+
 // CHAIN
 let chainService = new ChainService.BscService(process.env.SHEET_ID)
 let tokenConfigurations = []
@@ -87,6 +92,7 @@ function main () {
       initBitmartWebSocketStream()
       initLBankWebSocketStream()
       initMexcWebSocketStream()
+      initXtWebSocketStream()
       initServices(() => isInitialized = true)
     })
   })
@@ -99,7 +105,7 @@ function main () {
  */
 function printBannerAndWelcomeMessage (rendered) {
   console.log(rendered)
-  console.log('MEXC WEBSOCKET FOUND!')
+  console.log('XT READY!')
   console.log('--------------------')
   console.log('')
 }
@@ -299,6 +305,21 @@ function initMexcWebSocketStream () {
 }
 
 /**
+ * Initializes the XT web socket stream to fetch order books.
+ */
+function initXtWebSocketStream () {
+  const exchange = EXCHANGES.Exchanges.XT
+  xtWebSocket.subscribeOrders(
+    tokenConfigurations
+      .filter(token => token.exchanges.includes(exchange))
+      .map(token => token.symbol),
+    (orders) => xtOrdersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)),
+    (symbol) => discordBotEnabled ?
+      discordBot.sendUnlistedNotification(symbol, exchange) : null
+  )
+}
+
+/**
  * Initializes caches.
  */
 function initNotificationCaches () {
@@ -353,6 +374,9 @@ async function getTokenInfo (tokenConfig, currencyList, symbolSuffix = 'USDT') {
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.MEXC)) {
     tokenInformation.push(getMEXCTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
   }
+  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.XT)) {
+    tokenInformation.push(getXTTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
+  }
   return tokenInformation
 }
 
@@ -405,7 +429,7 @@ async function getHotbitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
   catch (e) {
     printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
     if (debugEnabled) {
-      console.error(e)
+      // console.error(e)
     }
   }
   return new TokenInfo.TokenInfo(
@@ -611,6 +635,39 @@ function getMEXCTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbo
       pancakeBnbLiquidity,
       tokenConfig.tax,
       mexcOrdersService.getOrders(exchangeSpecificSymbol),
+      {
+        withdraw_enabled:
+          !tokenConfig.disabledReverseExchanges.includes(exchange)
+      },
+      exchange)
+  }
+  catch (e) {
+    printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
+    if (debugEnabled) {
+      console.error(e)
+    }
+  }
+}
+
+/**
+ * Create and return a {EXCHANGES.Exchange.XT} TokenInfo
+ * @param pancakePrice
+ * @param pancakeBnbLiquidity
+ * @param tokenConfig {TokenConfiguration}
+ * @param symbolSuffix
+ * @return {Promise<TokenInfo>}
+ */
+function getXTTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
+  const exchange = EXCHANGES.Exchanges.XT
+  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_' + symbolSuffix
+  try {
+    return new TokenInfo.TokenInfo(
+      tokenConfig.symbol,
+      tokenConfig.blockchain,
+      pancakePrice,
+      pancakeBnbLiquidity,
+      tokenConfig.tax,
+      xtOrdersService.getOrders(exchangeSpecificSymbol),
       {
         withdraw_enabled:
           !tokenConfig.disabledReverseExchanges.includes(exchange)
