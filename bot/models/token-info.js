@@ -8,6 +8,7 @@ const BM_WITHDRAW_FEES = require('../lib/bitmart/fees')
 const HB_WITHDRAW_FEES = require('../lib/hotbit/fees')
 const LATOKEN_FEES = require('../lib/latoken/fees')
 const GATEIO_WITHDRAW_FEES = require('../lib/gateio/fees')
+const XT_WITHDRAW_FEES = require('../lib/xt/fees')
 const TOKEN_ORDERS = require('./token-orders')
 const EXCHANGES = require('./exchanges')
 
@@ -62,6 +63,9 @@ class TokenInfo {
     }
     else if (this.exchange === EXCHANGES.Exchanges.LATOKEN) {
       this.withdrawFeesInTokensPercentage = LATOKEN_FEES.laTokenPercentFee
+    }
+    else if (this.exchange === EXCHANGES.Exchanges.XT) {
+      this.withdrawFeesInTokens = XT_WITHDRAW_FEES.xtFees.has(this.symbolShort) ? XT_WITHDRAW_FEES.xtFees.get(this.symbolShort) : 0
     }
     else {
       this.withdrawFeesInTokens = 0

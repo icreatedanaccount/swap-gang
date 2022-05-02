@@ -10,19 +10,12 @@ class XtWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
   subscribe (subscription, callback) {
     this.createSocket()
-    let pingInterval
 
     this.socket.onopen = () => {
       console.log(`${this.exchange} web socket connection open`)
       subscription.forEach((sub) => {
         this.socket.send(JSON.stringify(sub))
       })
-
-      // pingInterval = setInterval(() => {
-      //   if (this.socket && this.socket.readyState === this.socket.OPEN) {
-      //     this.socket.send(JSON.stringify({action: 'ping', ping: uuid.v4()}))
-      //   }
-      // }, 5000)
     }
 
     this.socket.onmessage = (message) => {
