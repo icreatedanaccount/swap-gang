@@ -5,8 +5,9 @@ const NodeCache = require('node-cache')
 
 class BaseOrdersService {
 
+  symbolToOrdersCache = new NodeCache({stdTTL: 10, checkperiod: 10 })
+
   constructor () {
-    this.symbolToOrdersCache = new NodeCache({stdTTL: 10, checkperiod: 10 })
   }
 
   /**

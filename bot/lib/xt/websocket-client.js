@@ -7,14 +7,16 @@ class XtWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
   exchange = 'XT'
   webSocketUri = 'wss://xtsocket.xt.com/websocket'
+  static SEND_SUB_INTERVAL = 3000
 
   subscribe (subscription, callback) {
     this.createSocket()
 
     this.socket.onopen = () => {
       console.log(`${this.exchange} web socket connection open`)
-      subscription.forEach((sub) => {
-        this.socket.send(JSON.stringify(sub))
+      subscription.forEach((sub, idx) => {
+        // Exchange forces to wait for one subscription to go get data before starting another one.
+        setTimeout(() => this.socket.send(JSON.stringify(sub)), idx * XtWebSocketClient.SEND_SUB_INTERVAL)
       })
     }
 
@@ -31,22 +33,10 @@ class XtWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
           callback(msg)
         }
       }
-      else {
-        try {
-          msg = pako.inflateRaw(message.data, {to: 'string'})
-          if (msg) {
-            callback(JSON.parse(msg))
-          }
-        }
-        catch (err) {
-          console.log(err)
-        }
-      }
     }
 
     this.socket.onclose = () => {
       console.log(`${this.exchange} web socket connection closed`)
-      clearInterval(pingInterval)
       // reconnect
       this.subscribe(subscription, callback)
     }
@@ -78,7 +68,7 @@ class XtWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       if (data != null && code === 200 && data.market != null) {
         callback(Object.assign(
           {asks: data.asks, bids: data.bids},
-          {symbol: data.market.toUpperCase()}
+          {symbol: data.market.toUpperCase(), isFull: data.isFull === true},
         ))
         return
       }
