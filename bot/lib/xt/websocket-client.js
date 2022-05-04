@@ -1,23 +1,33 @@
 'use strict'
 
 const BaseWebSocketClient = require('../base-websocket-client')
-const pako = require('pako')
 
 class XtWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
   exchange = 'XT'
   webSocketUri = 'wss://xtsocket.xt.com/websocket'
-  static SEND_SUB_INTERVAL = 3000
+
+  // 3 Seconds
+  static SEND_SUB_INTERVAL_MS = 3000
+  // 5 Minutes
+  static RESTART_INTERVAL_MS = 300000
 
   subscribe (subscription, callback) {
     this.createSocket()
+    let restartInterval
 
     this.socket.onopen = () => {
       console.log(`${this.exchange} web socket connection open`)
       subscription.forEach((sub, idx) => {
         // Exchange forces to wait for one subscription to go get data before starting another one.
-        setTimeout(() => this.socket.send(JSON.stringify(sub)), idx * XtWebSocketClient.SEND_SUB_INTERVAL)
+        setTimeout(() => this.socket.send(JSON.stringify(sub)), idx * XtWebSocketClient.SEND_SUB_INTERVAL_MS)
       })
+
+      restartInterval = setInterval(() => {
+        if (this.socket && this.socket.readyState === this.socket.OPEN) {
+          this.socket.close()
+        }
+      }, XtWebSocketClient.RESTART_INTERVAL_MS)
     }
 
     this.socket.onmessage = (message) => {
@@ -37,13 +47,14 @@ class XtWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
     this.socket.onclose = () => {
       console.log(`${this.exchange} web socket connection closed`)
+      clearInterval(restartInterval)
       // reconnect
       this.subscribe(subscription, callback)
     }
 
     this.socket.onerror = (error) => {
       console.log(`web socket error with ${this.exchange} connection because`, error)
-
+      clearInterval(restartInterval)
       // reconnect if error
       this.subscribe(subscription, callback)
     }

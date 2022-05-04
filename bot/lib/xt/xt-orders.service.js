@@ -19,10 +19,10 @@ class XtOrdersService extends BaseOrdersService.BaseOrdersService {
    */
   setOrders (symbol, ordersUpdate, isFull) {
     let orders = this.getOrders(symbol)
-    if (orders == null) {
+    if (orders == null || isFull) {
       orders = ordersUpdate
     }
-    else if (!isFull && orders != null) {
+    else {
       ordersUpdate.buyOrders.forEach(newBuyOrder => {
         const index = orders.buyOrders.findIndex(order => order.price === newBuyOrder.price)
         // Delete
