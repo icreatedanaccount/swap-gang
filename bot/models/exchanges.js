@@ -8,6 +8,7 @@ class Exchanges {
   static WHITEBIT = 'WhiteBit'
   static MEXC = 'MEXC'
   static XT = 'XT'
+  static DIGIFINEX = 'Digifinex'
 }
 
 module.exports.Exchanges = Exchanges

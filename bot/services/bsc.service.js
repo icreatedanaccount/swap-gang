@@ -85,8 +85,8 @@ class BscService {
    * @param callback
    */
   loadLocalCsv (callback) {
-    // const dataPath = path.join(__dirname, '..', 'data', 'test.csv')
-    const dataPath = path.join(__dirname, '..', 'data', 'Approved Token List.csv')
+    const dataPath = path.join(__dirname, '..', 'data', 'test.csv')
+    // const dataPath = path.join(__dirname, '..', 'data', 'Approved Token List.csv')
     console.log('Loading coin data from: ' + dataPath + '...')
     fs.createReadStream(dataPath)
       .pipe(csv())
@@ -264,6 +264,9 @@ class BscService {
     }
     if (coin[COLUMNS.IS_XT_EXCHANGE_COLUMN] === 'YES') {
       exchanges.push(EXCHANGES.Exchanges.XT)
+    }
+    if (coin[COLUMNS.IS_DIGIFINEX_EXCHANGE_COLUMN] === 'YES') {
+      exchanges.push(EXCHANGES.Exchanges.DIGIFINEX)
     }
     this.symbolExchanges.set(symbol, exchanges)
   }
