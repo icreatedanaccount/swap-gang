@@ -20,7 +20,11 @@ class XtWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       console.log(`${this.exchange} web socket connection open`)
       subscription.forEach((sub, idx) => {
         // Exchange forces to wait for one subscription to go get data before starting another one.
-        setTimeout(() => this.socket.send(JSON.stringify(sub)), idx * XtWebSocketClient.SEND_SUB_INTERVAL_MS)
+        setTimeout(() => {
+          if (this.socket && this.socket.readyState === this.socket.OPEN) {
+            this.socket.send(JSON.stringify(sub))
+          }
+        }, idx * XtWebSocketClient.SEND_SUB_INTERVAL_MS)
       })
 
       restartInterval = setInterval(() => {
