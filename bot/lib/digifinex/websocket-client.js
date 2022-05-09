@@ -84,8 +84,10 @@ class DigifinexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
         callback(Object.assign(data, {symbol: symbol, isFull: isClean === true}))
         return
       }
-      console.log(`${this.exchange} web socket subscription error: ${msg}`)
-      errorCallback(msg)
+      else if (msg != null && msg.result !== 'success') {
+        console.log(`${this.exchange} web socket subscription error: ${msg}`)
+        errorCallback(msg)
+      }
     })
   }
 }
