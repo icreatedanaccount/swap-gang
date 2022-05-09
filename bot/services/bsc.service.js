@@ -85,8 +85,8 @@ class BscService {
    * @param callback
    */
   loadLocalCsv (callback) {
-    const dataPath = path.join(__dirname, '..', 'data', 'test.csv')
-    // const dataPath = path.join(__dirname, '..', 'data', 'Approved Token List.csv')
+    // const dataPath = path.join(__dirname, '..', 'data', 'test.csv')
+    const dataPath = path.join(__dirname, '..', 'data', 'Approved Token List.csv')
     console.log('Loading coin data from: ' + dataPath + '...')
     fs.createReadStream(dataPath)
       .pipe(csv())
