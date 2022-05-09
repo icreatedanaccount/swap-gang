@@ -10,6 +10,7 @@ const MANDALALIB = require('./lib/mandala/mandala')
 const WHITEBITLIB = require('./lib/whitebit/whitebit')
 const MEXCWS = require('./lib/mexc/websocket-client')
 const XTWS = require('./lib/xt/websocket-client')
+const DIGIFINEXWS = require('./lib/digifinex/websocket-client')
 
 // OTHER LIBRARIES AND MODELS
 const EXCHANGES = require('./models/exchanges')
@@ -21,7 +22,7 @@ const TokenInfo = require('./models/token-info')
 const TokenOrdersFactory = require('./models/token-orders.factory')
 const BitmartOrdersService = require('./lib/bitmart/bitmart-orders.service')
 const LBankOrdersService = require('./lib/lbank/lbank-orders.service')
-const XtOrdersService = require('./lib/xt/xt-orders.service')
+const PartialOrdersService = require('./lib/partial-orders.service')
 const ChainService = require('./services/bsc.service')
 const COLUMNS = require('./models/columns')
 const allSettled = require('promise.allsettled')
@@ -56,7 +57,12 @@ const mexcOrdersService = new BaseOrderService.BaseOrdersService()
 
 // XT
 const xtWebSocket = new XTWS.XtWebSocketClient()
-const xtOrdersService = new XtOrdersService.XtOrdersService()
+const xtOrdersService = new PartialOrdersService.PartialOrdersService()
+
+// DIGIFINEX
+const digifinexWebSocket = new DIGIFINEXWS.DigifinexWebSocketClient()
+const digifinexOrdersService = new PartialOrdersService.PartialOrdersService()
+
 
 // CHAIN
 let chainService = new ChainService.BscService(process.env.SHEET_ID)
@@ -94,6 +100,7 @@ function main () {
       initLBankWebSocketStream()
       initMexcWebSocketStream()
       initXtWebSocketStream()
+      initDigifinexWebSocketStream()
       initServices(() => isInitialized = true)
     })
   })
@@ -320,6 +327,22 @@ function initXtWebSocketStream () {
   )
 }
 
+
+/**
+ * Initializes the Digifinex web socket stream to fetch order books.
+ */
+function initDigifinexWebSocketStream () {
+  const exchange = EXCHANGES.Exchanges.DIGIFINEX
+  digifinexWebSocket.subscribeOrders(
+    tokenConfigurations
+      .filter(token => token.exchanges.includes(exchange))
+      .map(token => token.symbol),
+    (orders) => digifinexOrdersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders), orders.isFull),
+    (symbol) => discordBotEnabled ?
+      discordBot.sendUnlistedNotification(symbol, exchange) : null
+  )
+}
+
 /**
  * Initializes caches.
  */
@@ -377,6 +400,9 @@ async function getTokenInfo (tokenConfig, currencyList, symbolSuffix = 'USDT') {
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.XT)) {
     tokenInformation.push(getXTTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
+  }
+  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.DIGIFINEX)) {
+    tokenInformation.push(getDigifinexTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
   }
   return tokenInformation
 }
@@ -669,6 +695,39 @@ function getXTTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolS
       pancakeBnbLiquidity,
       tokenConfig.tax,
       xtOrdersService.getOrders(exchangeSpecificSymbol),
+      {
+        withdraw_enabled:
+          !tokenConfig.disabledReverseExchanges.includes(exchange)
+      },
+      exchange)
+  }
+  catch (e) {
+    printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
+    if (debugEnabled) {
+      console.error(e)
+    }
+  }
+}
+
+/**
+ * Create and return a {EXCHANGES.Exchange.DIGIFINEX} TokenInfo
+ * @param pancakePrice
+ * @param pancakeBnbLiquidity
+ * @param tokenConfig {TokenConfiguration}
+ * @param symbolSuffix
+ * @return {Promise<TokenInfo>}
+ */
+function getDigifinexTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
+  const exchange = EXCHANGES.Exchanges.DIGIFINEX
+  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_' + symbolSuffix
+  try {
+    return new TokenInfo.TokenInfo(
+      tokenConfig.symbol,
+      tokenConfig.blockchain,
+      pancakePrice,
+      pancakeBnbLiquidity,
+      tokenConfig.tax,
+      digifinexOrdersService.getOrders(exchangeSpecificSymbol),
       {
         withdraw_enabled:
           !tokenConfig.disabledReverseExchanges.includes(exchange)

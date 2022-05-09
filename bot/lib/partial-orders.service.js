@@ -1,8 +1,8 @@
 'use strict';
 const NodeCache = require('node-cache')
-const BaseOrdersService = require('../base-orders.service')
+const BaseOrdersService = require('./base-orders.service')
 
-class XtOrdersService extends BaseOrdersService.BaseOrdersService {
+class PartialOrdersService extends BaseOrdersService.BaseOrdersService {
 
   // No TTL for this exchange as we update the orders incrementally.
   symbolToOrdersCache = new NodeCache()
@@ -58,4 +58,4 @@ class XtOrdersService extends BaseOrdersService.BaseOrdersService {
   }
 }
 
-module.exports.XtOrdersService = XtOrdersService
+module.exports.PartialOrdersService = PartialOrdersService
