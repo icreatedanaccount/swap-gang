@@ -1,6 +1,7 @@
 'use strict';
 
 const BaseWebSocketClient = require('../base-websocket-client')
+const zlib = require('zlib')
 
 class DigifinexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
@@ -24,7 +25,6 @@ class DigifinexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       }, 5000)
     }
 
-    // TODO: Add deflate function. More on https://github.com/DigiFinex/api/blob/master/Websocket_API_en.md#Depth-subscription
     this.socket.onmessage = (message) => {
       let msg
 
@@ -32,6 +32,18 @@ class DigifinexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
         msg = JSON.parse(message.data)
         if (msg && msg.result !== 'pong') {
           callback(msg)
+        }
+      }
+      else {
+        try {
+          msg = zlib.inflateSync(message.data).toString()
+          msg = JSON.parse(msg)
+          if (msg && msg.result !== 'pong' && msg.result !== 'success') {
+            callback(msg)
+          }
+        }
+        catch (err) {
+          console.log(err)
         }
       }
     }
@@ -57,20 +69,21 @@ class DigifinexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       throw new Error('must provide pairs to subscribe to')
     }
 
+    // TODO: Add orders service and reconnection mechanism (same as XT)
     this.subscribe([{
       id: 2,
       method: 'depth.subscribe',
       params: pairs.map(pair => `${pair}_USDT`)
     }], (msg) => {
-      const {
-        symbol, data, message
-      } = msg
-      if (data != null) {
-        callback(Object.assign(data, {symbol: symbol}))
+      if (msg != null && msg.params != null && msg.params.length === 3) {
+        const isClean = msg.params[0]
+        const data = msg.params[1]
+        const symbol = msg.params[2]
+        callback(Object.assign(data, {symbol: symbol, isFull: isClean === true}))
         return
       }
-      console.log(`${this.exchange} web socket subscription error: ${message}`)
-      errorCallback(message)
+      console.log(`${this.exchange} web socket subscription error: ${msg}`)
+      errorCallback(msg)
     })
   }
 }
