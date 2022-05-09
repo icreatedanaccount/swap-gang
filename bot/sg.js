@@ -22,7 +22,7 @@ const TokenInfo = require('./models/token-info')
 const TokenOrdersFactory = require('./models/token-orders.factory')
 const BitmartOrdersService = require('./lib/bitmart/bitmart-orders.service')
 const LBankOrdersService = require('./lib/lbank/lbank-orders.service')
-const XtOrdersService = require('./lib/xt/xt-orders.service')
+const PartialOrdersService = require('./lib/partial-orders.service')
 const ChainService = require('./services/bsc.service')
 const COLUMNS = require('./models/columns')
 const allSettled = require('promise.allsettled')
@@ -57,11 +57,11 @@ const mexcOrdersService = new BaseOrderService.BaseOrdersService()
 
 // XT
 const xtWebSocket = new XTWS.XtWebSocketClient()
-const xtOrdersService = new XtOrdersService.XtOrdersService()
+const xtOrdersService = new PartialOrdersService.PartialOrdersService()
 
 // DIGIFINEX
 const digifinexWebSocket = new DIGIFINEXWS.DigifinexWebSocketClient()
-const digifinexOrdersService = new BaseOrderService.BaseOrdersService()
+const digifinexOrdersService = new PartialOrdersService.PartialOrdersService()
 
 
 // CHAIN
@@ -337,7 +337,7 @@ function initDigifinexWebSocketStream () {
     tokenConfigurations
       .filter(token => token.exchanges.includes(exchange))
       .map(token => token.symbol),
-    (orders) => digifinexOrdersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)),
+    (orders) => digifinexOrdersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders), orders.isFull),
     (symbol) => discordBotEnabled ?
       discordBot.sendUnlistedNotification(symbol, exchange) : null
   )
