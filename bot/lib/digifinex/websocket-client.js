@@ -19,7 +19,9 @@ class DigifinexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     this.socket.onopen = () => {
       console.log(`${this.exchange} web socket connection open`)
       subscription.forEach((sub) => {
-        this.socket.send(JSON.stringify(sub))
+        if (this.socket && this.socket.readyState === this.socket.OPEN) {
+          this.socket.send(JSON.stringify(sub))
+        }
       })
 
       pingInterval = setInterval(() => {
@@ -84,7 +86,7 @@ class DigifinexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
         callback(Object.assign(data, {symbol: symbol, isFull: isClean === true}))
         return
       }
-      else if (msg != null && msg.result !== 'success') {
+      else if (msg != null && msg.result != null && msg.result.status !== 'success') {
         console.log(`${this.exchange} web socket subscription error: ${msg}`)
         errorCallback(msg)
       }
