@@ -8,9 +8,13 @@ class DigifinexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
   exchange = 'DIGIFINEX'
   webSocketUri = 'wss://openapi.digifinex.com/ws/v1/'
 
+  // 5 Minutes
+  static RESTART_INTERVAL_MS = 300000
+
   subscribe (subscription, callback) {
     this.createSocket()
     let pingInterval
+    let restartInterval
 
     this.socket.onopen = () => {
       console.log(`${this.exchange} web socket connection open`)
@@ -23,18 +27,16 @@ class DigifinexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
           this.socket.send(JSON.stringify({id: 1, method: 'server.ping', params: []}))
         }
       }, 5000)
+
+      restartInterval = setInterval(() => {
+        if (this.socket && this.socket.readyState === this.socket.OPEN) {
+          this.socket.close()
+        }
+      }, XtWebSocketClient.RESTART_INTERVAL_MS)
     }
 
     this.socket.onmessage = (message) => {
       let msg
-
-      if (BaseWebSocketClient.BaseWebSocketClient.isJson(message.data)) {
-        msg = JSON.parse(message.data)
-        if (msg && msg.result !== 'pong') {
-          callback(msg)
-        }
-      }
-      else {
         try {
           msg = zlib.inflateSync(message.data).toString()
           msg = JSON.parse(msg)
@@ -45,19 +47,20 @@ class DigifinexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
         catch (err) {
           console.log(err)
         }
-      }
     }
 
     this.socket.onclose = () => {
       console.log(`${this.exchange} web socket connection closed`)
       clearInterval(pingInterval)
+      clearInterval(restartInterval)
       // reconnect
       this.subscribe(subscription, callback)
     }
 
     this.socket.onerror = (error) => {
       console.log(`web socket error with ${this.exchange} connection because`, error)
-
+      clearInterval(pingInterval)
+      clearInterval(restartInterval)
       // reconnect if error
       this.subscribe(subscription, callback)
     }
@@ -69,7 +72,6 @@ class DigifinexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       throw new Error('must provide pairs to subscribe to')
     }
 
-    // TODO: Add orders service and reconnection mechanism (same as XT)
     this.subscribe([{
       id: 2,
       method: 'depth.subscribe',
