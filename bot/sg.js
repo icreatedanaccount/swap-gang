@@ -113,7 +113,7 @@ function main () {
  */
 function printBannerAndWelcomeMessage (rendered) {
   console.log(rendered)
-  console.log('XT RUINED ME!')
+  console.log('DIGIFINEX!')
   console.log('--------------------')
   console.log('')
 }

@@ -32,7 +32,7 @@ class DigifinexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
         if (this.socket && this.socket.readyState === this.socket.OPEN) {
           this.socket.close()
         }
-      }, XtWebSocketClient.RESTART_INTERVAL_MS)
+      }, DigifinexWebSocketClient.RESTART_INTERVAL_MS)
     }
 
     this.socket.onmessage = (message) => {
