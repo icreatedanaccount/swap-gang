@@ -715,6 +715,7 @@ function getXTTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolS
 function getDigifinexTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   const exchange = EXCHANGES.Exchanges.DIGIFINEX
   const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_' + symbolSuffix
+  const currencyState = exchangeService.getExchangeCurrencyState(exchange, exchangeSpecificSymbol)
   try {
     return new TokenInfo.TokenInfo(
       tokenConfig.symbol,
@@ -725,9 +726,11 @@ function getDigifinexTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, 
       digifinexOrdersService.getOrders(exchangeSpecificSymbol),
       {
         withdraw_enabled:
-          !tokenConfig.disabledReverseExchanges.includes(exchange)
+          !tokenConfig.disabledReverseExchanges.includes(exchange) && currencyState['withdraw_status'] === 1
       },
-      exchange)
+      exchange,
+      null,
+      currencyState['withdraw_fee_rate'])
   }
   catch (e) {
     printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)

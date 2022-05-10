@@ -1,4 +1,4 @@
-'use strict';
+'use strict'
 
 const colors = require('colors')
 const FORWARD_SWAP_RATIOS = require('./forward-swap-ratios')
@@ -29,7 +29,9 @@ class TokenInfo {
                tax,
                orders,
                currencyInfo,
-               exchange) {
+               exchange,
+               withdrawFeesInTokens?,
+               withdrawFeesInTokensPercentage?) {
     this.symbolShort = symbol
     this.symbol = symbol + '_USDT'
     this.blockchain = blockchain
@@ -53,23 +55,32 @@ class TokenInfo {
     this.inverseAfterTaxRate = 1 / this.afterTaxRate
     this.forwardFeesBuyingWithUSD = undefined
     this.forwardFeesSellingOnExchange = undefined
-    if (this.exchange === EXCHANGES.Exchanges.BITMART) {
-      this.withdrawFeesInTokens = BM_WITHDRAW_FEES.bitmartFees.has(this.symbolShort) ? BM_WITHDRAW_FEES.bitmartFees.get(this.symbolShort) : 0
-    } else if (this.exchange === EXCHANGES.Exchanges.HOTBIT) {
-      this.withdrawFeesInTokens = HB_WITHDRAW_FEES.hotbitFees.has(this.symbolShort) ? HB_WITHDRAW_FEES.hotbitFees.get(this.symbolShort) : 0
+    if (withdrawFeesInTokens != null) {
+      this.withdrawFeesInTokens = withdrawFeesInTokens
     }
-    else if (this.exchange === EXCHANGES.Exchanges.GATEIO) {
-      this.withdrawFeesInTokens = GATEIO_WITHDRAW_FEES.gateIOFees.has(this.symbolShort) ? GATEIO_WITHDRAW_FEES.gateIOFees.get(this.symbolShort) : 0
-    }
-    else if (this.exchange === EXCHANGES.Exchanges.LATOKEN) {
-      this.withdrawFeesInTokensPercentage = LATOKEN_FEES.laTokenPercentFee
-    }
-    else if (this.exchange === EXCHANGES.Exchanges.XT) {
-      this.withdrawFeesInTokens = XT_WITHDRAW_FEES.xtFees.has(this.symbolShort) ? XT_WITHDRAW_FEES.xtFees.get(this.symbolShort) : 0
+    else if (withdrawFeesInTokensPercentage != null) {
+      this.withdrawFeesInTokensPercentage = withdrawFeesInTokensPercentage
     }
     else {
-      this.withdrawFeesInTokens = 0
+      if (this.exchange === EXCHANGES.Exchanges.BITMART) {
+        this.withdrawFeesInTokens = BM_WITHDRAW_FEES.bitmartFees.has(this.symbolShort) ? BM_WITHDRAW_FEES.bitmartFees.get(this.symbolShort) : 0
+      } else if (this.exchange === EXCHANGES.Exchanges.HOTBIT) {
+        this.withdrawFeesInTokens = HB_WITHDRAW_FEES.hotbitFees.has(this.symbolShort) ? HB_WITHDRAW_FEES.hotbitFees.get(this.symbolShort) : 0
+      }
+      else if (this.exchange === EXCHANGES.Exchanges.GATEIO) {
+        this.withdrawFeesInTokens = GATEIO_WITHDRAW_FEES.gateIOFees.has(this.symbolShort) ? GATEIO_WITHDRAW_FEES.gateIOFees.get(this.symbolShort) : 0
+      }
+      else if (this.exchange === EXCHANGES.Exchanges.LATOKEN) {
+        this.withdrawFeesInTokensPercentage = LATOKEN_FEES.laTokenPercentFee
+      }
+      else if (this.exchange === EXCHANGES.Exchanges.XT) {
+        this.withdrawFeesInTokens = XT_WITHDRAW_FEES.xtFees.has(this.symbolShort) ? XT_WITHDRAW_FEES.xtFees.get(this.symbolShort) : 0
+      }
+      else {
+        this.withdrawFeesInTokens = 0
+      }
     }
+
     this.forwardTotalFees = undefined
     this.forwardSwapRatio = FORWARD_SWAP_RATIOS.lowSwapRatios.get(this.tax)
     this.reverseSwapRatio = REVERSE_SWAP_RATIOS.lowSwapRatios.get(this.tax)
