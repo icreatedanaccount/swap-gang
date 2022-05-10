@@ -74,17 +74,18 @@ class DigifinexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       throw new Error('must provide pairs to subscribe to')
     }
 
-    this.subscribe([{
-      id: 2,
+    const subscription = pairs.map((pair, idx) => ({
+      id: idx + 2,
       method: 'depth.subscribe',
-      params: pairs.map(pair => `${pair}_USDT`)
-    }], (msg) => {
+      params: [`${pair}_USDT`]
+    }))
+
+    this.subscribe(subscription, (msg) => {
       if (msg != null && msg.params != null && msg.params.length === 3) {
         const isClean = msg.params[0]
         const data = msg.params[1]
         const symbol = msg.params[2]
         callback(Object.assign(data, {symbol: symbol, isFull: isClean === true}))
-        return
       }
       else if (msg != null && msg.result != null && msg.result.status !== 'success') {
         console.log(`${this.exchange} web socket subscription error: ${msg}`)
