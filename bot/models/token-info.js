@@ -30,8 +30,8 @@ class TokenInfo {
                orders,
                currencyInfo,
                exchange,
-               withdrawFeesInTokens?,
-               withdrawFeesInTokensPercentage?) {
+               withdrawFeesInTokens,
+               withdrawFeesInTokensPercentage) {
     this.symbolShort = symbol
     this.symbol = symbol + '_USDT'
     this.blockchain = blockchain
