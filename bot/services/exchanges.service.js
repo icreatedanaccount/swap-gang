@@ -1,14 +1,47 @@
 const COLUMNS = require('../models/data-columns')
+const DigifinexApi = require('../lib/digifinex/digifinex')
+const BitMartApi = require('../lib/bitmart/bitmartlib')
+const EXCHANGES = require('../models/exchanges')
 
 class ExchangesService {
 
   static symbolExchangesSymbols = new Map()
+  exchangeCurrencyStateMap = new Map()
+  bitMartApi = new BitMartApi.BitMartApi()
+
+  /**
+   * Populates currencies state for each exchange.
+   */
+  populateExchangeCurrenciesState () {
+    // BITMART
+    this.bitMartApi.getCurrencies().then(currencies => {
+      const symbolToStateMap = new Map(currencies.map(currency => [currency.id, currency]))
+      this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.BITMART, symbolToStateMap)
+    })
+    // DIGIFINEX
+    DigifinexApi.DigifinexApi.getCurrencies().then(currencies => {
+      const symbolToStateMap = new Map(currencies.map(currency => [currency.currency, currency]))
+      this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.DIGIFINEX, symbolToStateMap)
+    })
+  }
+
+  /**
+   * Gets a currency state using the state map populated by 'populateExchangeCurrenciesState'.
+   * @param exchange
+   * @param symbol
+   * @return unknown
+   */
+  getExchangeCurrencyState (exchange, symbol) {
+    if (this.exchangeCurrencyStateMap.has(exchange)) {
+      return this.exchangeCurrencyStateMap.get(exchange).get(symbol)
+    }
+  }
 
   static init (coins) {
     for (const coin of coins) {
       const symbol = coin[COLUMNS.SYMBOL_COLUMN]
       for (const exchangeSymbol of COLUMNS.EXCHANGES_SYMBOLS) {
-        const key = symbol  + exchangeSymbol.split(' ')[0]
+        const key = symbol + exchangeSymbol.split(' ')[0]
         if (!!coin[exchangeSymbol]) {
           ExchangesService.symbolExchangesSymbols.set(key, coin[exchangeSymbol])
         }
@@ -22,7 +55,7 @@ class ExchangesService {
    * @param exchange
    * @return string
    */
-  static getExchangeSpecificSymbol(universalSymbol, exchange) {
+  static getExchangeSpecificSymbol (universalSymbol, exchange) {
     return ExchangesService.symbolExchangesSymbols.has(universalSymbol + exchange) ?
       ExchangesService.symbolExchangesSymbols.get(universalSymbol + exchange) : universalSymbol
   }

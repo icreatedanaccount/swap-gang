@@ -34,6 +34,7 @@ let isInitialized = false
 let isMainLoopActive = false
 
 const debugEnabled = process.env.DEBUG === 'true'
+const exchangeService = new ExchangesService.ExchangesService()
 
 // MISC EXCHANGES API
 const hotbitApi = new HOTBITLIB.HotBitApi()
@@ -43,7 +44,6 @@ const mandalaApi = new MANDALALIB.MandalaApi()
 const whiteBitApi = new WHITEBITLIB.WhiteBitApi()
 
 // BITMART
-const bitmartApi = new BITMARTLIB.BitMartApi()
 const bitmartWebSocket = new BITMARTWS.BitmartWebSocketClient()
 const bitmartOrdersService = new BitmartOrdersService.BitmartOrdersService()
 
@@ -62,7 +62,6 @@ const xtOrdersService = new PartialOrdersService.PartialOrdersService()
 // DIGIFINEX
 const digifinexWebSocket = new DIGIFINEXWS.DigifinexWebSocketClient()
 const digifinexOrdersService = new PartialOrdersService.PartialOrdersService()
-
 
 // CHAIN
 let chainService = new ChainService.BscService(process.env.SHEET_ID)
@@ -148,12 +147,11 @@ function mainLoop () {
     }
     try {
       isMainLoopActive = true
-      // Get currencies list
-      let bitmartCurrencyList = await bitmartApi.getCurrencies()
+      exchangeService.populateExchangeCurrenciesState()
 
       let tokenPromises = tokenConfigurations
         .filter(tokenConfig => tokenConfig != null)
-        .map(tokenConfig => getTokenInfo(tokenConfig, bitmartCurrencyList))
+        .map(tokenConfig => getTokenInfo(tokenConfig))
 
       allSettled(tokenPromises.map(promise => Promise.race([promise, rejectAfterDelay(5000)]))).then(results => {
         let tokenValues = results.map(r => r.value).flat().filter(token => token != null)
@@ -161,7 +159,6 @@ function mainLoop () {
         if (discordBotEnabled) {
           handleNotifications(tokenValues)
         }
-        bitmartCurrencyList = undefined
         isMainLoopActive = false
       })
     }
@@ -356,11 +353,10 @@ function initNotificationCaches () {
 /**
  * Gets token information using a {TokenConfiguration} object.
  * @param tokenConfig {TokenConfiguration}
- * @param currencyList
  * @param symbolSuffix
  * @return {Promise<Array<TokenInfo>>}
  */
-async function getTokenInfo (tokenConfig, currencyList, symbolSuffix = 'USDT') {
+async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
   let pancakePrice = NaN
   let pancakeBnbLiquidity = NaN
   const tokenInformation = []
@@ -412,11 +408,10 @@ async function getTokenInfo (tokenConfig, currencyList, symbolSuffix = 'USDT') {
  * @param pancakePrice
  * @param pancakeBnbLiquidity
  * @param tokenConfig {TokenConfiguration}
- * @param currencyList
  * @param symbolSuffix
  * @return {Promise<TokenInfo>}
  */
-function getBitmartTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, currencyList, symbolSuffix) {
+function getBitmartTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   const exchange = EXCHANGES.Exchanges.BITMART
   const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, EXCHANGES.Exchanges.BITMART) + '_' + 'USDT'
   try {
@@ -427,7 +422,7 @@ function getBitmartTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, cu
       pancakeBnbLiquidity,
       tokenConfig.tax,
       bitmartOrdersService.getOrders(exchangeSpecificSymbol),
-      getCurrencyInfo(exchangeSpecificSymbol, currencyList),
+      exchangeService.getExchangeCurrencyState(exchange, exchangeSpecificSymbol),
       exchange)
   }
   catch (e) {
@@ -740,15 +735,6 @@ function getDigifinexTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, 
       console.error(e)
     }
   }
-}
-
-/**
- * Parses a currency list to get a currency information
- * @param symbol
- * @param currencyList
- */
-function getCurrencyInfo (symbol, currencyList) {
-  return currencyList.find(currency => currency['id'] === symbol)
 }
 
 function printExchangeErrorMessage (exchange, tokenConfig, exchangeSpecificSymbol) {

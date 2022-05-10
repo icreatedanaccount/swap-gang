@@ -17,7 +17,7 @@ class DigifinexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     let restartInterval
 
     this.socket.onopen = () => {
-      console.log(`${this.exchange} web socket connection open`)
+      // console.log(`${this.exchange} web socket connection open`)
       subscription.forEach((sub) => {
         if (this.socket && this.socket.readyState === this.socket.OPEN) {
           this.socket.send(JSON.stringify(sub))
@@ -52,7 +52,7 @@ class DigifinexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     }
 
     this.socket.onclose = () => {
-      console.log(`${this.exchange} web socket connection closed`)
+      // console.log(`${this.exchange} web socket connection closed`)
       clearInterval(pingInterval)
       clearInterval(restartInterval)
       // reconnect
