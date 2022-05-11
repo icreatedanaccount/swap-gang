@@ -34,6 +34,8 @@ let isInitialized = false
 let isMainLoopActive = false
 
 const debugEnabled = process.env.DEBUG === 'true'
+const showExchangeErrorsEnabled = process.env.SHOW_EXCHANGE_ERRORS === 'true'
+const showExchangeErrorsStacktraceEnabled = process.env.SHOW_EXCHANGE_ERRORS_STACKTRACE === 'true'
 const exchangeService = new ExchangesService.ExchangesService()
 
 // MISC EXCHANGES API
@@ -449,10 +451,7 @@ async function getHotbitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
     orders = await hotbitApi.getOrderBook(exchangeSpecificSymbol)
   }
   catch (e) {
-    printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
-    if (debugEnabled) {
-      // console.error(e)
-    }
+    handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
   }
   return new TokenInfo.TokenInfo(
     tokenConfig.symbol,
@@ -491,10 +490,7 @@ function getLbankTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symb
       exchange)
   }
   catch (e) {
-    printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
-    if (debugEnabled) {
-      console.error(e)
-    }
+    handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
   }
 }
 
@@ -514,10 +510,7 @@ async function getGateIOTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
     orders = await gateIOApi.getOrderBook(exchangeSpecificSymbol)
   }
   catch (e) {
-    printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
-    if (debugEnabled) {
-      console.error(e)
-    }
+    handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
   }
   return new TokenInfo.TokenInfo(
     tokenConfig.symbol,
@@ -549,10 +542,7 @@ async function getLaTokenTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConf
     orders = await latokenApi.getOrderBook(exchangeSpecificSymbol)
   }
   catch (e) {
-    printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
-    if (debugEnabled) {
-      console.error(e)
-    }
+    handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
   }
   return new TokenInfo.TokenInfo(
     tokenConfig.symbol,
@@ -584,10 +574,7 @@ async function getMandalaTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConf
     orders = await mandalaApi.getOrderBook(exchangeSpecificSymbol)
   }
   catch (e) {
-    printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
-    if (debugEnabled) {
-      console.error(e)
-    }
+    handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
   }
   return new TokenInfo.TokenInfo(
     tokenConfig.symbol,
@@ -619,10 +606,7 @@ async function getWhiteBitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenCon
     orders = await whiteBitApi.getOrderBook(exchangeSpecificSymbol)
   }
   catch (e) {
-    printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
-    if (debugEnabled) {
-      console.error(e)
-    }
+    handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
   }
   return new TokenInfo.TokenInfo(
     tokenConfig.symbol,
@@ -664,10 +648,7 @@ function getMEXCTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbo
       exchange)
   }
   catch (e) {
-    printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
-    if (debugEnabled) {
-      console.error(e)
-    }
+    handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
   }
 }
 
@@ -697,10 +678,7 @@ function getXTTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolS
       exchange)
   }
   catch (e) {
-    printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
-    if (debugEnabled) {
-      console.error(e)
-    }
+    handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
   }
 }
 
@@ -733,10 +711,17 @@ function getDigifinexTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, 
       currencyState['withdraw_fee_rate'])
   }
   catch (e) {
+    handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
+  }
+}
+
+
+function handleExchangeError (exchange, tokenConfig, exchangeSpecificSymbol, e) {
+  if (showExchangeErrorsEnabled) {
     printExchangeErrorMessage(exchange, tokenConfig, exchangeSpecificSymbol)
-    if (debugEnabled) {
-      console.error(e)
-    }
+  }
+  if (showExchangeErrorsStacktraceEnabled) {
+    console.error(e)
   }
 }
 
