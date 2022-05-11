@@ -491,11 +491,11 @@ class BscService {
     const pairPriceA = this.getAveragedPriceFromReserves(reservesResultsA)
 
     if (this.symbolLpMap.get(symbol) === LPS.Lp.USDT) {
-      return pairPriceA.multipliedBy(Math.pow(10, USDT_DECIMALS) / Math.pow(10, this.getDecimals(symbol)))
+      return pairPriceA.dividedBy(Math.pow(10, USDT_DECIMALS) / Math.pow(10, this.getDecimals(symbol)))
     }
 
     else if (this.symbolLpMap.get(symbol) === LPS.Lp.BUSD) {
-      return pairPriceA.multipliedBy(Math.pow(10, BUSD_DECIMALS) / Math.pow(10, this.getDecimals(symbol)))
+      return pairPriceA.dividedBy(Math.pow(10, BUSD_DECIMALS) / Math.pow(10, this.getDecimals(symbol)))
     }
     else {
       const reservesResultsB = await this.batchCalls(
