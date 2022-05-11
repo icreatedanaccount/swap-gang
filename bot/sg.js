@@ -373,7 +373,7 @@ async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
     }
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.BITMART)) {
-    tokenInformation.push(getBitmartTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, currencyList, symbolSuffix))
+    tokenInformation.push(getBitmartTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.HOTBIT)) {
     tokenInformation.push(await getHotbitTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
