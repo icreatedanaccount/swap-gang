@@ -26,9 +26,9 @@ class DigifinexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
       pingInterval = setInterval(() => {
         if (this.socket && this.socket.readyState === this.socket.OPEN) {
-          this.socket.send(JSON.stringify({id: 1, method: 'server.ping', params: []}))
+          this.socket.send(JSON.stringify({id: 12312, method: 'server.ping', params: [new Date().getTime().toString()]}))
         }
-      }, 5000)
+      }, 2000)
 
       restartInterval = setInterval(() => {
         if (this.socket && this.socket.readyState === this.socket.OPEN) {
