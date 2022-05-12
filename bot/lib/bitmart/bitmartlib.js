@@ -11,7 +11,7 @@ class BitMartApi {
   getCurrencies = async function () {
     let response
     try {
-      response = await axios.get(BitMartApi.V1_BASE_URL + 'currenciese')
+      response = await axios.get(BitMartApi.V1_BASE_URL + 'currencies')
     } catch (e) {
       console.error(BitMartApi.NETWORK_ERROR_MESSAGE)
     }
