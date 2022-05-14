@@ -15,12 +15,13 @@ class XtWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
   subscribe (subscription, callback) {
     this.createSocket()
     let restartInterval
+    let subscriptionMessageTimeout
 
     this.socket.onopen = () => {
       console.log(`${this.exchange} web socket connection open`)
       subscription.forEach((sub, idx) => {
         // Exchange forces to wait for one subscription to go get data before starting another one.
-        setTimeout(() => {
+        subscriptionMessageTimeout = setTimeout(() => {
           if (this.socket && this.socket.readyState === this.socket.OPEN) {
             this.socket.send(JSON.stringify(sub))
           }
@@ -52,6 +53,7 @@ class XtWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     this.socket.onclose = () => {
       console.log(`${this.exchange} web socket connection closed`)
       clearInterval(restartInterval)
+      clearTimeout(subscriptionMessageTimeout)
       // reconnect
       this.subscribe(subscription, callback)
     }
@@ -59,6 +61,7 @@ class XtWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     this.socket.onerror = (error) => {
       console.log(`web socket error with ${this.exchange} connection because`, error)
       clearInterval(restartInterval)
+      clearTimeout(subscriptionMessageTimeout)
       // reconnect if error
       this.subscribe(subscription, callback)
     }
