@@ -79,7 +79,7 @@ class BscService {
     await doc.useServiceAccountAuth(serviceAccountCredentials)
     await doc.loadInfo()
     const sheet = doc.sheetsByIndex[1]
-    let rows = await sheet.getRows({offset: 0})
+    let rows = await sheet.getRows()
     console.log('Successfully downloaded "' + doc.title + '" (' + rows.length + ' rows)')
     this.coins = rows.filter(row => !!row[COLUMNS.SYMBOL_COLUMN] && row[COLUMNS.IS_DISABLED_COLUMN] === 'NO')
     this.populateMappings(this.coins, callback)
@@ -132,7 +132,7 @@ class BscService {
         })
       } catch (e) {
         console.log('Could not parse ABI for: ' + symbol)
-        console.error(e)
+        // console.error(e)
       }
 
       try {
@@ -153,7 +153,7 @@ class BscService {
       }
       catch (e) {
         console.log('Could not create token contract for: ' + symbol)
-        console.error(e)
+        // console.error(e)
       }
 
       this.populateCoinExchanges(coin, symbol)
@@ -462,16 +462,21 @@ class BscService {
    * @return {Promise<BigNumber>}
    */
   async getPancakeLiquidity (symbol) {
-    const reserve = await this.getLPReserve(symbol)
-    if (this.symbolLpMap.get(symbol) === LPS.Lp.USDT) {
-      return reserve.dividedBy(Math.pow(10, USDT_DECIMALS))
-    }
-   else if (this.symbolLpMap.get(symbol) === LPS.Lp.BUSD) {
-      return reserve.dividedBy(Math.pow(10, BUSD_DECIMALS))
-    }
-    else {
-      const bnbPrice = await this.getLatestLPTokenPrice(symbol)
-      return reserve.dividedBy(Math.pow(10, BNB_DECIMALS)).multipliedBy(bnbPrice)
+    let reserve
+    try {
+      reserve = await this.getLPReserve(symbol)
+    } catch {}
+    if (reserve != null) {
+      if (this.symbolLpMap.get(symbol) === LPS.Lp.USDT) {
+        return reserve.dividedBy(Math.pow(10, USDT_DECIMALS))
+      }
+      else if (this.symbolLpMap.get(symbol) === LPS.Lp.BUSD) {
+        return reserve.dividedBy(Math.pow(10, BUSD_DECIMALS))
+      }
+      else {
+        const bnbPrice = await this.getLatestLPTokenPrice(symbol)
+        return reserve.dividedBy(Math.pow(10, BNB_DECIMALS)).multipliedBy(bnbPrice)
+      }
     }
   }
 

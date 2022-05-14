@@ -114,7 +114,7 @@ function main () {
  */
 function printBannerAndWelcomeMessage (rendered) {
   console.log(rendered)
-  console.log('DIGIFINEX!')
+  console.log('BUSD & USDT Support!')
   console.log('--------------------')
   console.log('')
 }
