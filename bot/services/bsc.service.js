@@ -22,6 +22,11 @@ const ADDRESS_BNB = '0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c'
 const ADDRESS_BUSD = '0xe9e7CEA3DedcA5984780Bafc599bD69ADd087D56'
 const ADDRESS_USDT = '0x524bc91dc82d6b90ef29f76a3ecaabafffd490bc'
 
+// DECIMALS
+const USDT_DECIMALS = 6
+const BUSD_DECIMALS = 18
+const BNB_DECIMALS = 18
+
 // CONFIG
 // TODO MOVE THIS TO .ENV?
 const disableReverseOnExchanges = new Map([['TCT', [EXCHANGES.Exchanges.HOTBIT]]])
@@ -74,7 +79,7 @@ class BscService {
     await doc.useServiceAccountAuth(serviceAccountCredentials)
     await doc.loadInfo()
     const sheet = doc.sheetsByIndex[1]
-    let rows = await sheet.getRows({offset: 0})
+    let rows = await sheet.getRows()
     console.log('Successfully downloaded "' + doc.title + '" (' + rows.length + ' rows)')
     this.coins = rows.filter(row => !!row[COLUMNS.SYMBOL_COLUMN] && row[COLUMNS.IS_DISABLED_COLUMN] === 'NO')
     this.populateMappings(this.coins, callback)
@@ -127,7 +132,7 @@ class BscService {
         })
       } catch (e) {
         console.log('Could not parse ABI for: ' + symbol)
-        console.error(e)
+        // console.error(e)
       }
 
       try {
@@ -148,7 +153,7 @@ class BscService {
       }
       catch (e) {
         console.log('Could not create token contract for: ' + symbol)
-        console.error(e)
+        // console.error(e)
       }
 
       this.populateCoinExchanges(coin, symbol)
@@ -435,8 +440,7 @@ class BscService {
         (cp) => ({call: cp.methods.getReserves(), contract: cp})),
     )
 
-    // BNB, BUSDT & USDT decimals are (18)
-    return this.getReserves(reservesResultsA)[1].dividedBy(Math.pow(10, 18))
+    return this.getReserves(reservesResultsA)[1]
   }
 
   /**
@@ -458,15 +462,21 @@ class BscService {
    * @return {Promise<BigNumber>}
    */
   async getPancakeLiquidity (symbol) {
-    const reserve = await this.getLPReserve(symbol)
-    if (this.symbolLpMap.get(symbol) === LPS.Lp.USDT ||
-      this.symbolLpMap.get(symbol) === LPS.Lp.BUSD
-    ) {
-      return reserve
-    }
-    else {
-      const bnbPrice = await this.getLatestLPTokenPrice(symbol)
-      return reserve.multipliedBy(bnbPrice)
+    let reserve
+    try {
+      reserve = await this.getLPReserve(symbol)
+    } catch {}
+    if (reserve != null) {
+      if (this.symbolLpMap.get(symbol) === LPS.Lp.USDT) {
+        return reserve.dividedBy(Math.pow(10, USDT_DECIMALS))
+      }
+      else if (this.symbolLpMap.get(symbol) === LPS.Lp.BUSD) {
+        return reserve.dividedBy(Math.pow(10, BUSD_DECIMALS))
+      }
+      else {
+        const bnbPrice = await this.getLatestLPTokenPrice(symbol)
+        return reserve.dividedBy(Math.pow(10, BNB_DECIMALS)).multipliedBy(bnbPrice)
+      }
     }
   }
 
@@ -485,11 +495,12 @@ class BscService {
     )
     const pairPriceA = this.getAveragedPriceFromReserves(reservesResultsA)
 
-    if (this.symbolLpMap.get(symbol) === LPS.Lp.USDT ||
-      this.symbolLpMap.get(symbol) === LPS.Lp.BUSD
-    ) {
-      // number is still a whole number, apply the proper decimal places from the contract
-      return pairPriceA.dividedBy(Math.pow(10, this.getDecimals(symbol)))
+    if (this.symbolLpMap.get(symbol) === LPS.Lp.USDT) {
+      return pairPriceA.dividedBy(Math.pow(10, USDT_DECIMALS) / Math.pow(10, this.getDecimals(symbol)))
+    }
+
+    else if (this.symbolLpMap.get(symbol) === LPS.Lp.BUSD) {
+      return pairPriceA.dividedBy(Math.pow(10, BUSD_DECIMALS) / Math.pow(10, this.getDecimals(symbol)))
     }
     else {
       const reservesResultsB = await this.batchCalls(
