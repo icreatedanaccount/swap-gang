@@ -108,3 +108,6 @@ dist
 
 .DS_Store
 .idea
+
+# Data files
+bot/data/*
