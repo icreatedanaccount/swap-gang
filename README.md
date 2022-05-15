@@ -199,7 +199,7 @@ Project Link: [https://github.com/github_username/repo_name](https://github.com/
 [issues-shield]: https://img.shields.io/badge/-issues-yellow
 [issues-url]: https://github.com/icreatedanaccount/swap-gang/issues
 [license-shield]: https://img.shields.io/badge/license-MIT-green
-[license-url]: https://github.com/icreatedanaccount/swap-gang/blob/master/LICENSE.txt
+[license-url]: https://github.com/icreatedanaccount/swap-gang/blob/main/LICENSE
 [linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
 [linkedin-url]: https://linkedin.com/in/linkedin_username
 [product-screenshot]: images/screenshot.png
