@@ -6,6 +6,7 @@ class XtWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
   exchange = 'XT'
   webSocketUri = 'wss://xtsocket.xt.com/websocket'
+  isReconnecting = false
 
   // 3 Seconds
   static SEND_SUB_INTERVAL_MS = 3000
@@ -19,6 +20,7 @@ class XtWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
     this.socket.onopen = () => {
       console.log(`${this.exchange} web socket connection open`)
+      this.isReconnecting = false
       subscription.forEach((sub, idx) => {
         // Exchange forces to wait for one subscription to go get data before starting another one.
         subscriptionMessageTimeout = setTimeout(() => {
@@ -52,6 +54,7 @@ class XtWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
     this.socket.onclose = () => {
       console.log(`${this.exchange} web socket connection closed`)
+      this.isReconnecting = true
       clearInterval(restartInterval)
       clearTimeout(subscriptionMessageTimeout)
       // reconnect
@@ -59,11 +62,7 @@ class XtWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     }
 
     this.socket.onerror = (error) => {
-      console.log(`web socket error with ${this.exchange} connection.`)
-      clearInterval(restartInterval)
-      clearTimeout(subscriptionMessageTimeout)
-      // reconnect if error
-      this.subscribe(subscription, callback)
+      console.log(`web socket error with ${this.exchange} connection: ${error.code}`)
     }
     return () => { this.socket.close() }
   }
