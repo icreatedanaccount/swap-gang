@@ -110,4 +110,4 @@ dist
 .idea
 
 # Data files
-bot/data/*
+/bot/data/*
