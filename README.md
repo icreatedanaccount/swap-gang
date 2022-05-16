@@ -17,7 +17,7 @@
 <br />
 <div align="center">
   <a href="https://github.com/icreatedanaccount/swap-gang">
-    <img src="images/logo.png" alt="Logo" width="80" height="80">
+    <img src="bot/images/logo.png" alt="Logo" width="80" height="80">
   </a>
 
 <h3 align="center">Swap Gang</h3>
