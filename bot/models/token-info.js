@@ -44,9 +44,6 @@ class TokenInfo {
     if (currencyInfo != null) {
       this.withdrawEnabled = currencyInfo.withdraw_enabled
       this.depositEnabled = currencyInfo.deposit_enabled
-    } else {
-      this.withdrawEnabled = true
-      this.depositEnabled = true
     }
 
     // FEES & TAXES
@@ -456,7 +453,7 @@ ${maxAskPrice}`
       return this.withdrawEnabled ? TokenInfo.ENABLED : TokenInfo.DISABLED
     }
     else {
-      return 'D: ' + this.depositEnabled != null ? this.depositEnabled : '?'  + ', W: ' + this.withdrawEnabled != null ? this.withdrawEnabled : '?'
+      return 'D: ' + (this.depositEnabled != null ? this.depositEnabled : '?')  + ', W: ' + (this.withdrawEnabled != null ? this.withdrawEnabled : '?')
     }
   }
 
