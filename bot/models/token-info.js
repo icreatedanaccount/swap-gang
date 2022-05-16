@@ -21,6 +21,7 @@ class TokenInfo {
   static NONE_SWAP_TYPE = 'None'
   static ENABLED = 'ENABLED'
   static DISABLED = 'DISABLED'
+  static UNKNOWN = '?'
 
   constructor (symbol,
                blockchain,
@@ -447,13 +448,33 @@ ${maxAskPrice}`
    */
   getMovableValue (isProfitable, isReverseProfitable) {
     if (isProfitable) {
-      return this.depositEnabled ? TokenInfo.ENABLED : TokenInfo.DISABLED
+      if (this.depositEnabled === true) {
+        return TokenInfo.ENABLED
+      }
+      else if (this.depositEnabled === false) {
+        return TokenInfo.DISABLED
+      }
+      else {
+        return TokenInfo.UNKNOWN
+      }
     }
     else if (isReverseProfitable) {
-      return this.withdrawEnabled ? TokenInfo.ENABLED : TokenInfo.DISABLED
+      if (this.withdrawEnabled === true) {
+        return TokenInfo.ENABLED
+      }
+      else if (this.withdrawEnabled === false) {
+        return TokenInfo.DISABLED
+      }
+      else {
+        return TokenInfo.UNKNOWN
+      }
     }
     else {
-      return 'D: ' + (this.depositEnabled != null ? this.depositEnabled : '?')  + ', W: ' + (this.withdrawEnabled != null ? this.withdrawEnabled : '?')
+      return 'D: ' + (
+        this.depositEnabled != null ? this.depositEnabled : TokenInfo.UNKNOWN
+      )  + ', W: ' + (
+        this.withdrawEnabled != null ? this.withdrawEnabled : TokenInfo.UNKNOWN
+      )
     }
   }
 
@@ -464,10 +485,10 @@ ${maxAskPrice}`
    */
   isMovable (isForward = true) {
     if (isForward) {
-      return this.depositEnabled
+      return this.depositEnabled !== false
     }
     else {
-      return this.withdrawEnabled
+      return this.withdrawEnabled !== false
     }
   }
 
@@ -486,7 +507,7 @@ ${maxAskPrice}`
    */
   formatDepositEnabled () {
     if (this.depositEnabled == null) {
-      return '?'
+      return TokenInfo.UNKNOWN
     }
     else {
       return this.depositEnabled ? 'Enabled' : 'Disabled'
@@ -499,7 +520,7 @@ ${maxAskPrice}`
    */
   formatWithdrawEnabled () {
     if (this.withdrawEnabled == null) {
-      return '?'
+      return TokenInfo.UNKNOWN
     }
     else {
       return this.withdrawEnabled ? 'Enabled' : 'Disabled'

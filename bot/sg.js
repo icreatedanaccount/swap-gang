@@ -461,9 +461,7 @@ async function getHotbitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
     tokenConfig.tax,
     TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders),
     {
-      withdraw_enabled:
-        !tokenConfig.disabledReverseExchanges.includes(exchange),
-      deposit_enabled: true
+      withdraw_enabled: tokenConfig.disabledReverseExchanges.includes(exchange) ? false : null,
     },
     exchange)
 }
@@ -526,9 +524,7 @@ async function getGateIOTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
     tokenConfig.tax,
     TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders),
     {
-      withdraw_enabled:
-        !tokenConfig.disabledReverseExchanges.includes(exchange),
-      deposit_enabled: true
+      withdraw_enabled: tokenConfig.disabledReverseExchanges.includes(exchange) ? false : null
     },
     exchange)
 }
@@ -559,9 +555,7 @@ async function getLaTokenTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConf
     tokenConfig.tax,
     TokenOrdersFactory.TokenOrdersFactory.fromAskBidTokenOrders(orders),
     {
-      withdraw_enabled:
-        !tokenConfig.disabledReverseExchanges.includes(exchange),
-      deposit_enabled: true
+      withdraw_enabled: tokenConfig.disabledReverseExchanges.includes(exchange) ? false : null,
     },
     exchange)
 }
@@ -592,9 +586,7 @@ async function getMandalaTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConf
     tokenConfig.tax,
     TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders),
     {
-      withdraw_enabled:
-        !tokenConfig.disabledReverseExchanges.includes(exchange),
-      deposit_enabled: true
+      withdraw_enabled: tokenConfig.disabledReverseExchanges.includes(exchange) ? false : null,
     },
     exchange)
 }
@@ -625,9 +617,7 @@ async function getWhiteBitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenCon
     tokenConfig.tax,
     TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders),
     {
-      withdraw_enabled:
-        !tokenConfig.disabledReverseExchanges.includes(exchange),
-      deposit_enabled: true
+      withdraw_enabled: tokenConfig.disabledReverseExchanges.includes(exchange) ? false : null,
     },
     exchange)
 }
@@ -652,9 +642,7 @@ function getMEXCTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbo
       tokenConfig.tax,
       mexcOrdersService.getOrders(exchangeSpecificSymbol),
       {
-        withdraw_enabled:
-          !tokenConfig.disabledReverseExchanges.includes(exchange),
-        deposit_enabled: true
+        withdraw_enabled: tokenConfig.disabledReverseExchanges.includes(exchange) ? false : null,
       },
       exchange)
   }
@@ -684,8 +672,7 @@ function getXTTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolS
       xtOrdersService.getOrders(exchangeSpecificSymbol),
       {
         withdraw_enabled:
-          !tokenConfig.disabledReverseExchanges.includes(exchange),
-        deposit_enabled: true
+          tokenConfig.disabledReverseExchanges.includes(exchange) ? false : null,
       },
       exchange)
   }
