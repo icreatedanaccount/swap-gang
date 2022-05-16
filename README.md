@@ -64,11 +64,11 @@
 
 
 <!-- ABOUT THE PROJECT -->
-## About The Project
+## About
 
 [![Product Name Screen Shot][product-screenshot]](https://example.com)
 
-Here's a blank template to get started: To avoid retyping too much info. Do a search and replace with your text editor for the following: `icreatedanaccount`, `swap-gang`, `leth1tv`, `linkedin_username`, `gmail`, `pierluc.boudreau`, `Swap Gang`, `To monitoring prices and trading volumes across exchanges and in order to take advantage of discrepancies.`
+Swap Gang is a Node.js CLI application to monitor prices and trading volumes across cyrptocurrency exchanges. It calculates estimated profits generated from price discrepancies, displays and send notifications to our official Discord server.
 
 <p align="right">(<a href="#top">back to top</a>)</p>
 
