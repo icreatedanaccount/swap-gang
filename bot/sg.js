@@ -77,7 +77,7 @@ let reverseProfitNotificationCache = null
 let liquidityNotificationCache = null
 
 // IMAGE
-const image = new Image({filepath: './images/swapgang.png'})
+const image = new Image({filepath: './images/logo.png'})
 
 const rejectAfterDelay = ms => new Promise((_, reject) => {
   setTimeout(reject, ms, new Error('timeout'))
