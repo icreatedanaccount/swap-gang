@@ -456,7 +456,7 @@ ${maxAskPrice}`
       return this.withdrawEnabled ? TokenInfo.ENABLED : TokenInfo.DISABLED
     }
     else {
-      return 'Deposit: ' + this.depositEnabled + ', Withdraw: ' + this.withdrawEnabled
+      return 'D: ' + this.depositEnabled != null ? this.depositEnabled : '?'  + ', W: ' + this.withdrawEnabled != null ? this.withdrawEnabled : '?'
     }
   }
 

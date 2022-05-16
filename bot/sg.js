@@ -478,6 +478,7 @@ async function getHotbitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
 function getLbankTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   const exchange = EXCHANGES.Exchanges.LBANK
   const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_USDT'
+  const currencyState = exchangeService.getExchangeCurrencyState(exchange, exchangeSpecificSymbol)
   try {
     return new TokenInfo.TokenInfo(
       tokenConfig.symbol,
@@ -486,7 +487,10 @@ function getLbankTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symb
       pancakeBnbLiquidity,
       tokenConfig.tax,
       lbankOrdersService.getOrders(exchangeSpecificSymbol),
-      null,
+      {
+        withdraw_enabled:
+          !tokenConfig.disabledReverseExchanges.includes(exchange) && currencyState['canWithDraw'] === true
+      },
       exchange)
   }
   catch (e) {

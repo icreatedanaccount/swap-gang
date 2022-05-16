@@ -1,6 +1,7 @@
 const COLUMNS = require('../models/data-columns')
 const DigifinexApi = require('../lib/digifinex/digifinex')
 const BitMartApi = require('../lib/bitmart/bitmartlib')
+const LBankApi = require('../lib/lbank/lbank')
 const EXCHANGES = require('../models/exchanges')
 
 class ExchangesService {
@@ -15,13 +16,20 @@ class ExchangesService {
   populateExchangeCurrenciesState () {
     // BITMART
     this.bitMartApi.getCurrencies().then(currencies => {
-      const symbolToStateMap = new Map(currencies.map(currency => [currency.id, currency]))
+      const symbolToStateMap = new Map(currencies.map(currency => [currency?.id, currency]))
       this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.BITMART, symbolToStateMap)
     })
     // DIGIFINEX
     DigifinexApi.DigifinexApi.getCurrencies().then(currencies => {
-      const symbolToStateMap = new Map(currencies.map(currency => [currency.currency, currency]))
+      const symbolToStateMap = new Map(currencies.map(currency => [currency?.currency, currency]))
       this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.DIGIFINEX, symbolToStateMap)
+    })
+
+    // LBANK
+    LBankApi.LBankApi.getCurrencies().then(currencies => {
+      const bscCurrencies = currencies.filter(currency => currency.chain === 'bep20(bsc)')
+      const symbolToStateMap = new Map(bscCurrencies.map(currency => [currency?.assetCode?.toUpperCase() + '_USDT', currency]))
+      this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.LBANK, symbolToStateMap)
     })
   }
 
