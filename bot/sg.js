@@ -633,6 +633,7 @@ async function getWhiteBitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenCon
 function getMEXCTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   const exchange = EXCHANGES.Exchanges.MEXC
   const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_' + symbolSuffix
+  const currencyState = exchangeService.getExchangeCurrencyState(exchange, exchangeSpecificSymbol)
   try {
     return new TokenInfo.TokenInfo(
       tokenConfig.symbol,
@@ -642,9 +643,12 @@ function getMEXCTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbo
       tokenConfig.tax,
       mexcOrdersService.getOrders(exchangeSpecificSymbol),
       {
-        withdraw_enabled: tokenConfig.disabledReverseExchanges.includes(exchange) ? false : null,
+        withdraw_enabled:
+          !tokenConfig.disabledReverseExchanges.includes(exchange) && currencyState['is_withdraw_enabled'] === true,
+        deposit_enabled:  currencyState['is_deposit_enabled'] === true
       },
-      exchange)
+      exchange,
+      currencyState['fee'])
   }
   catch (e) {
     handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)

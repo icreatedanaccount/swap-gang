@@ -470,9 +470,9 @@ ${maxAskPrice}`
       }
     }
     else {
-      return 'D: ' + (
+      return 'D:' + (
         this.depositEnabled != null ? this.depositEnabled : TokenInfo.UNKNOWN
-      )  + ', W: ' + (
+      )  + ',W:' + (
         this.withdrawEnabled != null ? this.withdrawEnabled : TokenInfo.UNKNOWN
       )
     }
