@@ -4,6 +4,7 @@ const BitMartApi = require('../lib/bitmart/bitmartlib')
 const LBankApi = require('../lib/lbank/lbank')
 const MexcApi = require('../lib/mexc/mexc')
 const GateIOApi = require('../lib/gateio/gateio')
+const XtApi = require('../lib/xt/xt')
 const EXCHANGES = require('../models/exchanges')
 
 class ExchangesService {
@@ -11,6 +12,7 @@ class ExchangesService {
   static symbolExchangesSymbols = new Map()
   exchangeCurrencyStateMap = new Map()
   bitMartApi = new BitMartApi.BitMartApi()
+  static SYMBOL_SUFFIX = '_USDT'
 
   /**
    * Populates currencies state for each exchange.
@@ -19,20 +21,20 @@ class ExchangesService {
 
     // BITMART
     this.bitMartApi.getCurrencies().then(currencies => {
-      const symbolToStateMap = new Map(currencies.map(currency => [currency?.id + '_USDT', currency]))
+      const symbolToStateMap = new Map(currencies.map(currency => [currency?.id + ExchangesService.SYMBOL_SUFFIX, currency]))
       this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.BITMART, symbolToStateMap)
     })
 
     // DIGIFINEX
     DigifinexApi.DigifinexApi.getCurrencies().then(currencies => {
-      const symbolToStateMap = new Map(currencies.map(currency => [currency?.currency + '_USDT', currency]))
+      const symbolToStateMap = new Map(currencies.map(currency => [currency?.currency + ExchangesService.SYMBOL_SUFFIX, currency]))
       this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.DIGIFINEX, symbolToStateMap)
     })
 
     // LBANK
     LBankApi.LBankApi.getCurrencies().then(currencies => {
       const bscCurrencies = currencies.filter(currency => currency.chain === 'bep20(bsc)')
-      const symbolToStateMap = new Map(bscCurrencies.map(currency => [currency?.assetCode?.toUpperCase() + '_USDT', currency]))
+      const symbolToStateMap = new Map(bscCurrencies.map(currency => [currency?.assetCode?.toUpperCase() + ExchangesService.SYMBOL_SUFFIX, currency]))
       this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.LBANK, symbolToStateMap)
     })
 
@@ -41,7 +43,7 @@ class ExchangesService {
       const bscCurrencies = currencies.filter(
         currency => currency != null && currency.coins.filter(coin => coin.chain === 'BEP20(BSC)').length === 1
       ).map(currency => ({...currency, ...currency.coins.find(coin => coin.chain === 'BEP20(BSC)')}))
-      const symbolToStateMap = new Map(bscCurrencies.map(currency => [currency?.currency + '_USDT', currency]))
+      const symbolToStateMap = new Map(bscCurrencies.map(currency => [currency?.currency + ExchangesService.SYMBOL_SUFFIX, currency]))
       this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.MEXC, symbolToStateMap)
     })
 
@@ -50,8 +52,23 @@ class ExchangesService {
       const bscCurrencies = currencies.filter(currency => currency != null && currency.currency != null && currency.chain === 'BSC')
       const symbolToStateMap = new Map(bscCurrencies.map(currency =>
         // Some currencies include '_BSC', strip and replace with '_USDT'
-        [(currency.currency.includes('_') ? currency.currency.split('_')[0] : currency.currency) + '_USDT', currency]))
+        [(currency.currency.includes('_') ? currency.currency.split('_')[0] : currency.currency) + ExchangesService.SYMBOL_SUFFIX, currency]))
       this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.GATEIO, symbolToStateMap)
+    })
+
+    // XT
+    XtApi.XtApi.getCurrencies().then(currencies => {
+      // First iterate thru non-chain specific currencies
+      const symbolToStateMap = new Map(
+        currencies.filter(
+          currency => !Object.keys(currency)?.[0]?.includes('-')
+        ).map(currency => [Object.keys(currency)[0] + ExchangesService.SYMBOL_SUFFIX, currency[Object.keys(currency)[0]]]))
+      // Set BEP20-specific tokens and overwrite from symbolToStateMap
+      currencies.filter(currency => Object.keys(currency)?.[0]?.includes('-BEP20')).forEach(currency => {
+        const symbolWithSuffix = Object.keys(currency)[0].replace('-BEP20', ExchangesService.SYMBOL_SUFFIX)
+        symbolToStateMap.set(symbolWithSuffix, currency[Object.keys(currency)[0]])
+      })
+      this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.XT, symbolToStateMap)
     })
   }
 
@@ -67,6 +84,10 @@ class ExchangesService {
     }
   }
 
+  /**
+   * Initializes service with using an array of coins.
+   * @param coins
+   */
   static init (coins) {
     for (const coin of coins) {
       const symbol = coin[COLUMNS.SYMBOL_COLUMN]

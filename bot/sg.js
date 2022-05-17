@@ -326,7 +326,6 @@ function initXtWebSocketStream () {
   )
 }
 
-
 /**
  * Initializes the Digifinex web socket stream to fetch order books.
  */
@@ -488,8 +487,8 @@ function getLbankTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symb
       lbankOrdersService.getOrders(exchangeSpecificSymbol),
       {
         withdraw_enabled:
-          !tokenConfig.disabledReverseExchanges.includes(exchange) && currencyState['canWithDraw'] === true,
-        deposit_enabled: true
+          tokenConfig.disabledReverseExchanges.includes(exchange) ? false : currencyState != null ? currencyState['canWithDraw'] === true : null,
+        deposit_enabled: null
       },
       exchange)
   }
@@ -526,8 +525,8 @@ async function getGateIOTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
     TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders),
     {
       withdraw_enabled:
-        !tokenConfig.disabledReverseExchanges.includes(exchange) && currencyState['withdraw_disabled'] === false,
-      deposit_enabled:  currencyState['deposit_disabled'] === false
+        tokenConfig.disabledReverseExchanges.includes(exchange) ? false : currencyState != null ? currencyState['withdraw_disabled'] === false : null,
+      deposit_enabled: currencyState != null ? currencyState['deposit_disabled'] === false : null
     },
     exchange)
 }
@@ -647,8 +646,8 @@ function getMEXCTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbo
       mexcOrdersService.getOrders(exchangeSpecificSymbol),
       {
         withdraw_enabled:
-          !tokenConfig.disabledReverseExchanges.includes(exchange) && currencyState['is_withdraw_enabled'] === true,
-        deposit_enabled:  currencyState['is_deposit_enabled'] === true
+          tokenConfig.disabledReverseExchanges.includes(exchange) ? false : currencyState != null ? currencyState['is_withdraw_enabled'] === true : null,
+        deposit_enabled: currencyState != null ? currencyState['is_deposit_enabled'] === true : null
       },
       exchange,
       currencyState['fee'])
@@ -669,6 +668,7 @@ function getMEXCTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbo
 function getXTTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   const exchange = EXCHANGES.Exchanges.XT
   const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_' + symbolSuffix
+  const currencyState = exchangeService.getExchangeCurrencyState(exchange, exchangeSpecificSymbol)
   try {
     return new TokenInfo.TokenInfo(
       tokenConfig.symbol,
@@ -679,7 +679,8 @@ function getXTTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolS
       xtOrdersService.getOrders(exchangeSpecificSymbol),
       {
         withdraw_enabled:
-          tokenConfig.disabledReverseExchanges.includes(exchange) ? false : null,
+          tokenConfig.disabledReverseExchanges.includes(exchange) ? false : currencyState != null ? currencyState['can_withdraw'] === 'true' : null,
+        deposit_enabled: currencyState != null ? currencyState['can_deposit'] === 'true' : null
       },
       exchange)
   }
@@ -710,8 +711,8 @@ function getDigifinexTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, 
       digifinexOrdersService.getOrders(exchangeSpecificSymbol),
       {
         withdraw_enabled:
-          !tokenConfig.disabledReverseExchanges.includes(exchange) && currencyState['withdraw_status'] === 1,
-        deposit_enabled:  currencyState['deposit_status'] === 1
+          tokenConfig.disabledReverseExchanges.includes(exchange) ? false : currencyState != null ? currencyState['withdraw_status'] === 1 : null,
+        deposit_enabled: currencyState != null ? currencyState['deposit_status'] === 1 : null
       },
       exchange,
       null,
@@ -721,7 +722,6 @@ function getDigifinexTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, 
     handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
   }
 }
-
 
 function handleExchangeError (exchange, tokenConfig, exchangeSpecificSymbol, e) {
   if (showExchangeErrorsEnabled) {
