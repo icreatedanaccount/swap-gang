@@ -13,13 +13,17 @@ class DigifinexApi {
    * @return {Promise<void>}
    */
   static async getCurrencies (symbol) {
-    const response = await axios.get(DigifinexApi.CURRENCIES_URL)
-    if (response && response.status === 200) {
-      return response.data.data
+    try {
+      const response = await axios.get(DigifinexApi.CURRENCIES_URL)
+      if (response && response.status === 200) {
+        return response.data.data
+      }
+      else {
+        console.error('Unable to fetch currencies for DIGIFINEX')
+      }
     }
-    else {
-      console.error('Unable to fetch currencies for DIGIFINEX')
-    }
+    catch (e) {}
+    return []
   }
 }
 

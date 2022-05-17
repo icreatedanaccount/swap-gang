@@ -19,6 +19,7 @@ class LBankApi {
     else {
       console.error('Unable to fetch currencies for LBANK')
     }
+    return []
   }
 }
 

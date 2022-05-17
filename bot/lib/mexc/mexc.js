@@ -24,6 +24,7 @@ class MexcApi {
     } catch (e) {
       console.error(MexcApi.NETWORK_ERROR_MESSAGE)
     }
+    return []
   }
 }
 
