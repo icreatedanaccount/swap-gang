@@ -509,6 +509,7 @@ function getLbankTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symb
 async function getGateIOTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   const exchange = EXCHANGES.Exchanges.GATEIO
   const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_USDT'
+  const currencyState = exchangeService.getExchangeCurrencyState(exchange, exchangeSpecificSymbol)
   let orders = null
   try {
     orders = await gateIOApi.getOrderBook(exchangeSpecificSymbol)
@@ -524,7 +525,9 @@ async function getGateIOTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
     tokenConfig.tax,
     TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders),
     {
-      withdraw_enabled: tokenConfig.disabledReverseExchanges.includes(exchange) ? false : null
+      withdraw_enabled:
+        !tokenConfig.disabledReverseExchanges.includes(exchange) && currencyState['withdraw_disabled'] === false,
+      deposit_enabled:  currencyState['deposit_disabled'] === false
     },
     exchange)
 }

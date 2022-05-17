@@ -3,6 +3,7 @@ const DigifinexApi = require('../lib/digifinex/digifinex')
 const BitMartApi = require('../lib/bitmart/bitmartlib')
 const LBankApi = require('../lib/lbank/lbank')
 const MexcApi = require('../lib/mexc/mexc')
+const GateIOApi = require('../lib/gateio/gateio')
 const EXCHANGES = require('../models/exchanges')
 
 class ExchangesService {
@@ -15,22 +16,26 @@ class ExchangesService {
    * Populates currencies state for each exchange.
    */
   populateExchangeCurrenciesState () {
+
     // BITMART
     this.bitMartApi.getCurrencies().then(currencies => {
       const symbolToStateMap = new Map(currencies.map(currency => [currency?.id + '_USDT', currency]))
       this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.BITMART, symbolToStateMap)
     })
+
     // DIGIFINEX
     DigifinexApi.DigifinexApi.getCurrencies().then(currencies => {
       const symbolToStateMap = new Map(currencies.map(currency => [currency?.currency + '_USDT', currency]))
       this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.DIGIFINEX, symbolToStateMap)
     })
+
     // LBANK
     LBankApi.LBankApi.getCurrencies().then(currencies => {
       const bscCurrencies = currencies.filter(currency => currency.chain === 'bep20(bsc)')
       const symbolToStateMap = new Map(bscCurrencies.map(currency => [currency?.assetCode?.toUpperCase() + '_USDT', currency]))
       this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.LBANK, symbolToStateMap)
     })
+
     // MEXC
     MexcApi.MexcApi.getCurrencies().then(currencies => {
       const bscCurrencies = currencies.filter(
@@ -38,6 +43,15 @@ class ExchangesService {
       ).map(currency => ({...currency, ...currency.coins.find(coin => coin.chain === 'BEP20(BSC)')}))
       const symbolToStateMap = new Map(bscCurrencies.map(currency => [currency?.currency + '_USDT', currency]))
       this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.MEXC, symbolToStateMap)
+    })
+
+    // GATEIO
+    GateIOApi.GateIOApi.getCurrencies().then(currencies => {
+      const bscCurrencies = currencies.filter(currency => currency != null && currency.currency != null && currency.chain === 'BSC')
+      const symbolToStateMap = new Map(bscCurrencies.map(currency =>
+        // Some currencies include '_BSC', strip and replace with '_USDT'
+        [(currency.currency.includes('_') ? currency.currency.split('_')[0] : currency.currency) + '_USDT', currency]))
+      this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.GATEIO, symbolToStateMap)
     })
   }
 

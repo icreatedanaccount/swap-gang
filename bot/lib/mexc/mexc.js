@@ -9,10 +9,9 @@ class MexcApi {
 
   /**
    * Gets currencies.
-   * @param symbol
    * @return {Promise<void>}
    */
-  static async getCurrencies (symbol) {
+  static async getCurrencies () {
     try {
       const response = await axios.get(MexcApi.CURRENCIES_URL)
       if (response && response.status === 200) {
