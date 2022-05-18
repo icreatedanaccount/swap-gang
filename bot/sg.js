@@ -445,7 +445,7 @@ function getBitmartTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, sy
 async function getHotbitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   const exchange = EXCHANGES.Exchanges.HOTBIT
   const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '/' + 'USDT'
-  let orders = null
+  let orders
   try {
     orders = await hotbitApi.getOrderBook(exchangeSpecificSymbol)
   }
@@ -509,7 +509,7 @@ async function getGateIOTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
   const exchange = EXCHANGES.Exchanges.GATEIO
   const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_USDT'
   const currencyState = exchangeService.getExchangeCurrencyState(exchange, exchangeSpecificSymbol)
-  let orders = null
+  let orders
   try {
     orders = await gateIOApi.getOrderBook(exchangeSpecificSymbol)
   }
@@ -542,7 +542,7 @@ async function getGateIOTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
 async function getLaTokenTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   const exchange = EXCHANGES.Exchanges.LATOKEN
   const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_' + symbolSuffix
-  let orders = null
+  let orders
   try {
     orders = await latokenApi.getOrderBook(exchangeSpecificSymbol)
   }
@@ -573,7 +573,7 @@ async function getLaTokenTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConf
 async function getMandalaTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   const exchange = EXCHANGES.Exchanges.MANDALA
   const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_' + symbolSuffix
-  let orders = null
+  let orders
   try {
     orders = await mandalaApi.getOrderBook(exchangeSpecificSymbol)
   }
@@ -604,7 +604,8 @@ async function getMandalaTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConf
 async function getWhiteBitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   const exchange = EXCHANGES.Exchanges.WHITEBIT
   const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_' + symbolSuffix
-  let orders = null
+  const currencyState = exchangeService.getExchangeCurrencyState(exchange, exchangeSpecificSymbol)
+  let orders
   try {
     orders = await whiteBitApi.getOrderBook(exchangeSpecificSymbol)
   }
@@ -619,7 +620,9 @@ async function getWhiteBitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenCon
     tokenConfig.tax,
     TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders),
     {
-      withdraw_enabled: tokenConfig.disabledReverseExchanges.includes(exchange) ? false : null,
+      withdraw_enabled:
+        tokenConfig.disabledReverseExchanges.includes(exchange) ? false : currencyState != null ? currencyState['can_withdraw'] === true : null,
+      deposit_enabled: currencyState != null ? currencyState['can_deposit'] === true : null
     },
     exchange)
 }

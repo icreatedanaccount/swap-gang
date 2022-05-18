@@ -5,6 +5,7 @@ const LBankApi = require('../lib/lbank/lbank')
 const MexcApi = require('../lib/mexc/mexc')
 const GateIOApi = require('../lib/gateio/gateio')
 const XtApi = require('../lib/xt/xt')
+const WhitebitApi = require('../lib/whitebit/whitebit')
 const EXCHANGES = require('../models/exchanges')
 
 class ExchangesService {
@@ -69,6 +70,15 @@ class ExchangesService {
         symbolToStateMap.set(symbolWithSuffix, currency[Object.keys(currency)[0]])
       })
       this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.XT, symbolToStateMap)
+    })
+
+    // Whitebit
+    WhitebitApi.WhiteBitApi.getCurrencies().then(currencies => {
+      const symbolToStateMap = new Map()
+      for (const [key, value] of Object.entries(currencies)) {
+        symbolToStateMap.set(key + ExchangesService.SYMBOL_SUFFIX, value)
+      }
+      this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.WHITEBIT, symbolToStateMap)
     })
   }
 
