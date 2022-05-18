@@ -21,7 +21,7 @@
   </a>
 
   <p align="center">
-    To monitoring prices and trading volumes across exchanges and in order to take advantage of discrepancies. 
+    Monitors prices and trading volumes across crypto exchanges in order to take advantage of discrepancies. 
     <br />
     <a href="https://github.com/icreatedanaccount/swap-gang"><strong>Explore the docs »</strong></a>
     <br />
@@ -57,7 +57,6 @@
     <li><a href="#contributing">Contributing</a></li>
     <li><a href="#license">License</a></li>
     <li><a href="#contact">Contact</a></li>
-    <li><a href="#acknowledgments">Acknowledgments</a></li>
   </ol>
 </details>
 
