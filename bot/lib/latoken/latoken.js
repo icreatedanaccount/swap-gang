@@ -7,6 +7,7 @@ class LaTokenApi {
   static V4_BASE_URL = 'https://api.latoken.com/v2'
   static ORDER_BOOK_URL = '/book/'
   static AVAILABLE_URL = '/currency/available'
+  static ERROR_MSG = 'Unable to fetch LATOKEN available currencies'
 
   constructor () {
     this.currencyIdMap = new Map()
@@ -14,19 +15,23 @@ class LaTokenApi {
   }
 
   async populateCurrencyIds (suffix = 'USDT') {
-    const response = await axios.get(LaTokenApi.V4_BASE_URL + LaTokenApi.AVAILABLE_URL)
-    if (response && response.status === 200) {
-      response.data.forEach(currency => {
-        if (currency.tag === suffix) {
-          this.suffixCurrencyId = currency.id
-        }
-        else {
-          this.currencyIdMap.set(currency.tag + '_' + suffix, currency.id)
-        }
-      })
-    }
-    else {
-      console.error('Unable to fetch LATOKEN available currencies')
+    try {
+      const response = await axios.get(LaTokenApi.V4_BASE_URL + LaTokenApi.AVAILABLE_URL)
+      if (response && response.status === 200) {
+        response.data.forEach(currency => {
+          if (currency.tag === suffix) {
+            this.suffixCurrencyId = currency.id
+          }
+          else {
+            this.currencyIdMap.set(currency.tag + '_' + suffix, currency.id)
+          }
+        })
+      }
+      else {
+        console.error(LaTokenApi.ERROR_MSG)
+      }
+    } catch (e) {
+      console.error(LaTokenApi.ERROR_MSG)
     }
   }
 
