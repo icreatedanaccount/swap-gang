@@ -1,4 +1,4 @@
-'use strict';
+'use strict'
 
 const axios = require('axios')
 
@@ -9,7 +9,6 @@ class LBankApi {
 
   /**
    * Gets currencies.
-   * @param symbol
    * @return {Promise<void>}
    */
   static async getCurrencies () {

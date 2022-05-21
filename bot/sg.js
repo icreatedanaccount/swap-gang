@@ -114,7 +114,7 @@ function main () {
  */
 function printBannerAndWelcomeMessage (rendered) {
   console.log(rendered)
-  console.log('BUSD & USDT Support!')
+  console.log('Crash-proof!')
   console.log('--------------------')
   console.log('')
 }
