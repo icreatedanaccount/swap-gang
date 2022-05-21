@@ -51,12 +51,10 @@ class LaTokenApi {
         return response.data
       }
       else {
-        console.error(LaTokenApi.ERROR_BOOK_ORDER_MSG + currency )
         return {asks: [], bids: []}
       }
     }
     catch {
-      console.error(LaTokenApi.ERROR_BOOK_ORDER_MSG + currency)
       return {asks: [], bids: []}
     }
   }
