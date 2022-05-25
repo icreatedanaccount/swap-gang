@@ -1,4 +1,4 @@
-'use strict';
+'use strict'
 
 const BaseWebSocketClient = require('../base-websocket-client')
 const zlib = require('zlib')
@@ -26,7 +26,11 @@ class DigifinexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
       pingInterval = setInterval(() => {
         if (this.socket && this.socket.readyState === this.socket.OPEN) {
-          this.socket.send(JSON.stringify({id: 12312, method: 'server.ping', params: [new Date().getTime().toString()]}))
+          this.socket.send(JSON.stringify({
+            id: 12312,
+            method: 'server.ping',
+            params: [new Date().getTime().toString()]
+          }))
         }
       }, 2000)
 
@@ -39,16 +43,16 @@ class DigifinexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
     this.socket.onmessage = (message) => {
       let msg
-        try {
-          msg = zlib.inflateSync(message.data).toString()
-          msg = JSON.parse(msg)
-          if (msg && msg.result !== 'pong' && msg.result !== 'success') {
-            callback(msg)
-          }
+      try {
+        msg = zlib.inflateSync(message.data).toString()
+        msg = JSON.parse(msg)
+        if (msg && msg.result !== 'pong' && msg.result !== 'success') {
+          callback(msg)
         }
-        catch (err) {
-          console.log(err)
-        }
+      }
+      catch (err) {
+        console.log(err)
+      }
     }
 
     this.socket.onclose = () => {
@@ -56,15 +60,15 @@ class DigifinexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       clearInterval(pingInterval)
       clearInterval(restartInterval)
       // reconnect
-      this.subscribe(subscription, callback)
+      try {
+        this.subscribe(subscription, callback)
+      } catch (e) {
+        setTimeout(() => this.subscribe(subscription, callback), DigifinexWebSocketClient.RESTART_INTERVAL_MS)
+      }
     }
 
     this.socket.onerror = (error) => {
       console.log(`web socket error with ${this.exchange} connection because`, error)
-      clearInterval(pingInterval)
-      clearInterval(restartInterval)
-      // reconnect if error
-      this.subscribe(subscription, callback)
     }
     return () => { this.socket.close() }
   }
