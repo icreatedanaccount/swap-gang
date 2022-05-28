@@ -32,6 +32,10 @@ const BNB_DECIMALS = 18
 const disableReverseOnExchanges = new Map([['TCT', [EXCHANGES.Exchanges.HOTBIT]]])
 
 class BscService {
+
+  static YES = 'YES'
+  static NO = 'NO'
+
   pancakeswapFactoryAbi = require('../abis/PancakeFactoryV2.json')
   pancakeswapPairAbi = require('../abis/PancakePair.json')
   pancakeswapFactoryV2 = new web3.eth.Contract(
@@ -81,7 +85,7 @@ class BscService {
     const sheet = doc.sheetsByIndex[1]
     let rows = await sheet.getRows()
     console.log('Successfully downloaded "' + doc.title + '" (' + rows.length + ' rows)')
-    this.coins = rows.filter(row => !!row[COLUMNS.SYMBOL_COLUMN] && row[COLUMNS.IS_DISABLED_COLUMN] === 'NO')
+    this.coins = rows.filter(row => !!row[COLUMNS.SYMBOL_COLUMN] && row[COLUMNS.IS_DISABLED_COLUMN] === BscService.NO)
     this.populateMappings(this.coins, callback)
   }
 
@@ -91,12 +95,11 @@ class BscService {
    */
   loadLocalCsv (callback) {
     const dataPath = path.join(__dirname, '..', 'data', 'test.csv')
-    // const dataPath = path.join(__dirname, '..', 'data', 'Approved Token List.csv')
     console.log('Loading coin data from: ' + dataPath + '...')
     fs.createReadStream(dataPath)
       .pipe(csv())
       .on('data', (data) => {
-        if (!!data[COLUMNS.SYMBOL_COLUMN] && data[COLUMNS.IS_DISABLED_COLUMN] === 'NO') {
+        if (!!data[COLUMNS.SYMBOL_COLUMN] && data[COLUMNS.IS_DISABLED_COLUMN] === BscService.NO) {
           this.coins.push(data)
         }
       })
@@ -242,35 +245,34 @@ class BscService {
    */
   populateCoinExchanges (coin, symbol) {
     const exchanges = []
-    if (coin[COLUMNS.IS_BITMART_EXCHANGE_COLUMN] === 'YES') {
+    if (coin[COLUMNS.IS_BITMART_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.BITMART)
     }
-    if (coin[COLUMNS.IS_HOTBIT_EXCHANGE_COLUMN] === 'YES') {
+    if (coin[COLUMNS.IS_HOTBIT_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.HOTBIT)
     }
-    if (coin[COLUMNS.IS_LBANK_EXCHANGE_COLUMN] === 'YES') {
+    if (coin[COLUMNS.IS_LBANK_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.LBANK)
     }
-    if (coin[COLUMNS.IS_GATIO_EXCHANGE_COLUMN] === 'YES') {
+    if (coin[COLUMNS.IS_GATIO_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.GATEIO)
     }
-    if (coin[COLUMNS.IS_LATOKEN_EXCHANGE_COLUMN] === 'YES') {
+    if (coin[COLUMNS.IS_LATOKEN_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.LATOKEN)
     }
-    // PRICES ARE BEHIND WHEN USING GETs, CONSIDER USING SOCKETS?
-    // if (coin[COLUMNS.IS_MANDALA_EXCHANGE_COLUMN] === 'YES') {
-    //   exchanges.push(EXCHANGES.Exchanges.MANDALA)
-    // }
-    if (coin[COLUMNS.IS_WHITEBIT_EXCHANGE_COLUMN] === 'YES') {
+    if (coin[COLUMNS.IS_MANDALA_EXCHANGE_COLUMN] === BscService.YES) {
+      exchanges.push(EXCHANGES.Exchanges.MANDALA)
+    }
+    if (coin[COLUMNS.IS_WHITEBIT_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.WHITEBIT)
     }
-    if (coin[COLUMNS.IS_MEXC_EXCHANGE_COLUMN] === 'YES') {
+    if (coin[COLUMNS.IS_MEXC_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.MEXC)
     }
-    if (coin[COLUMNS.IS_XT_EXCHANGE_COLUMN] === 'YES') {
+    if (coin[COLUMNS.IS_XT_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.XT)
     }
-    if (coin[COLUMNS.IS_DIGIFINEX_EXCHANGE_COLUMN] === 'YES') {
+    if (coin[COLUMNS.IS_DIGIFINEX_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.DIGIFINEX)
     }
     this.symbolExchanges.set(symbol, exchanges)

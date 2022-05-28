@@ -1,0 +1,78 @@
+'use strict'
+
+const BaseWebSocketClient = require('../base-websocket-client')
+
+class MandalaWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
+
+  exchange = 'Mandala'
+  webSocketUri = 'wss://stream-cloud.binanceru.net/ws/'
+  // 5 Minutes
+  static RESTART_INTERVAL_MS = 300000
+
+  subscribe (subscription, callback) {
+    this.webSocketUri = this.webSocketUri + subscription.join('/')
+    this.createSocket()
+    let restartInterval
+
+    this.socket.onopen = () => {
+      console.log(`${this.exchange} web socket connection open`)
+
+      restartInterval = setInterval(() => {
+        if (this.socket && this.socket.readyState === this.socket.OPEN) {
+          this.socket.close()
+        }
+      }, MandalaWebSocketClient.RESTART_INTERVAL_MS)
+    }
+
+    this.socket.onmessage = (message) => {
+      let msg
+
+      if (BaseWebSocketClient.BaseWebSocketClient.isJson(message.data)) {
+        msg = JSON.parse(message.data)
+        // Keep connection alive by replying
+        if (msg && msg === 'ping') {
+          this.socket.send('pong')
+        }
+        else {
+          callback(msg)
+        }
+      }
+    }
+
+    this.socket.onclose = () => {
+      console.log(`${this.exchange} web socket connection closed`)
+      clearInterval(restartInterval)
+      // reconnect
+      this.subscribe(subscription, callback)
+    }
+
+    this.socket.onerror = (error) => {
+      console.log(`web socket error with ${this.exchange} connection: ${error.code}`)
+    }
+    return () => { this.socket.close() }
+  }
+
+  subscribeOrders (pairs, callback, errorCallback) {
+    if (!pairs) {
+      throw new Error('must provide pairs to subscribe to')
+    }
+    this.subscribe(
+      pairs.map(pair => pair.toLowerCase() + 'usdt@depth\\20'),
+      (msg) => {
+        const {
+          a, b, s
+        } = msg
+        if (a != null && b != null && s != null) {
+          callback(Object.assign(
+            {asks: a, bids: b},
+            {symbol: s.split('USDT')[0] + '_USDT'},
+          ))
+          return
+        }
+        console.log(`${this.exchange} web socket subscription error: ${msg}`)
+        errorCallback(msg)
+      })
+  }
+}
+
+module.exports.MandalaWebSocketClient = MandalaWebSocketClient

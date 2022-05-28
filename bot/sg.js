@@ -1,16 +1,15 @@
 'use strict'
 
-const BITMARTLIB = require('./lib/bitmart/bitmartlib')
 const BITMARTWS = require('./lib/bitmart/ws/websocket-client')
 const LBANKTWS = require('./lib/lbank/websocket-client')
 const HOTBITLIB = require('./lib/hotbit/hotbit')
 const GATEIOLIB = require('./lib/gateio/gateio')
 const LATOKENLIB = require('./lib/latoken/latoken')
-const MANDALALIB = require('./lib/mandala/mandala')
 const WHITEBITLIB = require('./lib/whitebit/whitebit')
 const MEXCWS = require('./lib/mexc/websocket-client')
 const XTWS = require('./lib/xt/websocket-client')
 const DIGIFINEXWS = require('./lib/digifinex/websocket-client')
+const MANDALAWS = require('./lib/mandala/mandala-websocket-client')
 
 // OTHER LIBRARIES AND MODELS
 const EXCHANGES = require('./models/exchanges')
@@ -42,7 +41,6 @@ const exchangeService = new ExchangesService.ExchangesService()
 const hotbitApi = new HOTBITLIB.HotBitApi()
 const gateIOApi = new GATEIOLIB.GateIOApi()
 const latokenApi = new LATOKENLIB.LaTokenApi()
-const mandalaApi = new MANDALALIB.MandalaApi()
 const whiteBitApi = new WHITEBITLIB.WhiteBitApi()
 
 // BITMART
@@ -60,6 +58,10 @@ const mexcOrdersService = new BaseOrderService.BaseOrdersService()
 // XT
 const xtWebSocket = new XTWS.XtWebSocketClient()
 const xtOrdersService = new PartialOrdersService.PartialOrdersService()
+
+// MANDALA
+const mandalaWebSocket = new MANDALAWS.MandalaWebSocketClient()
+const mandalaOrdersService = new PartialOrdersService.PartialOrdersService()
 
 // DIGIFINEX
 const digifinexWebSocket = new DIGIFINEXWS.DigifinexWebSocketClient()
@@ -102,6 +104,7 @@ function main () {
       initMexcWebSocketStream()
       initXtWebSocketStream()
       initDigifinexWebSocketStream()
+      initMandalaWebSocketStream()
       initServices(() => isInitialized = true)
     })
   })
@@ -342,6 +345,21 @@ function initDigifinexWebSocketStream () {
 }
 
 /**
+ * Initializes the Digifinex web socket stream to fetch order books.
+ */
+function initMandalaWebSocketStream () {
+  const exchange = EXCHANGES.Exchanges.MANDALA
+  mandalaWebSocket.subscribeOrders(
+    tokenConfigurations
+      .filter(token => token.exchanges.includes(exchange))
+      .map(token => token.symbol),
+    (orders) => mandalaOrdersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)),
+    (symbol) => discordBotEnabled ?
+      discordBot.sendUnlistedNotification(symbol, exchange) : null
+  )
+}
+
+/**
  * Initializes caches.
  */
 function initNotificationCaches () {
@@ -387,7 +405,7 @@ async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
     tokenInformation.push(await getLaTokenTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.MANDALA)) {
-    tokenInformation.push(await getMandalaTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
+    tokenInformation.push(getMandalaTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.WHITEBIT)) {
     tokenInformation.push(await getWhiteBitTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
@@ -570,27 +588,26 @@ async function getLaTokenTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConf
  * @param symbolSuffix
  * @return {Promise<TokenInfo>}
  */
-async function getMandalaTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
+function getMandalaTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   const exchange = EXCHANGES.Exchanges.MANDALA
   const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_' + symbolSuffix
-  let orders
   try {
-    orders = await mandalaApi.getOrderBook(exchangeSpecificSymbol)
+    return new TokenInfo.TokenInfo(
+      tokenConfig.symbol,
+      tokenConfig.blockchain,
+      pancakePrice,
+      pancakeBnbLiquidity,
+      tokenConfig.tax,
+      mandalaOrdersService.getOrders(exchangeSpecificSymbol),
+      {
+        withdraw_enabled: tokenConfig.disabledReverseExchanges.includes(exchange) ? false : null,
+      },
+      exchange
+    )
   }
   catch (e) {
     handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
   }
-  return new TokenInfo.TokenInfo(
-    tokenConfig.symbol,
-    tokenConfig.blockchain,
-    pancakePrice,
-    pancakeBnbLiquidity,
-    tokenConfig.tax,
-    TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders),
-    {
-      withdraw_enabled: tokenConfig.disabledReverseExchanges.includes(exchange) ? false : null,
-    },
-    exchange)
 }
 
 /**
