@@ -68,7 +68,7 @@ class DigifinexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     }
 
     this.socket.onerror = (error) => {
-      console.log(`web socket error with ${this.exchange} connection because`, error)
+      console.log(`web socket error with ${this.exchange} connection because`, error.message)
     }
     return () => { this.socket.close() }
   }

@@ -60,7 +60,7 @@ class LBankWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     }
 
     this.socket.onerror = (error) => {
-      console.log(`web socket error with ${this.exchange} connection because`, error)
+      console.log(`web socket error with ${this.exchange} connection because`, error.message)
       clearInterval(pingInterval)
       // reconnect if error
       this.subscribe(subscription, callback)

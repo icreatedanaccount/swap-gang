@@ -6,8 +6,8 @@ class MandalaWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
   exchange = 'Mandala'
   webSocketUri = 'wss://stream-cloud.binanceru.net/ws/'
-  // 5 Minutes
-  static RESTART_INTERVAL_MS = 300000
+  // 20 Minutes
+  static RESTART_INTERVAL_MS = 12000000
 
   subscribe (subscription, callback) {
     this.webSocketUri = this.webSocketUri + subscription.join('/')
@@ -47,7 +47,7 @@ class MandalaWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     }
 
     this.socket.onerror = (error) => {
-      console.log(`web socket error with ${this.exchange} connection: ${error.code}`)
+      console.error(`web socket error with ${this.exchange} connection: ${error.message}`)
     }
     return () => { this.socket.close() }
   }
