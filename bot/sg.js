@@ -104,7 +104,7 @@ function main () {
       initMexcWebSocketStream()
       initXtWebSocketStream()
       initDigifinexWebSocketStream()
-      initMandalaWebSocketStream()
+      // initMandalaWebSocketStream()
       initServices(() => isInitialized = true)
     })
   })
