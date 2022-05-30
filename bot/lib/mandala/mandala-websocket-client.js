@@ -7,7 +7,7 @@ class MandalaWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
   exchange = 'Mandala'
   webSocketUri = 'wss://stream-cloud.binanceru.net/ws/'
   static RESTART_INTERVAL_MS = 300000
-  static URI_MAX_LENGTH = 2000
+  static URI_MAX_LENGTH = 1500
 
   subscribe (subscription, callback) {
     this.webSocketUri = this.webSocketUri + subscription.join('/')
