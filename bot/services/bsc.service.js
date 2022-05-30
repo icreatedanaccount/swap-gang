@@ -260,9 +260,9 @@ class BscService {
     if (coin[COLUMNS.IS_LATOKEN_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.LATOKEN)
     }
-    // if (coin[COLUMNS.IS_MANDALA_EXCHANGE_COLUMN] === BscService.YES) {
-    //   exchanges.push(EXCHANGES.Exchanges.MANDALA)
-    // }
+    if (coin[COLUMNS.IS_MANDALA_EXCHANGE_COLUMN] === BscService.YES) {
+      exchanges.push(EXCHANGES.Exchanges.MANDALA)
+    }
     if (coin[COLUMNS.IS_WHITEBIT_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.WHITEBIT)
     }

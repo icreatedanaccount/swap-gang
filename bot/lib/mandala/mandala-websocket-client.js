@@ -6,8 +6,8 @@ class MandalaWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
   exchange = 'Mandala'
   webSocketUri = 'wss://stream-cloud.binanceru.net/ws/'
-  // 5 Minutes
   static RESTART_INTERVAL_MS = 300000
+  static URI_MAX_LENGTH = 2000
 
   subscribe (subscription, callback) {
     this.webSocketUri = this.webSocketUri + subscription.join('/')
@@ -57,7 +57,7 @@ class MandalaWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       throw new Error('must provide pairs to subscribe to')
     }
     this.subscribe(
-      pairs.map(pair => pair.toLowerCase() + 'usdt@depth\\20'),
+      this.truncatePairsLength(pairs.map(pair => pair.toLowerCase() + 'usdt@depth')),
       (msg) => {
         const {
           a, b, s
@@ -72,6 +72,18 @@ class MandalaWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
         console.log(`${this.exchange} web socket subscription error: ${msg}`)
         errorCallback(msg)
       })
+  }
+
+  truncatePairsLength(pairs, maxURILength = MandalaWebSocketClient.URI_MAX_LENGTH) {
+    const truncatedPairs = []
+    let characterSize = 0
+    pairs.forEach(pair => {
+      if (characterSize < maxURILength) {
+        truncatedPairs.push(pair)
+        characterSize += pair.length
+      }
+    })
+    return truncatedPairs
   }
 }
 

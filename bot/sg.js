@@ -28,6 +28,7 @@ const allSettled = require('promise.allsettled')
 const ExchangesService = require('./services/exchanges.service')
 const cron = require('node-cron')
 const BaseOrderService = require('./lib/base-orders.service')
+const MandalaOrderService = require('./lib/mandala/mandala-orders.service')
 
 let isInitialized = false
 let isMainLoopActive = false
@@ -61,7 +62,7 @@ const xtOrdersService = new PartialOrdersService.PartialOrdersService()
 
 // MANDALA
 const mandalaWebSocket = new MANDALAWS.MandalaWebSocketClient()
-const mandalaOrdersService = new PartialOrdersService.PartialOrdersService()
+const mandalaOrdersService = new MandalaOrderService.MandalaOrdersService()
 
 // DIGIFINEX
 const digifinexWebSocket = new DIGIFINEXWS.DigifinexWebSocketClient()
@@ -104,7 +105,7 @@ function main () {
       initMexcWebSocketStream()
       initXtWebSocketStream()
       initDigifinexWebSocketStream()
-      // initMandalaWebSocketStream()
+      initMandalaWebSocketStream()
       initServices(() => isInitialized = true)
     })
   })
@@ -117,7 +118,7 @@ function main () {
  */
 function printBannerAndWelcomeMessage (rendered) {
   console.log(rendered)
-  console.log('Crash-proof!')
+  console.log('Mandala!')
   console.log('--------------------')
   console.log('')
 }
