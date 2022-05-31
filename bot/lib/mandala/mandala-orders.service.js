@@ -5,7 +5,7 @@ const PartialOrdersService = require('../partial-orders.service')
 class MandalaOrdersService extends PartialOrdersService.PartialOrdersService {
 
   // 5 Minute Cache
-  symbolToOrdersCache = new NodeCache({stdTTL: 300, checkperiod: 10})
+  symbolToOrdersCache = new NodeCache({stdTTL: 30, checkperiod: 10})
 
 }
 
