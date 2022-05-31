@@ -6,7 +6,6 @@ class MandalaWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
   exchange = 'Mandala'
   webSocketUri = 'wss://stream-cloud.binanceru.net/ws/'
-  static RESTART_INTERVAL_MS = 300000
   static URI_MAX_LENGTH = 500
 
   subscribe (subscription, callback) {
@@ -16,12 +15,6 @@ class MandalaWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
     this.socket.onopen = () => {
       console.log(`${this.exchange} web socket connection open`)
-
-      restartInterval = setInterval(() => {
-        if (this.socket && this.socket.readyState === this.socket.OPEN) {
-          this.socket.close()
-        }
-      }, MandalaWebSocketClient.RESTART_INTERVAL_MS)
     }
 
     this.socket.onmessage = (message) => {
@@ -41,7 +34,6 @@ class MandalaWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
     this.socket.onclose = () => {
       console.log(`${this.exchange} web socket connection closed`)
-      clearInterval(restartInterval)
       // reconnect
       this.subscribe(subscription, callback)
     }
