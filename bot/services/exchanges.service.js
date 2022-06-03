@@ -87,7 +87,7 @@ class ExchangesService {
     BitrueApi.BitTrueApi.getCurrencies().then(currencies => {
       const symbolToStateMap = new Map()
       currencies.coins.forEach(coin => {
-        symbolToStateMap.set(coin.coin + ExchangesService.SYMBOL_SUFFIX_NO_UNDERSCORE, coin)
+        symbolToStateMap.set(coin.coin.toUpperCase() + ExchangesService.SYMBOL_SUFFIX_NO_UNDERSCORE, coin)
       })
       this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.BITRUE, symbolToStateMap)
     })

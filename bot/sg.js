@@ -761,6 +761,7 @@ async function getBitrueTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
   const exchange = EXCHANGES.Exchanges.BITRUE
   const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + symbolSuffix
   const currencyState = exchangeService.getExchangeCurrencyState(exchange, exchangeSpecificSymbol)
+  const bep20ChainDetails = currencyState != null && currencyState.chainDetail != null ? currencyState.chainDetail.find(chainDetail => chainDetail != null && chainDetail.chain === 'BEP20') : null
   let orders
   try {
     orders = await BITRUELIB.BitTrueApi.getOrderBook(exchangeSpecificSymbol)
@@ -777,11 +778,11 @@ async function getBitrueTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
     TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders),
     {
       withdraw_enabled:
-        tokenConfig.disabledReverseExchanges.includes(exchange) ? false : currencyState != null ? currencyState['enableWithdraw'] === true : null,
-      deposit_enabled: currencyState != null ? currencyState['enableDeposit'] === true : null
+        tokenConfig.disabledReverseExchanges.includes(exchange) ? false : bep20ChainDetails != null ? bep20ChainDetails['enableWithdraw'] === true : null,
+      deposit_enabled: bep20ChainDetails != null ? bep20ChainDetails['enableDeposit'] === true : null
     },
     exchange,
-    currencyState != null && currencyState['withdrawFee'] != null ? Number(currencyState['withdrawFee']) : 0)
+    bep20ChainDetails != null ? Number(bep20ChainDetails['withdrawFee']) : 0)
 }
 
 function handleExchangeError (exchange, tokenConfig, exchangeSpecificSymbol, e) {
