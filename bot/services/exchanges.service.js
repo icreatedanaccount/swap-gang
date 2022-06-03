@@ -6,6 +6,7 @@ const MexcApi = require('../lib/mexc/mexc')
 const GateIOApi = require('../lib/gateio/gateio')
 const XtApi = require('../lib/xt/xt')
 const WhitebitApi = require('../lib/whitebit/whitebit')
+const BitrueApi = require('../lib/bittrue/bittrue')
 const EXCHANGES = require('../models/exchanges')
 
 class ExchangesService {
@@ -14,6 +15,7 @@ class ExchangesService {
   exchangeCurrencyStateMap = new Map()
   bitMartApi = new BitMartApi.BitMartApi()
   static SYMBOL_SUFFIX = '_USDT'
+  static SYMBOL_SUFFIX_NO_UNDERSCORE = 'USDT'
 
   /**
    * Populates currencies state for each exchange.
@@ -79,6 +81,15 @@ class ExchangesService {
         symbolToStateMap.set(key + ExchangesService.SYMBOL_SUFFIX, value)
       }
       this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.WHITEBIT, symbolToStateMap)
+    })
+
+    // Bitrue
+    BitrueApi.BitTrueApi.getCurrencies().then(currencies => {
+      const symbolToStateMap = new Map()
+      currencies.coins.forEach(coin => {
+        symbolToStateMap.set(coin.coin + ExchangesService.SYMBOL_SUFFIX_NO_UNDERSCORE, coin)
+      })
+      this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.BITRUE, symbolToStateMap)
     })
   }
 

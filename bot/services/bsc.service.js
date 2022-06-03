@@ -275,6 +275,9 @@ class BscService {
     if (coin[COLUMNS.IS_DIGIFINEX_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.DIGIFINEX)
     }
+    if (coin[COLUMNS.IS_BITRUE_EXCHANGE_COLUMN] === BscService.YES) {
+      exchanges.push(EXCHANGES.Exchanges.BITRUE)
+    }
     this.symbolExchanges.set(symbol, exchanges)
   }
 

@@ -6,6 +6,7 @@ const HOTBITLIB = require('./lib/hotbit/hotbit')
 const GATEIOLIB = require('./lib/gateio/gateio')
 const LATOKENLIB = require('./lib/latoken/latoken')
 const WHITEBITLIB = require('./lib/whitebit/whitebit')
+const BITRUELIB = require('./lib/bittrue/bittrue')
 const MEXCWS = require('./lib/mexc/websocket-client')
 const XTWS = require('./lib/xt/websocket-client')
 const DIGIFINEXWS = require('./lib/digifinex/websocket-client')
@@ -43,6 +44,7 @@ const hotbitApi = new HOTBITLIB.HotBitApi()
 const gateIOApi = new GATEIOLIB.GateIOApi()
 const latokenApi = new LATOKENLIB.LaTokenApi()
 const whiteBitApi = new WHITEBITLIB.WhiteBitApi()
+const bitrueApi = new BITRUELIB.BitTrueApi()
 
 // BITMART
 const bitmartWebSocket = new BITMARTWS.BitmartWebSocketClient()
@@ -118,7 +120,7 @@ function main () {
  */
 function printBannerAndWelcomeMessage (rendered) {
   console.log(rendered)
-  console.log('Mandala!')
+  console.log('Bitrue Support!')
   console.log('--------------------')
   console.log('')
 }
@@ -419,6 +421,9 @@ async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.DIGIFINEX)) {
     tokenInformation.push(getDigifinexTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
+  }
+  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.BITRUE)) {
+    tokenInformation.push(await getBitrueTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
   }
   return tokenInformation
 }
@@ -742,6 +747,41 @@ function getDigifinexTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, 
   catch (e) {
     handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
   }
+}
+
+/**
+ * Create and return a {EXCHANGES.Exchange.BITRUE} TokenInfo
+ * @param pancakePrice
+ * @param pancakeBnbLiquidity
+ * @param tokenConfig {TokenConfiguration}
+ * @param symbolSuffix
+ * @return {Promise<TokenInfo>}
+ */
+async function getBitrueTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
+  const exchange = EXCHANGES.Exchanges.BITRUE
+  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + symbolSuffix
+  const currencyState = exchangeService.getExchangeCurrencyState(exchange, exchangeSpecificSymbol)
+  let orders
+  try {
+    orders = await BITRUELIB.BitTrueApi.getOrderBook(exchangeSpecificSymbol)
+  }
+  catch (e) {
+    handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
+  }
+  return new TokenInfo.TokenInfo(
+    tokenConfig.symbol,
+    tokenConfig.blockchain,
+    pancakePrice,
+    pancakeBnbLiquidity,
+    tokenConfig.tax,
+    TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders),
+    {
+      withdraw_enabled:
+        tokenConfig.disabledReverseExchanges.includes(exchange) ? false : currencyState != null ? currencyState['enableWithdraw'] === true : null,
+      deposit_enabled: currencyState != null ? currencyState['enableDeposit'] === true : null
+    },
+    exchange,
+    currencyState != null && currencyState['withdrawFee'] != null ? Number(currencyState['withdrawFee']) : 0)
 }
 
 function handleExchangeError (exchange, tokenConfig, exchangeSpecificSymbol, e) {
