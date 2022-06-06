@@ -15,7 +15,10 @@ class BitMartApi {
     } catch (e) {
       console.error(BitMartApi.NETWORK_ERROR_MESSAGE)
     }
-    if (response != null && response.status === 200) {
+    if (response != null && response.status === 200
+      && response.data != null
+      && response.data.data != null
+      && response.data.data.currencies != null) {
       return response.data.data.currencies
     }
     else {
