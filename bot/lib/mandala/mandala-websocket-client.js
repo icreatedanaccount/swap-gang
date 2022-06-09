@@ -11,7 +11,6 @@ class MandalaWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
   subscribe (subscription, callback) {
     this.webSocketUri = this.webSocketUri + subscription.join('/')
     this.createSocket()
-    let restartInterval
 
     this.socket.onopen = () => {
       console.log(`${this.exchange} web socket connection open`)
