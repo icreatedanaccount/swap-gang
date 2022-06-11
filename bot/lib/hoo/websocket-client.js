@@ -1,13 +1,36 @@
-'use strict';
+'use strict'
 
 const BaseWebSocketClient = require('../base-websocket-client')
 const pako = require('pako')
 const uuid = require('uuid')
+const CryptoJs = require('crypto-js')
 
 class HooWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
   exchange = 'HOO'
   webSocketUri = 'wss://api.hoolgd.com/ws'
+  static API_LOGIN_OPERATION = 'apilogin'
+
+  /**
+   * Generates a login object using client id and api key.
+   * @param clientId
+   * @param apiKey
+   */
+  static login (clientId, apiKey) {
+    const epochInSeconds = Math.floor(Date.now() / 1000)
+    const nonce = uuid.v4()
+    const login = {
+      ts: epochInSeconds,
+      nonce,
+      sign: null,
+      client_id: clientId,
+      op: HooWebSocketClient.API_LOGIN_OPERATION
+    }
+    const sign = `client_id=${clientId}&nonce=${nonce}&ts=${epochInSeconds}`
+    const v = CryptoJs.HmacSHA256(apiKey, sign)
+    login.sign = v.hexDigest()
+    return login
+  }
 
   subscribe (subscription, callback) {
     this.createSocket()
