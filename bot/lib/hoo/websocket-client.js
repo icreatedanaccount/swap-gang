@@ -1,6 +1,7 @@
 'use strict'
 
 const BaseWebSocketClient = require('../base-websocket-client')
+const WebSocket = require('ws')
 const pako = require('pako')
 const uuid = require('uuid')
 const CryptoJs = require('crypto-js')
@@ -10,6 +11,7 @@ class HooWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
   exchange = 'HOO'
   webSocketUri = 'wss://api.hoolgd.com/ws'
   static API_LOGIN_OPERATION = 'apilogin'
+  login
 
   /**
    * Generates a login object using client id and api key.
@@ -28,27 +30,28 @@ class HooWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     }
     const sign = `client_id=${clientId}&nonce=${nonce}&ts=${epochInSeconds}`
     const v = CryptoJs.HmacSHA256(apiKey, sign)
-    login.sign = v.hexDigest()
+    login.sign = v.toString(CryptoJs.enc.Hex)
     return login
   }
 
-  subscribe (subscription, callback) {
-    this.createSocket()
-    let pingInterval
+  createSocket (clientId, apiKey) {
+    this.socket = new WebSocket(this.webSocketUri)
+    this.login = HooWebSocketClient.login(clientId, apiKey)
+  }
+
+  subscribe (clientId, apiKey, subscription, callback) {
+    this.createSocket(clientId, apiKey)
 
     this.socket.onopen = () => {
       console.log(`${this.exchange} web socket connection open`)
+      console.log(`${this.exchange} web socket authenticating...`)
       if (this.socket && this.socket.readyState === this.socket.OPEN) {
+        this.socket.send(JSON.stringify(this.login))
         subscription.forEach((sub) => {
           this.socket.send(JSON.stringify(sub))
         })
       }
 
-      pingInterval = setInterval(() => {
-        if (this.socket && this.socket.readyState === this.socket.OPEN) {
-          this.socket.send(JSON.stringify({action: 'ping', ping: uuid.v4()}))
-        }
-      }, 5000)
     }
 
     this.socket.onmessage = (message) => {
@@ -79,42 +82,36 @@ class HooWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
     this.socket.onclose = () => {
       console.log(`${this.exchange} web socket connection closed`)
-      clearInterval(pingInterval)
       // reconnect
-      this.subscribe(subscription, callback)
+      this.subscribe(clientId, apiKey, subscription, callback)
     }
 
     this.socket.onerror = (error) => {
       console.log(`web socket error with ${this.exchange} connection because`, error.message)
-      clearInterval(pingInterval)
-      // reconnect if error
-      this.subscribe(subscription, callback)
     }
     return () => { this.socket.close() }
   }
 
-  subscribeOrders (pairs, callback, errorCallback) {
-    if (!pairs) {
-      throw new Error('must provide pairs to subscribe to')
+  subscribeOrders (clientId, apiKey, pairs, callback, errorCallback) {
+    if (pairs == null || clientId == null || apiKey == null) {
+      throw new Error('Please provide pairs, clientID and API key for Hoo web socket authentication.')
     }
 
     const subscription = pairs.map(pair => ({
-      action: 'subscribe',
-      subscribe: 'depth',
-      depth: '20',
-      pair: `${pair}_USDT`
+      op: 'sub',
+      topic: `depth:20:${pair}-USDT`,
     }))
 
-    this.subscribe(subscription, (msg) => {
+    this.subscribe(clientId, apiKey, subscription, (msg) => {
       const {
-        pair, depth, message, status
+        symbol, bids, asks
       } = msg
       if (status !== 'error') {
-        callback(Object.assign(depth, {symbol: pair.toUpperCase()}))
+        callback(Object.assign({bids, asks}, {symbol: symbol.replace('-', '_')}))
         return
       }
       console.log(`${this.exchange} web socket subscription error: ${message}`)
-      errorCallback(message.substring(message.indexOf('[') + 1, message.lastIndexOf(']')).toUpperCase())
+      errorCallback(JSON.stringify(msg))
     })
   }
 }

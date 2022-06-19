@@ -11,6 +11,7 @@ const MEXCWS = require('./lib/mexc/websocket-client')
 const XTWS = require('./lib/xt/websocket-client')
 const DIGIFINEXWS = require('./lib/digifinex/websocket-client')
 const MANDALAWS = require('./lib/mandala/mandala-websocket-client')
+const HOOWS = require('./lib/hoo/websocket-client')
 
 // OTHER LIBRARIES AND MODELS
 const EXCHANGES = require('./models/exchanges')
@@ -44,7 +45,6 @@ const hotbitApi = new HOTBITLIB.HotBitApi()
 const gateIOApi = new GATEIOLIB.GateIOApi()
 const latokenApi = new LATOKENLIB.LaTokenApi()
 const whiteBitApi = new WHITEBITLIB.WhiteBitApi()
-const bitrueApi = new BITRUELIB.BitTrueApi()
 
 // BITMART
 const bitmartWebSocket = new BITMARTWS.BitmartWebSocketClient()
@@ -69,6 +69,10 @@ const mandalaOrdersService = new MandalaOrderService.MandalaOrdersService()
 // DIGIFINEX
 const digifinexWebSocket = new DIGIFINEXWS.DigifinexWebSocketClient()
 const digifinexOrdersService = new PartialOrdersService.PartialOrdersService()
+
+// HOO
+const hooWebSocket = new HOOWS.HooWebSocketClient()
+const hooOrdersService = new PartialOrdersService.PartialOrdersService()
 
 // CHAIN
 let chainService = new ChainService.BscService(process.env.SHEET_ID)
@@ -108,6 +112,7 @@ function main () {
       initXtWebSocketStream()
       initDigifinexWebSocketStream()
       initMandalaWebSocketStream()
+      // initHooWebSocketStream()
       initServices(() => isInitialized = true)
     })
   })
@@ -120,7 +125,7 @@ function main () {
  */
 function printBannerAndWelcomeMessage (rendered) {
   console.log(rendered)
-  console.log('Bitrue Support!')
+  console.log('I SHOULD HAVE SOLD BRO!')
   console.log('--------------------')
   console.log('')
 }
@@ -348,7 +353,7 @@ function initDigifinexWebSocketStream () {
 }
 
 /**
- * Initializes the Digifinex web socket stream to fetch order books.
+ * Initializes the Mandala web socket stream to fetch order books.
  */
 function initMandalaWebSocketStream () {
   const exchange = EXCHANGES.Exchanges.MANDALA
@@ -357,6 +362,24 @@ function initMandalaWebSocketStream () {
       .filter(token => token.exchanges.includes(exchange))
       .map(token => token.symbol),
     (orders) => mandalaOrdersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)),
+    (symbol) => discordBotEnabled ?
+      discordBot.sendUnlistedNotification(symbol, exchange) : null
+  )
+}
+
+
+/**
+ * Initializes the Hoo web socket stream to fetch order books.
+ */
+function initHooWebSocketStream () {
+  const exchange = EXCHANGES.Exchanges.HOO
+  hooWebSocket.subscribeOrders(
+    process.env.HOO_CLIENT_ID,
+    process.env.HOO_API_KEY,
+    tokenConfigurations
+      .filter(token => token.exchanges.includes(exchange))
+      .map(token => token.symbol),
+    (orders) => hooOrdersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)),
     (symbol) => discordBotEnabled ?
       discordBot.sendUnlistedNotification(symbol, exchange) : null
   )
