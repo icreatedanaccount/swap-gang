@@ -70,11 +70,8 @@ class BitmartWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       this.subscribe(socketIndex, subscription, callback)
     }
 
-    socket.onerror = (error) => {
-      console.log(`web socket ${socketIndex + 1} error with ${this.exchange} connection because`, error)
-
-      // reconnect if error
-      this.subscribe(socketIndex, subscription, callback)
+    socket.onerror = () => {
+      console.log(`web socket ${socketIndex + 1} error with ${this.exchange} connection`)
     }
     return () => { socket.close() }
   }
