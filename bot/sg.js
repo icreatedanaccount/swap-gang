@@ -112,7 +112,7 @@ function main () {
       initXtWebSocketStream()
       initDigifinexWebSocketStream()
       initMandalaWebSocketStream()
-      initHooWebSocketStream()
+      // initHooWebSocketStream()
       initServices(() => isInitialized = true)
     })
   })
