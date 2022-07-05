@@ -114,10 +114,6 @@ class HooWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       else if (asks != null && bids != null && symbol != null) {
         callback(Object.assign({bids, asks}, {symbol: symbol.replace('-', '_')}))
       }
-      else {
-        console.log(`${this.exchange} web socket subscription error: ${symbol} ${msg}`)
-        errorCallback(JSON.stringify(msg))
-      }
     })
   }
 }
