@@ -20,7 +20,7 @@ class HooWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
    */
   static login (clientId, apiKey) {
     const epochInSeconds = Math.floor(Date.now() / 1000)
-    const nonce = uuid.v4()
+    const nonce = 'abcdefg'
     const login = {
       ts: epochInSeconds,
       nonce,
@@ -29,7 +29,7 @@ class HooWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       op: HooWebSocketClient.API_LOGIN_OPERATION
     }
     const sign = `client_id=${clientId}&nonce=${nonce}&ts=${epochInSeconds}`
-    const v = CryptoJs.HmacSHA256(apiKey, sign)
+    const v = CryptoJs.HmacSHA256(sign, apiKey)
     login.sign = v.toString(CryptoJs.enc.Hex)
     return login
   }
@@ -87,7 +87,7 @@ class HooWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     }
 
     this.socket.onerror = (error) => {
-      console.log(`web socket error with ${this.exchange} connection because`, error.message)
+      console.log(`${this.exchange} web socket error connection because`, error.message)
     }
     return () => { this.socket.close() }
   }
@@ -102,16 +102,22 @@ class HooWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       topic: `depth:20:${pair}-USDT`,
     }))
 
-    this.subscribe(clientId, apiKey, subscription, (msg) => {
+    this.subscribe(clientId, apiKey, subscription, (message) => {
       const {
-        symbol, bids, asks
-      } = msg
-      if (status !== 'error') {
-        callback(Object.assign({bids, asks}, {symbol: symbol.replace('-', '_')}))
-        return
+        code, msg, op, asks, bids, symbol, timestamp, topic, tpp
+      } = message
+      if (code === 0) {
+        if (op === 'apilogin') {
+          console.log(`${this.exchange} web socket authenticating successful`)
+        }
       }
-      console.log(`${this.exchange} web socket subscription error: ${message}`)
-      errorCallback(JSON.stringify(msg))
+      else if (asks != null && bids != null && symbol != null) {
+        callback(Object.assign({bids, asks}, {symbol: symbol.replace('-', '_')}))
+      }
+      else {
+        console.log(`${this.exchange} web socket subscription error: ${symbol} ${msg}`)
+        errorCallback(JSON.stringify(msg))
+      }
     })
   }
 }
