@@ -14,9 +14,11 @@ class MexcWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
     this.socket.onopen = () => {
       console.log(`${this.exchange} web socket connection open`)
-      subscription.forEach((sub) => {
-        this.socket.send(JSON.stringify(sub))
-      })
+      if (this.socket && this.socket.readyState === this.socket.OPEN) {
+        subscription.forEach((sub) => {
+          this.socket.send(JSON.stringify(sub))
+        })
+      }
 
       pingInterval = setInterval(() => {
         if (this.socket && this.socket.readyState === this.socket.OPEN) {

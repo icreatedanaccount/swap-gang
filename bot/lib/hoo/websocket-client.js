@@ -3,7 +3,6 @@
 const BaseWebSocketClient = require('../base-websocket-client')
 const WebSocket = require('ws')
 const pako = require('pako')
-const uuid = require('uuid')
 const CryptoJs = require('crypto-js')
 
 class HooWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
@@ -41,6 +40,7 @@ class HooWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
   subscribe (clientId, apiKey, subscription, callback) {
     this.createSocket(clientId, apiKey)
+    let pingInterval
 
     this.socket.onopen = () => {
       console.log(`${this.exchange} web socket connection open`)
@@ -52,6 +52,11 @@ class HooWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
         })
       }
 
+      pingInterval = setInterval(() => {
+        if (this.socket && this.socket.readyState === this.socket.OPEN) {
+          this.socket.send(JSON.stringify({action: 'ping', ping: uuid.v4()}))
+        }
+      }, 5000)
     }
 
     this.socket.onmessage = (message) => {
@@ -59,11 +64,7 @@ class HooWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
       if (BaseWebSocketClient.BaseWebSocketClient.isJson(message.data)) {
         msg = JSON.parse(message.data)
-        // Keep connection alive by replying
-        if (msg && msg.action === 'ping' && !!msg.ping) {
-          this.socket.send(JSON.stringify({action: 'pong', pong: msg.ping}))
-        }
-        else if (msg && msg.action !== 'pong') {
+        if (msg) {
           callback(msg)
         }
       }
