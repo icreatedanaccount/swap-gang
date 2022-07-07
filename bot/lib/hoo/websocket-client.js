@@ -54,7 +54,7 @@ class HooWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
       pingInterval = setInterval(() => {
         if (this.socket && this.socket.readyState === this.socket.OPEN) {
-          this.socket.send(JSON.stringify({action: 'ping', ping: uuid.v4()}))
+          this.socket.send(JSON.stringify({op:"sub", topic:"hb"}))
         }
       }, 5000)
     }
