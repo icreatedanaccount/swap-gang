@@ -125,7 +125,7 @@ function main () {
  */
 function printBannerAndWelcomeMessage (rendered) {
   console.log(rendered)
-  console.log('HOO LET THE DOGS OUT?!')
+  console.log('Now with "from" and "to"!')
   console.log('--------------------')
   console.log('')
 }

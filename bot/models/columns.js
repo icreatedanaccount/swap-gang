@@ -1,7 +1,8 @@
 const COLUMN_MAP = new Map([
   ['TOKEN', 20],
   ['BLOCKCHAIN', 15],
-  ['EXC NAME', 15],
+  ['FROM', 15],
+  ['TO', 15],
   ['SWAP TYPE', 15],
   [`BLOCKCHAIN 
 PRICE`, 15],

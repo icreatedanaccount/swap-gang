@@ -11,17 +11,16 @@ const GATEIO_WITHDRAW_FEES = require('../lib/gateio/fees')
 const XT_WITHDRAW_FEES = require('../lib/xt/fees')
 const TOKEN_ORDERS = require('./token-orders')
 const EXCHANGES = require('./exchanges')
+const SWAP_TYPES = require('./swap-types')
 
 class TokenInfo {
 
   static FORWARD_TIMES_MOVED = 3
   static REVERSE_TIMES_MOVED = 2
-  static REVERSE_SWAP_TYPE = 'Reverse'
-  static FORWARD_SWAP_TYPE = 'Forward'
-  static NONE_SWAP_TYPE = 'None'
   static ENABLED = 'ENABLED'
   static DISABLED = 'DISABLED'
   static UNKNOWN = '?'
+  static PANCAKE_SWAP = 'Pancake'
 
   constructor (symbol,
                blockchain,
@@ -121,12 +120,23 @@ class TokenInfo {
   toArray () {
     const isProfitable = this.isForwardProfitable() && this.isForwardRatioProfitable()
     const isReverseProfitable = this.isReverseProfitable() && this.isReverseRatioProfitable()
+    const swapType = TokenInfo.getSwapType(isProfitable, isReverseProfitable)
+    let from, to = SWAP_TYPES.SwapTypes.NONE
+    if (swapType === SWAP_TYPES.SwapTypes.FORWARD) {
+      from = TokenInfo.PANCAKE_SWAP
+      to = this.exchange
+    }
+    else {
+      from = this.exchange
+      to = TokenInfo.PANCAKE_SWAP
+    }
 
     return [
       this.symbolShort,
       this.blockchain,
-      this.exchange,
-      TokenInfo.getSwapType(isProfitable, isReverseProfitable),
+      from,
+      to,
+      swapType,
       this.pancakePrice ? this.pancakePrice.toExponential(6) : '?',
       this.getFormattedExchangePrice(isProfitable, isReverseProfitable),
       this.getProfitableTokenVolume(isProfitable, isReverseProfitable),
@@ -304,13 +314,13 @@ ${maxAskPrice}`
    */
   static getSwapType (isProfitable, isReverseProfitable) {
     if (isProfitable) {
-      return TokenInfo.FORWARD_SWAP_TYPE
+      return SWAP_TYPES.SwapTypes.FORWARD
     }
     else if (isReverseProfitable) {
-      return TokenInfo.REVERSE_SWAP_TYPE
+      return SWAP_TYPES.SwapTypes.REVERSE
     }
     else {
-      return TokenInfo.NONE_SWAP_TYPE
+      return SWAP_TYPES.SwapTypes.NONE
     }
   }
 
