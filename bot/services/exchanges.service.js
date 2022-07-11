@@ -1,4 +1,5 @@
-const COLUMNS = require('../models/data-columns')
+const APPROVED_TOKENS_COLUMNS = require('../models/approved-tokens-data-columns')
+const MATRIX_COLUMNS = require('../models/matrix-and-fees-data-columns')
 const DigifinexApi = require('../lib/digifinex/digifinex')
 const BitMartApi = require('../lib/bitmart/bitmartlib')
 const LBankApi = require('../lib/lbank/lbank')
@@ -11,7 +12,11 @@ const EXCHANGES = require('../models/exchanges')
 
 class ExchangesService {
 
+  static EXCHANGES = Object.keys(EXCHANGES.Exchanges)
   static symbolExchangesSymbols = new Map()
+  static exchangeMoveTimesMap = new Map()
+  static exchangeTakerFeesMap = new Map()
+  static exchangeCanRouterMap = new Map()
   exchangeCurrencyStateMap = new Map()
   bitMartApi = new BitMartApi.BitMartApi()
   static SYMBOL_SUFFIX = '_USDT'
@@ -108,13 +113,23 @@ class ExchangesService {
   }
 
   /**
+   * Sets move times for an exchange using raw data from a sheets row.
+   * @param data
+   */
+  static setMoveTimesTakerFeesAndRouter(data) {
+    if (data[MATRIX_COLUMNS.EXCHANGE_COLUMN] != null) {
+      //TODO: Load into times moved map
+    }
+  }
+
+  /**
    * Initializes service with using an array of coins.
    * @param coins
    */
   static init (coins) {
     for (const coin of coins) {
-      const symbol = coin[COLUMNS.SYMBOL_COLUMN]
-      for (const exchangeSymbol of COLUMNS.EXCHANGES_SYMBOLS) {
+      const symbol = coin[APPROVED_TOKENS_COLUMNS.SYMBOL_COLUMN]
+      for (const exchangeSymbol of APPROVED_TOKENS_COLUMNS.EXCHANGES_SYMBOLS) {
         const key = symbol + exchangeSymbol.split(' ')[0]
         if (!!coin[exchangeSymbol]) {
           ExchangesService.symbolExchangesSymbols.set(key, coin[exchangeSymbol])

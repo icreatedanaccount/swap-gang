@@ -1,0 +1,10 @@
+// CSV COLUMNS
+const EXCHANGE_COLUMN = 'Exchange'
+const TAKER_FEES_COLUMN = 'Taker Fees'
+const CAN_ROUTER_COLUMN = 'Can Router'
+
+module.exports.EXCHANGE_COLUMN = EXCHANGE_COLUMN
+module.exports.TAKER_FEES_COLUMN = TAKER_FEES_COLUMN
+module.exports.CAN_ROUTER_COLUMN = CAN_ROUTER_COLUMN
+
+

@@ -9,7 +9,7 @@ const csv = require('csv-parser')
 const fs = require('fs')
 const path = require('path')
 const TokenConfiguration = require('../models/token-configuration')
-const COLUMNS = require('../models/data-columns')
+const APPROVED_TOKENS_COLUMNS = require('../models/approved-tokens-data-columns')
 const LPS = require('../models/lp')
 const ExchangesService = require('./exchanges.service')
 const GoogleSpreadSheet = require('google-spreadsheet')
@@ -82,11 +82,35 @@ class BscService {
     const doc = new GoogleSpreadSheet.GoogleSpreadsheet(this.sheetId)
     await doc.useServiceAccountAuth(serviceAccountCredentials)
     await doc.loadInfo()
-    const sheet = doc.sheetsByIndex[1]
-    let rows = await sheet.getRows()
-    console.log('Successfully downloaded "' + doc.title + '" (' + rows.length + ' rows)')
-    this.coins = rows.filter(row => !!row[COLUMNS.SYMBOL_COLUMN] && row[COLUMNS.IS_DISABLED_COLUMN] === BscService.NO)
+    await this.parseExchangeMatrixAndTakerFees(doc)
+    await this.parseApprovedTokens(doc, callback)
+  }
+
+  /**
+   * Parses approved tokens. This list is quite large in size as it contains all coins ABIs in JSON format.
+   * @param doc
+   * @param callback
+   * @return {Promise<void>}
+   */
+  async parseApprovedTokens (doc, callback) {
+    const approvedTokensSheet = doc.sheetsByIndex[1]
+    let tokenRows = await approvedTokensSheet.getRows()
+    console.log('Successfully downloaded "' + doc.title + '" (' + tokenRows.length + ' rows)')
+    this.coins = tokenRows.filter(row => !!row[APPROVED_TOKENS_COLUMNS.SYMBOL_COLUMN] && row[APPROVED_TOKENS_COLUMNS.IS_DISABLED_COLUMN] === BscService.NO)
     this.populateMappings(this.coins, callback)
+  }
+
+  /**
+   * Parses the exchange matrix and taker fee information.
+   * @param doc
+   * @return {Promise<void>}
+   */
+  async parseExchangeMatrixAndTakerFees (doc) {
+    console.log('Parsing move times matrix and taker fees...')
+    const matrixMoveTimesSheet = doc.sheetsByIndex[2]
+    let moveTimesAndTakerFeesRows = await matrixMoveTimesSheet.getRows()
+    moveTimesAndTakerFeesRows.forEach(row => ExchangesService.ExchangesService.setMoveTimesTakerFeesAndRouter(row))
+    console.log(`Successfully parsed matrix and taker fees.`)
   }
 
   /**
@@ -99,7 +123,7 @@ class BscService {
     fs.createReadStream(dataPath)
       .pipe(csv())
       .on('data', (data) => {
-        if (!!data[COLUMNS.SYMBOL_COLUMN] && data[COLUMNS.IS_DISABLED_COLUMN] === BscService.NO) {
+        if (!!data[APPROVED_TOKENS_COLUMNS.SYMBOL_COLUMN] && data[APPROVED_TOKENS_COLUMNS.IS_DISABLED_COLUMN] === BscService.NO) {
           this.coins.push(data)
         }
       })
@@ -112,18 +136,18 @@ class BscService {
    * @param callback
    */
   async populateMappings (coins, callback) {
-    console.log('Beginning data parsing (should take a minute)...')
+    console.log('Beginning token data parsing (should take a minute)...')
     ExchangesService.ExchangesService.init(coins)
     for (const coin of coins) {
-      const symbol = coin[COLUMNS.SYMBOL_COLUMN]
-      const blockchain = coin[COLUMNS.BLOCKCHAIN_COLUMN]
+      const symbol = coin[APPROVED_TOKENS_COLUMNS.SYMBOL_COLUMN]
+      const blockchain = coin[APPROVED_TOKENS_COLUMNS.BLOCKCHAIN_COLUMN]
       this.symbolBlockMap.set(symbol, blockchain)
-      this.symbolAddressMap.set(symbol, coin[COLUMNS.CONTRACT_ADDRESS_COLUMN])
-      this.symbolTaxMap.set(symbol, Number(coin[COLUMNS.TAX_COLUMN]))
-      this.symbolLpMap.set(symbol, coin[COLUMNS.LP_COLUMN])
+      this.symbolAddressMap.set(symbol, coin[APPROVED_TOKENS_COLUMNS.CONTRACT_ADDRESS_COLUMN])
+      this.symbolTaxMap.set(symbol, Number(coin[APPROVED_TOKENS_COLUMNS.TAX_COLUMN]))
+      this.symbolLpMap.set(symbol, coin[APPROVED_TOKENS_COLUMNS.LP_COLUMN])
 
       try {
-        this.symbolABIMap.set(symbol, JSON.parse(coin[COLUMNS.ABI_COLUMN]))
+        this.symbolABIMap.set(symbol, JSON.parse(coin[APPROVED_TOKENS_COLUMNS.ABI_COLUMN]))
 
         const contractPairsA = []
         const contractPairsB = []
@@ -147,8 +171,8 @@ class BscService {
           await tokenContract.methods.decimals().call() : 0
 
         this.symbolDecimalsMap.set(symbol,
-          !!coin[COLUMNS.DECIMALS_COLUMN] ?
-            coin[COLUMNS.DECIMALS_COLUMN] : contractDecimals
+          !!coin[APPROVED_TOKENS_COLUMNS.DECIMALS_COLUMN] ?
+            coin[APPROVED_TOKENS_COLUMNS.DECIMALS_COLUMN] : contractDecimals
         )
         this.symbolContractDecimalsMap.set(symbol, contractDecimals)
         // Displays all decimals
@@ -245,40 +269,40 @@ class BscService {
    */
   populateCoinExchanges (coin, symbol) {
     const exchanges = []
-    if (coin[COLUMNS.IS_BITMART_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_BITMART_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.BITMART)
     }
-    if (coin[COLUMNS.IS_HOTBIT_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_HOTBIT_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.HOTBIT)
     }
-    if (coin[COLUMNS.IS_LBANK_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_LBANK_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.LBANK)
     }
-    if (coin[COLUMNS.IS_GATIO_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_GATIO_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.GATEIO)
     }
-    if (coin[COLUMNS.IS_LATOKEN_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_LATOKEN_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.LATOKEN)
     }
-    if (coin[COLUMNS.IS_MANDALA_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_MANDALA_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.MANDALA)
     }
-    if (coin[COLUMNS.IS_WHITEBIT_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_WHITEBIT_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.WHITEBIT)
     }
-    if (coin[COLUMNS.IS_MEXC_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_MEXC_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.MEXC)
     }
-    if (coin[COLUMNS.IS_XT_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_XT_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.XT)
     }
-    if (coin[COLUMNS.IS_DIGIFINEX_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_DIGIFINEX_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.DIGIFINEX)
     }
-    if (coin[COLUMNS.IS_BITRUE_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_BITRUE_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.BITRUE)
     }
-    if (coin[COLUMNS.IS_HOO_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_HOO_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.HOO)
     }
     this.symbolExchanges.set(symbol, exchanges)
