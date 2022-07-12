@@ -117,8 +117,18 @@ class ExchangesService {
    * @param data
    */
   static setMoveTimesTakerFeesAndRouter(data) {
-    if (data[MATRIX_COLUMNS.EXCHANGE_COLUMN] != null) {
-      //TODO: Load into times moved map
+    const rowExchangeName = data[MATRIX_COLUMNS.EXCHANGE_COLUMN]
+    const takerFees = data[MATRIX_COLUMNS.TAKER_FEES_COLUMN]
+    if (rowExchangeName != null) {
+      const toExchangeMoveTimesMap = new Map()
+      ExchangesService.EXCHANGES.filter(exchange => exchange !== rowExchangeName && data[exchange] !== '')
+        .forEach(exchange => toExchangeMoveTimesMap.set(exchange, Number(data[exchange]))
+      )
+      ExchangesService.exchangeMoveTimesMap.set(rowExchangeName, toExchangeMoveTimesMap)
+      if (takerFees != null && takerFees !== '') {
+        ExchangesService.exchangeTakerFeesMap.set(rowExchangeName, takerFees)
+      }
+      ExchangesService.exchangeCanRouterMap.set(rowExchangeName, data[MATRIX_COLUMNS.CAN_ROUTER_COLUMN])
     }
   }
 
