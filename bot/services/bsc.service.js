@@ -123,6 +123,7 @@ class BscService {
    * @param callback
    */
   loadLocalCsv (callback) {
+    console.log('Parsing move times matrix and taker fees...')
     const matrixAndFeesPath = path.join(__dirname, '..', dataPath, matrixAndFeesFile)
     fs.createReadStream(matrixAndFeesPath)
       .pipe(csv())
