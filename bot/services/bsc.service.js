@@ -31,6 +31,11 @@ const BNB_DECIMALS = 18
 // TODO MOVE THIS TO .ENV?
 const disableReverseOnExchanges = new Map([['TCT', [EXCHANGES.Exchanges.HOTBIT]]])
 
+// TEST FILES
+const dataPath = 'data'
+const coinDataTestFile = 'coinDataTest.csv'
+const matrixAndFeesFile = 'matrixAndFeesTest.csv'
+
 class BscService {
 
   static YES = 'YES'
@@ -118,9 +123,17 @@ class BscService {
    * @param callback
    */
   loadLocalCsv (callback) {
-    const dataPath = path.join(__dirname, '..', 'data', 'test.csv')
-    console.log('Loading coin data from: ' + dataPath + '...')
-    fs.createReadStream(dataPath)
+    const matrixAndFeesPath = path.join(__dirname, '..', dataPath, matrixAndFeesFile)
+    fs.createReadStream(matrixAndFeesPath)
+      .pipe(csv())
+      .on('data', (data) => {
+        ExchangesService.ExchangesService.setMoveTimesTakerFeesAndRouter(data)
+      })
+      .on('end', () => console.log(`Successfully parsed matrix and taker fees.`)
+      )
+    const coinDataPath = path.join(__dirname, '..', dataPath, coinDataTestFile)
+    console.log('Loading coin data from: ' + coinDataPath + '...')
+    fs.createReadStream(coinDataPath)
       .pipe(csv())
       .on('data', (data) => {
         if (!!data[APPROVED_TOKENS_COLUMNS.SYMBOL_COLUMN] && data[APPROVED_TOKENS_COLUMNS.IS_DISABLED_COLUMN] === BscService.NO) {
