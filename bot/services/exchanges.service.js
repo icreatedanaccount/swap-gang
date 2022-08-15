@@ -69,7 +69,7 @@ class ExchangesService {
       // First iterate thru non-chain specific currencies
       const symbolToStateMap = new Map(
         currencies.filter(
-          currency => !Object.keys(currency)?.[0]?.includes('-')
+          currency => currency != null && !Object.keys(currency)?.[0]?.includes('-')
         ).map(currency => [Object.keys(currency)[0] + ExchangesService.SYMBOL_SUFFIX, currency[Object.keys(currency)[0]]]))
       // Set BEP20-specific tokens and overwrite from symbolToStateMap
       currencies.filter(currency => Object.keys(currency)?.[0]?.includes('-BEP20')).forEach(currency => {
