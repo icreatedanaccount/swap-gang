@@ -125,7 +125,7 @@ function main () {
  */
 function printBannerAndWelcomeMessage (rendered) {
   console.log(rendered)
-  console.log('Now with "from" and "to"!')
+  console.log('Bonjour!')
   console.log('--------------------')
   console.log('')
 }
