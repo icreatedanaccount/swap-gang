@@ -19,7 +19,7 @@ const DISCORDBOTLIB = require('./discord/discord-bot')
 const NodeCache = require('node-cache')
 const Image = require('ascii-art-image')
 const Table = require('cli-table')
-const TokenInfo = require('./models/token-info')
+const UniSwapSwap = require('./models/uniswap-swap')
 const TokenOrdersFactory = require('./models/token-orders.factory')
 const BitmartOrdersService = require('./lib/bitmart/bitmart-orders.service')
 const LBankOrdersService = require('./lib/lbank/lbank-orders.service')
@@ -211,7 +211,7 @@ function printTokensTable (tokens, maxTokens = 20) {
  * Gets profitable tokens.
  * @param tokens
  * @param threshold
- * @return {TokenInfo[]}
+ * @return {UniSwapSwap[]}
  */
 function getProfitableTokens (tokens, threshold = Number(process.env.PROFIT_THRESHOLD)) {
   return tokens.filter(token => !!token && token.isProfitableAndRatioProfitable(threshold))
@@ -221,7 +221,7 @@ function getProfitableTokens (tokens, threshold = Number(process.env.PROFIT_THRE
  * Gets forward profitable tokens using a profit threshold and token ratios.
  * @param tokens
  * @param threshold
- * @return {TokenInfo[]}
+ * @return {UniSwapSwap[]}
  */
 function getForwardProfitableMovableTokens (tokens, threshold = Number(process.env.PROFIT_THRESHOLD)) {
   return tokens.filter(token => !!token &&
@@ -234,7 +234,7 @@ function getForwardProfitableMovableTokens (tokens, threshold = Number(process.e
  * Gets reverse profitable tokens using a profit threshold and token ratios.
  * @param tokens
  * @param threshold
- * @return {TokenInfo[]}
+ * @return {UniSwapSwap[]}
  */
 function getReverseProfitableMovableTokens (tokens, threshold = Number(process.env.PROFIT_THRESHOLD)) {
   return tokens.filter(token => !!token &&
@@ -454,18 +454,18 @@ async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
 }
 
 /**
- * Create and return a {EXCHANGES.Exchange.BITMART} TokenInfo
+ * Create and return a {EXCHANGES.Exchange.BITMART} UniSwapSwap
  * @param pancakePrice
  * @param pancakeBnbLiquidity
  * @param tokenConfig {TokenConfiguration}
  * @param symbolSuffix
- * @return {Promise<TokenInfo>}
+ * @return {Promise<UniSwapSwap>}
  */
 function getBitmartTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   const exchange = EXCHANGES.Exchanges.BITMART
   const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, EXCHANGES.Exchanges.BITMART) + '_' + 'USDT'
   try {
-    return new TokenInfo.TokenInfo(
+    return new UniSwapSwap.UniSwapSwap(
       tokenConfig.symbol,
       tokenConfig.blockchain,
       pancakePrice,
@@ -484,12 +484,12 @@ function getBitmartTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, sy
 }
 
 /**
- * Create and return a {EXCHANGES.Exchange.HOTBIT} TokenInfo
+ * Create and return a {EXCHANGES.Exchange.HOTBIT} UniSwapSwap
  * @param pancakePrice
  * @param pancakeBnbLiquidity
  * @param tokenConfig {TokenConfiguration}
  * @param symbolSuffix
- * @return {Promise<TokenInfo>}
+ * @return {Promise<UniSwapSwap>}
  */
 async function getHotbitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   const exchange = EXCHANGES.Exchanges.HOTBIT
@@ -501,7 +501,7 @@ async function getHotbitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
   catch (e) {
     handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
   }
-  return new TokenInfo.TokenInfo(
+  return new UniSwapSwap.UniSwapSwap(
     tokenConfig.symbol,
     tokenConfig.blockchain,
     pancakePrice,
@@ -515,19 +515,19 @@ async function getHotbitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
 }
 
 /**
- * Create and return a {EXCHANGES.Exchange.LBANK} TokenInfo
+ * Create and return a {EXCHANGES.Exchange.LBANK} UniSwapSwap
  * @param pancakePrice
  * @param pancakeBnbLiquidity
  * @param tokenConfig {TokenConfiguration}
  * @param symbolSuffix
- * @return {Promise<TokenInfo>}
+ * @return {Promise<UniSwapSwap>}
  */
 function getLbankTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   const exchange = EXCHANGES.Exchanges.LBANK
   const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_USDT'
   const currencyState = exchangeService.getExchangeCurrencyState(exchange, exchangeSpecificSymbol)
   try {
-    return new TokenInfo.TokenInfo(
+    return new UniSwapSwap.UniSwapSwap(
       tokenConfig.symbol,
       tokenConfig.blockchain,
       pancakePrice,
@@ -547,12 +547,12 @@ function getLbankTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symb
 }
 
 /**
- * Create and return a {EXCHANGES.Exchange.GATEIO} TokenInfo
+ * Create and return a {EXCHANGES.Exchange.GATEIO} UniSwapSwap
  * @param pancakePrice
  * @param pancakeBnbLiquidity
  * @param tokenConfig {TokenConfiguration}
  * @param symbolSuffix
- * @return {Promise<TokenInfo>}
+ * @return {Promise<UniSwapSwap>}
  */
 async function getGateIOTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   const exchange = EXCHANGES.Exchanges.GATEIO
@@ -565,7 +565,7 @@ async function getGateIOTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
   catch (e) {
     handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
   }
-  return new TokenInfo.TokenInfo(
+  return new UniSwapSwap.UniSwapSwap(
     tokenConfig.symbol,
     tokenConfig.blockchain,
     pancakePrice,
@@ -581,12 +581,12 @@ async function getGateIOTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
 }
 
 /**
- * Create and return a {EXCHANGES.Exchange.LATOKEN} TokenInfo
+ * Create and return a {EXCHANGES.Exchange.LATOKEN} UniSwapSwap
  * @param pancakePrice
  * @param pancakeBnbLiquidity
  * @param tokenConfig {TokenConfiguration}
  * @param symbolSuffix
- * @return {Promise<TokenInfo>}
+ * @return {Promise<UniSwapSwap>}
  */
 async function getLaTokenTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   const exchange = EXCHANGES.Exchanges.LATOKEN
@@ -598,7 +598,7 @@ async function getLaTokenTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConf
   catch (e) {
     handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
   }
-  return new TokenInfo.TokenInfo(
+  return new UniSwapSwap.UniSwapSwap(
     tokenConfig.symbol,
     tokenConfig.blockchain,
     pancakePrice,
@@ -612,18 +612,18 @@ async function getLaTokenTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConf
 }
 
 /**
- * Create and return a {EXCHANGES.Exchange.MANDALA} TokenInfo
+ * Create and return a {EXCHANGES.Exchange.MANDALA} UniSwapSwap
  * @param pancakePrice
  * @param pancakeBnbLiquidity
  * @param tokenConfig {TokenConfiguration}
  * @param symbolSuffix
- * @return {Promise<TokenInfo>}
+ * @return {Promise<UniSwapSwap>}
  */
 function getMandalaTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   const exchange = EXCHANGES.Exchanges.MANDALA
   const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_' + symbolSuffix
   try {
-    return new TokenInfo.TokenInfo(
+    return new UniSwapSwap.UniSwapSwap(
       tokenConfig.symbol,
       tokenConfig.blockchain,
       pancakePrice,
@@ -642,12 +642,12 @@ function getMandalaTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, sy
 }
 
 /**
- * Create and return a {EXCHANGES.Exchange.WHITEBIT} TokenInfo
+ * Create and return a {EXCHANGES.Exchange.WHITEBIT} UniSwapSwap
  * @param pancakePrice
  * @param pancakeBnbLiquidity
  * @param tokenConfig {TokenConfiguration}
  * @param symbolSuffix
- * @return {Promise<TokenInfo>}
+ * @return {Promise<UniSwapSwap>}
  */
 async function getWhiteBitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   const exchange = EXCHANGES.Exchanges.WHITEBIT
@@ -660,7 +660,7 @@ async function getWhiteBitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenCon
   catch (e) {
     handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
   }
-  return new TokenInfo.TokenInfo(
+  return new UniSwapSwap.UniSwapSwap(
     tokenConfig.symbol,
     tokenConfig.blockchain,
     pancakePrice,
@@ -676,19 +676,19 @@ async function getWhiteBitTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenCon
 }
 
 /**
- * Create and return a {EXCHANGES.Exchange.MEXC} TokenInfo
+ * Create and return a {EXCHANGES.Exchange.MEXC} UniSwapSwap
  * @param pancakePrice
  * @param pancakeBnbLiquidity
  * @param tokenConfig {TokenConfiguration}
  * @param symbolSuffix
- * @return {Promise<TokenInfo>}
+ * @return {Promise<UniSwapSwap>}
  */
 function getMEXCTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   const exchange = EXCHANGES.Exchanges.MEXC
   const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_' + symbolSuffix
   const currencyState = exchangeService.getExchangeCurrencyState(exchange, exchangeSpecificSymbol)
   try {
-    return new TokenInfo.TokenInfo(
+    return new UniSwapSwap.UniSwapSwap(
       tokenConfig.symbol,
       tokenConfig.blockchain,
       pancakePrice,
@@ -709,19 +709,19 @@ function getMEXCTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbo
 }
 
 /**
- * Create and return a {EXCHANGES.Exchange.XT} TokenInfo
+ * Create and return a {EXCHANGES.Exchange.XT} UniSwapSwap
  * @param pancakePrice
  * @param pancakeBnbLiquidity
  * @param tokenConfig {TokenConfiguration}
  * @param symbolSuffix
- * @return {Promise<TokenInfo>}
+ * @return {Promise<UniSwapSwap>}
  */
 function getXTTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   const exchange = EXCHANGES.Exchanges.XT
   const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_' + symbolSuffix
   const currencyState = exchangeService.getExchangeCurrencyState(exchange, exchangeSpecificSymbol)
   try {
-    return new TokenInfo.TokenInfo(
+    return new UniSwapSwap.UniSwapSwap(
       tokenConfig.symbol,
       tokenConfig.blockchain,
       pancakePrice,
@@ -741,19 +741,19 @@ function getXTTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolS
 }
 
 /**
- * Create and return a {EXCHANGES.Exchange.DIGIFINEX} TokenInfo
+ * Create and return a {EXCHANGES.Exchange.DIGIFINEX} UniSwapSwap
  * @param pancakePrice
  * @param pancakeBnbLiquidity
  * @param tokenConfig {TokenConfiguration}
  * @param symbolSuffix
- * @return {Promise<TokenInfo>}
+ * @return {Promise<UniSwapSwap>}
  */
 function getDigifinexTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   const exchange = EXCHANGES.Exchanges.DIGIFINEX
   const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_' + symbolSuffix
   const currencyState = exchangeService.getExchangeCurrencyState(exchange, exchangeSpecificSymbol)
   try {
-    return new TokenInfo.TokenInfo(
+    return new UniSwapSwap.UniSwapSwap(
       tokenConfig.symbol,
       tokenConfig.blockchain,
       pancakePrice,
@@ -775,18 +775,18 @@ function getDigifinexTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, 
 }
 
 /**
- * Create and return a {EXCHANGES.Exchange.HOO} TokenInfo
+ * Create and return a {EXCHANGES.Exchange.HOO} UniSwapSwap
  * @param pancakePrice
  * @param pancakeBnbLiquidity
  * @param tokenConfig {TokenConfiguration}
  * @param symbolSuffix
- * @return {Promise<TokenInfo>}
+ * @return {Promise<UniSwapSwap>}
  */
 function getHooTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   const exchange = EXCHANGES.Exchanges.HOO
   const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_' + symbolSuffix
   try {
-    return new TokenInfo.TokenInfo(
+    return new UniSwapSwap.UniSwapSwap(
       tokenConfig.symbol,
       tokenConfig.blockchain,
       pancakePrice,
@@ -806,12 +806,12 @@ function getHooTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbol
 }
 
 /**
- * Create and return a {EXCHANGES.Exchange.BITRUE} TokenInfo
+ * Create and return a {EXCHANGES.Exchange.BITRUE} UniSwapSwap
  * @param pancakePrice
  * @param pancakeBnbLiquidity
  * @param tokenConfig {TokenConfiguration}
  * @param symbolSuffix
- * @return {Promise<TokenInfo>}
+ * @return {Promise<UniSwapSwap>}
  */
 async function getBitrueTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
   const exchange = EXCHANGES.Exchanges.BITRUE
@@ -825,7 +825,7 @@ async function getBitrueTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfi
   catch (e) {
     handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
   }
-  return new TokenInfo.TokenInfo(
+  return new UniSwapSwap.UniSwapSwap(
     tokenConfig.symbol,
     tokenConfig.blockchain,
     pancakePrice,

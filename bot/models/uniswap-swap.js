@@ -1,6 +1,5 @@
 'use strict'
-
-const colors = require('colors')
+const Swap = require('./swap')
 const FORWARD_SWAP_RATIOS = require('./forward-swap-ratios')
 const REVERSE_SWAP_RATIOS = require('./reverse-swap-ratios')
 const BigNumber = require('../lib/bignumber')
@@ -13,13 +12,10 @@ const TOKEN_ORDERS = require('./token-orders')
 const EXCHANGES = require('./exchanges')
 const SWAP_TYPES = require('./swap-types')
 
-class TokenInfo {
+class UniSwapSwap extends Swap.Swap {
 
   static FORWARD_TIMES_MOVED = 3
   static REVERSE_TIMES_MOVED = 2
-  static ENABLED = 'ENABLED'
-  static DISABLED = 'DISABLED'
-  static UNKNOWN = '?'
   static PANCAKE_SWAP = 'Pancake'
 
   constructor (symbol,
@@ -32,33 +28,15 @@ class TokenInfo {
                exchange,
                withdrawFeesInTokens,
                withdrawFeesInTokensPercentage) {
-    this.symbolShort = symbol
-    this.symbol = symbol + '_USDT'
-    this.blockchain = blockchain
+    super(symbol, blockchain, tax, currencyInfo, withdrawFeesInTokens, withdrawFeesInTokensPercentage)
     this.pancakePrice = pancakePrice
     this.pancakeBnbLiquidity = pancakeBnbLiquidity
     this.bestAskPrice = orders != null ? orders.getBestSellOrderPrice() : NaN
     this.orders = orders
     this.exchange = exchange
 
-    if (currencyInfo != null) {
-      this.withdrawEnabled = currencyInfo.withdraw_enabled
-      this.depositEnabled = currencyInfo.deposit_enabled
-    }
-
     // FEES & TAXES
-    this.tax = tax
-    this.afterTaxRate = 1 - this.tax
-    this.inverseAfterTaxRate = 1 / this.afterTaxRate
-    this.forwardFeesBuyingWithUSD = undefined
-    this.forwardFeesSellingOnExchange = undefined
-    if (withdrawFeesInTokens != null) {
-      this.withdrawFeesInTokens = withdrawFeesInTokens
-    }
-    else if (withdrawFeesInTokensPercentage != null) {
-      this.withdrawFeesInTokensPercentage = withdrawFeesInTokensPercentage
-    }
-    else {
+    if (withdrawFeesInTokens == null && withdrawFeesInTokensPercentage == null) {
       if (this.exchange === EXCHANGES.Exchanges.BITMART) {
         this.withdrawFeesInTokens = BM_WITHDRAW_FEES.bitmartFees.has(this.symbolShort) ? BM_WITHDRAW_FEES.bitmartFees.get(this.symbolShort) : 0
       } else if (this.exchange === EXCHANGES.Exchanges.HOTBIT) {
@@ -120,15 +98,15 @@ class TokenInfo {
   toArray () {
     const isProfitable = this.isForwardProfitable() && this.isForwardRatioProfitable()
     const isReverseProfitable = this.isReverseProfitable() && this.isReverseRatioProfitable()
-    const swapType = TokenInfo.getSwapType(isProfitable, isReverseProfitable)
+    const swapType = UniSwapSwap.getSwapType(isProfitable, isReverseProfitable)
     let from, to = SWAP_TYPES.SwapTypes.NONE
     if (swapType === SWAP_TYPES.SwapTypes.FORWARD) {
-      from = TokenInfo.PANCAKE_SWAP
+      from = UniSwapSwap.PANCAKE_SWAP
       to = this.exchange
     }
     else {
       from = this.exchange
-      to = TokenInfo.PANCAKE_SWAP
+      to = UniSwapSwap.PANCAKE_SWAP
     }
 
     return [
@@ -148,25 +126,7 @@ class TokenInfo {
       this.getProfit(isProfitable, isReverseProfitable),
       this.getProfitRatio(isProfitable, isReverseProfitable),
       this.getMovableValue(isProfitable, isReverseProfitable)
-    ].map(cell => TokenInfo.applyColors(cell, isProfitable, isReverseProfitable))
-  }
-
-  /**
-   * Applies colors when profitable/reverse.
-   * @param value
-   * @param isProfitable
-   * @param isReverseProfitable
-   */
-  static applyColors (value, isProfitable, isReverseProfitable) {
-    if (isProfitable) {
-      return colors.green(value)
-    }
-    else if (isReverseProfitable) {
-      return colors.blue(value)
-    }
-    else {
-      return value
-    }
+    ].map(cell => Swap.Swap.applyColors(cell, isProfitable, isReverseProfitable))
   }
 
   /**
@@ -229,7 +189,7 @@ class TokenInfo {
       const profitableBuyOrders = this.orders.getProfitableBuyOrders(this.minBidPrice)
       this.forwardProfitableVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersVolume(this.minBidPrice, profitableBuyOrders))
       this.forwardProfitableUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersUSDVolume(this.minBidPrice, profitableBuyOrders))
-      this.forwardTokensBoughtOnPancake = this.forwardProfitableVolume.multipliedBy(Math.pow(this.inverseAfterTaxRate, TokenInfo.FORWARD_TIMES_MOVED))
+      this.forwardTokensBoughtOnPancake = this.forwardProfitableVolume.multipliedBy(Math.pow(this.inverseAfterTaxRate, UniSwapSwap.FORWARD_TIMES_MOVED))
       this.forwardPancakeUSDValue = this.pancakePrice.multipliedBy(this.forwardTokensBoughtOnPancake)
       // Fees calculations
       this.forwardFeesBuyingWithUSD = this.forwardPancakeUSDValue.multipliedBy(0.5 / 100)
@@ -254,7 +214,7 @@ class TokenInfo {
       const profitableSellOrders = this.orders.getProfitableSellOrders(this.maxAskPrice)
       this.reverseProfitableVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersVolume(this.maxAskPrice, profitableSellOrders))
       this.reverseProfitableUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersUSDVolume(this.maxAskPrice, profitableSellOrders))
-      this.reverseTokensSoldOnPancake = this.reverseProfitableVolume.multipliedBy(Math.pow(this.inverseAfterTaxRate, TokenInfo.REVERSE_TIMES_MOVED))
+      this.reverseTokensSoldOnPancake = this.reverseProfitableVolume.multipliedBy(Math.pow(this.inverseAfterTaxRate, UniSwapSwap.REVERSE_TIMES_MOVED))
       this.reversePancakeUSDValue = this.pancakePrice.multipliedBy(this.reverseTokensSoldOnPancake)
       // Fees calculations
       if (this.withdrawFeesInTokensPercentage != null) {
@@ -459,31 +419,31 @@ ${maxAskPrice}`
   getMovableValue (isProfitable, isReverseProfitable) {
     if (isProfitable) {
       if (this.depositEnabled === true) {
-        return TokenInfo.ENABLED
+        return UniSwapSwap.ENABLED
       }
       else if (this.depositEnabled === false) {
-        return TokenInfo.DISABLED
+        return UniSwapSwap.DISABLED
       }
       else {
-        return TokenInfo.UNKNOWN
+        return UniSwapSwap.UNKNOWN
       }
     }
     else if (isReverseProfitable) {
       if (this.withdrawEnabled === true) {
-        return TokenInfo.ENABLED
+        return UniSwapSwap.ENABLED
       }
       else if (this.withdrawEnabled === false) {
-        return TokenInfo.DISABLED
+        return UniSwapSwap.DISABLED
       }
       else {
-        return TokenInfo.UNKNOWN
+        return UniSwapSwap.UNKNOWN
       }
     }
     else {
       return 'D:' + (
-        this.depositEnabled != null ? this.depositEnabled : TokenInfo.UNKNOWN
+        this.depositEnabled != null ? this.depositEnabled : UniSwapSwap.UNKNOWN
       )  + ',W:' + (
-        this.withdrawEnabled != null ? this.withdrawEnabled : TokenInfo.UNKNOWN
+        this.withdrawEnabled != null ? this.withdrawEnabled : UniSwapSwap.UNKNOWN
       )
     }
   }
@@ -517,7 +477,7 @@ ${maxAskPrice}`
    */
   formatDepositEnabled () {
     if (this.depositEnabled == null) {
-      return TokenInfo.UNKNOWN
+      return UniSwapSwap.UNKNOWN
     }
     else {
       return this.depositEnabled ? 'Enabled' : 'Disabled'
@@ -530,7 +490,7 @@ ${maxAskPrice}`
    */
   formatWithdrawEnabled () {
     if (this.withdrawEnabled == null) {
-      return TokenInfo.UNKNOWN
+      return UniSwapSwap.UNKNOWN
     }
     else {
       return this.withdrawEnabled ? 'Enabled' : 'Disabled'
@@ -555,4 +515,4 @@ ${maxAskPrice}`
   }
 }
 
-module.exports.TokenInfo = TokenInfo
+module.exports.UniswapTokenInfo = UniSwapSwap
