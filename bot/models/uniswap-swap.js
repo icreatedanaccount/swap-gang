@@ -515,4 +515,4 @@ ${maxAskPrice}`
   }
 }
 
-module.exports.UniswapTokenInfo = UniSwapSwap
+module.exports.UniSwapSwap = UniSwapSwap
