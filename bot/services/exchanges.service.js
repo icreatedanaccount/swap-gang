@@ -35,57 +35,69 @@ class ExchangesService {
 
     // DIGIFINEX
     DigifinexApi.DigifinexApi.getCurrencies().then(currencies => {
-      const symbolToStateMap = new Map(currencies.map(currency => [currency?.currency + ExchangesService.SYMBOL_SUFFIX, currency]))
-      this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.DIGIFINEX, symbolToStateMap)
+      if (currencies != null) {
+        const symbolToStateMap = new Map(currencies.map(currency => [currency?.currency + ExchangesService.SYMBOL_SUFFIX, currency]))
+        this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.DIGIFINEX, symbolToStateMap)
+      }
     })
 
     // LBANK
     LBankApi.LBankApi.getCurrencies().then(currencies => {
-      const bscCurrencies = currencies.filter(currency => currency.chain === 'bep20(bsc)')
-      const symbolToStateMap = new Map(bscCurrencies.map(currency => [currency?.assetCode?.toUpperCase() + ExchangesService.SYMBOL_SUFFIX, currency]))
-      this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.LBANK, symbolToStateMap)
+      if (currencies != null) {
+        const bscCurrencies = currencies.filter(currency => currency.chain === 'bep20(bsc)')
+        const symbolToStateMap = new Map(bscCurrencies.map(currency => [currency?.assetCode?.toUpperCase() + ExchangesService.SYMBOL_SUFFIX, currency]))
+        this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.LBANK, symbolToStateMap)
+      }
     })
 
     // MEXC
     MexcApi.MexcApi.getCurrencies().then(currencies => {
-      const bscCurrencies = currencies.filter(
-        currency => currency != null && currency.coins.filter(coin => coin.chain === 'BEP20(BSC)').length === 1
-      ).map(currency => ({...currency, ...currency.coins.find(coin => coin.chain === 'BEP20(BSC)')}))
-      const symbolToStateMap = new Map(bscCurrencies.map(currency => [currency?.currency + ExchangesService.SYMBOL_SUFFIX, currency]))
-      this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.MEXC, symbolToStateMap)
+      if (currencies != null) {
+        const bscCurrencies = currencies.filter(
+          currency => currency != null && currency.coins.filter(coin => coin.chain === 'BEP20(BSC)').length === 1
+        ).map(currency => ({...currency, ...currency.coins.find(coin => coin.chain === 'BEP20(BSC)')}))
+        const symbolToStateMap = new Map(bscCurrencies.map(currency => [currency?.currency + ExchangesService.SYMBOL_SUFFIX, currency]))
+        this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.MEXC, symbolToStateMap)
+      }
     })
 
     // GATEIO
     GateIOApi.GateIOApi.getCurrencies().then(currencies => {
-      const bscCurrencies = currencies.filter(currency => currency != null && currency.currency != null && currency.chain === 'BSC')
-      const symbolToStateMap = new Map(bscCurrencies.map(currency =>
-        // Some currencies include '_BSC', strip and replace with '_USDT'
-        [(currency.currency.includes('_') ? currency.currency.split('_')[0] : currency.currency) + ExchangesService.SYMBOL_SUFFIX, currency]))
-      this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.GATEIO, symbolToStateMap)
+      if (currencies != null) {
+        const bscCurrencies = currencies.filter(currency => currency != null && currency.currency != null && currency.chain === 'BSC')
+        const symbolToStateMap = new Map(bscCurrencies.map(currency =>
+          // Some currencies include '_BSC', strip and replace with '_USDT'
+          [(currency.currency.includes('_') ? currency.currency.split('_')[0] : currency.currency) + ExchangesService.SYMBOL_SUFFIX, currency]))
+        this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.GATEIO, symbolToStateMap)
+      }
     })
 
     // XT
     XtApi.XtApi.getCurrencies().then(currencies => {
-      // First iterate thru non-chain specific currencies
-      const symbolToStateMap = new Map(
-        currencies.filter(
-          currency => currency != null && !Object.keys(currency)?.[0]?.includes('-')
-        ).map(currency => [Object.keys(currency)[0] + ExchangesService.SYMBOL_SUFFIX, currency[Object.keys(currency)[0]]]))
-      // Set BEP20-specific tokens and overwrite from symbolToStateMap
-      currencies.filter(currency => Object.keys(currency)?.[0]?.includes('-BEP20')).forEach(currency => {
-        const symbolWithSuffix = Object.keys(currency)[0].replace('-BEP20', ExchangesService.SYMBOL_SUFFIX)
-        symbolToStateMap.set(symbolWithSuffix, currency[Object.keys(currency)[0]])
-      })
-      this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.XT, symbolToStateMap)
+      if (currencies != null) {
+        // First iterate thru non-chain specific currencies
+        const symbolToStateMap = new Map(
+          currencies.filter(
+            currency => currency != null && !Object.keys(currency)?.[0]?.includes('-')
+          ).map(currency => [Object.keys(currency)[0] + ExchangesService.SYMBOL_SUFFIX, currency[Object.keys(currency)[0]]]))
+        // Set BEP20-specific tokens and overwrite from symbolToStateMap
+        currencies.filter(currency => Object.keys(currency)?.[0]?.includes('-BEP20')).forEach(currency => {
+          const symbolWithSuffix = Object.keys(currency)[0].replace('-BEP20', ExchangesService.SYMBOL_SUFFIX)
+          symbolToStateMap.set(symbolWithSuffix, currency[Object.keys(currency)[0]])
+        })
+        this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.XT, symbolToStateMap)
+      }
     })
 
     // Whitebit
     WhitebitApi.WhiteBitApi.getCurrencies().then(currencies => {
-      const symbolToStateMap = new Map()
-      for (const [key, value] of Object.entries(currencies)) {
-        symbolToStateMap.set(key + ExchangesService.SYMBOL_SUFFIX, value)
+      if (currencies != null) {
+        const symbolToStateMap = new Map()
+        for (const [key, value] of Object.entries(currencies)) {
+          symbolToStateMap.set(key + ExchangesService.SYMBOL_SUFFIX, value)
+        }
+        this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.WHITEBIT, symbolToStateMap)
       }
-      this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.WHITEBIT, symbolToStateMap)
     })
 
     // Bitrue
