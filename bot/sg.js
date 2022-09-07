@@ -11,7 +11,6 @@ const MEXCWS = require('./lib/mexc/websocket-client')
 const XTWS = require('./lib/xt/websocket-client')
 const DIGIFINEXWS = require('./lib/digifinex/websocket-client')
 const MANDALAWS = require('./lib/mandala/mandala-websocket-client')
-const HOOWS = require('./lib/hoo/websocket-client')
 
 // OTHER LIBRARIES AND MODELS
 const EXCHANGES = require('./models/exchanges')
@@ -70,10 +69,6 @@ const mandalaOrdersService = new MandalaOrderService.MandalaOrdersService()
 const digifinexWebSocket = new DIGIFINEXWS.DigifinexWebSocketClient()
 const digifinexOrdersService = new PartialOrdersService.PartialOrdersService()
 
-// HOO
-const hooWebSocket = new HOOWS.HooWebSocketClient()
-const hooOrdersService = new PartialOrdersService.PartialOrdersService()
-
 // CHAIN
 let chainService = new ChainService.BscService(process.env.SHEET_ID)
 let tokenConfigurations = []
@@ -112,7 +107,6 @@ function main () {
       initXtWebSocketStream()
       initDigifinexWebSocketStream()
       initMandalaWebSocketStream()
-      initHooWebSocketStream()
       initServices(() => isInitialized = true)
     })
   })
@@ -368,23 +362,6 @@ function initMandalaWebSocketStream () {
 }
 
 /**
- * Initializes the Hoo web socket stream to fetch order books.
- */
-function initHooWebSocketStream () {
-  const exchange = EXCHANGES.Exchanges.HOO
-  hooWebSocket.subscribeOrders(
-    process.env.HOO_CLIENT_ID,
-    process.env.HOO_API_KEY,
-    tokenConfigurations
-      .filter(token => token.exchanges.includes(exchange))
-      .map(token => token.symbol),
-    (orders) => hooOrdersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)),
-    (symbol) => discordBotEnabled ?
-      discordBot.sendUnlistedNotification(symbol, exchange) : null
-  )
-}
-
-/**
  * Initializes caches.
  */
 function initNotificationCaches () {
@@ -446,9 +423,6 @@ async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.BITRUE)) {
     tokenInformation.push(await getBitrueTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
-  }
-  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.HOO)) {
-    tokenInformation.push(getHooTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
   }
   return tokenInformation
 }
@@ -768,37 +742,6 @@ function getDigifinexTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, 
       exchange,
       null,
       currencyState['withdraw_fee_rate'])
-  }
-  catch (e) {
-    handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
-  }
-}
-
-/**
- * Create and return a {EXCHANGES.Exchange.HOO} UniSwapSwap
- * @param pancakePrice
- * @param pancakeBnbLiquidity
- * @param tokenConfig {TokenConfiguration}
- * @param symbolSuffix
- * @return {Promise<UniSwapSwap>}
- */
-function getHooTokenInfo (pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix) {
-  const exchange = EXCHANGES.Exchanges.HOO
-  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange) + '_' + symbolSuffix
-  try {
-    return new UniSwapSwap.UniSwapSwap(
-      tokenConfig.symbol,
-      tokenConfig.blockchain,
-      pancakePrice,
-      pancakeBnbLiquidity,
-      tokenConfig.tax,
-      digifinexOrdersService.getOrders(exchangeSpecificSymbol),
-      {
-        withdraw_enabled:
-          tokenConfig.disabledReverseExchanges.includes(exchange) ? false : null,
-        deposit_enabled: null
-      },
-      exchange)
   }
   catch (e) {
     handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)

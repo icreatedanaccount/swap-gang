@@ -316,9 +316,6 @@ class BscService {
     if (coin[APPROVED_TOKENS_COLUMNS.IS_BITRUE_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.BITRUE)
     }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_HOO_EXCHANGE_COLUMN] === BscService.YES) {
-      exchanges.push(EXCHANGES.Exchanges.HOO)
-    }
     this.symbolExchanges.set(symbol, exchanges)
   }
 
