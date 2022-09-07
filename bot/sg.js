@@ -119,7 +119,7 @@ function main () {
  */
 function printBannerAndWelcomeMessage (rendered) {
   console.log(rendered)
-  console.log('Bonjour!')
+  console.log('R.I.P. HOO')
   console.log('--------------------')
   console.log('')
 }
