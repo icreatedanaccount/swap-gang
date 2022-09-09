@@ -439,7 +439,7 @@ async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.BITRUE)) {
     const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, EXCHANGES.Exchanges.BITRUE) + symbolSuffix
-    const bitTrueOrders = await getAsyncTokenOrders(whiteBitApi, tokenConfig, EXCHANGES.Exchanges.BITRUE, exchangeSpecificSymbol)
+    const bitTrueOrders = await getAsyncTokenOrders(BITRUELIB.BitTrueApi, tokenConfig, EXCHANGES.Exchanges.BITRUE, exchangeSpecificSymbol)
     tokenInformation.push(getBitrueTokenInfo(EXCHANGES.Exchanges.BITRUE, pancakePrice, bitTrueOrders, pancakeBnbLiquidity, tokenConfig, symbolSuffix, exchangeSpecificSymbol))
   }
   return tokenInformation
