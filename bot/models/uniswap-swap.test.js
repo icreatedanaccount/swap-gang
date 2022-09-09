@@ -1,5 +1,5 @@
 const TOKENORDERS = require('./token-orders')
-const {UniswapTokenInfo} = require('./uniswap-swap')
+const UniswapTokenInfo = require('./uniswap-swap')
 const BigNumber = require('../lib/bignumber');
 const EXCHANGES = require('./exchanges');
 
@@ -42,7 +42,7 @@ describe('UniSwap Swap', () => {
     ]
   }
 
-  const TOKEN = new UniswapTokenInfo(
+  const TOKEN = new UniswapTokenInfo.UniSwapSwap(
     'PORNROCKET',
     'BSC',
     new BigNumber(5),
