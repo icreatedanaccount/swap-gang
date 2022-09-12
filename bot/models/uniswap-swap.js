@@ -87,12 +87,6 @@ class UniSwapSwap extends Swap.Swap {
       this.computeReverseSwapVolumeProfit()
       this.computeForwardSwapVolumeProfit()
     }
-
-    // Destroy orders
-    if (this.orders != null) {
-      this.orders.destroy()
-      this.orders = undefined
-    }
   }
 
   toArray () {

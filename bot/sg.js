@@ -375,7 +375,7 @@ function initNotificationCaches () {
  * Gets token information using a {TokenConfiguration} object.
  * @param tokenConfig {TokenConfiguration}
  * @param symbolSuffix
- * @return {Promise<Array<TokenInfo>>}
+ * @return {Promise<Array<UniSwapSwap>>}
  */
 async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
   let pancakePrice = NaN
@@ -395,13 +395,18 @@ async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
     tokenInformation.push(getBitmartTokenInfo(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.HOTBIT)) {
-    const hotbitOrders = await getAsyncTokenOrders(
-      hotbitApi,
-      tokenConfig,
+    tokenInformation.push(getHotbitUniSwapSwap(
       EXCHANGES.Exchanges.HOTBIT,
-      ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, EXCHANGES.Exchanges.HOTBIT) + '/USDT'
-    )
-    tokenInformation.push(getHotbitUniSwapSwap(EXCHANGES.Exchanges.HOTBIT, pancakePrice, hotbitOrders, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
+      pancakePrice,
+      await getAsyncTokenOrders(
+        hotbitApi,
+        tokenConfig,
+        EXCHANGES.Exchanges.HOTBIT,
+        ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, EXCHANGES.Exchanges.HOTBIT) + '/USDT'
+      ),
+      pancakeBnbLiquidity,
+      tokenConfig,
+      symbolSuffix))
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.LBANK)) {
     tokenInformation.push(getLbankUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
@@ -412,21 +417,34 @@ async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
     tokenInformation.push(getGateIOUniSwapSwap(EXCHANGES.Exchanges.GATEIO, pancakePrice, gateOrders, pancakeBnbLiquidity, tokenConfig, symbolSuffix, exchangeSpecificSymbol))
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.LATOKEN)) {
-    const latokenOrders = await getAsyncTokenOrders(
-      latokenApi,
-      tokenConfig,
+    tokenInformation.push(getLaTokenUniSwapSwap(
       EXCHANGES.Exchanges.LATOKEN,
-      ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, EXCHANGES.Exchanges.LATOKEN) + '_' + symbolSuffix
+      pancakePrice,
+      await getAsyncTokenOrders(
+        latokenApi,
+        tokenConfig,
+        EXCHANGES.Exchanges.LATOKEN,
+        ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, EXCHANGES.Exchanges.LATOKEN) + '_' + symbolSuffix
+      ),
+      pancakeBnbLiquidity,
+      tokenConfig,
+      symbolSuffix)
     )
-    tokenInformation.push(getLaTokenUniSwapSwap(EXCHANGES.Exchanges.LATOKEN, pancakePrice, latokenOrders, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.MANDALA)) {
     tokenInformation.push(getMandalaUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.WHITEBIT)) {
     const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, EXCHANGES.Exchanges.WHITEBIT) + '_' + symbolSuffix
-    const whitebitOrders = await getAsyncTokenOrders(whiteBitApi, tokenConfig, EXCHANGES.Exchanges.WHITEBIT, exchangeSpecificSymbol)
-    tokenInformation.push(getWhiteBitUniSwapSwap(EXCHANGES.Exchanges.WHITEBIT, pancakePrice, whitebitOrders, pancakeBnbLiquidity, tokenConfig, symbolSuffix, exchangeSpecificSymbol))
+    tokenInformation.push(getWhiteBitUniSwapSwap(
+      EXCHANGES.Exchanges.WHITEBIT,
+      pancakePrice,
+      await getAsyncTokenOrders(whiteBitApi, tokenConfig, EXCHANGES.Exchanges.WHITEBIT, exchangeSpecificSymbol),
+      pancakeBnbLiquidity,
+      tokenConfig,
+      symbolSuffix,
+      exchangeSpecificSymbol)
+    )
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.MEXC)) {
     tokenInformation.push(getMEXCUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig, symbolSuffix))
@@ -439,8 +457,14 @@ async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.BITRUE)) {
     const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, EXCHANGES.Exchanges.BITRUE) + symbolSuffix
-    const bitTrueOrders = await getAsyncTokenOrders(BITRUELIB.BitTrueApi, tokenConfig, EXCHANGES.Exchanges.BITRUE, exchangeSpecificSymbol)
-    tokenInformation.push(getBitrueTokenInfo(EXCHANGES.Exchanges.BITRUE, pancakePrice, bitTrueOrders, pancakeBnbLiquidity, tokenConfig, symbolSuffix, exchangeSpecificSymbol))
+    tokenInformation.push(getBitrueTokenInfo(EXCHANGES.Exchanges.BITRUE,
+      pancakePrice,
+      await getAsyncTokenOrders(BITRUELIB.BitTrueApi, tokenConfig, EXCHANGES.Exchanges.BITRUE, exchangeSpecificSymbol),
+      pancakeBnbLiquidity,
+      tokenConfig,
+      symbolSuffix,
+      exchangeSpecificSymbol)
+    )
   }
   return tokenInformation
 }
