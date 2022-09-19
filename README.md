@@ -60,7 +60,7 @@
 
 [![Product Name Screen Shot][product-screenshot]](https://example.com)
 
-Swap Gang is a Node.js CLI application to monitor prices and trading volumes across cyrptocurrency exchanges. It calculates estimated profits generated from price discrepancies, displays and send notifications to our official Discord server.
+A Node.js CLI application to monitor prices and trading volumes across cyrptocurrency exchanges. The application calculates estimated profits generated from price discrepancies, displays and send notifications to our official Discord server.
 
 <p align="right">(<a href="#top">back to top</a>)</p>
 
