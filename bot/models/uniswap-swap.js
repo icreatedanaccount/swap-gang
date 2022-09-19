@@ -28,12 +28,17 @@ class UniSwapSwap extends Swap.Swap {
                exchange,
                withdrawFeesInTokens,
                withdrawFeesInTokensPercentage) {
-    super(symbol, blockchain, tax, currencyInfo, withdrawFeesInTokens, withdrawFeesInTokensPercentage)
+    super(symbol, blockchain, tax, withdrawFeesInTokens, withdrawFeesInTokensPercentage)
     this.pancakePrice = pancakePrice
     this.pancakeBnbLiquidity = pancakeBnbLiquidity
     this.bestAskPrice = orders != null ? orders.getBestSellOrderPrice() : NaN
     this.orders = orders
     this.exchange = exchange
+
+    if (currencyInfo != null) {
+      this.withdrawEnabled = currencyInfo.withdraw_enabled
+      this.depositEnabled = currencyInfo.deposit_enabled
+    }
 
     // FEES & TAXES
     if (withdrawFeesInTokens == null && withdrawFeesInTokensPercentage == null) {
@@ -56,14 +61,14 @@ class UniSwapSwap extends Swap.Swap {
       }
     }
 
-    this.forwardTotalFees = undefined
+    this.totalFees = undefined
     this.forwardSwapRatio = FORWARD_SWAP_RATIOS.lowSwapRatios.get(this.tax)
     this.reverseSwapRatio = REVERSE_SWAP_RATIOS.lowSwapRatios.get(this.tax)
 
     // FORWARD SWAP
     this.minBidPrice = undefined
-    this.forwardProfitableVolume = undefined
-    this.forwardProfitableUSDVolume = undefined
+    this.profitableVolume = undefined
+    this.profitableUSDVolume = undefined
     this.forwardTokensBoughtOnPancake = undefined
     this.forwardPancakeUSDValue = undefined
     this.forwardProfit = undefined
@@ -181,16 +186,16 @@ class UniSwapSwap extends Swap.Swap {
     if (this.forwardSwapRatio) {
       this.minBidPrice = this.pancakePrice.multipliedBy(this.forwardSwapRatio)
       const profitableBuyOrders = this.orders.getProfitableBuyOrders(this.minBidPrice)
-      this.forwardProfitableVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersVolume(this.minBidPrice, profitableBuyOrders))
-      this.forwardProfitableUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersUSDVolume(this.minBidPrice, profitableBuyOrders))
-      this.forwardTokensBoughtOnPancake = this.forwardProfitableVolume.multipliedBy(Math.pow(this.inverseAfterTaxRate, UniSwapSwap.FORWARD_TIMES_MOVED))
+      this.profitableVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersVolume(this.minBidPrice, profitableBuyOrders))
+      this.profitableUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersUSDVolume(this.minBidPrice, profitableBuyOrders))
+      this.forwardTokensBoughtOnPancake = this.profitableVolume.multipliedBy(Math.pow(this.inverseAfterTaxRate, UniSwapSwap.FORWARD_TIMES_MOVED))
       this.forwardPancakeUSDValue = this.pancakePrice.multipliedBy(this.forwardTokensBoughtOnPancake)
       // Fees calculations
       this.forwardFeesBuyingWithUSD = this.forwardPancakeUSDValue.multipliedBy(0.5 / 100)
-      this.forwardFeesSellingOnExchange = this.forwardProfitableUSDVolume.multipliedBy(0.25 / 100)
-      this.forwardTotalFees = this.forwardFeesBuyingWithUSD.plus(this.forwardFeesSellingOnExchange)
+      this.forwardFeesSellingOnExchange = this.profitableUSDVolume.multipliedBy(0.25 / 100)
+      this.totalFees = this.forwardFeesBuyingWithUSD.plus(this.forwardFeesSellingOnExchange)
       // Profit-related calculations
-      this.forwardProfit = this.forwardProfitableUSDVolume.minus(this.forwardPancakeUSDValue).minus(this.forwardTotalFees)
+      this.forwardProfit = this.profitableUSDVolume.minus(this.forwardPancakeUSDValue).minus(this.totalFees)
       this.forwardProfitRatio = this.forwardPancakeUSDValue.isZero() ? 0 : this.forwardProfit.dividedBy(this.forwardPancakeUSDValue)
     }
     else {
@@ -286,7 +291,7 @@ ${maxAskPrice}`
    */
   getProfitableTokenVolume (isProfitable, isReverseProfitable) {
     if (isProfitable) {
-      return this.forwardProfitableVolume.toFixed(0)
+      return this.profitableVolume.toFixed(0)
     }
     else if (isReverseProfitable) {
       return this.reverseProfitableVolume.toFixed(0)
@@ -304,7 +309,7 @@ ${maxAskPrice}`
    */
   getProfitableUSDVolume (isProfitable, isReverseProfitable) {
     if (isProfitable) {
-      return this.forwardProfitableUSDVolume.toFixed(2)
+      return this.profitableUSDVolume.toFixed(2)
     }
     else if (isReverseProfitable) {
       return this.reverseProfitableUSDVolume.toFixed(2)
@@ -358,7 +363,7 @@ ${maxAskPrice}`
    */
   getTotalFees (isProfitable, isReverseProfitable) {
     if (isProfitable) {
-      return this.forwardTotalFees ? this.forwardTotalFees.toFixed(2) : '?'
+      return this.totalFees ? this.totalFees.toFixed(2) : '?'
     }
     else if (isReverseProfitable) {
       return this.reverseTotalFees ? this.reverseTotalFees.toFixed(2) : '?'
