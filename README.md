@@ -22,9 +22,6 @@
 
   <p align="center">
     <br />
-    <a href="https://github.com/icreatedanaccount/swap-gang"><strong>Explore the docs »</strong></a>
-    <br />
-    <br />
     <a href="https://github.com/icreatedanaccount/swap-gange">View Demo</a>
     ·
     <a href="https://github.com/icreatedanaccount/swap-gang/issues">Report Bug</a>
@@ -96,24 +93,8 @@ To get a local copy up and running follow these simple steps.
    ```sh
    npm install
    ```
-3. Enter your API in `config.js`
-   ```js
-   const API_KEY = 'ENTER YOUR API';
-   ```
 
 <p align="right">(<a href="#top">back to top</a>)</p>
-
-
-
-<!-- USAGE EXAMPLES -->
-## Usage
-
-Use this space to show useful examples of how a project can be used. Additional screenshots, code examples and demos work well in this space. You may also link to more resources.
-
-_For more examples, please refer to the [Documentation](https://example.com)_
-
-<p align="right">(<a href="#top">back to top</a>)</p>
-
 
 
 
@@ -150,4 +131,4 @@ Project Link: [https://github.com/icreatedanaccount/swap-gang](https://github.co
 [license-url]: https://github.com/icreatedanaccount/swap-gang/blob/main/LICENSE
 [linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
 [linkedin-url]: https://linkedin.com/in/linkedin_username
-[product-screenshot]: images/screenshot.png
+[product-screenshot]: images/sg-demo.gif
