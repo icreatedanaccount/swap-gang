@@ -131,4 +131,4 @@ Project Link: [https://github.com/icreatedanaccount/swap-gang](https://github.co
 [license-url]: https://github.com/icreatedanaccount/swap-gang/blob/main/LICENSE
 [linkedin-shield]: https://img.shields.io/badge/-LinkedIn-black.svg?style=for-the-badge&logo=linkedin&colorB=555
 [linkedin-url]: https://linkedin.com/in/linkedin_username
-[product-screenshot]: images/sg-demo.gif
+[product-screenshot]: bot/images/sg-demo.gif
