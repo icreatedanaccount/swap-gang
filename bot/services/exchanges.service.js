@@ -128,14 +128,14 @@ class ExchangesService {
    * Sets move times for an exchange using raw data from a sheets row.
    * @param data
    */
-  static setMoveTimesTakerFeesAndRouter(data) {
+  static setMoveTimesTakerFeesAndRouter (data) {
     const rowExchangeName = data[MATRIX_COLUMNS.EXCHANGE_COLUMN]
     const takerFees = data[MATRIX_COLUMNS.TAKER_FEES_COLUMN]
     if (rowExchangeName != null) {
       const toExchangeMoveTimesMap = new Map()
       ExchangesService.EXCHANGES.filter(exchange => exchange !== rowExchangeName && data[exchange] !== '')
         .forEach(exchange => toExchangeMoveTimesMap.set(exchange, Number(data[exchange]))
-      )
+        )
       ExchangesService.exchangeMoveTimesMap.set(rowExchangeName, toExchangeMoveTimesMap)
       if (takerFees != null && takerFees !== '') {
         ExchangesService.exchangeTakerFeesMap.set(rowExchangeName, takerFees)
@@ -167,8 +167,17 @@ class ExchangesService {
    * @return string
    */
   static getExchangeSpecificSymbol (universalSymbol, exchange) {
-    return ExchangesService.symbolExchangesSymbols.has(universalSymbol + exchange) ?
+    const exchangeSymbol = ExchangesService.symbolExchangesSymbols.has(universalSymbol + exchange) ?
       ExchangesService.symbolExchangesSymbols.get(universalSymbol + exchange) : universalSymbol
+    if (exchange === EXCHANGES.Exchanges.HOTBIT) {
+      return exchangeSymbol + '/USDT'
+    }
+    else if (exchange === EXCHANGES.Exchanges.BITRUE) {
+      return  exchangeSymbol + 'USDT'
+    }
+    else {
+      return exchangeSymbol + '_USDT'
+    }
   }
 
 }

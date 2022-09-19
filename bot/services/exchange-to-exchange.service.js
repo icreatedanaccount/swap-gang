@@ -31,9 +31,15 @@ class ExchangeToExchangeService {
     Object.entries(exchangeSwapMap).forEach(([, fromSwaps]) => {
       fromSwaps.forEach(fromSwap => swaps.push(this.matchWithOtherExchanges(fromSwap, exchangeSwapMap)))
     })
-    return []
+    return swaps
   }
 
+  /**
+   * Match a swap to other exchanges based on symbol.
+   * @param fromSwap UniSwapSwap
+   * @param exchangeSwapMap {Map<string, UniSwapSwap>}
+   * @return {Swap[]}
+   */
   static matchWithOtherExchanges (fromSwap, exchangeSwapMap) {
     return Object.entries(exchangeSwapMap).filter(([exchange]) => exchange !== fromSwap.exchange).map(([toExchange, toSwaps]) => {
       const toExchangeSwap = toSwaps.find(toSwap => toSwap.symbol === fromSwap.symbol)
