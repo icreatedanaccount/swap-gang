@@ -74,7 +74,7 @@ describe('UniSwap Swap', () => {
   test('should weight in fees into profit calculations', () => {
     expect(TOKEN.forwardFeesBuyingWithUSD.toNumber()).toEqual(0.3429355281207134)
     expect(TOKEN.forwardFeesSellingOnExchange.toNumber()).toBe(0.25)
-    expect(TOKEN.totalFees.toNumber()).toBe(0.5929355281207134)
+    expect(TOKEN.forwardTotalFees.toNumber()).toBe(0.5929355281207134)
   })
 
   test('should load bitmart withdraw fees', () => {

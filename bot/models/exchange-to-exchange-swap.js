@@ -135,7 +135,7 @@ ${maxAskPrice}`
    */
   getProfitableTokenVolume (isProfitable) {
     if (isProfitable) {
-      return this.profitableVolume.toFixed(0)
+      return this.forwardProfitableVolume.toFixed(0)
     }
     else {
       return 0
@@ -149,7 +149,7 @@ ${maxAskPrice}`
    */
   getProfitableUSDVolume (isProfitable) {
     if (isProfitable) {
-      return this.profitableUSDVolume.toFixed(2)
+      return this.forwardProfitableUSDVolume.toFixed(2)
     }
     else {
       return 0
