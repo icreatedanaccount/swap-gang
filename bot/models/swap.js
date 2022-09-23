@@ -47,46 +47,6 @@ class Swap {
       return value
     }
   }
-
-  /**
-   * Returns true if deposit/withdraw-able.
-   * @param isForward
-   * @returns {boolean}
-   */
-  isMovable (isForward = true) {
-    if (isForward) {
-      return this.depositEnabled !== false
-    }
-    else {
-      return this.withdrawEnabled !== false
-    }
-  }
-
-  /**
-   * Formats the deposit information.
-   * @returns {string}
-   */
-  formatDepositEnabled () {
-    if (this.depositEnabled == null) {
-      return UniSwapSwap.UNKNOWN
-    }
-    else {
-      return this.depositEnabled ? 'Enabled' : 'Disabled'
-    }
-  }
-
-  /**
-   * Formats the withdraw information.
-   * @returns {string}
-   */
-  formatWithdrawEnabled () {
-    if (this.withdrawEnabled == null) {
-      return UniSwapSwap.UNKNOWN
-    }
-    else {
-      return this.withdrawEnabled ? 'Enabled' : 'Disabled'
-    }
-  }
 }
 
 module.exports.Swap = Swap
