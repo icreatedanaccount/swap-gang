@@ -1,5 +1,3 @@
-'use strict';
-
 class TokenConfiguration {
 
   constructor (symbol,

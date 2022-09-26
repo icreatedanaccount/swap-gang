@@ -1,5 +1,3 @@
-'use strict';
-
 const TOKEN_ORDERS = require('./token-orders')
 const TOKEN_ORDER_FACTORY = require('./token-order.factory')
 
