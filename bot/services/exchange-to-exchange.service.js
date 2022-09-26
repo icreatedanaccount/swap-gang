@@ -1,5 +1,4 @@
 const UniSwapSwap = require('../models/uniswap-swap')
-const ExchangesService = require('./exchanges.service')
 const ExchangeToExchangeSwapFactory = require('../models/exchange-to-exchange-swap.factory')
 
 class ExchangeToExchangeService {
@@ -24,7 +23,7 @@ class ExchangeToExchangeService {
   /**
    * Gets 'Exchange to Exchange' (or 'EXtoEX') swaps from a list of Uniswap swaps.
    * @param {UniSwapSwap[]} uniSwapSwaps An array of Uniswap swaps
-   * @return {Array<Swap>}
+   * @return {ExchangeToExchangeSwap[]}
    */
   static getExchangeToExchangeSwaps (uniSwapSwaps) {
     const swaps = []
