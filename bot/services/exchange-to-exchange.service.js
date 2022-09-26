@@ -1,5 +1,6 @@
 const UniSwapSwap = require('../models/uniswap-swap')
 const ExchangesService = require('./exchanges.service')
+const ExchangeToExchangeSwapFactory = require('../models/exchange-to-exchange-swap.factory')
 
 class ExchangeToExchangeService {
 
@@ -38,13 +39,13 @@ class ExchangeToExchangeService {
    * Match a swap to other exchanges based on symbol.
    * @param fromSwap UniSwapSwap
    * @param exchangeSwapMap {Map<string, UniSwapSwap>}
-   * @return {Swap[]}
+   * @return {ExchangeToExchangeSwap[]}
    */
   static matchWithOtherExchanges (fromSwap, exchangeSwapMap) {
     return Object.entries(exchangeSwapMap).filter(([exchange]) => exchange !== fromSwap.exchange).map(([toExchange, toSwaps]) => {
-      const toExchangeSwap = toSwaps.find(toSwap => toSwap.symbol === fromSwap.symbol)
-      if (toExchangeSwap != null) {
-        // create ExToExSwap object
+      const toSwap = toSwaps.find(toSwap => toSwap.symbol === fromSwap.symbol)
+      if (toSwap != null && fromSwap != null) {
+        return ExchangeToExchangeSwapFactory.ExchangeToExchangeSwapFactory.fromUniSwapSwaps(fromSwap, toSwap)
       }
     })
   }
