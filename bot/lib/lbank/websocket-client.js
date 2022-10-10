@@ -90,8 +90,10 @@ class LBankWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
         callback(Object.assign(depth, {symbol: pair.toUpperCase()}))
         return
       }
-      console.log(`${this.exchange} web socket subscription error: ${message}`)
-      errorCallback(message.substring(message.indexOf('[') + 1, message.lastIndexOf(']')).toUpperCase())
+      if (message != null && message.contains('_USDT')) {
+        console.log(`${this.exchange} web socket subscription error: ${message}`)
+        errorCallback(message.substring(message.indexOf('[') + 1, message.lastIndexOf(']')).toUpperCase())
+      }
     })
   }
 }
