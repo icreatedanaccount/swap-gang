@@ -27,6 +27,7 @@ const ChainService = require('./services/bsc.service')
 const COLUMNS = require('./models/columns')
 const allSettled = require('promise.allsettled')
 const ExchangesService = require('./services/exchanges.service')
+const ExchangeToExchangeService = require('./services/exchange-to-exchange.service')
 const cron = require('node-cron')
 const BaseOrderService = require('./lib/base-orders.service')
 const MandalaOrderService = require('./lib/mandala/mandala-orders.service')
@@ -164,6 +165,7 @@ function mainLoop () {
 
       allSettled(tokenPromises.map(promise => Promise.race([promise, rejectAfterDelay(5000)]))).then(results => {
         let tokenValues = results.map(r => r.value).flat().filter(token => token != null)
+        const exchangeToExchangeSwaps = ExchangeToExchangeService.ExchangeToExchangeService.getExchangeToExchangeSwaps(tokenValues)
         printTokensTable(tokenValues)
         if (discordBotEnabled) {
           handleNotifications(tokenValues)

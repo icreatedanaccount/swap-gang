@@ -12,10 +12,9 @@ class ExchangeToExchangeService {
     const exchangeSwapMap = new Map()
     uniSwapSwaps.forEach(swap => {
       const exchange = swap.exchange
-      exchangeSwapMap.set(exchange,
-        exchangeSwapMap.has(exchange) ?
-          exchangeSwapMap.get(exchange).concat(swap) :
-          exchangeSwapMap.set(exchange, [swap]))
+      exchangeSwapMap.has(exchange) ?
+        exchangeSwapMap.set(exchange, exchangeSwapMap.get(exchange).concat(swap)) :
+        exchangeSwapMap.set(exchange, [swap])
     })
     return exchangeSwapMap
   }
@@ -28,9 +27,9 @@ class ExchangeToExchangeService {
   static getExchangeToExchangeSwaps (uniSwapSwaps) {
     const swaps = []
     const exchangeSwapMap = this.mapUniSwapSwapsByExchange(uniSwapSwaps)
-    Object.entries(exchangeSwapMap).forEach(([, fromSwaps]) => {
+    for (let [, fromSwaps] of  exchangeSwapMap.entries()) {
       fromSwaps.forEach(fromSwap => swaps.push(this.matchWithOtherExchanges(fromSwap, exchangeSwapMap)))
-    })
+    }
     return swaps
   }
 
