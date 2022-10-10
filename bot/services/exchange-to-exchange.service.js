@@ -1,5 +1,6 @@
 const UniSwapSwap = require('../models/uniswap-swap')
 const ExchangeToExchangeSwapFactory = require('../models/exchange-to-exchange-swap.factory')
+const ExchangeService = require('./exchanges.service')
 
 class ExchangeToExchangeService {
 
@@ -43,7 +44,7 @@ class ExchangeToExchangeService {
     return Object.entries(exchangeSwapMap).filter(([exchange]) => exchange !== fromSwap.exchange).map(([toExchange, toSwaps]) => {
       const toSwap = toSwaps.find(toSwap => toSwap.symbol === fromSwap.symbol)
       if (toSwap != null && fromSwap != null) {
-        return ExchangeToExchangeSwapFactory.ExchangeToExchangeSwapFactory.fromUniSwapSwaps(fromSwap, toSwap)
+        return ExchangeToExchangeSwapFactory.ExchangeToExchangeSwapFactory.fromUniSwapSwaps(fromSwap, toSwap, ExchangeService.ExchangesService.getTimesTaxed(fromSwap.exchange, toSwap.exchange))
       }
     })
   }

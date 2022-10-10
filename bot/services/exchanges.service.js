@@ -173,11 +173,22 @@ class ExchangesService {
       return exchangeSymbol + '/USDT'
     }
     else if (exchange === EXCHANGES.Exchanges.BITRUE) {
-      return  exchangeSymbol + 'USDT'
+      return exchangeSymbol + 'USDT'
     }
     else {
       return exchangeSymbol + '_USDT'
     }
+  }
+
+  /**
+   * Gets times taxed/moved.
+   * @param fromExchange
+   * @param toExchange
+   * @return number
+   */
+  static getTimesTaxed (fromExchange, toExchange) {
+    if (this.exchangeMoveTimesMap.has(fromExchange))
+      return this.exchangeMoveTimesMap.get(fromExchange).get(toExchange)
   }
 
 }

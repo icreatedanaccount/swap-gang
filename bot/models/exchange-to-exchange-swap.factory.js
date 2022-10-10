@@ -6,9 +6,10 @@ class ExchangeToExchangeSwapFactory {
    * Returns an {ExchangeToExchangeSwap} from a 'from' and 'to' {UniSwapSwap} objects.
    * @param fromSwap {UniSwapSwap} A from swap
    * @param toSwap {UniSwapSwap} A to swap
+   * @param timesTaxed {number} Amount of times taxed
    * @return {ExchangeToExchangeSwap}
    */
-  static fromUniSwapSwaps (fromSwap, toSwap) {
+  static fromUniSwapSwaps (fromSwap, toSwap, timesTaxed) {
     return new ExchangeToExchangeSwap.ExchangeToExchangeSwap(
       toSwap.symbol,
       toSwap.blockchain,
@@ -20,7 +21,8 @@ class ExchangeToExchangeSwapFactory {
       fromSwap.exchange,
       toSwap.exchange,
       fromSwap.withdrawFeesInTokens,
-      fromSwap.withdrawFeesInTokensPercentage)
+      fromSwap.withdrawFeesInTokensPercentage,
+      timesTaxed)
   }
 }
 
