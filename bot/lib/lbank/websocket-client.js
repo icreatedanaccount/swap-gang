@@ -1,4 +1,4 @@
-'use strict';
+'use strict'
 
 const BaseWebSocketClient = require('../base-websocket-client')
 const pako = require('pako')
@@ -90,9 +90,12 @@ class LBankWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
         callback(Object.assign(depth, {symbol: pair.toUpperCase()}))
         return
       }
-      if (message != null && message.indexOf('_USDT') === -1) {
+      if (message != null) {
         console.log(`${this.exchange} web socket subscription error: ${message}`)
-        errorCallback(message.substring(message.indexOf('[') + 1, message.lastIndexOf(']')).toUpperCase())
+        const symbolSubstring = message.substring(message.indexOf('[') + 1, message.lastIndexOf(']')).toUpperCase()
+        if (symbolSubstring.indexOf('_USDT') !== -1) {
+          errorCallback(symbolSubstring)
+        }
       }
     })
   }
