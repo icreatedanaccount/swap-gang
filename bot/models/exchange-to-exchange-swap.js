@@ -100,22 +100,26 @@ class ExchangeToExchangeSwap extends Swap.Swap {
   computeSwapVolumeProfit () {
     if (this.swapRatio && this.toOrders.buyOrders != null && this.toOrders.buyOrders.length > 0 && this.fromOrders.sellOrders != null && this.fromOrders.sellOrders.length > 0) {
       this.maxAskPrice = this.toOrders.buyOrders[0].dividedBy(this.taxFormula)
-      const profitableSellOrders = this.orders.getProfitableSellOrders(this.maxAskPrice)
+      const profitableSellOrders = this.fromOrders.getProfitableSellOrders(this.maxAskPrice)
+      const profitableBuyOrders = this.toOrders.getProfitableBuyOrders(this.minBidPrice)
       this.maxAskVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersVolume(this.maxAskPrice, profitableSellOrders))
       this.minBidPrice = this.fromOrders.sellOrders[0].multipliedBy(this.taxFormula)
-      const profitableBuyOrders = this.orders.getProfitableSellOrders(this.minBidPrice)
       this.minBidVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersVolume(this.minBidPrice, profitableBuyOrders))
       this.fromAskVolume = this.maxAskVolume < this.minBidVolume ? this.maxAskVolume: this.minBidVolume.multipliedBy(this.taxFormula)
       this.fromAskUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersUSDVolume(this.maxAskPrice, profitableSellOrders))
       // Fees calculations
       if (this.withdrawFeesInTokensPercentage != null) {
-        this.reverseWithdrawlFeeUSD = this.reverseProfitableUSDVolume.multipliedBy(this.withdrawFeesInTokensPercentage)
+        this.withdrawlFeeUSD = this.reverseProfitableUSDVolume.multipliedBy(this.withdrawFeesInTokensPercentage)
         this.withdrawFeesInTokens = this.maxAskVolume.multipliedBy(this.withdrawFeesInTokensPercentage)
       }
       else {
-        this.reverseWithdrawlFeeUSD = this.maxAskPrice.multipliedBy(this.withdrawFeesInTokens)
+        this.withdrawlFeeUSD = this.maxAskPrice.multipliedBy(this.withdrawFeesInTokens)
       }
-      this.toBidVolume = this.maxAskVolume < this.minBidVolume ? this.maxAskVolume.dividedBy(this.taxFormula).minus(this.withdrawFeesInTokens): this.minBidVolume.minus(this.withdrawFeesInTokens)
+      this.toBidVolume = this.maxAskVolume < this.minBidVolume ? this.maxAskVolume.dividedBy(this.taxFormula).minus(this.withdrawFeesInTokens): this.minBidVolume.multipliedBy(this.taxFormula)
+      this.toBidUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersUSDVolume(this.minBidPrice, profitableBuyOrders))
+
+      // this.profit = this.toBidUSDVolume.minus(this.fromAskUSDVolume).minus()
+
       // const profitableSellOrders = this.orders.getProfitableSellOrders(this.maxAskPrice)
       // this.reverseProfitableVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersVolume(this.maxAskPrice, profitableSellOrders))
       // this.reverseProfitableUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersUSDVolume(this.maxAskPrice, profitableSellOrders))
