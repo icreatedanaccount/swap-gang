@@ -11,6 +11,7 @@ const MEXCWS = require('./lib/mexc/websocket-client')
 const XTWS = require('./lib/xt/websocket-client')
 const DIGIFINEXWS = require('./lib/digifinex/websocket-client')
 const MANDALAWS = require('./lib/mandala/mandala-websocket-client')
+const KUCOINWS = require('./lib/kucoin/websocket-client')
 
 // OTHER LIBRARIES AND MODELS
 const EXCHANGES = require('./models/exchanges')
@@ -31,6 +32,7 @@ const ExchangeToExchangeService = require('./services/exchange-to-exchange.servi
 const cron = require('node-cron')
 const BaseOrderService = require('./lib/base-orders.service')
 const MandalaOrderService = require('./lib/mandala/mandala-orders.service')
+const KuCoinOrderService = require('./lib/kucoin/kucoin-orders-service')
 
 let isInitialized = false
 let isMainLoopActive = false
@@ -70,6 +72,10 @@ const mandalaOrdersService = new MandalaOrderService.MandalaOrdersService()
 const digifinexWebSocket = new DIGIFINEXWS.DigifinexWebSocketClient()
 const digifinexOrdersService = new PartialOrdersService.PartialOrdersService()
 
+// KUCOIN
+const kucoinWebSocket = new KUCOINWS.KucoinWebSocketClient()
+const kucoinOrdersService = new KuCoinOrderService.KucoinOrdersService()
+
 // CHAIN
 let chainService = new ChainService.BscService(process.env.SHEET_ID)
 let tokenConfigurations = []
@@ -84,7 +90,8 @@ let reverseProfitNotificationCache = null
 let liquidityNotificationCache = null
 
 // IMAGE
-const image = new Image({filepath: './images/logo.png'})
+// TODO Jbett: Is there a relative way to refer to this that's less sensitive?
+const image = new Image({filepath: './bot/images/logo.png'})
 
 const rejectAfterDelay = ms => new Promise((_, reject) => {
   setTimeout(reject, ms, new Error('timeout'))
@@ -110,6 +117,7 @@ function main () {
       initXtWebSocketStream()
       initDigifinexWebSocketStream()
       initMandalaWebSocketStream()
+      initKucoinWebSocketStream()
       initServices(() => isInitialized = true)
     })
   })
@@ -366,6 +374,20 @@ function initMandalaWebSocketStream () {
 }
 
 /**
+ * Initializes the KuCoin web socket stream to fetch order books
+ */
+function initKucoinWebSocketStream () {
+  kucoinWebSocket.subscribeOrders(
+    tokenConfigurations
+      .filter(token => token.exchanges.includes(EXCHANGES.Exchanges.KUCOIN))
+      .map(token => token.symbol),
+    (orders) => kucoinOrdersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)),
+    (symbol) => discordBotEnabled ?
+      discordBot.sendUnlistedNotification(symbol, EXCHANGES.Exchanges.KUCOIN) : null
+  )
+}
+
+/**
  * Initializes caches.
  */
 function initNotificationCaches () {
@@ -469,6 +491,9 @@ async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
       symbolSuffix,
       exchangeSpecificSymbol)
     )
+  }
+  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.KUCOIN)) {
+    tokenInformation.push(getKucoinUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig))
   }
   return tokenInformation
 }
@@ -808,6 +833,38 @@ function getBitrueTokenInfo (exchange, pancakePrice, orders, pancakeBnbLiquidity
     },
     exchange,
     bep20ChainDetails != null ? Number(bep20ChainDetails['withdrawFee']) : 0)
+}
+
+/**
+ * Create and return a {EXCHANGES.Exchange.KUCOIN} UniSwapSwap
+ * @param pancakePrice
+ * @param pancakeBnbLiquidity
+ * @param tokenConfig {TokenConfiguration}
+ * @return {Promise<UniSwapSwap>}
+ */
+function getKucoinUniSwapSwap (pancakePrice, pancakeBnbLiquidity, tokenConfig) {
+  const exchange = EXCHANGES.Exchanges.KUCOIN
+  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange)
+  const currencyState = exchangeService.getExchangeCurrencyState(exchange, exchangeSpecificSymbol)
+  try {
+    return new UniSwapSwap.UniSwapSwap(
+      tokenConfig.symbol,
+      tokenConfig.blockchain,
+      pancakePrice,
+      pancakeBnbLiquidity,
+      tokenConfig.tax,
+      kucoinOrdersService.getOrders(exchangeSpecificSymbol),
+      { // TODO Jbett: Is this right? If enableTrading is disabled, should we disable?
+        withdraw_enabled:
+          tokenConfig.disabledReverseExchanges.includes(exchange) ? false : currencyState != null ? currencyState['enableTrading'] === true : null,
+        deposit_enabled: 
+          currencyState != null ? currencyState['enableTrading'] === true : null
+      },
+      exchange)
+  }
+  catch (e) {
+    handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
+  }
 }
 
 /**

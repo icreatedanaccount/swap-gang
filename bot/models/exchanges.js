@@ -10,6 +10,7 @@ class Exchanges {
   static XT = 'XT'
   static DIGIFINEX = 'Digifinex'
   static BITRUE = 'Bitrue'
+  static KUCOIN = 'Kucoin'
 }
 
 module.exports.Exchanges = Exchanges

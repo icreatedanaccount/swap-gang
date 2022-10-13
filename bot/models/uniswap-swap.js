@@ -38,6 +38,9 @@ class UniSwapSwap extends Swap.Swap {
     if (currencyInfo != null) {
       this.withdrawEnabled = currencyInfo.withdraw_enabled
       this.depositEnabled = currencyInfo.deposit_enabled
+      // TODO JBett: Do we want to know if it's enabled? Kucoin has it in the getCurrencies call.
+      // If so, what changes?
+      this.tradingEnabled = currencyInfo.trading_enabled
     }
 
     // FEES & TAXES

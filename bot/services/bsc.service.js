@@ -316,6 +316,9 @@ class BscService {
     if (coin[APPROVED_TOKENS_COLUMNS.IS_BITRUE_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.BITRUE)
     }
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_KUCOIN_EXCHANGE_COLUMN] === BscService.YES) { //TODO Jbett: This?
+      exchanges.push(EXCHANGES.Exchanges.KUCOIN)
+    }
     this.symbolExchanges.set(symbol, exchanges)
   }
 
