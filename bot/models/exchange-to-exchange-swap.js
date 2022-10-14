@@ -10,6 +10,7 @@ const XT_WITHDRAW_FEES = require('../lib/xt/fees')
 const TOKEN_ORDERS = require('./token-orders')
 const EXCHANGES = require('./exchanges')
 const SWAP_TYPES = require('./swap-types')
+const ExchangeService = require('../services/exchanges.service')
 
 class ExchangeToExchangeSwap extends Swap.Swap {
 
@@ -33,6 +34,8 @@ class ExchangeToExchangeSwap extends Swap.Swap {
     this.fromExchange = fromExchange
     this.toExchange = toExchange
     this.totalFees = undefined
+    this.fromTakerFeeRate = ExchangeService.ExchangesService.exchangeTakerFeesMap.get(this.fromExchange)
+    this.toTakerFeeRate = ExchangeService.ExchangesService.exchangeTakerFeesMap.get(this.toExchange)
     this.swapRatio = FORWARD_SWAP_RATIOS.lowSwapRatios.get(this.tax)
     this.profit = undefined
     this.profitRatio = undefined
@@ -105,8 +108,6 @@ class ExchangeToExchangeSwap extends Swap.Swap {
       this.maxAskVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersVolume(this.maxAskPrice, profitableSellOrders))
       this.minBidPrice = this.fromOrders.sellOrders[0].multipliedBy(this.taxFormula)
       this.minBidVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersVolume(this.minBidPrice, profitableBuyOrders))
-      this.fromAskVolume = this.maxAskVolume < this.minBidVolume ? this.maxAskVolume: this.minBidVolume.multipliedBy(this.taxFormula)
-      this.fromAskUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersUSDVolume(this.maxAskPrice, profitableSellOrders))
       // Fees calculations
       if (this.withdrawFeesInTokensPercentage != null) {
         this.withdrawlFeeUSD = this.reverseProfitableUSDVolume.multipliedBy(this.withdrawFeesInTokensPercentage)
@@ -115,29 +116,19 @@ class ExchangeToExchangeSwap extends Swap.Swap {
       else {
         this.withdrawlFeeUSD = this.maxAskPrice.multipliedBy(this.withdrawFeesInTokens)
       }
+      this.fromAskVolume = this.maxAskVolume < this.minBidVolume ? this.maxAskVolume: this.minBidVolume.multipliedBy(this.taxFormula).plus(this.withdrawFeesInTokens)
+      this.fromAskUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersUSDVolume(this.maxAskPrice, profitableSellOrders))
       this.toBidVolume = this.maxAskVolume < this.minBidVolume ? this.maxAskVolume.dividedBy(this.taxFormula).minus(this.withdrawFeesInTokens): this.minBidVolume.multipliedBy(this.taxFormula)
       this.toBidUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersUSDVolume(this.minBidPrice, profitableBuyOrders))
-
-      // this.profit = this.toBidUSDVolume.minus(this.fromAskUSDVolume).minus()
-
-      // const profitableSellOrders = this.orders.getProfitableSellOrders(this.maxAskPrice)
-      // this.reverseProfitableVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersVolume(this.maxAskPrice, profitableSellOrders))
-      // this.reverseProfitableUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersUSDVolume(this.maxAskPrice, profitableSellOrders))
-      // this.reverseTokensSoldOnPancake = this.reverseProfitableVolume.multipliedBy(Math.pow(this.inverseAfterTaxRate, UniSwapSwap.REVERSE_TIMES_MOVED))
-      // this.reversePancakeUSDValue = this.pancakePrice.multipliedBy(this.reverseTokensSoldOnPancake)
-      // // Fees calculations
-      // if (this.withdrawFeesInTokensPercentage != null) {
-      //   this.reverseWithdrawlFeeUSD = this.reverseProfitableUSDVolume.multipliedBy(this.withdrawFeesInTokensPercentage)
-      // }
-      // else {
-      //   this.reverseWithdrawlFeeUSD = this.bestAskPrice.multipliedBy(this.withdrawFeesInTokens)
-      // }
-      // this.reverseFeesBuyingWithUSD = this.reverseProfitableUSDVolume.multipliedBy(0.25 / 100)
-      // this.reverseFeesSellingOnPancake = this.reversePancakeUSDValue.multipliedBy(0.5 / 100)
-      // this.reverseTotalFees = this.reverseFeesBuyingWithUSD.plus(this.reverseFeesSellingOnPancake).plus(this.reverseWithdrawlFeeUSD)
-      // // Profit-related calculations
-      // this.reverseProfit = this.reversePancakeUSDValue.minus(this.reverseProfitableUSDVolume).minus(this.reverseTotalFees)
-      // this.reverseProfitRatio = this.reversePancakeUSDValue.isZero() ? 0 : this.reverseProfit.dividedBy(this.reversePancakeUSDValue)
+      this.totalTakerFees = this.fromAskUSDVolume.multipliedBy(this.fromTakerFeeRate).plus(this.toBidUSDVolume.mutipliedBy(this.toTakerFeeRate))
+      this.profit = this.toBidUSDVolume.minus(this.fromAskUSDVolume).minus(this.totalTakerFees)
+      this.profitRatio = this.profit.dividedBy(this.fromAskUSDVolume)
+      if (this.fromCurrencyInfo != null) {
+        this.withdrawEnabled = this.fromCurrencyInfo.withdraw_enabled
+      }
+      if (this.toCurrencyInfo != null) {
+        this.depositEnabled = this.fromCurrencyInfo.deposit_enabled
+      }
     }
     else {
       throw 'No Swap Ratio defined for: ' + this.symbolShort
