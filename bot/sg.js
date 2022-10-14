@@ -90,8 +90,7 @@ let reverseProfitNotificationCache = null
 let liquidityNotificationCache = null
 
 // IMAGE
-// TODO Jbett: Is there a relative way to refer to this that's less sensitive?
-const image = new Image({filepath: './bot/images/logo.png'})
+const image = new Image({filepath: './images/logo.png'})
 
 const rejectAfterDelay = ms => new Promise((_, reject) => {
   setTimeout(reject, ms, new Error('timeout'))

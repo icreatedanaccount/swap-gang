@@ -12,7 +12,7 @@ class KucoinWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
   webSocketUri = null
   wsToken = null
   wsPingInterval = null
-  depth = 20
+  depth = 50
   suffix = '-USDT'
 
   constructor () {
@@ -21,7 +21,7 @@ class KucoinWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
   }
 
   async getWebSocketData() {
-    // TODO Jbett: This needs to return before the websocket can be created/opened
+    // TODO Jbett: This needs to return before the websocket can be created/opened, race condition? Should we do this in the subscribe?
     // I think it only works because token data parsing takes so long on startup?
     await axios.post(TOKEN_ENDPOINT)
       .then((response) => {
@@ -63,7 +63,7 @@ class KucoinWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
       pingInterval = setInterval(() => {
         if (this.socket && this.socket.readyState === this.socket.OPEN) {
-          this.socket.send(JSON.stringify({type: 'ping', id: uuid.v4()}))
+          this.socket.send(JSON.stringify({id: 123, type: 'ping'}))
         }
       }, this.wsPingInterval)
     }
@@ -73,11 +73,7 @@ class KucoinWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
       if (BaseWebSocketClient.BaseWebSocketClient.isJson(message.data)) {
         msg = JSON.parse(message.data)
-        // Keep connection alive by replying
-        if (msg && msg.action === 'ping' && !!msg.ping) {
-          this.socket.send(JSON.stringify({action: 'pong', pong: msg.ping}))
-        }
-        else if (msg && msg.type !== 'pong' && msg.type !== 'welcome' && msg.type !== 'ack') {
+        if (msg && msg.type !== 'pong' && msg.type !== 'welcome' && msg.type !== 'ack') {
           callback(msg)
         }
       }
@@ -105,7 +101,7 @@ class KucoinWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     }
 
     const subscription = pairs.map(pair => ({
-      type: 'message',
+      type: 'subscribe',
       topic: `/spotMarket/level2Depth${this.depth}:${pair}${this.suffix}`,
       suject: 'level2'
     }))
@@ -114,21 +110,20 @@ class KucoinWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       const {
         topic, data
       } = msg
-      // TODO Jbett: Is there a better error check for this? TBD
-      if (data != null && topic != null) {
-        const symbolSubstring = topic.substring(topic.indexOf(':') + 1).toUpperCase()
-        if (symbolSubstring.indexOf(this.suffix) !== -1) {
-          errorCallback(symbolSubstring)
-        }
+      if (topic == null){
+        // Can't do anything if we don't have any information to work with.
+        return
+      }
+      const symbolSubstring = topic.substring(topic.indexOf(':') + 1).toUpperCase()
+      if (data != null) {
         callback(Object.assign(data, {symbol: symbolSubstring}))
         return
       }
-      errorCallback()
+      if (symbolSubstring.indexOf(this.suffix) !== -1) {
+        errorCallback(symbolSubstring)
+      }
     })
   }
 }
 
 module.exports.KucoinWebSocketClient = KucoinWebSocketClient
-
-// websocket docs: https://docs.kucoin.com/#websocket-feed
-// endpoint docs: https://docs.kucoin.com/#level2-5-best-ask-bid-orders

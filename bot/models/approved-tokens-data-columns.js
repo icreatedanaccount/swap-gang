@@ -11,7 +11,7 @@ const MEXC_SYMBOL = 'MEXC Symbols'
 const XT_SYMBOL = 'XT Symbols'
 const DIGIFINEX_SYMBOL = 'Digifinex Symbols'
 const BITRUE_SYMBOL = 'Bitrue Symbols'
-const KUCOIN_SYMBOL = 'Kucoin Symbols' //TODO Jbett: This?
+const KUCOIN_SYMBOL = 'Kucoin Symbols'
 const EXCHANGES_SYMBOLS = [
   HOBIT_SYMBOL,
   LBANK_SYMBOL,
@@ -43,7 +43,7 @@ const IS_MEXC_EXCHANGE_COLUMN = 'MEXC Exch'
 const IS_XT_EXCHANGE_COLUMN = 'XT Exch'
 const IS_DIGIFINEX_EXCHANGE_COLUMN = 'Digifinex Exch'
 const IS_BITRUE_EXCHANGE_COLUMN = 'Bitrue Exch'
-const IS_KUCOIN_EXCHANGE_COLUMN = 'Kucoin Exch' //TODO Jbett: This?
+const IS_KUCOIN_EXCHANGE_COLUMN = 'Kucoin Exch'
 
 module.exports.SYMBOL_COLUMN = SYMBOL_COLUMN
 module.exports.BITMART_SYMBOL = BITMART_SYMBOL

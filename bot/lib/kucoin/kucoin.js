@@ -13,33 +13,6 @@ class KucoinApi {
     static ERROR_MSG_ORDER_BOOK = 'Unable to fetch Kucoin order book'
     static ERROR_MSG_CURRENCIES = 'Unable to fetch Kucoin currencies'
 
-  // TODO Jbett: Do we need this? WS should pull this for us. 
-  /**
-   * Gets order books.
-   * @param symbol
-   * @return {Promise<void>}
-   */
-  static async getOrderBook(symbol) {
-    try {
-      const response = await axios.get(this.ORDER_BOOK_URL, {
-        params: {
-          symbol: symbol
-        },
-        timeout: 2000
-      })
-      if (response && response.status === 200) {
-        return response.data // TODO Jbett: Verify the actual response here.
-      } else {
-        console.error(this.ERROR_MSG_ORDER_BOOK + ' for symbol ' + symbol)
-      }
-    }
-    catch (e) {
-      console.error(this.ERROR_MSG_ORDER_BOOK + ' for symbol ' + symbol)
-    }
-    return []
-  }
-
-
   /**
    * Gets currencies.
    * @return {Promise<void>}
@@ -48,7 +21,7 @@ class KucoinApi {
     try {
       const response = await axios.get(this.CURRENCIES_URL)
       if (response && response.status === 200 && response.data.code === '200000') {
-        return response.data.data // TODO Jbett: Verify the actual response here.
+        return response.data.data
       } else {
         console.error(this.ERROR_MSG_CURRENCIES)
       }
