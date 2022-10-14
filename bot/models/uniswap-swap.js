@@ -124,7 +124,8 @@ class UniSwapSwap extends Swap.Swap {
       this.getTotalFees(isProfitable, isReverseProfitable),
       this.getProfit(isProfitable, isReverseProfitable),
       this.getProfitRatio(isProfitable, isReverseProfitable),
-      this.getMovableValue(isProfitable, isReverseProfitable)
+      this.getWithdrawStatus(isProfitable, isReverseProfitable),
+      this.getDepositStatus(isProfitable, isReverseProfitable),
     ].map(cell => Swap.Swap.applyColors(cell, isProfitable, isReverseProfitable))
   }
 
@@ -410,40 +411,32 @@ ${maxAskPrice}`
   }
 
   /**
-   * Returns dynamic deposit/withdraw-able.
+   * Returns dynamic withdraw-able.
    * @param isProfitable
    * @param isReverseProfitable
    * @returns {string}
    */
-  getMovableValue (isProfitable, isReverseProfitable) {
+  getWithdrawStatus (isProfitable, isReverseProfitable) {
     if (isProfitable) {
-      if (this.depositEnabled === true) {
         return UniSwapSwap.ENABLED
-      }
-      else if (this.depositEnabled === false) {
-        return UniSwapSwap.DISABLED
-      }
-      else {
-        return UniSwapSwap.UNKNOWN
-      }
-    }
-    else if (isReverseProfitable) {
-      if (this.withdrawEnabled === true) {
-        return UniSwapSwap.ENABLED
-      }
-      else if (this.withdrawEnabled === false) {
-        return UniSwapSwap.DISABLED
-      }
-      else {
-        return UniSwapSwap.UNKNOWN
-      }
     }
     else {
-      return 'D:' + (
-        this.depositEnabled != null ? this.depositEnabled : UniSwapSwap.UNKNOWN
-      )  + ',W:' + (
-        this.withdrawEnabled != null ? this.withdrawEnabled : UniSwapSwap.UNKNOWN
-      )
+      return this.withdrawEnabled == null ? UniSwapSwap.UNKNOWN : this.withdrawEnabled === true ? UniSwapSwap.ENABLED : UniSwapSwap.DISABLED
+    }
+  }
+
+  /**
+   * Returns dynamic deposit-able.
+   * @param isProfitable
+   * @param isReverseProfitable
+   * @returns {string}
+   */
+  getDepositStatus (isProfitable, isReverseProfitable) {
+    if (isReverseProfitable) {
+      return UniSwapSwap.ENABLED
+    }
+    else {
+      return this.depositEnabled == null ? UniSwapSwap.UNKNOWN : this.depositEnabled === true ? UniSwapSwap.ENABLED : UniSwapSwap.DISABLED
     }
   }
 
