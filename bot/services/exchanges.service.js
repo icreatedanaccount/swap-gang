@@ -132,9 +132,6 @@ class ExchangesService {
    * @return unknown
    */
   getExchangeCurrencyState (exchange, symbol) {
-
-    if (exchange == 'Kucoin')
-      var x = 1
     if (this.exchangeCurrencyStateMap.has(exchange)) {
       return this.exchangeCurrencyStateMap.get(exchange).get(symbol)
     }
