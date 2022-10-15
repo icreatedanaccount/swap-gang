@@ -3,9 +3,9 @@
 const axios = require('axios')
 
 class KucoinApi {
-    static V1_BASE_URL = 'https://api.kucoin.com/api/v1'
-    static CURRENCIES_URL = this.V1_BASE_URL + '/currencies'
-    static ERROR_MSG_CURRENCIES = 'Unable to fetch Kucoin currencies'
+  static V1_BASE_URL = 'https://api.kucoin.com/api/v1'
+  static CURRENCIES_URL = this.V1_BASE_URL + '/currencies'
+  static ERROR_MSG_CURRENCIES = 'Unable to fetch Kucoin currencies'
 
   /**
    * Gets currencies.

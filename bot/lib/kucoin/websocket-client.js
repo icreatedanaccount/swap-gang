@@ -7,6 +7,14 @@ const BASE_URL = 'https://api.kucoin.com/'
 const TOKEN_ENDPOINT = `${BASE_URL}api/v1/bullet-public`
 const WebSocket = require('ws')
 
+/**************
+ * - Supports batched connections (up to 100 topics per subscriber)
+ * - Supports multiple subscribers per connection (up to 300 topics, per connection; ie, 3 subscribers with 100 topics each))
+ * - Supports a maximum of 30 concurrent socket connections per minute, to a maximum of 50.
+ *
+ * - A total of 9,000 coins can be subbed currently
+ * - We can expand this further by delaying WS connections, which Kucoin supports up to 50 per user, instead of 30, bringing us to a total of 15,000 coins.
+ */
 class KucoinWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
   exchange = 'Kucoin'
   webSocketUri = null
@@ -15,9 +23,9 @@ class KucoinWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
   static DEPTH = 50
   static SUFFIX = '-USDT'
   static MAX_CONNECTION_LIMIT_PER_MIN = 30
-  static MAX_CONNECTION_LIMIT_PER_USER = 50
-  static SUB_LIMIT = 3
-  static TOPICS_PER_SUBS_LIMIT = 100
+  static MAX_CONNECTION_LIMIT_PER_USER = 50 // <-- Not implemented
+  static MAX_SUB_LIMIT_PER_CONNECTION = 3
+  static MAX_TOPIC_LIMIT_PER_SUB = 100
 
   constructor() {
     super()
@@ -106,8 +114,9 @@ class KucoinWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
     const subscriptions = KucoinWebSocketClient.batchTopicsIntoSubs(pairs)
 
-    let i, j, batchedSubs, chunk = KucoinWebSocketClient.SUB_LIMIT
-    for (i = 0, j = subscriptions.length; i < j; i += chunk) {
+    let i, j, batchedSubs
+    const chunk = KucoinWebSocketClient.MAX_SUB_LIMIT_PER_CONNECTION, max_chunks = chunk * KucoinWebSocketClient.MAX_CONNECTION_LIMIT_PER_MIN
+    for (i = 0, j = subscriptions.length; i < j && i < max_chunks; i += chunk) {
       batchedSubs = subscriptions.slice(i, i + chunk)
       this.subscribe(Math.ceil(i / chunk), batchedSubs, (msg) => {
         const {
@@ -141,10 +150,10 @@ class KucoinWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
   static batchTopicsIntoSubs (args) {
     const subscriptions = []
     let batchedTopicsBuffer = []
-    let maxTopicSubscriptions = KucoinWebSocketClient.TOPICS_PER_SUBS_LIMIT * KucoinWebSocketClient.SUB_LIMIT
+    let maxTopicSubscriptions = KucoinWebSocketClient.MAX_TOPIC_LIMIT_PER_SUB * KucoinWebSocketClient.MAX_SUB_LIMIT_PER_CONNECTION * KucoinWebSocketClient.MAX_CONNECTION_LIMIT_PER_MIN
     for (let i = 0; i < args.length && i < maxTopicSubscriptions; i++) {
       batchedTopicsBuffer.push(args[i]+KucoinWebSocketClient.SUFFIX)
-      if (i % (KucoinWebSocketClient.TOPICS_PER_SUBS_LIMIT-1) === 0) {
+      if ((i+1) % KucoinWebSocketClient.MAX_TOPIC_LIMIT_PER_SUB === 0) {
         const symbolsToSub = batchedTopicsBuffer.join(',')
         subscriptions.push({
           type: 'subscribe',
@@ -154,7 +163,7 @@ class KucoinWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
         batchedTopicsBuffer = []
       }
     }
-    // Send 1 final sub request with all remaining symbols, if some remain
+    // Create 1 final sub request with all remaining symbols, if some remain
     if (batchedTopicsBuffer.length > 0) {
       const symbolsToSub = batchedTopicsBuffer.join(',')
       subscriptions.push({

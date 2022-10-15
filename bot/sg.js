@@ -32,7 +32,6 @@ const ExchangeToExchangeService = require('./services/exchange-to-exchange.servi
 const cron = require('node-cron')
 const BaseOrderService = require('./lib/base-orders.service')
 const MandalaOrderService = require('./lib/mandala/mandala-orders.service')
-const KuCoinOrderService = require('./lib/kucoin/kucoin-orders-service')
 
 let isInitialized = false
 let isMainLoopActive = false
@@ -74,7 +73,7 @@ const digifinexOrdersService = new PartialOrdersService.PartialOrdersService()
 
 // KUCOIN
 const kucoinWebSocket = new KUCOINWS.KucoinWebSocketClient()
-const kucoinOrdersService = new KuCoinOrderService.KucoinOrdersService()
+const kucoinOrdersService = new BaseOrderService.BaseOrdersService()
 
 // CHAIN
 let chainService = new ChainService.BscService(process.env.SHEET_ID)

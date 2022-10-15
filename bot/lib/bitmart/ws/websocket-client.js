@@ -133,7 +133,7 @@ class BitmartWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     let batchedTopicsBuffer = []
     for (let i = 0; i < args.length; i++) {
       batchedTopicsBuffer.push(args[i])
-      if (i != 0 && i % (BitmartWebSocketClient.TOPICS_PER_SUBS_LIMIT-1) === 0) {
+      if ((i+1) % BitmartWebSocketClient.TOPICS_PER_SUBS_LIMIT === 0) {
         subscriptions.push({
           op: 'subscribe',
           args: batchedTopicsBuffer
