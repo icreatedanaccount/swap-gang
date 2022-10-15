@@ -4,23 +4,24 @@ const COLUMN_MAP = new Map([
   ['FROM', 15],
   ['TO', 15],
   ['SWAP TYPE', 15],
-  [`BLOCKCHAIN 
+  [`MAX ASK 
 PRICE`, 15],
-  [`EXCHANGE 
+  [`MIN BID 
 PRICE`, 15],
-  [`EXC TOKEN 
+  [`TO BID
 VOL`, 15],
-  [`EXC TOTAL
+  [`TO BID
 USD`, 18],
-  [`BLOCKCHAIN
-TOKEN VOL`, 18],
-  [`BLOCKCHAIN
-TOTAL USD`, 18],
+  [`FROM
+ASK VOL`, 18],
+  [`FROM
+ASK USD`, 18],
   [`TAX`, 15],
   [`FEES`, 15],
   [`PROFIT`, 15],
   [`P.R.`, 15],
-  [`MOVABLE`, 10]
+  [`W STATUS`, 10],
+  [`D STATUS`, 10],
 ]);
 
 const COLUMN_NAMES = Array.from(COLUMN_MAP.keys())
