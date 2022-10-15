@@ -2,27 +2,30 @@
 
 const BaseWebSocketClient = require('../base-websocket-client')
 const axios = require('axios')
-const uuid = require('uuid')
 
 const BASE_URL = 'https://api.kucoin.com/'
 const TOKEN_ENDPOINT = `${BASE_URL}api/v1/bullet-public`
+const WebSocket = require('ws')
 
 class KucoinWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
-  exchange = 'KuCoin'
+  exchange = 'Kucoin'
   webSocketUri = null
   wsToken = null
   wsPingInterval = null
-  depth = 50
-  suffix = '-USDT'
+  static DEPTH = 50
+  static SUFFIX = '-USDT'
+  static MAX_CONNECTION_LIMIT_PER_MIN = 30
+  static MAX_CONNECTION_LIMIT_PER_USER = 50
+  static SUB_LIMIT = 3
+  static TOPICS_PER_SUBS_LIMIT = 100
 
-  constructor () {
+  constructor() {
     super()
-    this.getWebSocketData()
+    this.sockets = []
+    this.pingIntervals = []
   }
 
-  async getWebSocketData() {
-    // TODO Jbett: This needs to return before the websocket can be created/opened, race condition? Should we do this in the subscribe?
-    // I think it only works because token data parsing takes so long on startup?
+  async initWebSocketData() {
     await axios.post(TOKEN_ENDPOINT)
       .then((response) => {
         if (response && response.status === 200 && response.data.code === '200000') {
@@ -49,26 +52,23 @@ class KucoinWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     return responseData.instanceServers[0].pingInterval
   }
 
-  subscribe (subscription, callback) {
-    this.createSocket()
-    let pingInterval
+  subscribe (socketIndex, subscription, callback) {
+    const socket = this.createSocket(socketIndex)
     
-    this.socket.onopen = () => {
-      console.log(`${this.exchange} web socket connection open`)
-      if (this.socket && this.socket.readyState === this.socket.OPEN) {
-        subscription.forEach((sub) => {
-          this.socket.send(JSON.stringify(sub))
-        })
-      }
+    socket.onopen = () => {
+      console.log(`${this.exchange} web socket ${socketIndex + 1} connection open`)
+      subscription.forEach((sub) => {
+        socket.send(JSON.stringify(sub))
+      })
 
-      pingInterval = setInterval(() => {
-        if (this.socket && this.socket.readyState === this.socket.OPEN) {
-          this.socket.send(JSON.stringify({id: 123, type: 'ping'}))
+      this.pingIntervals[socketIndex] = setInterval(() => {
+        if (socket && socket.readyState === socket.OPEN) {
+          socket.send(JSON.stringify({type: 'ping'}))
         }
       }, this.wsPingInterval)
     }
 
-    this.socket.onmessage = (message) => {
+    socket.onmessage = (message) => {
       let msg
 
       if (BaseWebSocketClient.BaseWebSocketClient.isJson(message.data)) {
@@ -79,50 +79,95 @@ class KucoinWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       }
     }
 
-    this.socket.onclose = () => {
-      console.log(`${this.exchange} web socket connection closed`)
-      clearInterval(pingInterval)
+    socket.onclose = () => {
+      console.log(`${this.exchange} web socket ${socketIndex + 1} connection closed`)
+      clearInterval(this.pingIntervals[socketIndex])
       // reconnect
-      this.subscribe(subscription, callback)
+      this.subscribe(socketIndex, subscription, callback)
     }
 
-    this.socket.onerror = (error) => {
-      console.log(`web socket error with ${this.exchange} connection because`, error.message)
-      clearInterval(pingInterval)
-      // reconnect if error
-      this.subscribe(subscription, callback)
+    socket.onerror = (error) => {
+      console.log(`web socket ${socketIndex + 1} error with ${this.exchange} connection because`, error.message)
     }
-    return () => { this.socket.close() }
+    return () => { socket.close() }
   }
+
+
+  createSocket (index) {
+    this.sockets[index] = new WebSocket(this.webSocketUri)
+    return this.sockets[index]
+  }
+
 
   subscribeOrders (pairs, callback, errorCallback) {
     if (!pairs) {
       throw new Error('must provide pairs for the websocket to subscribe to')
     }
 
-    const subscription = pairs.map(pair => ({
-      type: 'subscribe',
-      topic: `/spotMarket/level2Depth${this.depth}:${pair}${this.suffix}`,
-      suject: 'level2'
-    }))
+    const subscriptions = KucoinWebSocketClient.batchTopicsIntoSubs(pairs)
 
-    this.subscribe(subscription, (msg) => {
-      const {
-        topic, data
-      } = msg
-      if (topic == null){
-        // Can't do anything if we don't have any information to work with.
-        return
+    let i, j, batchedSubs, chunk = KucoinWebSocketClient.SUB_LIMIT
+    for (i = 0, j = subscriptions.length; i < j; i += chunk) {
+      batchedSubs = subscriptions.slice(i, i + chunk)
+      this.subscribe(Math.ceil(i / chunk), batchedSubs, (msg) => {
+        const {
+          topic, data, code
+        } = msg
+        if (topic == null || code != null) {
+          if (data != null) {
+            const startingIndex = data.indexOf(':'), endingIndex = data.indexOf(KucoinWebSocketClient.SUFFIX)
+
+            // If we have the expected topic format present in the error data, lets use that to identify it as delisted.
+            if (startingIndex > -1 && endingIndex > -1) {
+              const symbolSubstring = data.substring(startingIndex+1, endingIndex+KucoinWebSocketClient.SUFFIX.length)
+              errorCallback(symbolSubstring)
+            }
+          }
+          console.error('Kucoin subscribe failed for reason: ' + data)
+          return
+        }
+        const symbolSubstring = topic.substring(topic.indexOf(':') + 1).toUpperCase()
+        if (data != null) {
+          callback(Object.assign(data, {symbol: symbolSubstring}))
+          return
+        }
+        if (symbolSubstring.indexOf(this.suffix) !== -1) {
+          errorCallback(symbolSubstring)
+        }
+      })
+    }
+  }
+
+  static batchTopicsIntoSubs (args) {
+    const subscriptions = []
+    let batchedTopicsBuffer = []
+    let maxTopicSubscriptions = KucoinWebSocketClient.TOPICS_PER_SUBS_LIMIT * KucoinWebSocketClient.SUB_LIMIT
+    for (let i = 0; i < args.length && i < maxTopicSubscriptions; i++) {
+      batchedTopicsBuffer.push(args[i]+KucoinWebSocketClient.SUFFIX)
+      if (i % (KucoinWebSocketClient.TOPICS_PER_SUBS_LIMIT-1) === 0) {
+        const symbolsToSub = batchedTopicsBuffer.join(',')
+        subscriptions.push({
+          type: 'subscribe',
+          topic: `/spotMarket/level2Depth${KucoinWebSocketClient.DEPTH}:${symbolsToSub}`,
+          suject: 'level2'
+        })
+        batchedTopicsBuffer = []
       }
-      const symbolSubstring = topic.substring(topic.indexOf(':') + 1).toUpperCase()
-      if (data != null) {
-        callback(Object.assign(data, {symbol: symbolSubstring}))
-        return
-      }
-      if (symbolSubstring.indexOf(this.suffix) !== -1) {
-        errorCallback(symbolSubstring)
-      }
-    })
+    }
+    // Send 1 final sub request with all remaining symbols, if some remain
+    if (batchedTopicsBuffer.length > 0) {
+      const symbolsToSub = batchedTopicsBuffer.join(',')
+      subscriptions.push({
+        type: 'subscribe',
+        topic: `/spotMarket/level2Depth${KucoinWebSocketClient.DEPTH}:${symbolsToSub}`,
+        suject: 'level2'
+      })
+    }
+    if (args.length > maxTopicSubscriptions)
+    {
+      console.error(`Too many coins provided to Kucoin WS, only the first ${maxTopicSubscriptions} are subscribed. Total provided: ${args.length}`)
+    }
+    return subscriptions
   }
 }
 

@@ -116,7 +116,7 @@ function main () {
       initXtWebSocketStream()
       initDigifinexWebSocketStream()
       initMandalaWebSocketStream()
-      initKucoinWebSocketStream()
+      kucoinWebSocket.initWebSocketData().then(() => {initKucoinWebSocketStream()})
       initServices(() => isInitialized = true)
     })
   })
@@ -853,13 +853,14 @@ function getKucoinUniSwapSwap (pancakePrice, pancakeBnbLiquidity, tokenConfig) {
       pancakeBnbLiquidity,
       tokenConfig.tax,
       kucoinOrdersService.getOrders(exchangeSpecificSymbol),
-      { // TODO Jbett: Is this right? If enableTrading is disabled, should we disable?
+      {
         withdraw_enabled:
-          tokenConfig.disabledReverseExchanges.includes(exchange) ? false : currencyState != null ? currencyState['enableTrading'] === true : null,
+          tokenConfig.disabledReverseExchanges.includes(exchange) ? false : currencyState != null ? currencyState['isWithdrawEnabled'] === true : null,
         deposit_enabled: 
-          currencyState != null ? currencyState['enableTrading'] === true : null
+          currencyState != null ? currencyState['isDepositEnabled'] === true : null
       },
-      exchange)
+      exchange,
+      currencyState != null ? Number(currencyState['withdrawalMinFee']) : 0)
   }
   catch (e) {
     handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)

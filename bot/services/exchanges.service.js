@@ -117,10 +117,8 @@ class ExchangesService {
     KucoinApi.KucoinApi.getCurrencies().then(currencies => {
       if (currencies != null) {
         const symbolToStateMap = new Map()
-        // TODO Jbett: Do we filter out non-USDT currencies?
-        const filteredCurrencies = currencies.filter(currency => currency.quoteCurrency == ExchangesService.SYMBOL_SUFFIX)
-        filteredCurrencies.forEach(currency => {
-          symbolToStateMap.set(currency.symbol.toUpperCase(), currency)
+        currencies.forEach(currency => {
+          symbolToStateMap.set(currency.currency.toUpperCase(), currency)
         })
         this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.KUCOIN, symbolToStateMap)
       }
@@ -134,6 +132,9 @@ class ExchangesService {
    * @return unknown
    */
   getExchangeCurrencyState (exchange, symbol) {
+
+    if (exchange == 'Kucoin')
+      var x = 1
     if (this.exchangeCurrencyStateMap.has(exchange)) {
       return this.exchangeCurrencyStateMap.get(exchange).get(symbol)
     }
@@ -191,7 +192,7 @@ class ExchangesService {
       return exchangeSymbol + ExchangesService.SYMBOL_SUFFIX
     }
     else if (exchange === EXCHANGES.Exchanges.KUCOIN) {
-      return exchangeSymbol + ExchangesService.SYMBOL_SUFFIX_HYPHEN
+      return exchangeSymbol
     }
     else {
       return exchangeSymbol + ExchangesService.SYMBOL_SUFFIX_UNDERSCORE
