@@ -8,6 +8,7 @@ const GateIOApi = require('../lib/gateio/gateio')
 const XtApi = require('../lib/xt/xt')
 const WhitebitApi = require('../lib/whitebit/whitebit')
 const BitrueApi = require('../lib/bittrue/bittrue')
+const KucoinApi = require('../lib/kucoin/kucoin')
 const EXCHANGES = require('../models/exchanges')
 
 class ExchangesService {
@@ -19,8 +20,9 @@ class ExchangesService {
   static exchangeCanRouterMap = new Map()
   exchangeCurrencyStateMap = new Map()
   bitMartApi = new BitMartApi.BitMartApi()
-  static SYMBOL_SUFFIX = '_USDT'
-  static SYMBOL_SUFFIX_NO_UNDERSCORE = 'USDT'
+  static SYMBOL_SUFFIX = 'USDT'
+  static SYMBOL_SUFFIX_HYPHEN = `-${ExchangesService.SYMBOL_SUFFIX}`
+  static SYMBOL_SUFFIX_UNDERSCORE = `_${ExchangesService.SYMBOL_SUFFIX}`
 
   /**
    * Populates currencies state for each exchange.
@@ -29,14 +31,14 @@ class ExchangesService {
 
     // BITMART
     this.bitMartApi.getCurrencies().then(currencies => {
-      const symbolToStateMap = new Map(currencies.map(currency => [currency?.id + ExchangesService.SYMBOL_SUFFIX, currency]))
+      const symbolToStateMap = new Map(currencies.map(currency => [currency?.id + ExchangesService.SYMBOL_SUFFIX_UNDERSCORE, currency]))
       this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.BITMART, symbolToStateMap)
     })
 
     // DIGIFINEX
     DigifinexApi.DigifinexApi.getCurrencies().then(currencies => {
       if (currencies != null) {
-        const symbolToStateMap = new Map(currencies.map(currency => [currency?.currency + ExchangesService.SYMBOL_SUFFIX, currency]))
+        const symbolToStateMap = new Map(currencies.map(currency => [currency?.currency + ExchangesService.SYMBOL_SUFFIX_UNDERSCORE, currency]))
         this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.DIGIFINEX, symbolToStateMap)
       }
     })
@@ -45,7 +47,7 @@ class ExchangesService {
     LBankApi.LBankApi.getCurrencies().then(currencies => {
       if (currencies != null) {
         const bscCurrencies = currencies.filter(currency => currency.chain === 'bep20(bsc)')
-        const symbolToStateMap = new Map(bscCurrencies.map(currency => [currency?.assetCode?.toUpperCase() + ExchangesService.SYMBOL_SUFFIX, currency]))
+        const symbolToStateMap = new Map(bscCurrencies.map(currency => [currency?.assetCode?.toUpperCase() + ExchangesService.SYMBOL_SUFFIX_UNDERSCORE, currency]))
         this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.LBANK, symbolToStateMap)
       }
     })
@@ -56,7 +58,7 @@ class ExchangesService {
         const bscCurrencies = currencies.filter(
           currency => currency != null && currency.coins.filter(coin => coin.chain === 'BEP20(BSC)').length === 1
         ).map(currency => ({...currency, ...currency.coins.find(coin => coin.chain === 'BEP20(BSC)')}))
-        const symbolToStateMap = new Map(bscCurrencies.map(currency => [currency?.currency + ExchangesService.SYMBOL_SUFFIX, currency]))
+        const symbolToStateMap = new Map(bscCurrencies.map(currency => [currency?.currency + ExchangesService.SYMBOL_SUFFIX_UNDERSCORE, currency]))
         this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.MEXC, symbolToStateMap)
       }
     })
@@ -67,7 +69,7 @@ class ExchangesService {
         const bscCurrencies = currencies.filter(currency => currency != null && currency.currency != null && currency.chain === 'BSC')
         const symbolToStateMap = new Map(bscCurrencies.map(currency =>
           // Some currencies include '_BSC', strip and replace with '_USDT'
-          [(currency.currency.includes('_') ? currency.currency.split('_')[0] : currency.currency) + ExchangesService.SYMBOL_SUFFIX, currency]))
+          [(currency.currency.includes('_') ? currency.currency.split('_')[0] : currency.currency) + ExchangesService.SYMBOL_SUFFIX_UNDERSCORE, currency]))
         this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.GATEIO, symbolToStateMap)
       }
     })
@@ -79,10 +81,10 @@ class ExchangesService {
         const symbolToStateMap = new Map(
           currencies.filter(
             currency => currency != null && !Object.keys(currency)?.[0]?.includes('-')
-          ).map(currency => [Object.keys(currency)[0] + ExchangesService.SYMBOL_SUFFIX, currency[Object.keys(currency)[0]]]))
+          ).map(currency => [Object.keys(currency)[0] + ExchangesService.SYMBOL_SUFFIX_UNDERSCORE, currency[Object.keys(currency)[0]]]))
         // Set BEP20-specific tokens and overwrite from symbolToStateMap
         currencies.filter(currency => Object.keys(currency)?.[0]?.includes('-BEP20')).forEach(currency => {
-          const symbolWithSuffix = Object.keys(currency)[0].replace('-BEP20', ExchangesService.SYMBOL_SUFFIX)
+          const symbolWithSuffix = Object.keys(currency)[0].replace('-BEP20', ExchangesService.SYMBOL_SUFFIX_UNDERSCORE)
           symbolToStateMap.set(symbolWithSuffix, currency[Object.keys(currency)[0]])
         })
         this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.XT, symbolToStateMap)
@@ -94,7 +96,7 @@ class ExchangesService {
       if (currencies != null) {
         const symbolToStateMap = new Map()
         for (const [key, value] of Object.entries(currencies)) {
-          symbolToStateMap.set(key + ExchangesService.SYMBOL_SUFFIX, value)
+          symbolToStateMap.set(key + ExchangesService.SYMBOL_SUFFIX_UNDERSCORE, value)
         }
         this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.WHITEBIT, symbolToStateMap)
       }
@@ -105,9 +107,20 @@ class ExchangesService {
       if (currencies != null && currencies.coins != null) {
         const symbolToStateMap = new Map()
         currencies.coins.forEach(coin => {
-          symbolToStateMap.set(coin.coin.toUpperCase() + ExchangesService.SYMBOL_SUFFIX_NO_UNDERSCORE, coin)
+          symbolToStateMap.set(coin.coin.toUpperCase() + ExchangesService.SYMBOL_SUFFIX, coin)
         })
         this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.BITRUE, symbolToStateMap)
+      }
+    })
+
+    // Kucoin
+    KucoinApi.KucoinApi.getCurrencies().then(currencies => {
+      if (currencies != null) {
+        const symbolToStateMap = new Map()
+        currencies.forEach(currency => {
+          symbolToStateMap.set(currency.currency.toUpperCase(), currency)
+        })
+        this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.KUCOIN, symbolToStateMap)
       }
     })
   }
@@ -173,10 +186,13 @@ class ExchangesService {
       return exchangeSymbol + '/USDT'
     }
     else if (exchange === EXCHANGES.Exchanges.BITRUE) {
-      return exchangeSymbol + 'USDT'
+      return exchangeSymbol + ExchangesService.SYMBOL_SUFFIX
+    }
+    else if (exchange === EXCHANGES.Exchanges.KUCOIN) {
+      return exchangeSymbol
     }
     else {
-      return exchangeSymbol + '_USDT'
+      return exchangeSymbol + ExchangesService.SYMBOL_SUFFIX_UNDERSCORE
     }
   }
 

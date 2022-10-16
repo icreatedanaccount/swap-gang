@@ -1,6 +1,5 @@
 ### API Docs for exchanges:
 
-
 - [Bitget](https://bitgetlimited.github.io/apidoc/en/spot/#welcome)
 - [Bitmart](https://developer-pro.bitmart.com/en/spot/#introduction)
 - [Bittrue](https://github.com/Bitrue-exchange/Spot-official-api-docs)
@@ -20,4 +19,3 @@
 - [Whitebit](https://github.com/whitebit-exchange/api-docs)
 - [XT](https://doc.xt.com/)
 - [ZB](https://www.zb.com/api)
-
