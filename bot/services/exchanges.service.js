@@ -118,7 +118,7 @@ class ExchangesService {
       if (currencies != null) {
         const symbolToStateMap = new Map()
         currencies.forEach(currency => {
-          symbolToStateMap.set(currency.currency.toUpperCase(), currency)
+          symbolToStateMap.set(currency.currency.toUpperCase() + ExchangesService.SYMBOL_SUFFIX_HYPHEN, currency)
         })
         this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.KUCOIN, symbolToStateMap)
       }
@@ -189,7 +189,7 @@ class ExchangesService {
       return exchangeSymbol + ExchangesService.SYMBOL_SUFFIX
     }
     else if (exchange === EXCHANGES.Exchanges.KUCOIN) {
-      return exchangeSymbol
+      return exchangeSymbol + ExchangesService.SYMBOL_SUFFIX_HYPHEN
     }
     else {
       return exchangeSymbol + ExchangesService.SYMBOL_SUFFIX_UNDERSCORE
