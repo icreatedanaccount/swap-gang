@@ -31,7 +31,7 @@ class ExchangeToExchangeService {
     for (let [, fromSwaps] of  exchangeSwapMap.entries()) {
       fromSwaps.forEach(fromSwap => swaps.push(this.matchWithOtherExchanges(fromSwap, exchangeSwapMap)))
     }
-    return swaps
+    return swaps.flat().filter(swap => swap != null)
   }
 
   /**
@@ -41,9 +41,10 @@ class ExchangeToExchangeService {
    * @return {ExchangeToExchangeSwap[]}
    */
   static matchWithOtherExchanges (fromSwap, exchangeSwapMap) {
-    return Object.entries(exchangeSwapMap).filter(([exchange]) => exchange !== fromSwap.exchange).map(([toExchange, toSwaps]) => {
+    const exchangeToSwap = Array.from(exchangeSwapMap.entries()).filter(([exchange, ]) => exchange !== fromSwap.exchange)
+    return exchangeToSwap.map(([toExchange, toSwaps]) => {
       const toSwap = toSwaps.find(toSwap => toSwap.symbol === fromSwap.symbol)
-      if (toSwap != null && fromSwap != null) {
+      if (toSwap != null && fromSwap != null && fromSwap.orders != null && toSwap.orders != null && fromSwap.orders.length > 0 && toSwap.orders.length > 0) {
         return ExchangeToExchangeSwapFactory.ExchangeToExchangeSwapFactory.fromUniSwapSwaps(fromSwap, toSwap, ExchangeService.ExchangesService.getTimesTaxed(fromSwap.exchange, toSwap.exchange))
       }
     })

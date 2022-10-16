@@ -65,26 +65,33 @@ class ExchangeToExchangeSwap extends Swap.Swap {
     this.computeSwapVolumeProfit()
   }
 
+  /**
+   * Returns an ID unique per symbol and exchange combination.
+   */
+  getSwapId() {
+    return this.symbol + this.fromExchange + this.toExchange
+  }
+
   toArray () {
-    const isProfitable = this.isForwardProfitable() && this.isForwardRatioProfitable()
     return [
       this.symbolShort,
       this.blockchain,
       this.fromExchange,
       this.toExchange,
       SWAP_TYPES.SwapTypes.EXCHANGE_TO_EXCHANGE,
-      this.pancakePrice ? this.pancakePrice.toExponential(6) : '?',
-      this.getFormattedExchangePrice(isProfitable),
-      this.getProfitableTokenVolume(isProfitable),
-      this.getProfitableUSDVolume(isProfitable),
-      this.getPancakeTokenVolume(isProfitable),
-      this.getPancakeUSDVolume(isProfitable),
+      this.maxAskPrice != null ? this.maxAskPrice.toExponential(6) : '?',
+      this.minBidPrice != null ? this.minBidPrice.toExponential(6) : '?',
+      this.toBidVolume != null ? this.toBidVolume.toFixed(0) : '?',
+      this.toBidUSDVolume != null ? this.toBidUSDVolume.toFixed(2) : '?',
+      this.fromAskVolume != null ? this.fromAskVolume.toExponential(6) : '?',
+      this.fromAskUSDVolume != null ? this.fromAskUSDVolume.toFixed(2) : '?',
       this.tax != null ? new BigNumber(this.tax).toFixed(4) : '?',
-      this.getTotalFees(isProfitable),
-      this.getProfit(isProfitable),
-      this.getProfitRatio(isProfitable),
-      this.getMovableValue(isProfitable)
-    ].map(cell => Swap.Swap.applyColors(cell, isProfitable))
+      this.getTotalFees(),
+      this.getProfit(),
+      this.getProfitRatio(),
+      this.getWithdrawStatus(),
+      this.getDepositStatus(),
+    ]
   }
 
   /**
@@ -97,30 +104,72 @@ class ExchangeToExchangeSwap extends Swap.Swap {
   }
 
   /**
+   * Returns true if a forward swap is profitable, false otherwise.
+   * @param threshold
+   * @returns {boolean}
+   */
+  isForwardProfitable (threshold = 0) {
+    return this.profit &&
+      !isNaN(this.profit) &&
+      this.profit > threshold
+  }
+
+  /**
+   * Returns false.
+   * @param threshold
+   * @returns {boolean}
+   */
+  isReverseProfitable (threshold = 0) {
+    return false
+  }
+
+  /**
+   * Returns true if a forward swap profit ratio is profitable, false otherwise.
+   * @param profitRatioThreshold
+   * @returns {boolean}
+   */
+  isForwardRatioProfitable (profitRatioThreshold = 0.03) {
+    return this.profitRatio && !isNaN(this.profitRatio) && this.profitRatio >= profitRatioThreshold
+  }
+
+  /**
+   * Returns true if a reverse swap profit ratio is profitable, false otherwise.
+   * @param profitRatioThreshold
+   * @returns {boolean}
+   */
+  isReverseRatioProfitable (profitRatioThreshold = 0.03) {
+    return false
+  }
+
+  /**
    * Computes swap profit values and ratios.
    * Two important variables being set are profit & profitRatio.
    */
   computeSwapVolumeProfit () {
-    if (this.swapRatio && this.toOrders.buyOrders != null && this.toOrders.buyOrders.length > 0 && this.fromOrders.sellOrders != null && this.fromOrders.sellOrders.length > 0) {
-      this.maxAskPrice = this.toOrders.buyOrders[0].dividedBy(this.taxFormula)
+    if (this.swapRatio == null) {
+      throw 'No Swap Ratio defined for: ' + this.symbolShort
+    }
+    else if (this.toOrders != null && this.fromOrders && this.toOrders.buyOrders != null && this.toOrders.buyOrders.length > 0 && this.fromOrders.sellOrders != null && this.fromOrders.sellOrders.length > 0) {
+      this.maxAskPrice = new BigNumber(this.toOrders.buyOrders[0].price).dividedBy(this.taxFormula)
+      this.minBidPrice = new BigNumber(this.fromOrders.sellOrders[0].price).multipliedBy(this.taxFormula)
       const profitableSellOrders = this.fromOrders.getProfitableSellOrders(this.maxAskPrice)
       const profitableBuyOrders = this.toOrders.getProfitableBuyOrders(this.minBidPrice)
       this.maxAskVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersVolume(this.maxAskPrice, profitableSellOrders))
-      this.minBidPrice = this.fromOrders.sellOrders[0].multipliedBy(this.taxFormula)
       this.minBidVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersVolume(this.minBidPrice, profitableBuyOrders))
+      this.toBidUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersUSDVolume(this.minBidPrice, profitableBuyOrders))
+
       // Fees calculations
       if (this.withdrawFeesInTokensPercentage != null) {
-        this.withdrawlFeeUSD = this.reverseProfitableUSDVolume.multipliedBy(this.withdrawFeesInTokensPercentage)
+        this.withdrawlFeeUSD = this.toBidUSDVolume.multipliedBy(this.withdrawFeesInTokensPercentage)
         this.withdrawFeesInTokens = this.maxAskVolume.multipliedBy(this.withdrawFeesInTokensPercentage)
       }
       else {
         this.withdrawlFeeUSD = this.maxAskPrice.multipliedBy(this.withdrawFeesInTokens)
       }
-      this.fromAskVolume = this.maxAskVolume < this.minBidVolume ? this.maxAskVolume: this.minBidVolume.multipliedBy(this.taxFormula).plus(this.withdrawFeesInTokens)
+      this.fromAskVolume = this.maxAskVolume < this.minBidVolume ? this.maxAskVolume : this.minBidVolume.multipliedBy(this.taxFormula).plus(this.withdrawFeesInTokens)
       this.fromAskUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersUSDVolume(this.maxAskPrice, profitableSellOrders))
-      this.toBidVolume = this.maxAskVolume < this.minBidVolume ? this.maxAskVolume.dividedBy(this.taxFormula).minus(this.withdrawFeesInTokens): this.minBidVolume.multipliedBy(this.taxFormula)
-      this.toBidUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersUSDVolume(this.minBidPrice, profitableBuyOrders))
-      this.totalTakerFees = this.fromAskUSDVolume.multipliedBy(this.fromTakerFeeRate).plus(this.toBidUSDVolume.mutipliedBy(this.toTakerFeeRate))
+      this.toBidVolume = this.maxAskVolume < this.minBidVolume ? this.maxAskVolume.dividedBy(this.taxFormula).minus(this.withdrawFeesInTokens) : this.minBidVolume.multipliedBy(this.taxFormula)
+      this.totalTakerFees = this.fromAskUSDVolume.multipliedBy(this.fromTakerFeeRate).plus(this.toBidUSDVolume.multipliedBy(this.toTakerFeeRate))
       this.profit = this.toBidUSDVolume.minus(this.fromAskUSDVolume).minus(this.totalTakerFees)
       this.profitRatio = this.profit.dividedBy(this.fromAskUSDVolume)
       if (this.fromCurrencyInfo != null) {
@@ -131,11 +180,15 @@ class ExchangeToExchangeSwap extends Swap.Swap {
       }
     }
     else {
-      throw 'No Swap Ratio defined for: ' + this.symbolShort
+      throw 'Orders are missing for to construct an Ex to Ex Swap calculation: ' + this.symbolShort + this.fromExchange + this.toExchange
     }
   }
 
-  getMaxProfit () {
+  /**
+   * Get profit value.
+   * @return {*}
+   */
+  getProfit () {
     if (isFinite(this.profit)) {
       return this.profit
     }
@@ -143,78 +196,11 @@ class ExchangeToExchangeSwap extends Swap.Swap {
   }
 
   /**
-   * Returns dynamic formatted exchange price.
-   * If not profitable; will stack min/max prices.
-   * @param isProfitable
-   * @returns {string}
-   */
-  getFormattedExchangePrice (isProfitable) {
-    const minBidPrice = this.minBidPrice ? this.minBidPrice.toExponential(6) : '?'
-    const maxAskPrice = this.maxAskPrice ? this.maxAskPrice.toExponential(6) : '?'
-    if (isProfitable) {
-      return minBidPrice
-    }
-    else {
-      return `${minBidPrice}
-${maxAskPrice}`
-    }
-  }
-
-  /**
-   * Returns dynamic token volume.
-   * @param isProfitable
-   * @returns {string}
-   */
-  getProfitableTokenVolume (isProfitable) {
-    if (isProfitable) {
-      return this.profitableVolume.toFixed(0)
-    }
-    else {
-      return 0
-    }
-  }
-
-  /**
-   * Returns dynamic USD volume.
-   * @param isProfitable
-   * @returns {string}
-   */
-  getProfitableUSDVolume (isProfitable) {
-    if (isProfitable) {
-      return this.profitableUSDVolume.toFixed(2)
-    }
-    else {
-      return 0
-    }
-  }
-
-
-  /**
    * Returns total fees.
-   * @param isProfitable
    * @returns {string}
    */
-  getTotalFees (isProfitable) {
-    if (isProfitable) {
-      return this.totalFees ? this.totalFees.toFixed(2) : '?'
-    }
-    else {
-      return 0
-    }
-  }
-
-  /**
-   * Returns dynamic profit.
-   * @param isProfitable
-   * @returns {string}
-   */
-  getProfit (isProfitable) {
-    if (isProfitable) {
-      return this.profit ? this.profit.toFixed(2) : '?'
-    }
-    else {
-      return 0
-    }
+  getTotalFees () {
+    return this.withdrawlFeeUSD ? this.withdrawlFeeUSD.toFixed(2) : '?'
   }
 
   /**
@@ -232,31 +218,55 @@ ${maxAskPrice}`
   }
 
   /**
-   * Returns dynamic deposit/withdraw-able.
-   * @param isProfitable
-   * @param isReverseProfitable
+   * Returns withdraw-able.
    * @returns {string}
    */
-  getMovableValue (isProfitable, isReverseProfitable) {
-    if (isProfitable) {
-      if (this.depositEnabled === true) {
-        return Swap.Swap.ENABLED
-      }
-      else if (this.depositEnabled === false) {
-        return Swap.Swap.DISABLED
-      }
-      else {
-        return Swap.Swap.UNKNOWN
-      }
-    }
-    else {
-      return 'D:' + (
-        this.depositEnabled != null ? this.depositEnabled : Swap.Swap.UNKNOWN
-      ) + ',W:' + (
-        this.withdrawEnabled != null ? this.withdrawEnabled : Swap.Swap.UNKNOWN
-      )
-    }
+  getWithdrawStatus () {
+    return this.withdrawEnabled == null ? Swap.Swap.UNKNOWN : this.withdrawEnabled === true ? Swap.Swap.ENABLED : Swap.Swap.DISABLED
   }
+
+  /**
+   * Returns true if deposit/withdraw-able.
+   * @returns {boolean}
+   */
+  isMovable () {
+    return this.depositEnabled !== false && this.withdrawEnabled !== false
+  }
+
+  /**
+   * Returns true if the liquidity is lower than the threshold.
+   * @param threshold
+   * @return {boolean}
+   */
+  isLowLiquidity (threshold) {
+    // TODO: Figure out a metric with Nunz
+    return false
+  }
+
+  /**
+   * Gets a formatted message to summarize the swap.
+   * @param threshold
+   */
+  getMessage(threshold = 0) {
+    return `\`\`\`
+📀 Coin Name = ${this.symbol}
+⛓ Blockchain = ${this.blockchain}
+👉 Direction = ExToEx
+📫 Deposit = ${this.getDepositStatus()}
+📫 Withdrawal = ${this.getWithdrawStatus()}
+💱 From Exchange = ${this.fromExchange}
+💱 To Exchange = ${this.toExchange}
+💰 Profit = $${this.profit.toFixed(2)}
+➗ Profit Ratio = ${this.profitRatio.toFixed(2)}
+💴 Minimum Bid Price = $${this.minBidPrice.toExponential(6)}
+💴 Maximum Ask Price = $${this.maxAskPrice.toExponential(6)}
+📈 To Bid Volume = ${this.toBidVolume.toFixed(0)}
+💸 To Bid USD Volume = $${this.toBidUSDVolume.toFixed(2)}
+💸 From Ask USD Value = $${this.fromAskUSDVolume.toFixed(2)}
+🧾 Tax = ${this.tax}
+\`\`\``
+  }
+
 }
 
 module.exports.ExchangeToExchangeSwap = ExchangeToExchangeSwap

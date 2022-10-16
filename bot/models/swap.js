@@ -1,5 +1,3 @@
-const colors = require('colors')
-
 class Swap {
 
   static ENABLED = 'ENABLED'
@@ -29,23 +27,29 @@ class Swap {
     }
   }
 
-  /**
-   * Applies colors when profitable/reverse.
-   * @param value
-   * @param isProfitable
-   * @param isReverseProfitable
-   */
-  static applyColors (value, isProfitable, isReverseProfitable) {
-    if (isProfitable) {
-      return colors.green(value)
-    }
-    else if (isReverseProfitable) {
-      return colors.blue(value)
-    }
-    else {
-      return value
-    }
-  }
+  getProfit ()  {}
+
+  getTotalFees ()  {}
+
+  isMovable ()  {}
+
+  toArray ()  {}
+
+  isProfitableAndRatioProfitable (threshold = 0)  {}
+
+  isForwardProfitable (threshold = 0)  {}
+
+  isForwardRatioProfitable (profitRatioThreshold = 0.03)  {}
+
+  isReverseProfitable (threshold = 0)  {}
+
+  isReverseRatioProfitable (profitRatioThreshold = 0.03)  {}
+
+  getSwapId() {}
+
+  isLowLiquidity (threshold) {}
+
+  getMessage(threshold = 0) {}
 }
 
 module.exports.Swap = Swap

@@ -11,6 +11,7 @@ const XT_WITHDRAW_FEES = require('../lib/xt/fees')
 const TOKEN_ORDERS = require('./token-orders')
 const EXCHANGES = require('./exchanges')
 const SWAP_TYPES = require('./swap-types')
+const colors = require('colors')
 
 class UniSwapSwap extends Swap.Swap {
 
@@ -94,6 +95,13 @@ class UniSwapSwap extends Swap.Swap {
     }
   }
 
+  /**
+   * Returns an ID unique per symbol and exchange combination.
+   */
+  getSwapId () {
+    return this.symbol + this.exchange
+  }
+
   toArray () {
     const isProfitable = this.isForwardProfitable() && this.isForwardRatioProfitable()
     const isReverseProfitable = this.isReverseProfitable() && this.isReverseRatioProfitable()
@@ -122,11 +130,29 @@ class UniSwapSwap extends Swap.Swap {
       this.getPancakeUSDVolume(isProfitable, isReverseProfitable),
       this.tax != null ? new BigNumber(this.tax).toFixed(4) : '?',
       this.getTotalFees(isProfitable, isReverseProfitable),
-      this.getProfit(isProfitable, isReverseProfitable),
+      this.getProfitFormatted(isProfitable, isReverseProfitable),
       this.getProfitRatio(isProfitable, isReverseProfitable),
       this.getWithdrawStatus(isProfitable, isReverseProfitable),
       this.getDepositStatus(isProfitable, isReverseProfitable),
-    ].map(cell => Swap.Swap.applyColors(cell, isProfitable, isReverseProfitable))
+    ].map(cell => UniSwapSwap.applyColors(cell, isProfitable, isReverseProfitable))
+  }
+
+  /**
+   * Applies colors when profitable/reverse.
+   * @param value
+   * @param isProfitable
+   * @param isReverseProfitable
+   */
+  static applyColors (value, isProfitable, isReverseProfitable) {
+    if (isProfitable) {
+      return colors.green(value)
+    }
+    else if (isReverseProfitable) {
+      return colors.blue(value)
+    }
+    else {
+      return value
+    }
   }
 
   /**
@@ -142,7 +168,7 @@ class UniSwapSwap extends Swap.Swap {
   /**
    * Returns true if a forward swap is profitable, false otherwise.
    * @param threshold
-   * @returns {(undefined|boolean)|boolean}
+   * @returns {boolean}
    */
   isForwardProfitable (threshold = 0) {
     return this.forwardProfit &&
@@ -235,7 +261,7 @@ class UniSwapSwap extends Swap.Swap {
     }
   }
 
-  getMaxProfit () {
+  getProfit () {
     if (isFinite(this.forwardProfit) && this.forwardProfit > this.reverseProfit) {
       return this.forwardProfit
     } else if (isFinite(this.reverseProfit)) {
@@ -380,7 +406,7 @@ ${maxAskPrice}`
    * @param isReverseProfitable
    * @returns {string}
    */
-  getProfit (isProfitable, isReverseProfitable) {
+  getProfitFormatted (isProfitable, isReverseProfitable) {
     if (isProfitable) {
       return this.forwardProfit ? this.forwardProfit.toFixed(2) : '?'
     }
@@ -418,7 +444,7 @@ ${maxAskPrice}`
    */
   getWithdrawStatus (isProfitable, isReverseProfitable) {
     if (isProfitable) {
-        return UniSwapSwap.ENABLED
+      return UniSwapSwap.ENABLED
     }
     else {
       return this.withdrawEnabled == null ? UniSwapSwap.UNKNOWN : this.withdrawEnabled === true ? UniSwapSwap.ENABLED : UniSwapSwap.DISABLED
@@ -464,32 +490,6 @@ ${maxAskPrice}`
   }
 
   /**
-   * Formats the deposit information.
-   * @returns {string}
-   */
-  formatDepositEnabled () {
-    if (this.depositEnabled == null) {
-      return UniSwapSwap.UNKNOWN
-    }
-    else {
-      return this.depositEnabled ? 'Enabled' : 'Disabled'
-    }
-  }
-
-  /**
-   * Formats the withdraw information.
-   * @returns {string}
-   */
-  formatWithdrawEnabled () {
-    if (this.withdrawEnabled == null) {
-      return UniSwapSwap.UNKNOWN
-    }
-    else {
-      return this.withdrawEnabled ? 'Enabled' : 'Disabled'
-    }
-  }
-
-  /**
    * Gets a formatted liquidity string.
    * @return {string}
    */
@@ -504,6 +504,49 @@ ${maxAskPrice}`
    */
   isLowLiquidity (threshold) {
     return this.pancakeBnbLiquidity < threshold
+  }
+
+  /**
+   * Gets a formatted message to summarize the swap.
+   * @param threshold
+   */
+  getMessage(threshold = 0) {
+    const isReverse = this.isReverseProfitable(threshold)
+    if (isReverse) {
+      return `\`\`\`
+📀 Coin Name = ${this.symbol}
+⛓ Blockchain = ${this.blockchain}
+👈 Direction = Reverse
+📫 Withdrawal = ${this.getWithdrawStatus()}
+💱 Exchange = ${this.exchange}
+💰 Reverse Profit = $${this.reverseProfit.toFixed(2)}
+🧾 Withdrawal Fee = $${this.reverseWithdrawlFeeUSD.toFixed(2)}
+➗ Reverse Profit Ratio = ${this.reverseProfitRatio.toFixed(2)}
+💴 Max Ask Price = $${this.maxAskPrice.toExponential(6)}
+💴 Pancake Price = $${this.pancakePrice.toExponential(6)}
+📈 Ask Volume = ${this.reverseProfitableVolume.toFormat()}
+💸 Ask USD Volume = $${this.reverseProfitableUSDVolume.toFixed(2)}
+💸 Pancake USD Value = $${this.reversePancakeUSDValue.toFixed(2)}
+🧾 Tax = ${this.tax}
+\`\`\``
+    }
+    else {
+      return `\`\`\`
+📀 Coin Name = ${this.symbol}
+⛓ Blockchain = ${this.blockchain}
+👉 Direction = Forward
+📫 Deposit = ${this.getDepositStatus()}
+💱 Exchange = ${this.exchange}
+💰 Profit = $${this.forwardProfit.toFixed(2)}
+➗ Profit Ratio = ${this.forwardProfitRatio.toFixed(2)}
+💴 Minimum Bid Price = $${this.minBidPrice.toExponential(6)}
+💴 Pancake Price = $${this.pancakePrice.toExponential(6)}
+📈 Bid Volume = ${this.forwardProfitableVolume.toFormat()}
+💸 Bid USD Volume = $${this.forwardProfitableUSDVolume.toFixed(2)}
+💸 Pancake USD Value = $${this.forwardPancakeUSDValue.toFixed(2)}
+🧾 Tax = ${this.tax}
+\`\`\``
+    }
   }
 }
 

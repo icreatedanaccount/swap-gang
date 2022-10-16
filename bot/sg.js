@@ -20,6 +20,7 @@ const NodeCache = require('node-cache')
 const Image = require('ascii-art-image')
 const Table = require('cli-table')
 const UniSwapSwap = require('./models/uniswap-swap')
+const Swap = require('./models/swap')
 const TokenOrdersFactory = require('./models/token-orders.factory')
 const BitmartOrdersService = require('./lib/bitmart/bitmart-orders.service')
 const LBankOrdersService = require('./lib/lbank/lbank-orders.service')
@@ -128,7 +129,7 @@ function main () {
  */
 function printBannerAndWelcomeMessage (rendered) {
   console.log(rendered)
-  console.log('R.I.P. HOO')
+  console.log('WELCOME JEFF')
   console.log('--------------------')
   console.log('')
 }
@@ -143,7 +144,7 @@ function initServices (callback) {
 
 /**
  * Handles notifications dispatching to the discord bot.
- * @param tokenValues
+ * @param tokenValues {Swap[]}
  */
 function handleNotifications (tokenValues) {
   const forwardProfitableTokens = getForwardProfitableMovableTokens(tokenValues)
@@ -171,7 +172,7 @@ function mainLoop () {
 
       allSettled(tokenPromises.map(promise => Promise.race([promise, rejectAfterDelay(5000)]))).then(results => {
         let tokenValues = results.map(r => r.value).flat().filter(token => token != null)
-        const exchangeToExchangeSwaps = ExchangeToExchangeService.ExchangeToExchangeService.getExchangeToExchangeSwaps(tokenValues)
+        tokenValues = [...tokenValues, ...ExchangeToExchangeService.ExchangeToExchangeService.getExchangeToExchangeSwaps(tokenValues)]
         printTokensTable(tokenValues)
         if (discordBotEnabled) {
           handleNotifications(tokenValues)
@@ -188,7 +189,7 @@ function mainLoop () {
 
 /**
  * Prints the token table to console.
- * @param tokens
+ * @param tokens {Swap}
  * @param maxTokens
  */
 function printTokensTable (tokens, maxTokens = 20) {
@@ -200,10 +201,10 @@ function printTokensTable (tokens, maxTokens = 20) {
     tokensToPrint = getProfitableTokens(tokens)
   }
   tokensToPrint.sort((a, b) => {
-    if (isFinite(b.getMaxProfit() - a.getMaxProfit())) {
-      return b.getMaxProfit() - a.getMaxProfit()
+    if (isFinite(b.getProfit() - a.getProfit())) {
+      return b.getProfit() - a.getProfit()
     } else {
-      return isFinite(a.getMaxProfit()) ? -1 : 1
+      return isFinite(a.getProfit()) ? -1 : 1
     }
   })
   tokensToPrint = tokensToPrint.slice(0, !debugEnabled ? maxTokens : Number.MAX_VALUE)
@@ -215,7 +216,7 @@ function printTokensTable (tokens, maxTokens = 20) {
  * Gets profitable tokens.
  * @param tokens
  * @param threshold
- * @return {UniSwapSwap[]}
+ * @return {Swap[]}
  */
 function getProfitableTokens (tokens, threshold = Number(process.env.PROFIT_THRESHOLD)) {
   return tokens.filter(token => !!token && token.isProfitableAndRatioProfitable(threshold))
@@ -225,7 +226,7 @@ function getProfitableTokens (tokens, threshold = Number(process.env.PROFIT_THRE
  * Gets forward profitable tokens using a profit threshold and token ratios.
  * @param tokens
  * @param threshold
- * @return {UniSwapSwap[]}
+ * @return {Swap[]}
  */
 function getForwardProfitableMovableTokens (tokens, threshold = Number(process.env.PROFIT_THRESHOLD)) {
   return tokens.filter(token => !!token &&
@@ -238,7 +239,7 @@ function getForwardProfitableMovableTokens (tokens, threshold = Number(process.e
  * Gets reverse profitable tokens using a profit threshold and token ratios.
  * @param tokens
  * @param threshold
- * @return {UniSwapSwap[]}
+ * @return {Swap[]}
  */
 function getReverseProfitableMovableTokens (tokens, threshold = Number(process.env.PROFIT_THRESHOLD)) {
   return tokens.filter(token => !!token &&
@@ -260,20 +261,20 @@ function isLowLiquidity (token, liquidityThreshold = Number(process.env.TOKEN_LI
 /**
  * Sends discord notifications for profitable tokens with good liquidity.
  * Also sends warning notifications for low liquidity tokens.
- * @param tokens
+ * @param tokens {Swap[]}
  * @param cache
  * @param threshold
  */
 function sendProfitNotifications (tokens, cache, threshold = Number(process.env.PROFIT_THRESHOLD)) {
-  tokens.filter(token => !cache.get(token.symbol + token.exchange) && !isLowLiquidity(token))
+  tokens.filter(token => !cache.get(token.getSwapId()) && !isLowLiquidity(token))
     .forEach(token => {
-      cache.set(token.symbol + token.exchange, token)
+      cache.set(token.getSwapId(), token)
       discordBot.sendTokenProfitNotification(token, threshold)
     })
 
-  tokens.filter(token => !liquidityNotificationCache.get(token.symbol + token.exchange) && isLowLiquidity(token))
+  tokens.filter(token => !liquidityNotificationCache.get(token.getSwapId()) && isLowLiquidity(token))
     .forEach(token => {
-      liquidityNotificationCache.set(token.symbol + token.exchange, token)
+      liquidityNotificationCache.set(token.getSwapId(), token)
       discordBot.sendLiquidityNotification(token)
     })
 }
