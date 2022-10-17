@@ -44,7 +44,10 @@ class ExchangeToExchangeService {
     const exchangeToSwap = Array.from(exchangeSwapMap.entries()).filter(([exchange, ]) => exchange !== fromSwap.exchange)
     return exchangeToSwap.map(([toExchange, toSwaps]) => {
       const toSwap = toSwaps.find(toSwap => toSwap.symbol === fromSwap.symbol)
-      if (toSwap != null && fromSwap != null && fromSwap.orders != null && toSwap.orders != null && fromSwap.orders.length > 0 && toSwap.orders.length > 0) {
+      if (toSwap != null && fromSwap != null &&
+        fromSwap.orders != null && toSwap.orders != null &&
+        fromSwap.orders.sellOrders != null && toSwap.orders.buyOrders != null &&
+        fromSwap.orders.sellOrders.length > 0 && toSwap.orders.buyOrders.length > 0) {
         return ExchangeToExchangeSwapFactory.ExchangeToExchangeSwapFactory.fromUniSwapSwaps(fromSwap, toSwap, ExchangeService.ExchangesService.getTimesTaxed(fromSwap.exchange, toSwap.exchange))
       }
     })

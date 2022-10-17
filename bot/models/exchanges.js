@@ -1,16 +1,16 @@
 class Exchanges {
-  static BITMART = 'Bitmart'
-  static HOTBIT = 'Hotbit'
-  static LBANK = 'Lbank'
-  static GATEIO = 'Gateio'
-  static LATOKEN = 'LaToken'
-  static MANDALA = 'Mandala'
-  static WHITEBIT = 'WhiteBit'
+  static BITMART = 'BITMART'
+  static HOTBIT = 'HOTBIT'
+  static LBANK = 'LBANK'
+  static GATEIO = 'GATEIO'
+  static LATOKEN = 'LATOKEN'
+  static MANDALA = 'MANDALA'
+  static WHITEBIT = 'WHITEBIT'
   static MEXC = 'MEXC'
   static XT = 'XT'
-  static DIGIFINEX = 'Digifinex'
-  static BITRUE = 'Bitrue'
-  static KUCOIN = 'Kucoin'
+  static DIGIFINEX = 'DIGIFINEX'
+  static BITRUE = 'BITRUE'
+  static KUCOIN = 'KUCOIN'
 }
 
 module.exports.Exchanges = Exchanges

@@ -68,7 +68,7 @@ class ExchangeToExchangeSwap extends Swap.Swap {
   /**
    * Returns an ID unique per symbol and exchange combination.
    */
-  getSwapId() {
+  getSwapId () {
     return this.symbol + this.fromExchange + this.toExchange
   }
 
@@ -87,7 +87,7 @@ class ExchangeToExchangeSwap extends Swap.Swap {
       this.fromAskUSDVolume != null ? this.fromAskUSDVolume.toFixed(2) : '?',
       this.tax != null ? new BigNumber(this.tax).toFixed(4) : '?',
       this.getTotalFees(),
-      this.getProfit(),
+      this.getProfitFormatted(),
       this.getProfitRatio(),
       this.getWithdrawStatus(),
       this.getDepositStatus(),
@@ -196,6 +196,14 @@ class ExchangeToExchangeSwap extends Swap.Swap {
   }
 
   /**
+   * Returns profit.
+   * @returns {string}
+   */
+  getProfitFormatted () {
+    return this.profit != null && isFinite(this.profit) ? this.profit.toFixed(2) : '?'
+  }
+
+  /**
    * Returns total fees.
    * @returns {string}
    */
@@ -226,6 +234,14 @@ class ExchangeToExchangeSwap extends Swap.Swap {
   }
 
   /**
+   * Returns deposit-able.
+   * @returns {string}
+   */
+  getDepositStatus () {
+    return this.depositEnabled == null ? Swap.Swap.UNKNOWN : this.depositEnabled === true ? Swap.Swap.ENABLED : Swap.Swap.DISABLED
+  }
+
+  /**
    * Returns true if deposit/withdraw-able.
    * @returns {boolean}
    */
@@ -247,7 +263,7 @@ class ExchangeToExchangeSwap extends Swap.Swap {
    * Gets a formatted message to summarize the swap.
    * @param threshold
    */
-  getMessage(threshold = 0) {
+  getMessage (threshold = 0) {
     return `\`\`\`
 📀 Coin Name = ${this.symbol}
 ⛓ Blockchain = ${this.blockchain}
