@@ -7,7 +7,7 @@ const WebSocket = require('ws')
  * - Supports batched connections (up to 1000 topics per subscribe event / connection)
  * - Supports a maximum of ??? concurrent socket connections (Their documentation implies there's a limit, but no number is mnetioned anywhere)
  *
- * - A total of 30,000 coins can be subbed currently, based on the implied limit of 1000 connections and 30 concurrent connections
+ * - A total of 2,500 coins can be subbed currently, based on the implied limit of 50 pairs per sub and 50 concurrent connections
  */
 class CoinexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
@@ -15,9 +15,9 @@ class CoinexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
   webSocketUri = 'wss://socket.coinex.com/'
   static DEPTH = 20
   static SUFFIX = 'USDT'
-  static MAX_CONNECTION_LIMIT = 30 // Unknown limitation on how many concurrent connections a single IP can run
+  static MAX_CONNECTION_LIMIT = 50 // Unknown limitation on how many concurrent connections a single IP can run
   static MAX_SUB_LIMIT_PER_CONNECTION = 1 // Only 1 sub event can be submitted per WS connection
-  static MAX_TOPIC_LIMIT_PER_SUB = 1000 // Unknown limitation on how many topics can be included in a single subscribe event
+  static MAX_TOPIC_LIMIT_PER_SUB = 50 // Unknown limitation on how many topics can be included in a single subscribe event
 
   constructor() {
     super()
