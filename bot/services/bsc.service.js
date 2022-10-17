@@ -319,6 +319,9 @@ class BscService {
     if (coin[APPROVED_TOKENS_COLUMNS.IS_KUCOIN_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.KUCOIN)
     }
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_COINEX_EXCHANGE_COLUMN] === BscService.YES) {
+      exchanges.push(EXCHANGES.Exchanges.COINEX)
+    }
     this.symbolExchanges.set(symbol, exchanges)
   }
 
