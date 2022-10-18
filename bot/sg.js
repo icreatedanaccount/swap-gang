@@ -12,6 +12,7 @@ const XTWS = require('./lib/xt/websocket-client')
 const DIGIFINEXWS = require('./lib/digifinex/websocket-client')
 const MANDALAWS = require('./lib/mandala/mandala-websocket-client')
 const KUCOINWS = require('./lib/kucoin/websocket-client')
+const CRYPTOCOMWS = require('./lib/cryptocom/websocket-client')
 
 // OTHER LIBRARIES AND MODELS
 const EXCHANGES = require('./models/exchanges')
@@ -76,6 +77,10 @@ const digifinexOrdersService = new PartialOrdersService.PartialOrdersService()
 const kucoinWebSocket = new KUCOINWS.KucoinWebSocketClient()
 const kucoinOrdersService = new BaseOrderService.BaseOrdersService()
 
+// CRYPTO.COM
+const cryptocomWebSocket = new CRYPTOCOMWS.CryptoComWebSocketClient()
+const cryptocomOrdersService = new BaseOrderService.BaseOrdersService()
+
 // CHAIN
 let chainService = new ChainService.BscService(process.env.SHEET_ID)
 let tokenConfigurations = []
@@ -117,6 +122,7 @@ function main () {
       initDigifinexWebSocketStream()
       initMandalaWebSocketStream()
       kucoinWebSocket.initWebSocketData().then(() => {initKucoinWebSocketStream()})
+      initCryptoComWebSocketStream()
       initServices(() => isInitialized = true)
     })
   })
@@ -387,6 +393,20 @@ function initKucoinWebSocketStream () {
 }
 
 /**
+ * Initializes the CryptoCom web socket stream to fetch order books
+ */
+function initCryptoComWebSocketStream () {
+  cryptocomWebSocket.subscribeOrders(
+    tokenConfigurations
+      .filter(token => token.exchanges.includes(EXCHANGES.Exchanges.CRYPTOCOM))
+      .map(token => token.symbol),
+    (orders) => cryptocomOrdersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)),
+    (symbol) => discordBotEnabled ?
+      discordBot.sendUnlistedNotification(symbol, EXCHANGES.Exchanges.CRYPTOCOM) : null
+  )
+}
+
+/**
  * Initializes caches.
  */
 function initNotificationCaches () {
@@ -493,6 +513,9 @@ async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.KUCOIN)) {
     tokenInformation.push(getKucoinUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig))
+  }
+  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.CRYPTOCOM)) {
+    tokenInformation.push(getCryptoComUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig))
   }
   return tokenInformation
 }
@@ -861,6 +884,36 @@ function getKucoinUniSwapSwap (pancakePrice, pancakeBnbLiquidity, tokenConfig) {
       },
       exchange,
       currencyState != null ? Number(currencyState['withdrawalMinFee']) : 0)
+  }
+  catch (e) {
+    handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
+  }
+}
+
+/**
+ * Create and return a {EXCHANGES.Exchange.CRYPTOCOM} UniSwapSwap
+ * @param pancakePrice
+ * @param pancakeBnbLiquidity
+ * @param tokenConfig {TokenConfiguration}
+ * @return {Promise<UniSwapSwap>}
+ */
+function getCryptoComUniSwapSwap (pancakePrice, pancakeBnbLiquidity, tokenConfig) {
+  const exchange = EXCHANGES.Exchanges.CRYPTOCOM
+  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange)
+  try {
+    return new UniSwapSwap.UniSwapSwap(
+      tokenConfig.symbol,
+      tokenConfig.blockchain,
+      pancakePrice,
+      pancakeBnbLiquidity,
+      tokenConfig.tax,
+      cryptocomOrdersService.getOrders(exchangeSpecificSymbol),
+      {
+        withdraw_enabled: null,
+        deposit_enabled: null
+      },
+      exchange,
+    )
   }
   catch (e) {
     handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)

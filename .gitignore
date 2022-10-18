@@ -1,3 +1,6 @@
+# Local test files that don't need to be uploaded
+bot/data/alternateTestData*.csv
+
 # Logs
 logs
 *.log
