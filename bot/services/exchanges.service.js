@@ -10,6 +10,7 @@ const WhitebitApi = require('../lib/whitebit/whitebit')
 const BitrueApi = require('../lib/bittrue/bittrue')
 const KucoinApi = require('../lib/kucoin/kucoin')
 const CoinexApi = require('../lib/coinex/coinex')
+const BkexApi = require('../lib/bkex/bkex')
 const EXCHANGES = require('../models/exchanges')
 
 class ExchangesService {
@@ -125,6 +126,7 @@ class ExchangesService {
       }
     })
 
+    
     // Coinex
     CoinexApi.CoinexApi.getCurrencies().then(currencies => {
       if (currencies != null) {
@@ -133,6 +135,18 @@ class ExchangesService {
           symbolToStateMap.set(currencies[currency].asset.toUpperCase() + ExchangesService.SYMBOL_SUFFIX, currencies[currency])
         }
         this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.COINEX, symbolToStateMap)
+      }
+    })
+
+
+    // BKEX
+    BkexApi.BkexApi.getCurrencies().then(currencies => {
+      if (currencies != null) {
+        const symbolToStateMap = new Map()
+        currencies.forEach(currency => {
+          symbolToStateMap.set(currency.currency.toUpperCase() + ExchangesService.SYMBOL_SUFFIX_UNDERSCORE, currency)
+        })
+        this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.BKEX, symbolToStateMap)
       }
     })
   }
