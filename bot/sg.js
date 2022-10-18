@@ -12,6 +12,7 @@ const XTWS = require('./lib/xt/websocket-client')
 const DIGIFINEXWS = require('./lib/digifinex/websocket-client')
 const MANDALAWS = require('./lib/mandala/mandala-websocket-client')
 const KUCOINWS = require('./lib/kucoin/websocket-client')
+const BKEXWS = require('./lib/bkex/websocket-client')
 
 // OTHER LIBRARIES AND MODELS
 const EXCHANGES = require('./models/exchanges')
@@ -76,6 +77,10 @@ const digifinexOrdersService = new PartialOrdersService.PartialOrdersService()
 const kucoinWebSocket = new KUCOINWS.KucoinWebSocketClient()
 const kucoinOrdersService = new BaseOrderService.BaseOrdersService()
 
+// BKEX
+const bkexWebSocket = new BKEXWS.BkexWebSocketClient()
+const bkexOrdersService = new BaseOrderService.BaseOrdersService()
+
 // CHAIN
 let chainService = new ChainService.BscService(process.env.SHEET_ID)
 let tokenConfigurations = []
@@ -117,6 +122,7 @@ function main () {
       initDigifinexWebSocketStream()
       initMandalaWebSocketStream()
       kucoinWebSocket.initWebSocketData().then(() => {initKucoinWebSocketStream()})
+      initBkexWebSocketStream()
       initServices(() => isInitialized = true)
     })
   })
@@ -387,6 +393,20 @@ function initKucoinWebSocketStream () {
 }
 
 /**
+ * Initializes the BKEX web socket stream to fetch order books
+ */
+function initBkexWebSocketStream () {
+  bkexWebSocket.subscribeOrders(
+    tokenConfigurations
+      .filter(token => token.exchanges.includes(EXCHANGES.Exchanges.BKEX))
+      .map(token => token.symbol),
+    (orders) => bkexOrdersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)),
+    (symbol) => discordBotEnabled ?
+      discordBot.sendUnlistedNotification(symbol, EXCHANGES.Exchanges.BKEX) : null
+  )
+}
+
+/**
  * Initializes caches.
  */
 function initNotificationCaches () {
@@ -493,6 +513,9 @@ async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.KUCOIN)) {
     tokenInformation.push(getKucoinUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig))
+  }
+  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.BKEX)) {
+    tokenInformation.push(getBkexUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig))
   }
   return tokenInformation
 }
@@ -861,6 +884,39 @@ function getKucoinUniSwapSwap (pancakePrice, pancakeBnbLiquidity, tokenConfig) {
       },
       exchange,
       currencyState != null ? Number(currencyState['withdrawalMinFee']) : 0)
+  }
+  catch (e) {
+    handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
+  }
+}
+
+/**
+ * Create and return a {EXCHANGES.Exchange.BKEX} UniSwapSwap
+ * @param pancakePrice
+ * @param pancakeBnbLiquidity
+ * @param tokenConfig {TokenConfiguration}
+ * @return {Promise<UniSwapSwap>}
+ */
+function getBkexUniSwapSwap (pancakePrice, pancakeBnbLiquidity, tokenConfig) {
+  const exchange = EXCHANGES.Exchanges.BKEX
+  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange)
+  const currencyState = exchangeService.getExchangeCurrencyState(exchange, exchangeSpecificSymbol)
+  try {
+    return new UniSwapSwap.UniSwapSwap(
+      tokenConfig.symbol,
+      tokenConfig.blockchain,
+      pancakePrice,
+      pancakeBnbLiquidity,
+      tokenConfig.tax,
+      bkexOrdersService.getOrders(exchangeSpecificSymbol),
+      {
+        withdraw_enabled:
+          tokenConfig.disabledReverseExchanges.includes(exchange) ? false : currencyState != null ? currencyState['supportWithdraw'] === true : null,
+        deposit_enabled:
+          currencyState != null ? currencyState['supportDeposit'] === true : null
+      },
+      exchange,
+      currencyState != null ? Number(currencyState['withdrawFee']) : 0)
   }
   catch (e) {
     handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
