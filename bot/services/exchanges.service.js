@@ -9,6 +9,7 @@ const XtApi = require('../lib/xt/xt')
 const WhitebitApi = require('../lib/whitebit/whitebit')
 const BitrueApi = require('../lib/bittrue/bittrue')
 const KucoinApi = require('../lib/kucoin/kucoin')
+const CoinexApi = require('../lib/coinex/coinex')
 const BkexApi = require('../lib/bkex/bkex')
 const EXCHANGES = require('../models/exchanges')
 
@@ -125,6 +126,19 @@ class ExchangesService {
       }
     })
 
+    
+    // Coinex
+    CoinexApi.CoinexApi.getCurrencies().then(currencies => {
+      if (currencies != null) {
+        const symbolToStateMap = new Map()
+        for (var currency in currencies) {
+          symbolToStateMap.set(currencies[currency].asset.toUpperCase() + ExchangesService.SYMBOL_SUFFIX, currencies[currency])
+        }
+        this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.COINEX, symbolToStateMap)
+      }
+    })
+
+
     // BKEX
     BkexApi.BkexApi.getCurrencies().then(currencies => {
       if (currencies != null) {
@@ -194,17 +208,16 @@ class ExchangesService {
   static getExchangeSpecificSymbol (universalSymbol, exchange) {
     const exchangeSymbol = ExchangesService.symbolExchangesSymbols.has(universalSymbol + exchange) ?
       ExchangesService.symbolExchangesSymbols.get(universalSymbol + exchange) : universalSymbol
-    if (exchange === EXCHANGES.Exchanges.HOTBIT) {
-      return exchangeSymbol + '/USDT'
-    }
-    else if (exchange === EXCHANGES.Exchanges.BITRUE) {
-      return exchangeSymbol + ExchangesService.SYMBOL_SUFFIX
-    }
-    else if (exchange === EXCHANGES.Exchanges.KUCOIN) {
-      return exchangeSymbol + ExchangesService.SYMBOL_SUFFIX_HYPHEN
-    }
-    else {
-      return exchangeSymbol + ExchangesService.SYMBOL_SUFFIX_UNDERSCORE
+    switch (exchange) {
+      case EXCHANGES.Exchanges.HOTBIT:
+        return exchangeSymbol + '/USDT'
+      case EXCHANGES.Exchanges.BITRUE:
+      case EXCHANGES.Exchanges.COINEX:
+        return exchangeSymbol + ExchangesService.SYMBOL_SUFFIX
+      case EXCHANGES.Exchanges.KUCOIN:
+        return exchangeSymbol + ExchangesService.SYMBOL_SUFFIX_HYPHEN
+      default:
+        return exchangeSymbol + ExchangesService.SYMBOL_SUFFIX_UNDERSCORE
     }
   }
 

@@ -35,7 +35,7 @@ class BkexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     const fallbackPingInterval = 20 * 1000
 
     socket.onopen = () => {
-      console.log(`WebSocket ${this.exchange}:${socketIndex + 1} connection open`)
+      console.log(`${this.exchange}:${socketIndex + 1} web socket connection open`)
     }
 
     socket.onmessage = (message) => {
