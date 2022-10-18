@@ -13,6 +13,8 @@ const DIGIFINEXWS = require('./lib/digifinex/websocket-client')
 const MANDALAWS = require('./lib/mandala/mandala-websocket-client')
 const KUCOINWS = require('./lib/kucoin/websocket-client')
 const CRYPTOCOMWS = require('./lib/cryptocom/websocket-client')
+const COINEXWS = require ('./lib/coinex/websocket-client')
+const BKEXWS = require('./lib/bkex/websocket-client')
 
 // OTHER LIBRARIES AND MODELS
 const EXCHANGES = require('./models/exchanges')
@@ -81,6 +83,14 @@ const kucoinOrdersService = new BaseOrderService.BaseOrdersService()
 const cryptocomWebSocket = new CRYPTOCOMWS.CryptoComWebSocketClient()
 const cryptocomOrdersService = new BaseOrderService.BaseOrdersService()
 
+// COINEX
+const coinexWebSocket = new COINEXWS.CoinexWebSocketClient()
+const coinexOrdersService = new BaseOrderService.BaseOrdersService()
+
+// BKEX
+const bkexWebSocket = new BKEXWS.BkexWebSocketClient()
+const bkexOrdersService = new BaseOrderService.BaseOrdersService()
+
 // CHAIN
 let chainService = new ChainService.BscService(process.env.SHEET_ID)
 let tokenConfigurations = []
@@ -123,6 +133,8 @@ function main () {
       initMandalaWebSocketStream()
       kucoinWebSocket.initWebSocketData().then(() => {initKucoinWebSocketStream()})
       initCryptoComWebSocketStream()
+      initCoinexWebSocketStream()
+      initBkexWebSocketStream()
       initServices(() => isInitialized = true)
     })
   })
@@ -407,6 +419,34 @@ function initCryptoComWebSocketStream () {
 }
 
 /**
+ * Initializes the CoinEX web socket stream to fetch order books
+ */
+function initCoinexWebSocketStream () {
+  coinexWebSocket.subscribeOrders(
+    tokenConfigurations
+      .filter(token => token.exchanges.includes(EXCHANGES.Exchanges.COINEX))
+      .map(token => token.symbol),
+    (orders) => coinexOrdersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)),
+    (symbol) => discordBotEnabled ?
+      discordBot.sendUnlistedNotification(symbol, EXCHANGES.Exchanges.COINEX) : null
+  )
+}
+
+/**
+ * Initializes the BKEX web socket stream to fetch order books
+ */
+function initBkexWebSocketStream () {
+  bkexWebSocket.subscribeOrders(
+    tokenConfigurations
+      .filter(token => token.exchanges.includes(EXCHANGES.Exchanges.BKEX))
+      .map(token => token.symbol),
+    (orders) => bkexOrdersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)),
+    (symbol) => discordBotEnabled ?
+      discordBot.sendUnlistedNotification(symbol, EXCHANGES.Exchanges.BKEX) : null
+  )
+}
+
+/**
  * Initializes caches.
  */
 function initNotificationCaches () {
@@ -516,6 +556,12 @@ async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.CRYPTOCOM)) {
     tokenInformation.push(getCryptoComUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig))
+  }
+  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.COINEX)) {
+    tokenInformation.push(getCoinexUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig))
+  }
+  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.BKEX)) {
+    tokenInformation.push(getBkexUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig))
   }
   return tokenInformation
 }
@@ -879,7 +925,7 @@ function getKucoinUniSwapSwap (pancakePrice, pancakeBnbLiquidity, tokenConfig) {
       {
         withdraw_enabled:
           tokenConfig.disabledReverseExchanges.includes(exchange) ? false : currencyState != null ? currencyState['isWithdrawEnabled'] === true : null,
-        deposit_enabled: 
+        deposit_enabled:
           currencyState != null ? currencyState['isDepositEnabled'] === true : null
       },
       exchange,
@@ -914,6 +960,73 @@ function getCryptoComUniSwapSwap (pancakePrice, pancakeBnbLiquidity, tokenConfig
       },
       exchange,
     )
+  }
+  catch (e) {
+    handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
+  }
+}
+
+/**
+ * Create and return a {EXCHANGES.Exchange.COINEX} UniSwapSwap
+ * @param pancakePrice
+ * @param pancakeBnbLiquidity
+ * @param tokenConfig {TokenConfiguration}
+ * @return {Promise<UniSwapSwap>}
+ */
+function getCoinexUniSwapSwap (pancakePrice, pancakeBnbLiquidity, tokenConfig) {
+  const exchange = EXCHANGES.Exchanges.COINEX
+  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange)
+  const currencyState = exchangeService.getExchangeCurrencyState(exchange, exchangeSpecificSymbol)
+  try {
+    return new UniSwapSwap.UniSwapSwap(
+      tokenConfig.symbol,
+      tokenConfig.blockchain,
+      pancakePrice,
+      pancakeBnbLiquidity,
+      tokenConfig.tax,
+      coinexOrdersService.getOrders(exchangeSpecificSymbol),
+      {
+        withdraw_enabled:
+          tokenConfig.disabledReverseExchanges.includes(exchange) ? false : currencyState != null ? currencyState['can_withdraw'] === true : null,
+        deposit_enabled:
+          currencyState != null ? currencyState['can_deposit'] === true : null
+      },
+      exchange,
+      currencyState != null ? Number(currencyState['withdraw_tx_fee']) : 0)
+  }
+  catch (e) {
+    handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
+  }
+}
+
+
+/**
+ * Create and return a {EXCHANGES.Exchange.BKEX} UniSwapSwap
+ * @param pancakePrice
+ * @param pancakeBnbLiquidity
+ * @param tokenConfig {TokenConfiguration}
+ * @return {Promise<UniSwapSwap>}
+ */
+function getBkexUniSwapSwap (pancakePrice, pancakeBnbLiquidity, tokenConfig) {
+  const exchange = EXCHANGES.Exchanges.BKEX
+  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange)
+  const currencyState = exchangeService.getExchangeCurrencyState(exchange, exchangeSpecificSymbol)
+  try {
+    return new UniSwapSwap.UniSwapSwap(
+      tokenConfig.symbol,
+      tokenConfig.blockchain,
+      pancakePrice,
+      pancakeBnbLiquidity,
+      tokenConfig.tax,
+      bkexOrdersService.getOrders(exchangeSpecificSymbol),
+      {
+        withdraw_enabled:
+          tokenConfig.disabledReverseExchanges.includes(exchange) ? false : currencyState != null ? currencyState['supportWithdraw'] === true : null,
+        deposit_enabled:
+          currencyState != null ? currencyState['supportDeposit'] === true : null
+      },
+      exchange,
+      currencyState != null ? Number(currencyState['withdrawFee']) : 0)
   }
   catch (e) {
     handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
