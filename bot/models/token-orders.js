@@ -71,7 +71,7 @@ class TokenOrders {
       return new BigNumber(0)
     }
     else {
-      let remainingVolumeToUse = volume
+      let remainingVolumeToUse = volume.toNumber()
       let usdVolume = 0
       orders.forEach(order => {
         if (remainingVolumeToUse > 0 && order.amount > 0 && remainingVolumeToUse >= order.amount) {
@@ -80,7 +80,7 @@ class TokenOrders {
         }
         else if (remainingVolumeToUse > 0 && order.amount > 0) {
           usdVolume += (order.amount - remainingVolumeToUse) * order.price
-          remainingVolumeToUse = new BigNumber(0)
+          remainingVolumeToUse = 0
         }
       })
       return new BigNumber(usdVolume)
