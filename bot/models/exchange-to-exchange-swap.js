@@ -156,19 +156,17 @@ class ExchangeToExchangeSwap extends Swap.Swap {
       const profitableBuyOrders = this.toOrders.getProfitableBuyOrders(this.minBidPrice)
       this.maxAskVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersVolume(this.maxAskPrice, profitableSellOrders))
       this.minBidVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersVolume(this.minBidPrice, profitableBuyOrders))
-      this.toBidUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersUSDVolume(this.minBidPrice, profitableBuyOrders))
-
       // Fees calculations
       if (this.withdrawFeesInTokensPercentage != null) {
-        this.withdrawlFeeUSD = this.toBidUSDVolume.multipliedBy(this.withdrawFeesInTokensPercentage)
         this.withdrawFeesInTokens = this.maxAskVolume.multipliedBy(this.withdrawFeesInTokensPercentage)
       }
       else {
         this.withdrawlFeeUSD = this.maxAskPrice.multipliedBy(this.withdrawFeesInTokens)
       }
       this.fromAskVolume = this.maxAskVolume < this.minBidVolume ? this.maxAskVolume : this.minBidVolume.multipliedBy(this.taxFormula).plus(this.withdrawFeesInTokens)
-      this.fromAskUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersUSDVolume(this.maxAskPrice, profitableSellOrders))
+      this.fromAskUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getUSDVolumeUpToVolume(profitableSellOrders, this.fromAskVolume))
       this.toBidVolume = this.maxAskVolume < this.minBidVolume ? this.maxAskVolume.dividedBy(this.taxFormula).minus(this.withdrawFeesInTokens) : this.minBidVolume.multipliedBy(this.taxFormula)
+      this.toBidUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getUSDVolumeUpToVolume(profitableBuyOrders, this.toBidVolume))
       this.totalTakerFees = this.fromAskUSDVolume.multipliedBy(this.fromTakerFeeRate).plus(this.toBidUSDVolume.multipliedBy(this.toTakerFeeRate))
       this.profit = this.toBidUSDVolume.minus(this.fromAskUSDVolume).minus(this.totalTakerFees)
       this.profitRatio = this.profit.dividedBy(this.fromAskUSDVolume)
@@ -177,6 +175,9 @@ class ExchangeToExchangeSwap extends Swap.Swap {
       }
       if (this.toCurrencyInfo != null) {
         this.depositEnabled = this.fromCurrencyInfo.deposit_enabled
+      }
+      if (this.withdrawFeesInTokensPercentage != null) {
+        this.withdrawlFeeUSD = this.toBidUSDVolume.multipliedBy(this.withdrawFeesInTokensPercentage)
       }
     }
     else {

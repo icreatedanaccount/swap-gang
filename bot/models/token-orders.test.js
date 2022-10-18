@@ -87,14 +87,14 @@ describe('Token Orders', () => {
   })
 
   test('should get profitable buy order USD volumes', () => {
-    const actual = TOKENORDERS.TokenOrders.getProfitableBuyOrdersUSDVolume(6, ORDERS.getProfitableBuyOrders(6))
+    const actual = TOKENORDERS.TokenOrders.getUSDVolume(ORDERS.getProfitableBuyOrders(6))
     expect(actual).toBe(18)
   })
 
   test('should get profitable sell order USD volumes', () => {
-    let actual = TOKENORDERS.TokenOrders.getProfitableBuyOrdersUSDVolume(5, ORDERS.getProfitableBuyOrders(5))
+    let actual = TOKENORDERS.TokenOrders.getUSDVolume(ORDERS.getProfitableBuyOrders(5))
     expect(actual).toBe(28)
-    actual = TOKENORDERS.TokenOrders.getProfitableBuyOrdersUSDVolume(8, ORDERS.getProfitableBuyOrders(8))
+    actual = TOKENORDERS.TokenOrders.getUSDVolume(ORDERS.getProfitableBuyOrders(8))
     expect(actual).toBe(18)
   })
 })
