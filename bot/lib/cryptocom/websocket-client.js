@@ -16,9 +16,9 @@ class CryptoComWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     this.socket.onopen = () => {
       console.log(`${this.exchange} web socket connection open`)
       if (this.socket && this.socket.readyState === this.socket.OPEN) {
-        subscription.forEach((sub) => {
-          this.socket.send(JSON.stringify(sub))
-        })
+        setTimeout(() => {
+          this.socket.send(JSON.stringify(subscription[0]))
+        }, 1000)
       }
     }
 
@@ -66,11 +66,9 @@ class CryptoComWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
         return
       }
       if (code != 0) {
-        console.log(`${this.exchange} web socket subscription error: ${message}`)
-        const symbolSubstring = message.substring(message.indexOf('[') + 1, message.lastIndexOf(']')).toUpperCase()
-        if (symbolSubstring.indexOf('_USDT') !== -1) {
-          errorCallback(symbolSubstring)
-        }
+        console.log(`${this.exchange} web socket subscription error: ${msg.message}`)
+        // It's difficult to pickup which symbols we should unlist, the WS typically fails silently
+        // We would need an API layer to determine if certain pairs are valid trading pairs.
       }
     })
   }

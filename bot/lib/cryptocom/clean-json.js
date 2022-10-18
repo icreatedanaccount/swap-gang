@@ -33,7 +33,7 @@ jsonRecords.forEach(record => {
   }
 })
 
-// Step 5, store file into `fees.json`
+// Step 5, store file into `fees.js`
 fs.writeFileSync('fees.js', JSON.stringify(finalJsonRecords, null, 4))
 
 // Step 6, update the fees.js file to wrap the json object into a variable, map it, and export the variable for use in the app
