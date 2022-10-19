@@ -154,8 +154,8 @@ class ExchangeToExchangeSwap extends Swap.Swap {
       this.minBidPrice = new BigNumber(this.fromOrders.sellOrders[0].price).multipliedBy(this.taxFormula)
       const profitableSellOrders = this.fromOrders.getProfitableSellOrders(this.maxAskPrice)
       const profitableBuyOrders = this.toOrders.getProfitableBuyOrders(this.minBidPrice)
-      this.maxAskVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersVolume(this.maxAskPrice, profitableSellOrders))
-      this.minBidVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersVolume(this.minBidPrice, profitableBuyOrders))
+      this.maxAskVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersVolume(profitableSellOrders))
+      this.minBidVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersVolume(profitableBuyOrders))
       // Fees calculations
       if (this.withdrawFeesInTokensPercentage != null) {
         this.withdrawFeesInTokens = this.maxAskVolume.multipliedBy(this.withdrawFeesInTokensPercentage)
@@ -164,9 +164,9 @@ class ExchangeToExchangeSwap extends Swap.Swap {
         this.withdrawlFeeUSD = this.maxAskPrice.multipliedBy(this.withdrawFeesInTokens)
       }
       this.fromAskVolume = this.maxAskVolume < this.minBidVolume ? this.maxAskVolume : this.minBidVolume.multipliedBy(this.taxFormula).plus(this.withdrawFeesInTokens)
-      this.fromAskUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getUSDVolumeUpToVolume(profitableSellOrders, this.fromAskVolume))
+      this.fromAskUSDVolume = TOKEN_ORDERS.TokenOrders.getUSDVolumeUpToVolume(profitableSellOrders, this.fromAskVolume)
       this.toBidVolume = this.maxAskVolume < this.minBidVolume ? this.maxAskVolume.dividedBy(this.taxFormula).minus(this.withdrawFeesInTokens) : this.minBidVolume.multipliedBy(this.taxFormula)
-      this.toBidUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getUSDVolumeUpToVolume(profitableBuyOrders, this.toBidVolume))
+      this.toBidUSDVolume = TOKEN_ORDERS.TokenOrders.getUSDVolumeUpToVolume(profitableBuyOrders, this.toBidVolume)
       this.totalTakerFees = this.fromAskUSDVolume.multipliedBy(this.fromTakerFeeRate).plus(this.toBidUSDVolume.multipliedBy(this.toTakerFeeRate))
       this.profit = this.toBidUSDVolume.minus(this.fromAskUSDVolume).minus(this.totalTakerFees)
       this.profitRatio = this.profit.dividedBy(this.fromAskUSDVolume)

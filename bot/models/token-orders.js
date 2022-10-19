@@ -30,7 +30,7 @@ class TokenOrders {
     return this.sellOrders && this.sellOrders.length > 0 ? new BigNumber(this.sellOrders[0].price) : NaN
   }
 
-  static getProfitableBuyOrdersVolume (minimumPrice, profitableBuyOrders) {
+  static getProfitableBuyOrdersVolume (profitableBuyOrders) {
     if (profitableBuyOrders.length === 0) {
       return 0
     }

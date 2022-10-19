@@ -213,7 +213,7 @@ class UniSwapSwap extends Swap.Swap {
     if (this.forwardSwapRatio) {
       this.minBidPrice = this.pancakePrice.multipliedBy(this.forwardSwapRatio)
       const profitableBuyOrders = this.orders.getProfitableBuyOrders(this.minBidPrice)
-      this.forwardProfitableVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersVolume(this.minBidPrice, profitableBuyOrders))
+      this.forwardProfitableVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersVolume(profitableBuyOrders))
       this.forwardProfitableUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getUSDVolume(profitableBuyOrders))
       this.forwardTokensBoughtOnPancake = this.forwardProfitableVolume.multipliedBy(Math.pow(this.inverseAfterTaxRate, UniSwapSwap.FORWARD_TIMES_MOVED))
       this.forwardPancakeUSDValue = this.pancakePrice.multipliedBy(this.forwardTokensBoughtOnPancake)
