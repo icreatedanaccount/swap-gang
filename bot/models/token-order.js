@@ -3,15 +3,8 @@ class TokenOrder {
   constructor (order) {
     this.amount = Number(order.amount)
     this.count = Number(order.count)
-    this.price = Number(order.price)
+    this.price = Number(order.price)g
     this.total = Number(order.total)
-  }
-
-  destroy() {
-    this.amount = undefined
-    this.count = undefined
-    this.price = undefined
-    this.total = undefined
   }
 
   isBuyingProfitable(minimumPrice) {
