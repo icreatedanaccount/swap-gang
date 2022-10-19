@@ -58,6 +58,10 @@ class ExchangeToExchangeSwap extends Swap.Swap {
       else if (this.toExchange === EXCHANGES.Exchanges.XT) {
         this.withdrawFeesInTokens = XT_WITHDRAW_FEES.xtFees.has(this.symbolShort) ? XT_WITHDRAW_FEES.xtFees.get(this.symbolShort) : 0
       }
+      else if (this.exchange === EXCHANGES.Exchanges.CRYPTOCOM) {
+        const network = this.blockchain.replace('-', '')
+        this.withdrawFeesInTokens = CRYPTOCOM_WITHDRAW_FEES.cryptoComFees.has(`${this.symbolShort}-${network}`) ? CRYPTOCOM_WITHDRAW_FEES.cryptoComFees.get(`${this.symbolShort}-${network}`) : 0
+      }
       else {
         this.withdrawFeesInTokens = 0
       }

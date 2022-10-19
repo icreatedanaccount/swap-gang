@@ -12,6 +12,7 @@ const XTWS = require('./lib/xt/websocket-client')
 const DIGIFINEXWS = require('./lib/digifinex/websocket-client')
 const MANDALAWS = require('./lib/mandala/mandala-websocket-client')
 const KUCOINWS = require('./lib/kucoin/websocket-client')
+const CRYPTOCOMWS = require('./lib/cryptocom/websocket-client')
 const COINEXWS = require ('./lib/coinex/websocket-client')
 const BKEXWS = require('./lib/bkex/websocket-client')
 
@@ -78,6 +79,10 @@ const digifinexOrdersService = new PartialOrdersService.PartialOrdersService()
 const kucoinWebSocket = new KUCOINWS.KucoinWebSocketClient()
 const kucoinOrdersService = new BaseOrderService.BaseOrdersService()
 
+// CRYPTO.COM
+const cryptocomWebSocket = new CRYPTOCOMWS.CryptoComWebSocketClient()
+const cryptocomOrdersService = new BaseOrderService.BaseOrdersService()
+
 // COINEX
 const coinexWebSocket = new COINEXWS.CoinexWebSocketClient()
 const coinexOrdersService = new BaseOrderService.BaseOrdersService()
@@ -127,6 +132,7 @@ function main () {
       initDigifinexWebSocketStream()
       initMandalaWebSocketStream()
       kucoinWebSocket.initWebSocketData().then(() => {initKucoinWebSocketStream()})
+      initCryptoComWebSocketStream()
       initCoinexWebSocketStream()
       initBkexWebSocketStream()
       initServices(() => isInitialized = true)
@@ -398,6 +404,20 @@ function initKucoinWebSocketStream () {
 }
 
 /**
+ * Initializes the CryptoCom web socket stream to fetch order books
+ */
+function initCryptoComWebSocketStream () {
+  cryptocomWebSocket.subscribeOrders(
+    tokenConfigurations
+      .filter(token => token.exchanges.includes(EXCHANGES.Exchanges.CRYPTOCOM))
+      .map(token => token.symbol),
+    (orders) => cryptocomOrdersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)),
+    (symbol) => discordBotEnabled ?
+      discordBot.sendUnlistedNotification(symbol, EXCHANGES.Exchanges.CRYPTOCOM) : null
+  )
+}
+
+/**
  * Initializes the CoinEX web socket stream to fetch order books
  */
 function initCoinexWebSocketStream () {
@@ -532,6 +552,9 @@ async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.KUCOIN)) {
     tokenInformation.push(getKucoinUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig))
+  }
+  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.CRYPTOCOM)) {
+    tokenInformation.push(getCryptoComUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig))
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.COINEX)) {
     tokenInformation.push(getCoinexUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig))
@@ -906,6 +929,36 @@ function getKucoinUniSwapSwap (pancakePrice, pancakeBnbLiquidity, tokenConfig) {
       },
       exchange,
       currencyState != null ? Number(currencyState['withdrawalMinFee']) : 0)
+  }
+  catch (e) {
+    handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
+  }
+}
+
+/**
+ * Create and return a {EXCHANGES.Exchange.CRYPTOCOM} UniSwapSwap
+ * @param pancakePrice
+ * @param pancakeBnbLiquidity
+ * @param tokenConfig {TokenConfiguration}
+ * @return {Promise<UniSwapSwap>}
+ */
+function getCryptoComUniSwapSwap (pancakePrice, pancakeBnbLiquidity, tokenConfig) {
+  const exchange = EXCHANGES.Exchanges.CRYPTOCOM
+  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange)
+  try {
+    return new UniSwapSwap.UniSwapSwap(
+      tokenConfig.symbol,
+      tokenConfig.blockchain,
+      pancakePrice,
+      pancakeBnbLiquidity,
+      tokenConfig.tax,
+      cryptocomOrdersService.getOrders(exchangeSpecificSymbol),
+      {
+        withdraw_enabled: null,
+        deposit_enabled: null
+      },
+      exchange,
+    )
   }
   catch (e) {
     handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)

@@ -8,6 +8,7 @@ const HB_WITHDRAW_FEES = require('../lib/hotbit/fees')
 const LATOKEN_FEES = require('../lib/latoken/fees')
 const GATEIO_WITHDRAW_FEES = require('../lib/gateio/fees')
 const XT_WITHDRAW_FEES = require('../lib/xt/fees')
+const CRYPTOCOM_WITHDRAW_FEES = require('../lib/cryptocom/fees')
 const TOKEN_ORDERS = require('./token-orders')
 const EXCHANGES = require('./exchanges')
 const SWAP_TYPES = require('./swap-types')
@@ -56,6 +57,10 @@ class UniSwapSwap extends Swap.Swap {
       }
       else if (this.exchange === EXCHANGES.Exchanges.XT) {
         this.withdrawFeesInTokens = XT_WITHDRAW_FEES.xtFees.has(this.symbolShort) ? XT_WITHDRAW_FEES.xtFees.get(this.symbolShort) : 0
+      }
+      else if (this.exchange === EXCHANGES.Exchanges.CRYPTOCOM) {
+        const network = this.blockchain.replace('-', '')
+        this.withdrawFeesInTokens = CRYPTOCOM_WITHDRAW_FEES.cryptoComFees.has(`${this.symbolShort}-${network}`) ? CRYPTOCOM_WITHDRAW_FEES.cryptoComFees.get(`${this.symbolShort}-${network}`) : 0
       }
       else {
         this.withdrawFeesInTokens = 0
