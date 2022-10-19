@@ -6,7 +6,7 @@ describe('ExToEx Swap', () => {
 
     const BM_ORDERS = {
         "buys": [{
-            "amount": "10", "total": "10", "price": "10", "count": "1"
+            "amount": "10", "total": "10", "price": "14", "count": "1"
         }, {
             "amount": "5", "total": "15", "price": "5", "count": "2"
         },], "sells": [{
@@ -18,7 +18,7 @@ describe('ExToEx Swap', () => {
         },]
     }
 
-    const TOKEN = new ExToExSwap.ExchangeToExchangeSwap(
+    const token = new ExToExSwap.ExchangeToExchangeSwap(
         'PORNROCKET',
         'BSC',
         0.05,
@@ -34,14 +34,26 @@ describe('ExToEx Swap', () => {
     )
 
     test('should have a token symbol', () => {
-        expect(TOKEN.symbol).toBe('PORNROCKET_USDT')
+        expect(token.symbol).toBe('PORNROCKET_USDT')
     })
 
     test('should have tax information', () => {
-        expect(TOKEN.tax).toBe(0.05)
+        expect(token.tax).toBe(0.05)
     })
 
     test('should print to array', () => {
-        expect(TOKEN.toArray()).toBeDefined()
+        expect(token.toArray()).toBeDefined()
+    })
+
+    test('should get minBidPrice', () => {
+        expect(token.minBidPrice.toNumber()).toEqual(11.0803324099723)
+    })
+
+    test('should get minBidVolume', () => {
+        expect(token.minBidVolume.toNumber()).toEqual(10)
+    })
+
+    test('should get toBidUSDVolume', () => {
+        expect(token.toBidUSDVolume.toNumber()).toEqual(140)
     })
 })

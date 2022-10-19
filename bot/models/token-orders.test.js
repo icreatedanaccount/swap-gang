@@ -81,9 +81,9 @@ describe('Token Orders', () => {
   })
 
   test('should get profitable sell order volumes', () => {
-    let actual = TOKENORDERS.TokenOrders.getProfitableSellOrdersVolume(8, ORDERS.getProfitableSellOrders(8))
+    let actual = TOKENORDERS.TokenOrders.getProfitableSellOrdersVolume( ORDERS.getProfitableSellOrders(8))
     expect(actual).toBe(3)
-    actual = TOKENORDERS.TokenOrders.getProfitableSellOrdersVolume(10, ORDERS.getProfitableSellOrders(10))
+    actual = TOKENORDERS.TokenOrders.getProfitableSellOrdersVolume(ORDERS.getProfitableSellOrders(10))
     expect(actual).toBe(4)
   })
 

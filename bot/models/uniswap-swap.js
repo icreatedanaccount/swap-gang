@@ -238,7 +238,7 @@ class UniSwapSwap extends Swap.Swap {
     if (this.reverseSwapRatio) {
       this.maxAskPrice = this.pancakePrice.multipliedBy(this.reverseSwapRatio)
       const profitableSellOrders = this.orders.getProfitableSellOrders(this.maxAskPrice)
-      this.reverseProfitableVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersVolume(this.maxAskPrice, profitableSellOrders))
+      this.reverseProfitableVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersVolume(profitableSellOrders))
       this.reverseProfitableUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getUSDVolume(profitableSellOrders))
       this.reverseTokensSoldOnPancake = this.reverseProfitableVolume.multipliedBy(Math.pow(this.inverseAfterTaxRate, UniSwapSwap.REVERSE_TIMES_MOVED))
       this.reversePancakeUSDValue = this.pancakePrice.multipliedBy(this.reverseTokensSoldOnPancake)

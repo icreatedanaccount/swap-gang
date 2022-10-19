@@ -80,7 +80,7 @@ class TokenOrders {
     }
   }
 
-  static getProfitableSellOrdersVolume (minimumPrice, profitableSellOrders) {
+  static getProfitableSellOrdersVolume (profitableSellOrders) {
     if (profitableSellOrders.length === 0) {
       return 0
     }
