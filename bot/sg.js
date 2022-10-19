@@ -26,9 +26,7 @@ let isInitialized = false
 let isMainLoopActive = false
 
 const debugEnabled = process.env.DEBUG === 'true'
-const showExchangeErrorsEnabled = process.env.SHOW_EXCHANGE_ERRORS === 'true'
-const showExchangeErrorsStacktraceEnabled = process.env.SHOW_EXCHANGE_ERRORS_STACKTRACE === 'true'
-const exchangeService = new ExchangesService.ExchangesService()
+global.exchangeService = new ExchangesService.ExchangesService()
 
 // MISC EXCHANGES API
 const gateIOApi = new GATEIOLIB.GateIOApi()

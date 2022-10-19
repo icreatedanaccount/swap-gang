@@ -2,19 +2,14 @@
 
 // Web Sockets
 const BITMARTWS = require('../lib/bitmart/ws/websocket-client')
-const BITRUELIB = require('../lib/bittrue/bittrue')
 const BKEXWS = require('../lib/bkex/websocket-client')
 const COINEXWS = require ('../lib/coinex/websocket-client')
 const CRYPTOCOMWS = require('../lib/cryptocom/websocket-client')
 const DIGIFINEXWS = require('../lib/digifinex/websocket-client')
-const GATEIOLIB = require('../lib/gateio/gateio')
-const HOTBITLIB = require('../lib/hotbit/hotbit')
 const KUCOINWS = require('../lib/kucoin/websocket-client')
-const LATOKENLIB = require('../lib/latoken/latoken')
 const LBANKTWS = require('../lib/lbank/websocket-client')
 const MANDALAWS = require('../lib/mandala/mandala-websocket-client')
 const MEXCWS = require('../lib/mexc/websocket-client')
-const WHITEBITLIB = require('../lib/whitebit/whitebit')
 const XTWS = require('../lib/xt/websocket-client')
 
 // Other libs
@@ -28,15 +23,8 @@ const PartialOrdersService = require('../lib/partial-orders.service')
 const BaseOrderService = require('../lib/base-orders.service')
 const MandalaOrderService = require('../lib/mandala/mandala-orders.service')
 
-const exchangeService = new ExchangesService.ExchangesService()
 const showExchangeErrorsEnabled = process.env.SHOW_EXCHANGE_ERRORS === 'true'
 const showExchangeErrorsStacktraceEnabled = process.env.SHOW_EXCHANGE_ERRORS_STACKTRACE === 'true'
-
-// MISC EXCHANGES API
-const gateIOApi = new GATEIOLIB.GateIOApi()
-const hotbitApi = new HOTBITLIB.HotBitApi()
-const latokenApi = new LATOKENLIB.LaTokenApi()
-const whiteBitApi = new WHITEBITLIB.WhiteBitApi()
 
 // BITMART
 const bitmartWebSocket = new BITMARTWS.BitmartWebSocketClient()
@@ -78,6 +66,21 @@ const mexcOrdersService = new BaseOrderService.BaseOrdersService()
 const xtWebSocket = new XTWS.XtWebSocketClient()
 const xtOrdersService = new PartialOrdersService.PartialOrdersService()
 
+
+/**
+ * Generic initializer for web socket streams to fetch order books.
+ */
+function initWebSocketStream(tokenConfigurations, exchange, webSocket, ordersService) {
+  webSocket.subscribeOrders(
+    tokenConfigurations
+      .filter(token => token.exchanges.includes(exchange))
+      .map(token => token.symbol),
+    (orders) => ordersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)),
+    (symbol) => discordBotEnabled ?
+      discordBot.sendUnlistedNotification(symbol, exchange) : null
+  )
+}
+
 /**
  * Initializes the Bitmart web socket stream to fetch order books.
  */
@@ -102,57 +105,28 @@ function initBitmartWebSocketStream (tokenConfigurations) {
  * Initializes the BKEX web socket stream to fetch order books
  */
 function initBkexWebSocketStream (tokenConfigurations) {
-  bkexWebSocket.subscribeOrders(
-    tokenConfigurations
-      .filter(token => token.exchanges.includes(EXCHANGES.Exchanges.BKEX))
-      .map(token => token.symbol),
-    (orders) => bkexOrdersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)),
-    (symbol) => discordBotEnabled ?
-      discordBot.sendUnlistedNotification(symbol, EXCHANGES.Exchanges.BKEX) : null
-  )
+  initWebSocketStream(tokenConfigurations, EXCHANGES.Exchanges.BKEX, bkexWebSocket, bkexOrdersService)
 }
 
 /**
  * Initializes the CoinEX web socket stream to fetch order books
  */
 function initCoinexWebSocketStream (tokenConfigurations) {
-  coinexWebSocket.subscribeOrders(
-    tokenConfigurations
-      .filter(token => token.exchanges.includes(EXCHANGES.Exchanges.COINEX))
-      .map(token => token.symbol),
-    (orders) => coinexOrdersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)),
-    (symbol) => discordBotEnabled ?
-      discordBot.sendUnlistedNotification(symbol, EXCHANGES.Exchanges.COINEX) : null
-  )
+  initWebSocketStream(tokenConfigurations, EXCHANGES.Exchanges.COINEX, coinexWebSocket, coinexOrdersService)
 }
 
 /**
  * Initializes the CryptoCom web socket stream to fetch order books
  */
 function initCryptoComWebSocketStream (tokenConfigurations) {
-  cryptocomWebSocket.subscribeOrders(
-    tokenConfigurations
-      .filter(token => token.exchanges.includes(EXCHANGES.Exchanges.CRYPTOCOM))
-      .map(token => token.symbol),
-    (orders) => cryptocomOrdersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)),
-    (symbol) => discordBotEnabled ?
-      discordBot.sendUnlistedNotification(symbol, EXCHANGES.Exchanges.CRYPTOCOM) : null
-  )
+  initWebSocketStream(tokenConfigurations, EXCHANGES.Exchanges.CRYPTOCOM, cryptocomWebSocket, cryptocomOrdersService)
 }
 
 /**
  * Initializes the Digifinex web socket stream to fetch order books.
  */
 function initDigifinexWebSocketStream (tokenConfigurations) {
-  const exchange = EXCHANGES.Exchanges.DIGIFINEX
-  digifinexWebSocket.subscribeOrders(
-    tokenConfigurations
-      .filter(token => token.exchanges.includes(exchange))
-      .map(token => token.symbol),
-    (orders) => digifinexOrdersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders), orders.isFull),
-    (symbol) => discordBotEnabled ?
-      discordBot.sendUnlistedNotification(symbol, exchange) : null
-  )
+  initWebSocketStream(tokenConfigurations, EXCHANGES.Exchanges.DIGIFINEX, digifinexWebSocket, digifinexOrdersService)
 }
 
 /**
@@ -160,14 +134,7 @@ function initDigifinexWebSocketStream (tokenConfigurations) {
  */
 function initKucoinWebSocketStream (tokenConfigurations) {
   kucoinWebSocket.initWebSocketData().then(() => {
-    kucoinWebSocket.subscribeOrders(
-      tokenConfigurations
-        .filter(token => token.exchanges.includes(EXCHANGES.Exchanges.KUCOIN))
-        .map(token => token.symbol),
-      (orders) => kucoinOrdersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)),
-      (symbol) => discordBotEnabled ?
-        discordBot.sendUnlistedNotification(symbol, EXCHANGES.Exchanges.KUCOIN) : null
-    )
+    initWebSocketStream(tokenConfigurations, EXCHANGES.Exchanges.KUCOIN, kucoinWebSocket, kucoinOrdersService)
   })
 }
 
@@ -175,58 +142,28 @@ function initKucoinWebSocketStream (tokenConfigurations) {
  * Initializes the LBank web socket stream to fetch order books.
  */
 function initLBankWebSocketStream (tokenConfigurations) {
-  lbankWebSocket.subscribeOrders(
-    tokenConfigurations
-      .filter(token => token.exchanges.includes(EXCHANGES.Exchanges.LBANK))
-      .map(token => token.symbol),
-    (orders) => lbankOrdersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)),
-    (symbol) => discordBotEnabled ?
-      discordBot.sendUnlistedNotification(symbol, EXCHANGES.Exchanges.LBANK) : null
-  )
+  initWebSocketStream(tokenConfigurations, EXCHANGES.Exchanges.LBANK, lbankWebSocket, lbankOrdersService)
 }
 
 /**
  * Initializes the Mandala web socket stream to fetch order books.
  */
 function initMandalaWebSocketStream (tokenConfigurations) {
-  const exchange = EXCHANGES.Exchanges.MANDALA
-  mandalaWebSocket.subscribeOrders(
-    tokenConfigurations
-      .filter(token => token.exchanges.includes(exchange))
-      .map(token => token.symbol),
-    (orders) => mandalaOrdersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)),
-    (symbol) => discordBotEnabled ?
-      discordBot.sendUnlistedNotification(symbol, exchange) : null
-  )
+  initWebSocketStream(tokenConfigurations, EXCHANGES.Exchanges.MANDALA, mandalaWebSocket, mandalaOrdersService)
 }
 
 /**
  * Initializes the MEXC web socket stream to fetch order books.
  */
 function initMexcWebSocketStream (tokenConfigurations) {
-  mexcWebSocket.subscribeOrders(
-    tokenConfigurations
-      .filter(token => token.exchanges.includes(EXCHANGES.Exchanges.MEXC))
-      .map(token => token.symbol),
-    (orders) => mexcOrdersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders)),
-    (symbol) => discordBotEnabled ?
-      discordBot.sendUnlistedNotification(symbol, EXCHANGES.Exchanges.MEXC) : null
-  )
+  initWebSocketStream(tokenConfigurations, EXCHANGES.Exchanges.MEXC, mexcWebSocket, mexcOrdersService)
 }
 
 /**
  * Initializes the XT web socket stream to fetch order books.
  */
 function initXtWebSocketStream (tokenConfigurations) {
-  const exchange = EXCHANGES.Exchanges.XT
-  xtWebSocket.subscribeOrders(
-    tokenConfigurations
-      .filter(token => token.exchanges.includes(exchange))
-      .map(token => token.symbol),
-    (orders) => xtOrdersService.setOrders(orders.symbol, TokenOrdersFactory.TokenOrdersFactory.fromAsksBidsTokenOrders(orders), orders.isFull),
-    (symbol) => discordBotEnabled ?
-      discordBot.sendUnlistedNotification(symbol, exchange) : null
-  )
+  initWebSocketStream(tokenConfigurations, EXCHANGES.Exchanges.XT, xtWebSocket, xtOrdersService)
 }
 
 /**
@@ -238,7 +175,8 @@ function initXtWebSocketStream (tokenConfigurations) {
  */
 function getBitmartUniSwapSwap (pancakePrice, pancakeBnbLiquidity, tokenConfig) {
   const exchange = EXCHANGES.Exchanges.BITMART
-  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, EXCHANGES.Exchanges.BITMART)
+  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange)
+  const currencyState = exchangeService.getExchangeCurrencyState(exchange, exchangeSpecificSymbol)
   try {
     return new UniSwapSwap.UniSwapSwap(
       tokenConfig.symbol,
@@ -247,7 +185,7 @@ function getBitmartUniSwapSwap (pancakePrice, pancakeBnbLiquidity, tokenConfig) 
       pancakeBnbLiquidity,
       tokenConfig.tax,
       bitmartOrdersService.getOrders(exchangeSpecificSymbol),
-      exchangeService.getExchangeCurrencyState(exchange, exchangeSpecificSymbol),
+      currencyState,
       exchange)
   }
   catch (e) {
