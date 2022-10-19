@@ -40,7 +40,7 @@ class ExchangeToExchangeSwap extends Swap.Swap {
     this.profit = undefined
     this.profitRatio = undefined
     this.timesTaxed = timesTaxed
-    this.taxFormula = Math.pow(this.inverseAfterTaxRate, this.timesTaxed)
+    this.taxFormula = 1 / (1 - Math.pow(this.tax, this.timesTaxed))
 
     // FEES & TAXES
     if (withdrawFeesInTokens == null && withdrawFeesInTokensPercentage == null) {
