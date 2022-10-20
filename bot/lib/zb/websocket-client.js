@@ -80,7 +80,7 @@ class ZbWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       channel: `${pair.toLowerCase()}${ZbWebSocketClient.SUFFIX}_depth`
     }))
 
-    this.subscribe(1, subscriptions, (msg) => {
+    this.subscribe(0, subscriptions, (msg) => {
       const {
         channel, asks, bids
       } = msg

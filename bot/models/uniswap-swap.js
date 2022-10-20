@@ -225,8 +225,8 @@ class UniSwapSwap extends Swap.Swap {
     if (this.forwardSwapRatio) {
       this.minBidPrice = this.pancakePrice.multipliedBy(this.forwardSwapRatio)
       const profitableBuyOrders = this.orders.getProfitableBuyOrders(this.minBidPrice)
-      this.forwardProfitableVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersVolume(this.minBidPrice, profitableBuyOrders))
-      this.forwardProfitableUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersUSDVolume(this.minBidPrice, profitableBuyOrders))
+      this.forwardProfitableVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersVolume(profitableBuyOrders))
+      this.forwardProfitableUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getUSDVolume(profitableBuyOrders))
       this.forwardTokensBoughtOnPancake = this.forwardProfitableVolume.multipliedBy(Math.pow(this.inverseAfterTaxRate, UniSwapSwap.FORWARD_TIMES_MOVED))
       this.forwardPancakeUSDValue = this.pancakePrice.multipliedBy(this.forwardTokensBoughtOnPancake)
       // Fees calculations
@@ -250,8 +250,8 @@ class UniSwapSwap extends Swap.Swap {
     if (this.reverseSwapRatio) {
       this.maxAskPrice = this.pancakePrice.multipliedBy(this.reverseSwapRatio)
       const profitableSellOrders = this.orders.getProfitableSellOrders(this.maxAskPrice)
-      this.reverseProfitableVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersVolume(this.maxAskPrice, profitableSellOrders))
-      this.reverseProfitableUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersUSDVolume(this.maxAskPrice, profitableSellOrders))
+      this.reverseProfitableVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersVolume(profitableSellOrders))
+      this.reverseProfitableUSDVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getUSDVolume(profitableSellOrders))
       this.reverseTokensSoldOnPancake = this.reverseProfitableVolume.multipliedBy(Math.pow(this.inverseAfterTaxRate, UniSwapSwap.REVERSE_TIMES_MOVED))
       this.reversePancakeUSDValue = this.pancakePrice.multipliedBy(this.reverseTokensSoldOnPancake)
       // Fees calculations

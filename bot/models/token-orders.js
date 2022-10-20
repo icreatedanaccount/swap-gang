@@ -14,13 +14,6 @@ class TokenOrders {
     }
   }
 
-  destroy() {
-    this.buyOrders.forEach(order => order.destroy())
-    this.sellOrders.forEach(order => order.destroy())
-    this.buyOrders = undefined
-    this.sellOrders = undefined
-  }
-
   getProfitableBuyOrders (minimumPrice) {
     return this.buyOrders.filter(order => order.isBuyingProfitable(minimumPrice))
   }
@@ -37,7 +30,7 @@ class TokenOrders {
     return this.sellOrders && this.sellOrders.length > 0 ? new BigNumber(this.sellOrders[0].price) : NaN
   }
 
-  static getProfitableBuyOrdersVolume (minimumPrice, profitableBuyOrders) {
+  static getProfitableBuyOrdersVolume (profitableBuyOrders) {
     if (profitableBuyOrders.length === 0) {
       return 0
     }
@@ -46,30 +39,53 @@ class TokenOrders {
     }
   }
 
-  static getProfitableBuyOrdersUSDVolume (minimumPrice, profitableBuyOrders) {
-    if (profitableBuyOrders.length === 0) {
+  /**
+   * Gets the USD volume from orders.
+   * @param orders
+   * @return {number}
+   */
+  static getUSDVolume (orders) {
+    if (orders.length === 0) {
       return 0
     }
     else {
-      return profitableBuyOrders.map(order => order.amount * order.price).reduce((a, b) => a + b, 0)
+      return orders.map(order => order.amount * order.price).reduce((a, b) => a + b, 0)
     }
   }
 
-  static getProfitableSellOrdersVolume (minimumPrice, profitableSellOrders) {
+  /**
+   * Returns the USD volume from orders using a max volume.
+   * @param orders
+   * @param volume {BigNumber}
+   * @return {BigNumber}
+   */
+  static getUSDVolumeUpToVolume (orders, volume) {
+    if (orders.length === 0) {
+      return new BigNumber(0)
+    }
+    else {
+      let remainingVolumeToUse = volume.toNumber()
+      let usdVolume = 0
+      orders.forEach(order => {
+        if (remainingVolumeToUse > 0 && order.amount > 0 && remainingVolumeToUse >= order.amount) {
+          usdVolume += order.amount * order.price
+          remainingVolumeToUse -= order.amount
+        }
+        else if (remainingVolumeToUse > 0 && order.amount > 0) {
+          usdVolume += remainingVolumeToUse * order.price
+          remainingVolumeToUse = 0
+        }
+      })
+      return new BigNumber(usdVolume)
+    }
+  }
+
+  static getProfitableSellOrdersVolume (profitableSellOrders) {
     if (profitableSellOrders.length === 0) {
       return 0
     }
     else {
       return profitableSellOrders.map(order => order.amount).reduce((a, b) => a + b, 0)
-    }
-  }
-
-  static getProfitableSellOrdersUSDVolume (minimumPrice, profitableSellOrders) {
-    if (profitableSellOrders.length === 0) {
-      return 0
-    }
-    else {
-      return profitableSellOrders.map(order => order.amount * order.price).reduce((a, b) => a + b, 0)
     }
   }
 

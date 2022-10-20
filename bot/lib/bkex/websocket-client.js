@@ -40,7 +40,7 @@ class BkexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
     socket.onmessage = (message) => {
       // Pong!
-      if (message.data == BkexWebSocketClient.PONG_RESPONSE) {
+      if (message.data === BkexWebSocketClient.PONG_RESPONSE) {
       }
       // Welcome message
       else if (message.data.startsWith(BkexWebSocketClient.PRE_0)) {
@@ -70,7 +70,7 @@ class BkexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
         }
       }
       else {
-        console.log(`web socket ${this.exchange}:${socketIndex + 1} error with connection because: `, error.message)
+        console.log(`web socket ${this.exchange}:${socketIndex + 1} error with connection because: `, message)
       }
     }
 

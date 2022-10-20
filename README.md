@@ -22,8 +22,6 @@
 
   <p align="center">
     <br />
-    <a href="https://github.com/icreatedanaccount/swap-gange">View Demo</a>
-    ·
     <a href="https://github.com/icreatedanaccount/swap-gang/issues">Report Bug</a>
     ·
     <a href="https://github.com/icreatedanaccount/swap-gang/issues">Request Feature</a>
