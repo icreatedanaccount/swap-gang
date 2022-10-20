@@ -37,7 +37,6 @@ class ExchangeToExchangeSwap extends Swap.Swap {
     this.totalFees = undefined
     this.fromTakerFeeRate = ExchangeService.ExchangesService.exchangeTakerFeesMap.get(this.fromExchange)
     this.toTakerFeeRate = ExchangeService.ExchangesService.exchangeTakerFeesMap.get(this.toExchange)
-    this.swapRatio = FORWARD_SWAP_RATIOS.lowSwapRatios.get(this.tax)
     this.profit = undefined
     this.profitRatio = undefined
     this.timesTaxed = timesTaxed
@@ -151,10 +150,7 @@ class ExchangeToExchangeSwap extends Swap.Swap {
    * Two important variables being set are profit & profitRatio.
    */
   computeSwapVolumeProfit () {
-    if (this.swapRatio == null) {
-      throw 'No Swap Ratio defined for: ' + this.symbolShort
-    }
-    else if (this.toOrders != null && this.fromOrders && this.toOrders.buyOrders != null && this.toOrders.buyOrders.length > 0 && this.fromOrders.sellOrders != null && this.fromOrders.sellOrders.length > 0) {
+    if (this.toOrders != null && this.fromOrders && this.toOrders.buyOrders != null && this.toOrders.buyOrders.length > 0 && this.fromOrders.sellOrders != null && this.fromOrders.sellOrders.length > 0) {
       this.maxAskPrice = new BigNumber(this.toOrders.buyOrders[0].price).dividedBy(this.taxFormula)
       this.minBidPrice = new BigNumber(this.fromOrders.sellOrders[0].price).multipliedBy(this.taxFormula)
       const profitableSellOrders = this.fromOrders.getProfitableSellOrders(this.maxAskPrice)
