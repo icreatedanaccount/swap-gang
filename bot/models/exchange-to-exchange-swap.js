@@ -81,7 +81,7 @@ class ExchangeToExchangeSwap extends Swap.Swap {
       SWAP_TYPES.SwapTypes.EXCHANGE_TO_EXCHANGE,
       this.maxAskPrice != null ? this.maxAskPrice.toExponential(6) : '?',
       this.minBidPrice != null ? this.minBidPrice.toExponential(6) : '?',
-      this.toBidVolume != null ? this.toBidVolume.toFixed(0) : '?',
+      this.toBidVolume != null ? this.toBidVolume.toFixed(2) : '?',
       this.toBidUSDVolume != null ? this.toBidUSDVolume.toFixed(2) : '?',
       this.fromAskVolume != null ? this.fromAskVolume.toExponential(6) : '?',
       this.fromAskUSDVolume != null ? this.fromAskUSDVolume.toFixed(2) : '?',
