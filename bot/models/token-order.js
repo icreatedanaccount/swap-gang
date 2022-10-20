@@ -7,13 +7,6 @@ class TokenOrder {
     this.total = Number(order.total)
   }
 
-  destroy() {
-    this.amount = undefined
-    this.count = undefined
-    this.price = undefined
-    this.total = undefined
-  }
-
   isBuyingProfitable(minimumPrice) {
     return this.price >= minimumPrice
   }
