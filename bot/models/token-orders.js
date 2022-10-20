@@ -72,7 +72,7 @@ class TokenOrders {
           remainingVolumeToUse -= order.amount
         }
         else if (remainingVolumeToUse > 0 && order.amount > 0) {
-          usdVolume += (remainingVolumeToUse) * order.price
+          usdVolume += remainingVolumeToUse * order.price
           remainingVolumeToUse = 0
         }
       })
