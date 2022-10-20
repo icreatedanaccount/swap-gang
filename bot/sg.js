@@ -133,7 +133,7 @@ function mainLoop () {
 
       allSettled(tokenPromises.map(promise => Promise.race([promise, rejectAfterDelay(5000)]))).then(results => {
         let tokenValues = results.map(r => r.value).flat().filter(token => token != null)
-        tokenValues.push(ExchangeToExchangeService.ExchangeToExchangeService.getExchangeToExchangeSwaps(tokenValues))
+        tokenValues = [...tokenValues, ...ExchangeToExchangeService.ExchangeToExchangeService.getExchangeToExchangeSwaps(tokenValues)]
         printTokensTable(tokenValues)
         if (discordBotEnabled) {
           handleNotifications(tokenValues)
