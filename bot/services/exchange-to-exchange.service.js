@@ -31,7 +31,7 @@ class ExchangeToExchangeService {
     for (let [, fromSwaps] of  exchangeSwapMap.entries()) {
       fromSwaps.forEach(fromSwap => swaps.push(this.matchWithOtherExchanges(fromSwap, exchangeSwapMap)))
     }
-    return swaps.flat().filter(swap => swap != null)
+    return swaps.flat().filter(swap => swap != null && swap.isProfitableAndRatioProfitable())
   }
 
   /**
