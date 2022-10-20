@@ -286,17 +286,38 @@ class BscService {
     if (coin[APPROVED_TOKENS_COLUMNS.IS_BITMART_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.BITMART)
     }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_HOTBIT_EXCHANGE_COLUMN] === BscService.YES) {
-      exchanges.push(EXCHANGES.Exchanges.HOTBIT)
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_BITRUE_EXCHANGE_COLUMN] === BscService.YES) {
+      exchanges.push(EXCHANGES.Exchanges.BITRUE)
     }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_LBANK_EXCHANGE_COLUMN] === BscService.YES) {
-      exchanges.push(EXCHANGES.Exchanges.LBANK)
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_BKEX_EXCHANGE_COLUMN] === BscService.YES) {
+      exchanges.push(EXCHANGES.Exchanges.BKEX)
+    }
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_COINEX_EXCHANGE_COLUMN] === BscService.YES) {
+      exchanges.push(EXCHANGES.Exchanges.COINEX)
+    }
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_CRYPTOCOM_EXCHANGE_COLUMN] === BscService.YES) {
+      exchanges.push(EXCHANGES.Exchanges.CRYPTOCOM)
+    }
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_DIGIFINEX_EXCHANGE_COLUMN] === BscService.YES) {
+      exchanges.push(EXCHANGES.Exchanges.DIGIFINEX)
     }
     if (coin[APPROVED_TOKENS_COLUMNS.IS_GATIO_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.GATEIO)
     }
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_HOTBIT_EXCHANGE_COLUMN] === BscService.YES) {
+      exchanges.push(EXCHANGES.Exchanges.HOTBIT)
+    }
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_KUCOIN_EXCHANGE_COLUMN] === BscService.YES) {
+      exchanges.push(EXCHANGES.Exchanges.KUCOIN)
+    }
     if (coin[APPROVED_TOKENS_COLUMNS.IS_LATOKEN_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.LATOKEN)
+    }
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_LBANK_EXCHANGE_COLUMN] === BscService.YES) {
+      exchanges.push(EXCHANGES.Exchanges.LBANK)
+    }
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_MEXC_EXCHANGE_COLUMN] === BscService.YES) {
+      exchanges.push(EXCHANGES.Exchanges.MEXC)
     }
     if (coin[APPROVED_TOKENS_COLUMNS.IS_MANDALA_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.MANDALA)
@@ -304,29 +325,11 @@ class BscService {
     if (coin[APPROVED_TOKENS_COLUMNS.IS_WHITEBIT_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.WHITEBIT)
     }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_MEXC_EXCHANGE_COLUMN] === BscService.YES) {
-      exchanges.push(EXCHANGES.Exchanges.MEXC)
-    }
     if (coin[APPROVED_TOKENS_COLUMNS.IS_XT_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.XT)
     }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_DIGIFINEX_EXCHANGE_COLUMN] === BscService.YES) {
-      exchanges.push(EXCHANGES.Exchanges.DIGIFINEX)
-    }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_BITRUE_EXCHANGE_COLUMN] === BscService.YES) {
-      exchanges.push(EXCHANGES.Exchanges.BITRUE)
-    }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_KUCOIN_EXCHANGE_COLUMN] === BscService.YES) {
-      exchanges.push(EXCHANGES.Exchanges.KUCOIN)
-    }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_CRYPTOCOM_EXCHANGE_COLUMN] === BscService.YES) {
-      exchanges.push(EXCHANGES.Exchanges.CRYPTOCOM)
-    }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_COINEX_EXCHANGE_COLUMN] === BscService.YES) {
-      exchanges.push(EXCHANGES.Exchanges.COINEX)
-    }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_BKEX_EXCHANGE_COLUMN] === BscService.YES) {
-      exchanges.push(EXCHANGES.Exchanges.BKEX)
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_ZB_EXCHANGE_COLUMN] === BscService.YES) {
+      exchanges.push(EXCHANGES.Exchanges.ZB)
     }
     this.symbolExchanges.set(symbol, exchanges)
   }

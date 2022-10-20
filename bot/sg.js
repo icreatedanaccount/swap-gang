@@ -73,11 +73,12 @@ function main () {
       UTILS.initCoinexWebSocketStream(tokenConfigurations)
       UTILS.initCryptoComWebSocketStream(tokenConfigurations)
       UTILS.initDigifinexWebSocketStream(tokenConfigurations)
+      UTILS.initKucoinWebSocketStream(tokenConfigurations)
       UTILS.initLBankWebSocketStream(tokenConfigurations)
       UTILS.initMandalaWebSocketStream(tokenConfigurations)
       UTILS.initMexcWebSocketStream(tokenConfigurations)
       UTILS.initXtWebSocketStream(tokenConfigurations)
-      UTILS.initKucoinWebSocketStream(tokenConfigurations)
+      UTILS.initZbWebSocketStream(tokenConfigurations)
       initServices(() => isInitialized = true)
     })
   })
@@ -356,6 +357,9 @@ async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.XT)) {
     tokenInformation.push(UTILS.getXTUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig))
   }
+  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.ZB)) {
+    tokenInformation.push(UTILS.getZBUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig))
+  }
   return tokenInformation
 }
 
@@ -377,14 +381,3 @@ async function getAsyncTokenOrders (exchangeApi, tokenConfig, exchange, exchange
   }
   return orders
 }
-
-/**
- * Prints exchange error messages in a standard format.
- * @param exchange
- * @param tokenConfig
- * @param exchangeSpecificSymbol
- */
-function printExchangeErrorMessage (exchange, tokenConfig, exchangeSpecificSymbol) {
-  console.error('Error fetching ' + exchange + ' prices for: ' + tokenConfig.symbol + '(' + exchangeSpecificSymbol + ')')
-}
-

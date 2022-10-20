@@ -11,6 +11,7 @@ const LBANKTWS = require('../lib/lbank/websocket-client')
 const MANDALAWS = require('../lib/mandala/mandala-websocket-client')
 const MEXCWS = require('../lib/mexc/websocket-client')
 const XTWS = require('../lib/xt/websocket-client')
+const ZBWS = require('../lib/zb/websocket-client')
 
 // Other libs
 const EXCHANGES = require('../models/exchanges')
@@ -65,6 +66,10 @@ const mexcOrdersService = new BaseOrderService.BaseOrdersService()
 // XT
 const xtWebSocket = new XTWS.XtWebSocketClient()
 const xtOrdersService = new PartialOrdersService.PartialOrdersService()
+
+// XT
+const zbWebSocket = new ZBWS.ZbWebSocketClient()
+const zbOrdersService = new BaseOrderService.BaseOrdersService()
 
 
 /**
@@ -164,6 +169,13 @@ function initMexcWebSocketStream (tokenConfigurations) {
  */
 function initXtWebSocketStream (tokenConfigurations) {
   initWebSocketStream(tokenConfigurations, EXCHANGES.Exchanges.XT, xtWebSocket, xtOrdersService)
+}
+
+/**
+ * Initializes the ZB web socket stream to fetch order books.
+ */
+function initZbWebSocketStream (tokenConfigurations) {
+  initWebSocketStream(tokenConfigurations, EXCHANGES.Exchanges.ZB, zbWebSocket, zbOrdersService)
 }
 
 /**
@@ -616,6 +628,35 @@ function getXTUniSwapSwap (pancakePrice, pancakeBnbLiquidity, tokenConfig) {
 }
 
 /**
+ * Create and return a {EXCHANGES.Exchange.XT} UniSwapSwap
+ * @param pancakePrice
+ * @param pancakeBnbLiquidity
+ * @param tokenConfig {TokenConfiguration}
+ * @return {Promise<UniSwapSwap>}
+ */
+function getZBUniSwapSwap (pancakePrice, pancakeBnbLiquidity, tokenConfig) {
+  const exchange = EXCHANGES.Exchanges.ZB
+  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange)
+  try {
+    return new UniSwapSwap.UniSwapSwap(
+      tokenConfig.symbol,
+      tokenConfig.blockchain,
+      pancakePrice,
+      pancakeBnbLiquidity,
+      tokenConfig.tax,
+      zbOrdersService.getOrders(exchangeSpecificSymbol),
+      {
+        withdraw_enabled: null,
+        deposit_enabled: null
+      },
+      exchange)
+  }
+  catch (e) {
+    handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
+  }
+}
+
+/**
  * Handles exchange interaction errors in a generic manner.
  * @param exchange
  * @param tokenConfig
@@ -642,6 +683,7 @@ module.exports = {
   initMandalaWebSocketStream,
   initMexcWebSocketStream,
   initXtWebSocketStream,
+  initZbWebSocketStream,
   getBitmartUniSwapSwap,
   getBitrueUniSwapSwap,
   getBkexUniSwapSwap,
@@ -657,5 +699,6 @@ module.exports = {
   getMandalaUniSwapSwap,
   getWhiteBitUniSwapSwap,
   getXTUniSwapSwap,
+  getZBUniSwapSwap,
   handleExchangeError,
 }

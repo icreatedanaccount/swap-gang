@@ -1,0 +1,2207 @@
+[
+  {
+    "Coin": "ZB",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "5 ZB - 10   ZB",
+    "WithdrawalLimit": "2,000,000   ZB",
+    "WithdrawalDailyLimit": "10,000,000   ZB"
+  },
+  {
+    "Coin": "BTC",
+    "MinDepositAmt": "0.0001 BTC",
+    "WithdrawalFee": "0.0005 BTC",
+    "WithdrawalLimit": "60   BTC",
+    "WithdrawalDailyLimit": "200   BTC"
+  },
+  {
+    "Coin": "LTC",
+    "MinDepositAmt": "0.005 LTC",
+    "WithdrawalFee": "0.005 LTC",
+    "WithdrawalLimit": "20,000   LTC",
+    "WithdrawalDailyLimit": "200,000   LTC"
+  },
+  {
+    "Coin": "ETH",
+    "MinDepositAmt": "0.01 ETH",
+    "WithdrawalFee": "0.01 ETH",
+    "WithdrawalLimit": "1,000   ETH",
+    "WithdrawalDailyLimit": "10,000   ETH"
+  },
+  {
+    "Coin": "ETC",
+    "MinDepositAmt": "0.01 ETC",
+    "WithdrawalFee": "0.01   ETC",
+    "WithdrawalLimit": "200,000   ETC",
+    "WithdrawalDailyLimit": "1,000,000   ETC"
+  },
+  {
+    "Coin": "BTS",
+    "MinDepositAmt": "1 BTS",
+    "WithdrawalFee": "3   BTS",
+    "WithdrawalLimit": "10,000,000   BTS",
+    "WithdrawalDailyLimit": "50,000,000   BTS"
+  },
+  {
+    "Coin": "EOS",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.1   EOS",
+    "WithdrawalLimit": "20,000   EOS",
+    "WithdrawalDailyLimit": "200,000   EOS"
+  },
+  {
+    "Coin": "QTUM",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.01   QTUM",
+    "WithdrawalLimit": "200,000   QTUM",
+    "WithdrawalDailyLimit": "1,000,000   QTUM"
+  },
+  {
+    "Coin": "HC",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.01   HC",
+    "WithdrawalLimit": "200,000   HC",
+    "WithdrawalDailyLimit": "1,000,000   HC"
+  },
+  {
+    "Coin": "XRP",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.1   XRP",
+    "WithdrawalLimit": "200,000   XRP",
+    "WithdrawalDailyLimit": "1,000,000   XRP"
+  },
+  {
+    "Coin": "QCASH",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "5   QC - 20 QC",
+    "WithdrawalLimit": "2,000,000   QC",
+    "WithdrawalDailyLimit": "10,000,000   QC"
+  },
+  {
+    "Coin": "DASH",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.002   DASH",
+    "WithdrawalLimit": "2,000   DASH",
+    "WithdrawalDailyLimit": "10,000   DASH"
+  },
+  {
+    "Coin": "BCD",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.001 BCD",
+    "WithdrawalLimit": "4,000   BCD",
+    "WithdrawalDailyLimit": "40,000   BCD"
+  },
+  {
+    "Coin": "UBTC",
+    "MinDepositAmt": "0.1 UBTC",
+    "WithdrawalFee": "0.001   UBTC",
+    "WithdrawalLimit": "200,000   UBTC",
+    "WithdrawalDailyLimit": "1,000,000   UBTC"
+  },
+  {
+    "Coin": "SBTC",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "-",
+    "WithdrawalLimit": "400   SBTC",
+    "WithdrawalDailyLimit": "2,000   SBTC"
+  },
+  {
+    "Coin": "INK",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "60   INK",
+    "WithdrawalLimit": "2,000,000   INK",
+    "WithdrawalDailyLimit": "20,000,000   INK"
+  },
+  {
+    "Coin": "TV",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1   TV",
+    "WithdrawalLimit": "2,000,000   TV",
+    "WithdrawalDailyLimit": "20,000,000   TV"
+  },
+  {
+    "Coin": "BTH",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.1   BTH",
+    "WithdrawalLimit": "2,000,000   BTH",
+    "WithdrawalDailyLimit": "10,000,000   BTH"
+  },
+  {
+    "Coin": "BCX",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "-",
+    "WithdrawalLimit": "400   BCX",
+    "WithdrawalDailyLimit": "2,000   BCX"
+  },
+  {
+    "Coin": "LBTC",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.0001   LBTC",
+    "WithdrawalLimit": "200,000   LBTC",
+    "WithdrawalDailyLimit": "1,000,000   LBTC"
+  },
+  {
+    "Coin": "CHAT",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "30,000  CHAT",
+    "WithdrawalLimit": "2,000,000   CHAT",
+    "WithdrawalDailyLimit": "10,000,000   CHAT"
+  },
+  {
+    "Coin": "bitCNY",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "20   bitCNY",
+    "WithdrawalLimit": "1,000,000   bitCNY",
+    "WithdrawalDailyLimit": "10,000,000   bitCNY"
+  },
+  {
+    "Coin": "HLC",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "100   HLC",
+    "WithdrawalLimit": "3,000,000   HLC",
+    "WithdrawalDailyLimit": "10,000,000   HLC"
+  },
+  {
+    "Coin": "BCW",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "30   BCW",
+    "WithdrawalLimit": "200   BCW",
+    "WithdrawalDailyLimit": "2,000   BCW"
+  },
+  {
+    "Coin": "BTP",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.001   BTP",
+    "WithdrawalLimit": "200,000   BTP",
+    "WithdrawalDailyLimit": "1,000,000   BTP"
+  },
+  {
+    "Coin": "TOPC",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "30,000 TOPC",
+    "WithdrawalLimit": "2,000,000   TOPC",
+    "WithdrawalDailyLimit": "20,000,000   TOPC"
+  },
+  {
+    "Coin": "ENTC",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "10   ENTC",
+    "WithdrawalLimit": "2,000,000   ENTC",
+    "WithdrawalDailyLimit": "20,000,000   ENTC"
+  },
+  {
+    "Coin": "BAT",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "40   BAT",
+    "WithdrawalLimit": "2,000,000   BAT",
+    "WithdrawalDailyLimit": "20,000,000   BAT"
+  },
+  {
+    "Coin": "SAFE",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.1 SAFE",
+    "WithdrawalLimit": "20,000 SAFE",
+    "WithdrawalDailyLimit": "2000,000 SAFE"
+  },
+  {
+    "Coin": "QUN",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "23,000   QUN",
+    "WithdrawalLimit": "2,000,000   QUN",
+    "WithdrawalDailyLimit": "20,000,000   QUN"
+  },
+  {
+    "Coin": "BTN",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.005   BTN",
+    "WithdrawalLimit": "1,000,000   BTN",
+    "WithdrawalDailyLimit": "4,000,000   BTN"
+  },
+  {
+    "Coin": "TRUE",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1 TRUE",
+    "WithdrawalLimit": "1,000,000   TRUE",
+    "WithdrawalDailyLimit": "10,000,000   TRUE"
+  },
+  {
+    "Coin": "CDC",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1,000   CDC",
+    "WithdrawalLimit": "20,000,000   CDC",
+    "WithdrawalDailyLimit": "200,000,000   CDC"
+  },
+  {
+    "Coin": "DDM",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.2 DDM",
+    "WithdrawalLimit": "20,000,000   DDM",
+    "WithdrawalDailyLimit": "200,000,000   DDM"
+  },
+  {
+    "Coin": "HOTC",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1,500,000   HOTC",
+    "WithdrawalLimit": "2,000,000   HOTC",
+    "WithdrawalDailyLimit": "20,000,000   HOTC"
+  },
+  {
+    "Coin": "USDT",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1 USDT - 25 USDT",
+    "WithdrawalLimit": "400,000   USDT",
+    "WithdrawalDailyLimit": "2,000,000   USDT"
+  },
+  {
+    "Coin": "XUC",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1   XUC",
+    "WithdrawalLimit": "200,000   XUC",
+    "WithdrawalDailyLimit": "2,000,000   XUC"
+  },
+  {
+    "Coin": "EPC",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "40   EPC",
+    "WithdrawalLimit": "2,000,000   EPC",
+    "WithdrawalDailyLimit": "20,000,000   EPC"
+  },
+  {
+    "Coin": "BDS",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "100   BDS",
+    "WithdrawalLimit": "10,000,000   BDS",
+    "WithdrawalDailyLimit": "50,000,000   BDS"
+  },
+  {
+    "Coin": "GRAM",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "10,000   GRAM",
+    "WithdrawalLimit": "20,000,000   GRAM",
+    "WithdrawalDailyLimit": "200,000,000   GRAM"
+  },
+  {
+    "Coin": "DOGE",
+    "MinDepositAmt": "10 DOGE",
+    "WithdrawalFee": "20 DOGE",
+    "WithdrawalLimit": "20,000,000   DOGE",
+    "WithdrawalDailyLimit": "200,000,000   DOGE"
+  },
+  {
+    "Coin": "NEO",
+    "MinDepositAmt": "1 NEO",
+    "WithdrawalFee": "0   NEO",
+    "WithdrawalLimit": "20,000   NEO",
+    "WithdrawalDailyLimit": "1,000,000   NEO"
+  },
+  {
+    "Coin": "OMG",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "5 OMG",
+    "WithdrawalLimit": "20,000   OMG",
+    "WithdrawalDailyLimit": "200,000   OMG"
+  },
+  {
+    "Coin": "BTM",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "10 BTM",
+    "WithdrawalLimit": "400,000   BTM",
+    "WithdrawalDailyLimit": "2,000,000   BTM"
+  },
+  {
+    "Coin": "SNT",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "60   SNT",
+    "WithdrawalLimit": "2,000,000   SNT",
+    "WithdrawalDailyLimit": "10,000,000   SNT"
+  },
+  {
+    "Coin": "AE",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.1 AE",
+    "WithdrawalLimit": "100,000   AE",
+    "WithdrawalDailyLimit": "600,000   AE"
+  },
+  {
+    "Coin": "ICX",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "3   ICX",
+    "WithdrawalLimit": "100,000   ICX",
+    "WithdrawalDailyLimit": "600,000   ICX"
+  },
+  {
+    "Coin": "ZRX",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "10   ZRX",
+    "WithdrawalLimit": "200,000   ZRX",
+    "WithdrawalDailyLimit": "1,000,000   ZRX"
+  },
+  {
+    "Coin": "EDO",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "4   EDO",
+    "WithdrawalLimit": "100,000   EDO",
+    "WithdrawalDailyLimit": "600,000   EDO"
+  },
+  {
+    "Coin": "FUN",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "3,000   FUN",
+    "WithdrawalLimit": "10,000,000   FUN",
+    "WithdrawalDailyLimit": "60,000,000   FUN"
+  },
+  {
+    "Coin": "MANA",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "15 MANA",
+    "WithdrawalLimit": "4,000,000   MANA",
+    "WithdrawalDailyLimit": "20,000,000   MANA"
+  },
+  {
+    "Coin": "RCN",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "6,000   RCN",
+    "WithdrawalLimit": "4,000,000   RCN",
+    "WithdrawalDailyLimit": "20,000,000   RCN"
+  },
+  {
+    "Coin": "MITH",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "500 MITH",
+    "WithdrawalLimit": "200,000   MITH",
+    "WithdrawalDailyLimit": "1,000,000   MITH"
+  },
+  {
+    "Coin": "KNC",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "10 KNC",
+    "WithdrawalLimit": "200,000   KNC",
+    "WithdrawalDailyLimit": "1,000,000   KNC"
+  },
+  {
+    "Coin": "XLM",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.1   XLM",
+    "WithdrawalLimit": "1,000,000   XLM",
+    "WithdrawalDailyLimit": "5,000,000   XLM"
+  },
+  {
+    "Coin": "GLM",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "20   GLM",
+    "WithdrawalLimit": "200,000   GLM",
+    "WithdrawalDailyLimit": "1,000,000   GLM"
+  },
+  {
+    "Coin": "MTL",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "13   MTL",
+    "WithdrawalLimit": "40,000   MTL",
+    "WithdrawalDailyLimit": "60,000   MTL"
+  },
+  {
+    "Coin": "SUB",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "20   SUB",
+    "WithdrawalLimit": "200,000   SUB",
+    "WithdrawalDailyLimit": "1,000,000   SUB"
+  },
+  {
+    "Coin": "XEM",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "4   XEM",
+    "WithdrawalLimit": "2,000,000   XEM",
+    "WithdrawalDailyLimit": "10,000,000XEM"
+  },
+  {
+    "Coin": "EOSDAC",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "-",
+    "WithdrawalLimit": "100   EOSDAC",
+    "WithdrawalDailyLimit": "1,000   EOSDAC"
+  },
+  {
+    "Coin": "KAN",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "350   KAN",
+    "WithdrawalLimit": "20,000,000   KAN",
+    "WithdrawalDailyLimit": "200,000,000   KAN"
+  },
+  {
+    "Coin": "AAA",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1,500   AAA",
+    "WithdrawalLimit": "2,000,000   AAA",
+    "WithdrawalDailyLimit": "10,000,000   AAA"
+  },
+  {
+    "Coin": "XWCC",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1   XWCC",
+    "WithdrawalLimit": "2,000,000   XWCC",
+    "WithdrawalDailyLimit": "10,000,000   XWCC"
+  },
+  {
+    "Coin": "PDX",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1,300   PDX",
+    "WithdrawalLimit": "2,000,000   PDX",
+    "WithdrawalDailyLimit": "20,000,000   PDX"
+  },
+  {
+    "Coin": "SLT",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "100   SLT",
+    "WithdrawalLimit": "200,000   SLT",
+    "WithdrawalDailyLimit": "1,000,000   SLT"
+  },
+  {
+    "Coin": "ADA",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1   ADA",
+    "WithdrawalLimit": "2,000,000   ADA",
+    "WithdrawalDailyLimit": "20,000,000   ADA"
+  },
+  {
+    "Coin": "HPY",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "100   HPY",
+    "WithdrawalLimit": "10,000,000   HPY",
+    "WithdrawalDailyLimit": "100,000,000   HPY"
+  },
+  {
+    "Coin": "PAX",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "5   PAX",
+    "WithdrawalLimit": "200,000   PAX",
+    "WithdrawalDailyLimit": "1,000,000   PAX"
+  },
+  {
+    "Coin": "XTZ",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.1  XTZ",
+    "WithdrawalLimit": "200,000   XTZ",
+    "WithdrawalDailyLimit": "1,000,000   XTZ"
+  },
+  {
+    "Coin": "BRC",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "5  BRC",
+    "WithdrawalLimit": "200,000   BRC",
+    "WithdrawalDailyLimit": "1,000,000   BRC"
+  },
+  {
+    "Coin": "BCH",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.0005  BCH",
+    "WithdrawalLimit": "500   BCH",
+    "WithdrawalDailyLimit": "2,000  BCH"
+  },
+  {
+    "Coin": "BSV",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.001  BSV",
+    "WithdrawalLimit": "600   BSV",
+    "WithdrawalDailyLimit": "3,000  BSV"
+  },
+  {
+    "Coin": "VSYS",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1  VSYS",
+    "WithdrawalLimit": "1,000,000  VSYS",
+    "WithdrawalDailyLimit": "5,000,000  VSYS"
+  },
+  {
+    "Coin": "GRIN",
+    "MinDepositAmt": "0.0000001 GRIN",
+    "WithdrawalFee": "1  GRIN",
+    "WithdrawalLimit": "20,000  GRIN",
+    "WithdrawalDailyLimit": "200,000 GRIN"
+  },
+  {
+    "Coin": "TRX",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1  TRX",
+    "WithdrawalLimit": "1,000,000  TRX",
+    "WithdrawalDailyLimit": "5,000,000 TRX"
+  },
+  {
+    "Coin": "TUSD",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "40 TUSD",
+    "WithdrawalLimit": "200,000  TUSD",
+    "WithdrawalDailyLimit": "1,000,000 TUSD"
+  },
+  {
+    "Coin": "XMR",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.001 XMR",
+    "WithdrawalLimit": "200  XMR",
+    "WithdrawalDailyLimit": "1,000 XMR"
+  },
+  {
+    "Coin": "LEO",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "5  LEO",
+    "WithdrawalLimit": "200,000  LEO",
+    "WithdrawalDailyLimit": "1,000,000 LEO"
+  },
+  {
+    "Coin": "B91",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "4  B91",
+    "WithdrawalLimit": "200,000  B91",
+    "WithdrawalDailyLimit": "1,000,000 B91"
+  },
+  {
+    "Coin": "YTNB",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "8  YTNB",
+    "WithdrawalLimit": "1,000,000  YTNB",
+    "WithdrawalDailyLimit": "5,000,000 YTNB"
+  },
+  {
+    "Coin": "NWT",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "20  NWT",
+    "WithdrawalLimit": "1,000,000  NWT",
+    "WithdrawalDailyLimit": "5,000,000 NWT"
+  },
+  {
+    "Coin": "ETZ",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.01  ETZ",
+    "WithdrawalLimit": "200,000  ETZ",
+    "WithdrawalDailyLimit": "1,000,000 ETZ"
+  },
+  {
+    "Coin": "BAR",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.5  BAR",
+    "WithdrawalLimit": "2,000,000  BAR",
+    "WithdrawalDailyLimit": "20,000,000 BAR"
+  },
+  {
+    "Coin": "ACC",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.1  ACC",
+    "WithdrawalLimit": "500,000  ACC",
+    "WithdrawalDailyLimit": "2,000,000 ACC"
+  },
+  {
+    "Coin": "HX",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.1  HX",
+    "WithdrawalLimit": "1,000,000  HX",
+    "WithdrawalDailyLimit": "5,000,000 HX"
+  },
+  {
+    "Coin": "LVN",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "200,000  LVN",
+    "WithdrawalLimit": "1,000,000  LVN",
+    "WithdrawalDailyLimit": "5,000,000 LVN"
+  },
+  {
+    "Coin": "TSR",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "5,000  TSR",
+    "WithdrawalLimit": "30,000,000  TSR",
+    "WithdrawalDailyLimit": "40,000,000 TSR"
+  },
+  {
+    "Coin": "FN",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0 FN",
+    "WithdrawalLimit": "200,000  FN",
+    "WithdrawalDailyLimit": "1,000,000 FN"
+  },
+  {
+    "Coin": "CRO",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.01 CRO",
+    "WithdrawalLimit": "1,000,000  CRO",
+    "WithdrawalDailyLimit": "2,000,000 CRO"
+  },
+  {
+    "Coin": "XWC",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.01 XWC",
+    "WithdrawalLimit": "200,000  XWC",
+    "WithdrawalDailyLimit": "1,000,000 XWC"
+  },
+  {
+    "Coin": "GUSD",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "5 GUSD",
+    "WithdrawalLimit": "400,000  GUSD",
+    "WithdrawalDailyLimit": "2,000,000 GUSD"
+  },
+  {
+    "Coin": "USDC",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1 USDC - 30 USDC",
+    "WithdrawalLimit": "400,000  USDC",
+    "WithdrawalDailyLimit": "2,000,000 USDC"
+  },
+  {
+    "Coin": "DNA",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "20 DNA",
+    "WithdrawalLimit": "10,000,000  DNA",
+    "WithdrawalDailyLimit": "40,000,000 DNA"
+  },
+  {
+    "Coin": "LUCKY",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "400,000 LUCKY",
+    "WithdrawalLimit": "1,000,000,000  LUCKY",
+    "WithdrawalDailyLimit": "1,500,000,000 LUCKY"
+  },
+  {
+    "Coin": "HNS",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.2 HNS",
+    "WithdrawalLimit": "800,000  HNS",
+    "WithdrawalDailyLimit": "1,000,000 HNS"
+  },
+  {
+    "Coin": "KPG",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.05 KPG",
+    "WithdrawalLimit": "200,000  KPG",
+    "WithdrawalDailyLimit": "2,000,000 KPG"
+  },
+  {
+    "Coin": "LTG",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.6 LTG",
+    "WithdrawalLimit": "10,000  LTG",
+    "WithdrawalDailyLimit": "100,000 LTG"
+  },
+  {
+    "Coin": "UFO",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.01 UFO",
+    "WithdrawalLimit": "10,000,000  UFO",
+    "WithdrawalDailyLimit": "15,000,000 UFO"
+  },
+  {
+    "Coin": "GUCS",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.01 GUCS",
+    "WithdrawalLimit": "500,000  GUCS",
+    "WithdrawalDailyLimit": "5,000,000 GUCS"
+  },
+  {
+    "Coin": "VBT",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "400,000 VBT",
+    "WithdrawalLimit": "2,000,000  VBT",
+    "WithdrawalDailyLimit": "20,000,000 VBT"
+  },
+  {
+    "Coin": "DSF",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "800,000 DSF",
+    "WithdrawalLimit": "200,000,000  DSF",
+    "WithdrawalDailyLimit": "500,000,000 DSF"
+  },
+  {
+    "Coin": "GST",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.01 GST",
+    "WithdrawalLimit": "2,000,000  GST",
+    "WithdrawalDailyLimit": "3,000,000 GST"
+  },
+  {
+    "Coin": "DAWN",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "20 DAWN",
+    "WithdrawalLimit": "2,000,000  DAWN",
+    "WithdrawalDailyLimit": "20,000,000 DAWN"
+  },
+  {
+    "Coin": "DOT",
+    "MinDepositAmt": "0.1 DOT",
+    "WithdrawalFee": "0.1 DOT",
+    "WithdrawalLimit": "100,000  DOT",
+    "WithdrawalDailyLimit": "2,000,000 DOT"
+  },
+  {
+    "Coin": "SWFTC",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "30,000 SWFTC",
+    "WithdrawalLimit": "70,000,000  SWFTC",
+    "WithdrawalDailyLimit": "100,000,000 SWFTC"
+  },
+  {
+    "Coin": "UFC",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "10 UFC",
+    "WithdrawalLimit": "1,000,000  UFC",
+    "WithdrawalDailyLimit": "2,000,000  UFC"
+  },
+  {
+    "Coin": "CENNZ",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "5 CENNZ",
+    "WithdrawalLimit": "2,000,000 CENNZ",
+    "WithdrawalDailyLimit": "5,000,000 CENNZ"
+  },
+  {
+    "Coin": "EP",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "2 EP",
+    "WithdrawalLimit": "5,000,000 EP",
+    "WithdrawalDailyLimit": "10,000,000 EP"
+  },
+  {
+    "Coin": "YFI",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.0005 YFI",
+    "WithdrawalLimit": "5 YFI",
+    "WithdrawalDailyLimit": "50 YFI"
+  },
+  {
+    "Coin": "YFII",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.0001 YFII",
+    "WithdrawalLimit": "100 YFII",
+    "WithdrawalDailyLimit": "200 YFII"
+  },
+  {
+    "Coin": "ULU",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "15 ULU",
+    "WithdrawalLimit": "500 ULU",
+    "WithdrawalDailyLimit": "1,000 ULU"
+  },
+  {
+    "Coin": "DMD",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.03 DMD",
+    "WithdrawalLimit": "500 DMD",
+    "WithdrawalDailyLimit": "1,000 DMD"
+  },
+  {
+    "Coin": "SUSHI",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "5 SUSHI",
+    "WithdrawalLimit": "40,000 SUSHI",
+    "WithdrawalDailyLimit": "80,000 SUSHI"
+  },
+  {
+    "Coin": "NBS",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "5 NBS",
+    "WithdrawalLimit": "15,000,000 NBS",
+    "WithdrawalDailyLimit": "30,000,000 NBS"
+  },
+  {
+    "Coin": "BGPT",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "200,000 BGPT",
+    "WithdrawalLimit": "3,000,000 BGPT",
+    "WithdrawalDailyLimit": "6,000,000 BGPT"
+  },
+  {
+    "Coin": "DIP",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1,000 DIP",
+    "WithdrawalLimit": "4,000,000 DIP",
+    "WithdrawalDailyLimit": "8,000,000 DIP"
+  },
+  {
+    "Coin": "SWRV",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "200 SWRV",
+    "WithdrawalLimit": "300,000 SWRV",
+    "WithdrawalDailyLimit": "1,000,000 SWRV"
+  },
+  {
+    "Coin": "AAVE",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.1 AAVE",
+    "WithdrawalLimit": "300,000 AAVE",
+    "WithdrawalDailyLimit": "300,000 AAVE"
+  },
+  {
+    "Coin": "LINK",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.5 LINK",
+    "WithdrawalLimit": "20,000 LINK",
+    "WithdrawalDailyLimit": "20,000 LINK"
+  },
+  {
+    "Coin": "ONT",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1 ONT",
+    "WithdrawalLimit": "200,000 ONT",
+    "WithdrawalDailyLimit": "400,000 ONT"
+  },
+  {
+    "Coin": "UNI",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1 UNI",
+    "WithdrawalLimit": "50,000 UNI",
+    "WithdrawalDailyLimit": "100,000 UNI"
+  },
+  {
+    "Coin": "QFIL",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1 QFIL",
+    "WithdrawalLimit": "1,000 QFIL",
+    "WithdrawalDailyLimit": "2,000 QFIL"
+  },
+  {
+    "Coin": "FIL",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.002 FIL",
+    "WithdrawalLimit": "50,000 FIL",
+    "WithdrawalDailyLimit": "75,000 FIL"
+  },
+  {
+    "Coin": "RTF",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.05 RTF",
+    "WithdrawalLimit": "3,000 RTF",
+    "WithdrawalDailyLimit": "6,000 RTF"
+  },
+  {
+    "Coin": "M",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.01 M",
+    "WithdrawalLimit": "100 M",
+    "WithdrawalDailyLimit": "1,000 M"
+  },
+  {
+    "Coin": "FOMP",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "10 FOMP",
+    "WithdrawalLimit": "1,000,000  FOMP",
+    "WithdrawalDailyLimit": "1,000,000 FOMP"
+  },
+  {
+    "Coin": "BDM",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "30,000 BDM",
+    "WithdrawalLimit": "50,000  BDM",
+    "WithdrawalDailyLimit": "250,000 BDM"
+  },
+  {
+    "Coin": "ATOM",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.01 ATOM",
+    "WithdrawalLimit": "5,000  ATOM",
+    "WithdrawalDailyLimit": "10,000 ATOM"
+  },
+  {
+    "Coin": "LPT",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1 LPT",
+    "WithdrawalLimit": "5,000  LPT",
+    "WithdrawalDailyLimit": "10,000 LPT"
+  },
+  {
+    "Coin": "DNT",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "300 DNT",
+    "WithdrawalLimit": "500,000  DNT",
+    "WithdrawalDailyLimit": "1,000,000 DNT"
+  },
+  {
+    "Coin": "DORA",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1.5 DORA",
+    "WithdrawalLimit": "10,000  DORA",
+    "WithdrawalDailyLimit": "20,000 DORA"
+  },
+  {
+    "Coin": "CRV",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "10 CRV",
+    "WithdrawalLimit": "400,000  CRV",
+    "WithdrawalDailyLimit": "800,000 CRV"
+  },
+  {
+    "Coin": "ANKR",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "400 ANKR",
+    "WithdrawalLimit": "10,000,000  ANKR",
+    "WithdrawalDailyLimit": "20,000,000 ANKR"
+  },
+  {
+    "Coin": "STORJ",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "12 STORJ",
+    "WithdrawalLimit": "500,000  STORJ",
+    "WithdrawalDailyLimit": "1,000,000 STORJ"
+  },
+  {
+    "Coin": "ENJ",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "5 ENJ",
+    "WithdrawalLimit": "500,000  ENJ",
+    "WithdrawalDailyLimit": "1,000,000 ENJ"
+  },
+  {
+    "Coin": "KSM",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.01 KSM",
+    "WithdrawalLimit": "300  KSM",
+    "WithdrawalDailyLimit": "600 KSM"
+  },
+  {
+    "Coin": "GRT",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "60 GRT",
+    "WithdrawalLimit": "100,000  GRT",
+    "WithdrawalDailyLimit": "200,000 GRT"
+  },
+  {
+    "Coin": "COMP",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.05 COMP",
+    "WithdrawalLimit": "500  COMP",
+    "WithdrawalDailyLimit": "1,000 COMP"
+  },
+  {
+    "Coin": "OGN",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "60 OGN",
+    "WithdrawalLimit": "100,000  OGN",
+    "WithdrawalDailyLimit": "200,000 OGN"
+  },
+  {
+    "Coin": "DENT",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1,300 DENT",
+    "WithdrawalLimit": "10,000,000  DENT",
+    "WithdrawalDailyLimit": "20,000,000 DENT"
+  },
+  {
+    "Coin": "POND",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "500 POND",
+    "WithdrawalLimit": "1,000,000  POND",
+    "WithdrawalDailyLimit": "1,800,000 POND"
+  },
+  {
+    "Coin": "1INCH",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "15 1INCH",
+    "WithdrawalLimit": "30,000  1INCH",
+    "WithdrawalDailyLimit": "60,000 1INCH"
+  },
+  {
+    "Coin": "NKN",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "120 NKN",
+    "WithdrawalLimit": "400,000  NKN",
+    "WithdrawalDailyLimit": "800,000 NKN"
+  },
+  {
+    "Coin": "MATIC",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.1 MATIC - 15 MATIC",
+    "WithdrawalLimit": "500,000  MATIC",
+    "WithdrawalDailyLimit": "1,000,000 MATIC"
+  },
+  {
+    "Coin": "SAND",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "8 SAND",
+    "WithdrawalLimit": "200,000  SAND",
+    "WithdrawalDailyLimit": "400,000 SAND"
+  },
+  {
+    "Coin": "CELR",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "500 CELR",
+    "WithdrawalLimit": "10,000,000  CELR",
+    "WithdrawalDailyLimit": "20,000,000 CELR"
+  },
+  {
+    "Coin": "UZ",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.1 UZ",
+    "WithdrawalLimit": "1,00,000  UZ",
+    "WithdrawalDailyLimit": "2,000,000 UZ"
+  },
+  {
+    "Coin": "BKH",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "5 BKH",
+    "WithdrawalLimit": "9,000,000  BKH",
+    "WithdrawalDailyLimit": "18,000,000 BKH"
+  },
+  {
+    "Coin": "CHZ",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "120 CHZ",
+    "WithdrawalLimit": "500,000  CHZ",
+    "WithdrawalDailyLimit": "1,000,000 CHZ"
+  },
+  {
+    "Coin": "CRU",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "4 CRU",
+    "WithdrawalLimit": "10,000  CRU",
+    "WithdrawalDailyLimit": "20,000 CRU"
+  },
+  {
+    "Coin": "IDV",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "3,000 IDV",
+    "WithdrawalLimit": "2,000,000  IDV",
+    "WithdrawalDailyLimit": "4,000,000 IDV"
+  },
+  {
+    "Coin": "NEAR",
+    "MinDepositAmt": "1 NEAR",
+    "WithdrawalFee": "0.1 NEAR",
+    "WithdrawalLimit": "150,000  NEAR",
+    "WithdrawalDailyLimit": "300,000 NEAR"
+  },
+  {
+    "Coin": "XYM",
+    "MinDepositAmt": "1 XYM",
+    "WithdrawalFee": "5 XYM",
+    "WithdrawalLimit": "400,000  XYM",
+    "WithdrawalDailyLimit": "800,000 XYM"
+  },
+  {
+    "Coin": "DFL",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "10 DFL - 150 DFL",
+    "WithdrawalLimit": "100,000  DFL",
+    "WithdrawalDailyLimit": "200,000 DFL"
+  },
+  {
+    "Coin": "UMA",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "4 UMA",
+    "WithdrawalLimit": "10,000  UMA",
+    "WithdrawalDailyLimit": "20,000 UMA"
+  },
+  {
+    "Coin": "RSR",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1,500 RSR",
+    "WithdrawalLimit": "2,500,000  RSR",
+    "WithdrawalDailyLimit": "5,000,000 RSR"
+  },
+  {
+    "Coin": "CSPR",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1 CSPR",
+    "WithdrawalLimit": "5,000,000  CSPR",
+    "WithdrawalDailyLimit": "10,000,000 CSPR"
+  },
+  {
+    "Coin": "XCH",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.0013 XCH",
+    "WithdrawalLimit": "5,000  XCH",
+    "WithdrawalDailyLimit": "10,000 XCH"
+  },
+  {
+    "Coin": "FORTH",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "4 FORTH",
+    "WithdrawalLimit": "30,000  FORTH",
+    "WithdrawalDailyLimit": "60,000 FORTH"
+  },
+  {
+    "Coin": "MIR",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "15 MIR",
+    "WithdrawalLimit": "100,000  MIR",
+    "WithdrawalDailyLimit": "200,000 MIR"
+  },
+  {
+    "Coin": "SHIB",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1,400,000 SHIB",
+    "WithdrawalLimit": "20,000,000,000  SHIB",
+    "WithdrawalDailyLimit": "50,000,000,000 SHIB"
+  },
+  {
+    "Coin": "AKITA",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "30,000,000 AKITA",
+    "WithdrawalLimit": "100,000,000,000  AKITA",
+    "WithdrawalDailyLimit": "250,000,000,000 AKITA"
+  },
+  {
+    "Coin": "SOL",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.01 SOL",
+    "WithdrawalLimit": "5,000  SOL",
+    "WithdrawalDailyLimit": "10,000 SOL"
+  },
+  {
+    "Coin": "BED",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.5 BED",
+    "WithdrawalLimit": "100,000  BED",
+    "WithdrawalDailyLimit": "200,000 BED"
+  },
+  {
+    "Coin": "SDOG",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "100,000,000 SDOG",
+    "WithdrawalLimit": "40,000,000,000 SDOG",
+    "WithdrawalDailyLimit": "80,000,000,000 SDOG"
+  },
+  {
+    "Coin": "CFX",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.5 CFX",
+    "WithdrawalLimit": "200,000  CFX",
+    "WithdrawalDailyLimit": "400,000 CFX"
+  },
+  {
+    "Coin": "1000HOKK",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "20,000,000 1000HOKK",
+    "WithdrawalLimit": "40,000,000,000  1000HOKK",
+    "WithdrawalDailyLimit": "80,000,000,000 1000HOKK"
+  },
+  {
+    "Coin": "1000KISHU",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "4,000,000 1000KISHU",
+    "WithdrawalLimit": "10,000,000,000  1000KISHU",
+    "WithdrawalDailyLimit": "20,000,000,000 1000KISHU"
+  },
+  {
+    "Coin": "CATE",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "3,000,000 CATE",
+    "WithdrawalLimit": "600,000,000,000  CATE",
+    "WithdrawalDailyLimit": "1,200,000,000,000 CATE"
+  },
+  {
+    "Coin": "XFLR",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "10 XFLR",
+    "WithdrawalLimit": "100 XFLR",
+    "WithdrawalDailyLimit": "1000 XFLR"
+  },
+  {
+    "Coin": "ICP",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.01 ICP",
+    "WithdrawalLimit": "10,000  ICP",
+    "WithdrawalDailyLimit": "20,000 ICP"
+  },
+  {
+    "Coin": "BNA",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "20,000 BNA",
+    "WithdrawalLimit": "3,000,000  BNA",
+    "WithdrawalDailyLimit": "6,000,000 BNA"
+  },
+  {
+    "Coin": "GTC",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1.7 GTC",
+    "WithdrawalLimit": "20,000  GTC",
+    "WithdrawalDailyLimit": "40,000 GTC"
+  },
+  {
+    "Coin": "THETA",
+    "MinDepositAmt": "0.01 THETA",
+    "WithdrawalFee": "0.1 THETA",
+    "WithdrawalLimit": "10,000 THETA",
+    "WithdrawalDailyLimit": "100,000 THETA"
+  },
+  {
+    "Coin": "BZZ",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "20 BZZ",
+    "WithdrawalLimit": "10,000 BZZ",
+    "WithdrawalDailyLimit": "20,000 BZZ"
+  },
+  {
+    "Coin": "DOM",
+    "MinDepositAmt": "0.01 DOM",
+    "WithdrawalFee": "0.1 DOM",
+    "WithdrawalLimit": "20,000 DOM",
+    "WithdrawalDailyLimit": "35,000 DOM"
+  },
+  {
+    "Coin": "LAT",
+    "MinDepositAmt": "0.01LAT",
+    "WithdrawalFee": "1 LAT",
+    "WithdrawalLimit": "2,000,000 LAT",
+    "WithdrawalDailyLimit": "2,500,000 LAT"
+  },
+  {
+    "Coin": "AMP",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "600 AMP",
+    "WithdrawalLimit": "1,000,000 AMP",
+    "WithdrawalDailyLimit": "5,000,000 AMP"
+  },
+  {
+    "Coin": "MLN",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.2 MLN",
+    "WithdrawalLimit": "1,000 MLN",
+    "WithdrawalDailyLimit": "2,000 MLN"
+  },
+  {
+    "Coin": "POLS",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.1 POLS",
+    "WithdrawalLimit": "100,000 POLS",
+    "WithdrawalDailyLimit": "200,000 POLS"
+  },
+  {
+    "Coin": "POLY",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "80 POLY",
+    "WithdrawalLimit": "500,000 POLY",
+    "WithdrawalDailyLimit": "1,200,000 POLY"
+  },
+  {
+    "Coin": "ALGO",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.2 ALGO",
+    "WithdrawalLimit": "500,000 ALGO",
+    "WithdrawalDailyLimit": "1,500,000 ALGO"
+  },
+  {
+    "Coin": "O3",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "50 O3",
+    "WithdrawalLimit": "120,000 O3",
+    "WithdrawalDailyLimit": "240,000 O3"
+  },
+  {
+    "Coin": "BNT",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "6 BNT",
+    "WithdrawalLimit": "50,000 BNT",
+    "WithdrawalDailyLimit": "100,000 BNT"
+  },
+  {
+    "Coin": "LIKE",
+    "MinDepositAmt": "0.01 LIKE",
+    "WithdrawalFee": "1 LIKE",
+    "WithdrawalLimit": "5,000,000 LIKE",
+    "WithdrawalDailyLimit": "10,000,000 LIKE"
+  },
+  {
+    "Coin": "DAI",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "30 DAI",
+    "WithdrawalLimit": "100,000 DAI",
+    "WithdrawalDailyLimit": "150,000 DAI"
+  },
+  {
+    "Coin": "QNT",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.2 QNT",
+    "WithdrawalLimit": "900 QNT",
+    "WithdrawalDailyLimit": "2,000 QNT"
+  },
+  {
+    "Coin": "BOND",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "4 BOND",
+    "WithdrawalLimit": "14,000 BOND",
+    "WithdrawalDailyLimit": "18,000 BOND"
+  },
+  {
+    "Coin": "MNC",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "100,000 MNC",
+    "WithdrawalLimit": "50,000,000 MNC",
+    "WithdrawalDailyLimit": "150,000,000 MNC"
+  },
+  {
+    "Coin": "KAVA",
+    "MinDepositAmt": "0.0001 KAVA",
+    "WithdrawalFee": "0.1 KAVA",
+    "WithdrawalLimit": "30,000 KAVA",
+    "WithdrawalDailyLimit": "60,000 KAVA"
+  },
+  {
+    "Coin": "CART",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "180 CART",
+    "WithdrawalLimit": "400,000 CART",
+    "WithdrawalDailyLimit": "800,000 CART"
+  },
+  {
+    "Coin": "AXS",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.3 AXS",
+    "WithdrawalLimit": "3,000 AXS",
+    "WithdrawalDailyLimit": "6,000 AXS"
+  },
+  {
+    "Coin": "CLV",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "50 CLV",
+    "WithdrawalLimit": "100,000 CLV",
+    "WithdrawalDailyLimit": "200,000 CLV"
+  },
+  {
+    "Coin": "XEC",
+    "MinDepositAmt": "5,000 XEC",
+    "WithdrawalFee": "5,000 XEC",
+    "WithdrawalLimit": "2,000,000,000 XEC",
+    "WithdrawalDailyLimit": "4,000,000,000 XEC"
+  },
+  {
+    "Coin": "YGG",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "6 YGG",
+    "WithdrawalLimit": "70,000 YGG",
+    "WithdrawalDailyLimit": "130,000 YGG"
+  },
+  {
+    "Coin": "FARM",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.3 FARM",
+    "WithdrawalLimit": "1,200 FARM",
+    "WithdrawalDailyLimit": "1,700 FARM"
+  },
+  {
+    "Coin": "ACH",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "600 ACH",
+    "WithdrawalLimit": "1,500,000 ACH",
+    "WithdrawalDailyLimit": "3,000,000 ACH"
+  },
+  {
+    "Coin": "EFI",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "50 EFI",
+    "WithdrawalLimit": "150,000 EFI",
+    "WithdrawalDailyLimit": "300,000 EFI"
+  },
+  {
+    "Coin": "ROSE",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.001 ROSE",
+    "WithdrawalLimit": "1,500,000 ROSE",
+    "WithdrawalDailyLimit": "3,000,000 ROSE"
+  },
+  {
+    "Coin": "PLA",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "20 PLA",
+    "WithdrawalLimit": "150,000 PLA",
+    "WithdrawalDailyLimit": "300,000 PLA"
+  },
+  {
+    "Coin": "RAI",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "13 RAI",
+    "WithdrawalLimit": "170,000 RAI",
+    "WithdrawalDailyLimit": "340,000 RAI"
+  },
+  {
+    "Coin": "SLP",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1,500 SLP",
+    "WithdrawalLimit": "2,500,000 SLP",
+    "WithdrawalDailyLimit": "7,500,000 SLP"
+  },
+  {
+    "Coin": "ORN",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "9 ORN",
+    "WithdrawalLimit": "13,000 ORN",
+    "WithdrawalDailyLimit": "25,000 ORN"
+  },
+  {
+    "Coin": "QUICK",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.15 QUICK",
+    "WithdrawalLimit": "700 QUICK",
+    "WithdrawalDailyLimit": "800 QUICK"
+  },
+  {
+    "Coin": "TRU",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "130 TRU",
+    "WithdrawalLimit": "180,000 TRU",
+    "WithdrawalDailyLimit": "330,000 TRU"
+  },
+  {
+    "Coin": "REQ",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "77 REQ",
+    "WithdrawalLimit": "500,000 REQ",
+    "WithdrawalDailyLimit": "950,000 REQ"
+  },
+  {
+    "Coin": "LUNA",
+    "MinDepositAmt": "0.1 LUNA",
+    "WithdrawalFee": "0.1 LUNA",
+    "WithdrawalLimit": "38,000 LUNA",
+    "WithdrawalDailyLimit": "76,000 LUNA"
+  },
+  {
+    "Coin": "LUNC",
+    "MinDepositAmt": "100 LUNC",
+    "WithdrawalFee": "1000 LUNC",
+    "WithdrawalLimit": "3,000,000,000 LUNC",
+    "WithdrawalDailyLimit": "6,000,000,000 LUNC"
+  },
+  {
+    "Coin": "SANA",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "15,000 SANA",
+    "WithdrawalLimit": "4,000,000 SANA",
+    "WithdrawalDailyLimit": "8,000,000 SANA"
+  },
+  {
+    "Coin": "TRIBE",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "29 TRIBE",
+    "WithdrawalLimit": "200,000 TRIBE",
+    "WithdrawalDailyLimit": "380,000 TRIBE"
+  },
+  {
+    "Coin": "AUDIO",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "25 AUDIO",
+    "WithdrawalLimit": "50,000 AUDIO",
+    "WithdrawalDailyLimit": "90,000 AUDIO"
+  },
+  {
+    "Coin": "RAD",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "2 RAD",
+    "WithdrawalLimit": "20,000 RAD",
+    "WithdrawalDailyLimit": "32,000 RAD"
+  },
+  {
+    "Coin": "CELO",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.001 CELO",
+    "WithdrawalLimit": "40,000 CELO",
+    "WithdrawalDailyLimit": "75,000 CELO"
+  },
+  {
+    "Coin": "RARI",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "3 RARI",
+    "WithdrawalLimit": "4,000 RARI",
+    "WithdrawalDailyLimit": "7,000 RARI"
+  },
+  {
+    "Coin": "SRM",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "10 SRM",
+    "WithdrawalLimit": "20,000 SRM",
+    "WithdrawalDailyLimit": "35,000 SRM"
+  },
+  {
+    "Coin": "RARE",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "40 RARE",
+    "WithdrawalLimit": "50,000 RARE",
+    "WithdrawalDailyLimit": "90,000 RARE"
+  },
+  {
+    "Coin": "COTI",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "100 COTI",
+    "WithdrawalLimit": "400,000 COTI",
+    "WithdrawalDailyLimit": "700,000 COTI"
+  },
+  {
+    "Coin": "TLM",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "200 TLM",
+    "WithdrawalLimit": "750,000 TLM",
+    "WithdrawalDailyLimit": "1,200,000 TLM"
+  },
+  {
+    "Coin": "RLY",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "100 RLY",
+    "WithdrawalLimit": "250,000 RLY",
+    "WithdrawalDailyLimit": "450,000 RLY"
+  },
+  {
+    "Coin": "SDN",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1 SDN",
+    "WithdrawalLimit": "25,000 SDN",
+    "WithdrawalDailyLimit": "45,000 SDN"
+  },
+  {
+    "Coin": "FET",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "80 FET",
+    "WithdrawalLimit": "200,000 FET",
+    "WithdrawalDailyLimit": "380,000 FET"
+  },
+  {
+    "Coin": "WNCG",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "20 WNCG",
+    "WithdrawalLimit": "210,000 WNCG",
+    "WithdrawalDailyLimit": "360,000 WNCG"
+  },
+  {
+    "Coin": "AGLD",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "25 AGLD",
+    "WithdrawalLimit": "50,000 AGLD",
+    "WithdrawalDailyLimit": "100,000 AGLD"
+  },
+  {
+    "Coin": "IOTX",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.1 IOTX",
+    "WithdrawalLimit": "10,000,000 IOTX",
+    "WithdrawalDailyLimit": "20,000,000 IOTX"
+  },
+  {
+    "Coin": "DDX",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "15 DDX",
+    "WithdrawalLimit": "40,000 DDX",
+    "WithdrawalDailyLimit": "50,000 DDX"
+  },
+  {
+    "Coin": "AMC",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "200 AMC",
+    "WithdrawalLimit": "180,000 AMC",
+    "WithdrawalDailyLimit": "350,000 AMC"
+  },
+  {
+    "Coin": "DYDX",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "5 DYDX",
+    "WithdrawalLimit": "150,000 DYDX",
+    "WithdrawalDailyLimit": "300,000 DYDX"
+  },
+  {
+    "Coin": "OOE",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "10 OOE",
+    "WithdrawalLimit": "150,000 OOE",
+    "WithdrawalDailyLimit": "300,000 OOE"
+  },
+  {
+    "Coin": "WAXP",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "5 WAXP",
+    "WithdrawalLimit": "400,000 WAXP",
+    "WithdrawalDailyLimit": "750,000 WAXP"
+  },
+  {
+    "Coin": "XYO",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1,000 XYO",
+    "WithdrawalLimit": "3,200,000 XYO",
+    "WithdrawalDailyLimit": "6,000,000 XYO"
+  },
+  {
+    "Coin": "GALA",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "120 GALA",
+    "WithdrawalLimit": "1,200,000 GALA",
+    "WithdrawalDailyLimit": "2,200,000 GALA"
+  },
+  {
+    "Coin": "ZKN",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "100 ZKN",
+    "WithdrawalLimit": "310,000 ZKN",
+    "WithdrawalDailyLimit": "570,000 ZKN"
+  },
+  {
+    "Coin": "GALA",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "120 GALA",
+    "WithdrawalLimit": "1,200,000 GALA",
+    "WithdrawalDailyLimit": "2,200,000 GALA"
+  },
+  {
+    "Coin": "PERP",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "2.1 PERP",
+    "WithdrawalLimit": "8,000 PERP",
+    "WithdrawalDailyLimit": "15,000 PERP"
+  },
+  {
+    "Coin": "WAVES",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.01 WAVES",
+    "WithdrawalLimit": "5,500 WAVES",
+    "WithdrawalDailyLimit": "10,000 WAVES"
+  },
+  {
+    "Coin": "FX",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "28 FX",
+    "WithdrawalLimit": "90,000 FX",
+    "WithdrawalDailyLimit": "120,000 FX"
+  },
+  {
+    "Coin": "HCT",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "100 HCT",
+    "WithdrawalLimit": "10,000,000 HCT",
+    "WithdrawalDailyLimit": "15,000,000 HCT"
+  },
+  {
+    "Coin": "JASMY",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "260 JASMY",
+    "WithdrawalLimit": "1,600,000 JASMY",
+    "WithdrawalDailyLimit": "2,000,000 JASMY"
+  },
+  {
+    "Coin": "CMD",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.1 CMD",
+    "WithdrawalLimit": "20,000,000 CMD",
+    "WithdrawalDailyLimit": "25,000,000 CMD"
+  },
+  {
+    "Coin": "GLS",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.1 GLS",
+    "WithdrawalLimit": "45,000 GLS",
+    "WithdrawalDailyLimit": "55,000 GLS"
+  },
+  {
+    "Coin": "BGH",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.1 BGH",
+    "WithdrawalLimit": "140,000 BGH",
+    "WithdrawalDailyLimit": "180,000 BGH"
+  },
+  {
+    "Coin": "NIFTSY",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1,500 NIFTSY",
+    "WithdrawalLimit": "3,000,000 NIFTSY",
+    "WithdrawalDailyLimit": "5,000,000 NIFTSY"
+  },
+  {
+    "Coin": "ARPA",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.1 ARPA",
+    "WithdrawalLimit": "1,000,000 ARPA",
+    "WithdrawalDailyLimit": "1,300,000 ARPA"
+  },
+  {
+    "Coin": "AUCTION",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.1 AUCTION",
+    "WithdrawalLimit": "3,100 AUCTION",
+    "WithdrawalDailyLimit": "4,000 AUCTION"
+  },
+  {
+    "Coin": "REV",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "5 REV",
+    "WithdrawalLimit": "12,000,000 REV",
+    "WithdrawalDailyLimit": "15,000,000 REV"
+  },
+  {
+    "Coin": "IMX",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "15 IMX",
+    "WithdrawalLimit": "70,000 IMX",
+    "WithdrawalDailyLimit": "90,000 IMX"
+  },
+  {
+    "Coin": "SUKU",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "60 SUKU",
+    "WithdrawalLimit": "140,000 SUKU",
+    "WithdrawalDailyLimit": "170,000 SUKU"
+  },
+  {
+    "Coin": "1BOX",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "100 1BOX",
+    "WithdrawalLimit": "1,700,000 1BOX",
+    "WithdrawalDailyLimit": "2,200,000 1BOX"
+  },
+  {
+    "Coin": "ENS",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1 ENS",
+    "WithdrawalLimit": "2,500 ENS",
+    "WithdrawalDailyLimit": "3,000 ENS"
+  },
+  {
+    "Coin": "DAR",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "23 DAR",
+    "WithdrawalLimit": "60,000 DAR",
+    "WithdrawalDailyLimit": "80,000 DAR"
+  },
+  {
+    "Coin": "BNX",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.04 BNX",
+    "WithdrawalLimit": "2,500 BNX",
+    "WithdrawalDailyLimit": "5,000 BNX"
+  },
+  {
+    "Coin": "VGX",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "13 VGX",
+    "WithdrawalLimit": "30,000 VGX",
+    "WithdrawalDailyLimit": "50,000 VGX"
+  },
+  {
+    "Coin": "AURORA",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "5 AURORA",
+    "WithdrawalLimit": "12,000 AURORA",
+    "WithdrawalDailyLimit": "15,000 AURORA"
+  },
+  {
+    "Coin": "TVK",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "160 TVK",
+    "WithdrawalLimit": "400,000 TVK",
+    "WithdrawalDailyLimit": "500,000 TVK"
+  },
+  {
+    "Coin": "RACA",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1,000 RACA",
+    "WithdrawalLimit": "3,000,000 RACA",
+    "WithdrawalDailyLimit": "60,000,000 RACA"
+  },
+  {
+    "Coin": "POWR",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "90 POWR",
+    "WithdrawalLimit": "200,000 POWR",
+    "WithdrawalDailyLimit": "300,000 POWR"
+  },
+  {
+    "Coin": "POWR",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1,600 PAF",
+    "WithdrawalLimit": "5,000,000 PAF",
+    "WithdrawalDailyLimit": "6,500,000 PAF"
+  },
+  {
+    "Coin": "PEOPLE",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "290 PEOPLE",
+    "WithdrawalLimit": "2,000,000 PEOPLE",
+    "WithdrawalDailyLimit": "4,000,000 PEOPLE"
+  },
+  {
+    "Coin": "THG",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.4 THG",
+    "WithdrawalLimit": "9,000 THG",
+    "WithdrawalDailyLimit": "12,000 THG"
+  },
+  {
+    "Coin": "SGB",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "10 SGB",
+    "WithdrawalLimit": "15,000,000 SGB",
+    "WithdrawalDailyLimit": "28,000,000 SGB"
+  },
+  {
+    "Coin": "KILT",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.1 KILT",
+    "WithdrawalLimit": "25,000 KILT",
+    "WithdrawalDailyLimit": "40,000 KILT"
+  },
+  {
+    "Coin": "HI",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "2 HI",
+    "WithdrawalLimit": "4,000,000 HI",
+    "WithdrawalDailyLimit": "8,000,000 HI"
+  },
+  {
+    "Coin": "MNU",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "30 MNU",
+    "WithdrawalLimit": "22,000,000 MNU",
+    "WithdrawalDailyLimit": "30,000,000 MNU"
+  },
+  {
+    "Coin": "SOS",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "6,000,000 SOS",
+    "WithdrawalLimit": "20,000,000,000 SOS",
+    "WithdrawalDailyLimit": "30,000,000,000 SOS"
+  },
+  {
+    "Coin": "CRF",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "400 CRF",
+    "WithdrawalLimit": "900,000 CRF",
+    "WithdrawalDailyLimit": "1,300,000 CRF"
+  },
+  {
+    "Coin": "CERE",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "600 CERE",
+    "WithdrawalLimit": "1,300,000 CERE",
+    "WithdrawalDailyLimit": "2,000,000 CERE"
+  },
+  {
+    "Coin": "TYB",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1 TYB",
+    "WithdrawalLimit": "80,000 TYB",
+    "WithdrawalDailyLimit": "130,000 TYB"
+  },
+  {
+    "Coin": "METAS",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "10 METAS",
+    "WithdrawalLimit": "600,000 METAS",
+    "WithdrawalDailyLimit": "900,000 METAS"
+  },
+  {
+    "Coin": "LOOKS",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "7 LOOKS",
+    "WithdrawalLimit": "20,000 LOOKS",
+    "WithdrawalDailyLimit": "40,000 LOOKS"
+  },
+  {
+    "Coin": "WTF",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1,000 WTF",
+    "WithdrawalLimit": "4,500,000 WTF",
+    "WithdrawalDailyLimit": "6,500,000 WTF"
+  },
+  {
+    "Coin": "HOP",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "14 HOP",
+    "WithdrawalLimit": "1,000,000 HOP",
+    "WithdrawalDailyLimit": "2,000,000 HOP"
+  },
+  {
+    "Coin": "GLMR",
+    "MinDepositAmt": "0.0001 GLMR",
+    "WithdrawalFee": "0.5 GLMR",
+    "WithdrawalLimit": "45,000 GLMR",
+    "WithdrawalDailyLimit": "60,000 GLMR"
+  },
+  {
+    "Coin": "JUSTICE",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "20,000 JUSTICE",
+    "WithdrawalLimit": "80,000,000 JUSTICE",
+    "WithdrawalDailyLimit": "100,000,000 JUSTICE"
+  },
+  {
+    "Coin": "RSS3",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "100 RSS3",
+    "WithdrawalLimit": "350,000 RSS3",
+    "WithdrawalDailyLimit": "450,000 RSS3"
+  },
+  {
+    "Coin": "UMEE",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "200 UMEE",
+    "WithdrawalLimit": "1,000,000 UMEE",
+    "WithdrawalDailyLimit": "1,300,000 UMEE"
+  },
+  {
+    "Coin": "BBS",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "200 BBS",
+    "WithdrawalLimit": "1,200,000 BBS",
+    "WithdrawalDailyLimit": "1,500,000 BBS"
+  },
+  {
+    "Coin": "AVAX",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.1 AVAX",
+    "WithdrawalLimit": "1,400 AVAX",
+    "WithdrawalDailyLimit": "1,700 AVAX"
+  },
+  {
+    "Coin": "SYNR",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "200 SYNR",
+    "WithdrawalLimit": "1,400,000 SYNR",
+    "WithdrawalDailyLimit": "1,700,000 SYNR"
+  },
+  {
+    "Coin": "DFIAT",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "200 DFIAT",
+    "WithdrawalLimit": "1,000,000 DFIAT",
+    "WithdrawalDailyLimit": "1,300,000 DFIAT"
+  },
+  {
+    "Coin": "T",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "200 T",
+    "WithdrawalLimit": "900,000 T",
+    "WithdrawalDailyLimit": "1,200,000 T"
+  },
+  {
+    "Coin": "MYT",
+    "MinDepositAmt": "0.0001 MYT",
+    "WithdrawalFee": "20 MYT",
+    "WithdrawalLimit": "2,000,000 MYT",
+    "WithdrawalDailyLimit": "3,000,000 MYT"
+  },
+  {
+    "Coin": "WMT",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "5 WMT",
+    "WithdrawalLimit": "160,000 WMT",
+    "WithdrawalDailyLimit": "200,000 WMT"
+  },
+  {
+    "Coin": "POKT",
+    "MinDepositAmt": "0.0001 POKT",
+    "WithdrawalFee": "1 POKT",
+    "WithdrawalLimit": "150,000 POKT",
+    "WithdrawalDailyLimit": "200,000 POKT"
+  },
+  {
+    "Coin": "APE",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "2 APE",
+    "WithdrawalLimit": "8,000 APE",
+    "WithdrawalDailyLimit": "12,000 APE"
+  },
+  {
+    "Coin": "MINA",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.5 MINA",
+    "WithdrawalLimit": "50,000 MINA",
+    "WithdrawalDailyLimit": "60,000 MINA"
+  },
+  {
+    "Coin": "REN",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "80 REN",
+    "WithdrawalLimit": "250,000 REN",
+    "WithdrawalDailyLimit": "350,000 REN"
+  },
+  {
+    "Coin": "BICO",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "20 BICO",
+    "WithdrawalLimit": "500,000 BICO",
+    "WithdrawalDailyLimit": "630,000 BICO"
+  },
+  {
+    "Coin": "ACA",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1 ACA",
+    "WithdrawalLimit": "650,000 ACA",
+    "WithdrawalDailyLimit": "850,000 ACA"
+  },
+  {
+    "Coin": "STG",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.2 STG",
+    "WithdrawalLimit": "40,000 STG",
+    "WithdrawalDailyLimit": "50,000 STG"
+  },
+  {
+    "Coin": "FTM",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.2 FTM",
+    "WithdrawalLimit": "90,000 FTM",
+    "WithdrawalDailyLimit": "120,000 FTM"
+  },
+  {
+    "Coin": "MOVR",
+    "MinDepositAmt": "0.0001 MOVR",
+    "WithdrawalFee": "0.01 MOVR",
+    "WithdrawalLimit": "2,500 MOVR",
+    "WithdrawalDailyLimit": "3,000 MOVR"
+  },
+  {
+    "Coin": "VP",
+    "MinDepositAmt": "0.0001 VP",
+    "WithdrawalFee": "0.03 VP",
+    "WithdrawalLimit": "4,000 VP",
+    "WithdrawalDailyLimit": "5,000 VP"
+  },
+  {
+    "Coin": "GMT",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.2 GMT",
+    "WithdrawalLimit": "55,000 GMT",
+    "WithdrawalDailyLimit": "70,000 GMT"
+  },
+  {
+    "Coin": "STI",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "2 STI",
+    "WithdrawalLimit": "80,000 STI",
+    "WithdrawalDailyLimit": "100,000 STI"
+  },
+  {
+    "Coin": "NYM",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "20 NYM",
+    "WithdrawalLimit": "70,000 NYM",
+    "WithdrawalDailyLimit": "100,000 NYM"
+  },
+  {
+    "Coin": "ILV",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.05 ILV",
+    "WithdrawalLimit": "200 ILV",
+    "WithdrawalDailyLimit": "300 ILV"
+  },
+  {
+    "Coin": "ALCX",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.5 ALCX",
+    "WithdrawalLimit": "1,500 ALCX",
+    "WithdrawalDailyLimit": "2,000 ALCX"
+  },
+  {
+    "Coin": "CVX",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1.2 CVX",
+    "WithdrawalLimit": "4,000 CVX",
+    "WithdrawalDailyLimit": "6,000 CVX"
+  },
+  {
+    "Coin": "GF",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "20 GF",
+    "WithdrawalLimit": "90,000 GF",
+    "WithdrawalDailyLimit": "120,000 GF"
+  },
+  {
+    "Coin": "RLC",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "12 RLC",
+    "WithdrawalLimit": "60,000 RLC",
+    "WithdrawalDailyLimit": "80,000 RLC"
+  },
+  {
+    "Coin": "DIA",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "30 DIA",
+    "WithdrawalLimit": "130,000 DIA",
+    "WithdrawalDailyLimit": "180,000 DIA"
+  },
+  {
+    "Coin": "GNO",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.1 GNO",
+    "WithdrawalLimit": "350 GNO",
+    "WithdrawalDailyLimit": "500 GNO"
+  },
+  {
+    "Coin": "LQTY",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "15 LQTY",
+    "WithdrawalLimit": "70,000 LQTY",
+    "WithdrawalDailyLimit": "100,000 LQTY"
+  },
+  {
+    "Coin": "NCT",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1,000 NCT",
+    "WithdrawalLimit": "4,000,000 NCT",
+    "WithdrawalDailyLimit": "5,000,000 NCT"
+  },
+  {
+    "Coin": "INV",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "0.1 INV",
+    "WithdrawalLimit": "400 INV",
+    "WithdrawalDailyLimit": "600 INV"
+  },
+  {
+    "Coin": "EGLD",
+    "MinDepositAmt": "0.01 EGLD",
+    "WithdrawalFee": "0.01 EGLD",
+    "WithdrawalLimit": "2,000 EGLD",
+    "WithdrawalDailyLimit": "4,000 EGLD"
+  },
+  {
+    "Coin": "HNT",
+    "MinDepositAmt": "0.01 HNT",
+    "WithdrawalFee": "0.1 HNT",
+    "WithdrawalLimit": "25,000 HNT",
+    "WithdrawalDailyLimit": "50,000 HNT"
+  },
+  {
+    "Coin": "GAL",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "2 GAL",
+    "WithdrawalLimit": "30,000 GAL",
+    "WithdrawalDailyLimit": "60,000 GAL"
+  },
+  {
+    "Coin": "KOK",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "10 KOK",
+    "WithdrawalLimit": "150,000 KOK",
+    "WithdrawalDailyLimit": "300,000 KOK"
+  },
+  {
+    "Coin": "FLOW",
+    "MinDepositAmt": "0.2 FLOW",
+    "WithdrawalFee": "0.2 FLOW",
+    "WithdrawalLimit": "150,000 FLOW",
+    "WithdrawalDailyLimit": "300,000 FLOW"
+  },
+  {
+    "Coin": "XAG",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1 XAG",
+    "WithdrawalLimit": "30,000,000 XAG",
+    "WithdrawalDailyLimit": "60,000,000 XAG"
+  },
+  {
+    "Coin": "OP",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "1 OP",
+    "WithdrawalLimit": "600,000 OP",
+    "WithdrawalDailyLimit": "1,200,000 OP"
+  },
+  {
+    "Coin": "STX",
+    "MinDepositAmt": "0.001 STX",
+    "WithdrawalFee": "0.2 STX",
+    "WithdrawalLimit": "900,000 STX",
+    "WithdrawalDailyLimit": "1,800,000 STX"
+  },
+  {
+    "Coin": "AST",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "200 AST",
+    "WithdrawalLimit": "5,000,000 AST",
+    "WithdrawalDailyLimit": "10,000,000 ASTX"
+  },
+  {
+    "Coin": "TIGER",
+    "MinDepositAmt": "-",
+    "WithdrawalFee": "100,000,000 TIGER",
+    "WithdrawalLimit": "15,000,000,000,000 TIGER",
+    "WithdrawalDailyLimit": "30,000,000,000,000 TIGER"
+  }
+]

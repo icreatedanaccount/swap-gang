@@ -2,15 +2,18 @@
 const Swap = require('./swap')
 const FORWARD_SWAP_RATIOS = require('./forward-swap-ratios')
 const BigNumber = require('../lib/bignumber')
+const TOKEN_ORDERS = require('./token-orders')
+const EXCHANGES = require('./exchanges')
+const SWAP_TYPES = require('./swap-types')
+const ExchangeService = require('../services/exchanges.service')
+
+// Exchange-specific fees
 const BM_WITHDRAW_FEES = require('../lib/bitmart/fees')
 const HB_WITHDRAW_FEES = require('../lib/hotbit/fees')
 const LATOKEN_FEES = require('../lib/latoken/fees')
 const GATEIO_WITHDRAW_FEES = require('../lib/gateio/fees')
 const XT_WITHDRAW_FEES = require('../lib/xt/fees')
-const TOKEN_ORDERS = require('./token-orders')
-const EXCHANGES = require('./exchanges')
-const SWAP_TYPES = require('./swap-types')
-const ExchangeService = require('../services/exchanges.service')
+const ZB_WITHDRAW_FEES = require('../lib/zb/fees')
 
 class ExchangeToExchangeSwap extends Swap.Swap {
 
@@ -46,11 +49,16 @@ class ExchangeToExchangeSwap extends Swap.Swap {
     if (withdrawFeesInTokens == null && withdrawFeesInTokensPercentage == null) {
       if (this.toExchange === EXCHANGES.Exchanges.BITMART) {
         this.withdrawFeesInTokens = BM_WITHDRAW_FEES.bitmartFees.has(this.symbolShort) ? BM_WITHDRAW_FEES.bitmartFees.get(this.symbolShort) : 0
-      } else if (this.toExchange === EXCHANGES.Exchanges.HOTBIT) {
-        this.withdrawFeesInTokens = HB_WITHDRAW_FEES.hotbitFees.has(this.symbolShort) ? HB_WITHDRAW_FEES.hotbitFees.get(this.symbolShort) : 0
+      }
+      else if (this.exchange === EXCHANGES.Exchanges.CRYPTOCOM) {
+        const network = this.blockchain.replace('-', '')
+        this.withdrawFeesInTokens = CRYPTOCOM_WITHDRAW_FEES.cryptoComFees.has(`${this.symbolShort}-${network}`) ? CRYPTOCOM_WITHDRAW_FEES.cryptoComFees.get(`${this.symbolShort}-${network}`) : 0
       }
       else if (this.toExchange === EXCHANGES.Exchanges.GATEIO) {
         this.withdrawFeesInTokens = GATEIO_WITHDRAW_FEES.gateIOFees.has(this.symbolShort) ? GATEIO_WITHDRAW_FEES.gateIOFees.get(this.symbolShort) : 0
+      }
+      else if (this.toExchange === EXCHANGES.Exchanges.HOTBIT) {
+        this.withdrawFeesInTokens = HB_WITHDRAW_FEES.hotbitFees.has(this.symbolShort) ? HB_WITHDRAW_FEES.hotbitFees.get(this.symbolShort) : 0
       }
       else if (this.toExchange === EXCHANGES.Exchanges.LATOKEN) {
         this.withdrawFeesInTokensPercentage = LATOKEN_FEES.laTokenPercentFee
@@ -58,9 +66,8 @@ class ExchangeToExchangeSwap extends Swap.Swap {
       else if (this.toExchange === EXCHANGES.Exchanges.XT) {
         this.withdrawFeesInTokens = XT_WITHDRAW_FEES.xtFees.has(this.symbolShort) ? XT_WITHDRAW_FEES.xtFees.get(this.symbolShort) : 0
       }
-      else if (this.exchange === EXCHANGES.Exchanges.CRYPTOCOM) {
-        const network = this.blockchain.replace('-', '')
-        this.withdrawFeesInTokens = CRYPTOCOM_WITHDRAW_FEES.cryptoComFees.has(`${this.symbolShort}-${network}`) ? CRYPTOCOM_WITHDRAW_FEES.cryptoComFees.get(`${this.symbolShort}-${network}`) : 0
+      else if (this.toExchange === EXCHANGES.Exchanges.ZB) {
+        this.withdrawFeesInTokens = ZB_WITHDRAW_FEES.zbFees.has(this.symbolShort) ? ZB_WITHDRAW_FEES.zbFees.get(this.symbolShort) : 0
       }
       else {
         this.withdrawFeesInTokens = 0
