@@ -134,7 +134,6 @@ function mainLoop () {
 
       allSettled(tokenPromises.map(promise => Promise.race([promise, rejectAfterDelay(5000)]))).then(results => {
         let tokenValues = results.map(r => r.value).flat().filter(token => token != null)
-          .filter(token => token.exchange == EXCHANGES.Exchanges.ZB)
         let exchangeToExchangeSwaps = ExchangeToExchangeService.ExchangeToExchangeService.getExchangeToExchangeSwaps(tokenValues)
         tokenValues = [...tokenValues, ...exchangeToExchangeSwaps]
         console.log('Amount of ExtoEx swaps: ' + exchangeToExchangeSwaps.length)
