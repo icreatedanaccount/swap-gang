@@ -68,6 +68,7 @@ function main () {
         initNotificationCaches()
       }
       tokenConfigurations = chainService.getTokenConfigurations()
+      UTILS.initBitGetWebSocketStream(tokenConfigurations)
       UTILS.initBitmartWebSocketStream(tokenConfigurations)
       UTILS.initBkexWebSocketStream(tokenConfigurations)
       UTILS.initCoinexWebSocketStream(tokenConfigurations)
@@ -91,7 +92,7 @@ function main () {
  */
 function printBannerAndWelcomeMessage (rendered) {
   console.log(rendered)
-  console.log('WELCOME JEFF')
+  console.log('WELCOME TO BITCONNECT')
   console.log('--------------------')
   console.log('')
 }
@@ -272,6 +273,9 @@ async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
     if (debugEnabled) {
       console.error(e)
     }
+  }
+  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.BITGET)) {
+    tokenInformation.push(UTILS.getBitgetUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig))
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.BITMART)) {
     tokenInformation.push(UTILS.getBitmartUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig))

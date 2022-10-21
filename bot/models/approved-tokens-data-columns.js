@@ -1,5 +1,6 @@
 // CSV COLUMNS
 const SYMBOL_COLUMN = 'Universal Symbols'
+const BITGET_SYMBOL = 'Bitget Symbols'
 const BITMART_SYMBOL = 'Bitmart Symbols'
 const BITRUE_SYMBOL = 'Bitrue Symbols'
 const BKEX_SYMBOL = 'BKEX Symbols'
@@ -17,6 +18,7 @@ const WHITEBIT_SYMBOL = 'Whitebit Symbols'
 const XT_SYMBOL = 'XT Symbols'
 const ZB_SYMBOL = 'ZB Symbols'
 const EXCHANGES_SYMBOLS = [
+  BITGET_SYMBOL,
   BITMART_SYMBOL,
   BITRUE_SYMBOL,
   BKEX_SYMBOL,
@@ -41,6 +43,7 @@ const DECIMALS_COLUMN = 'Decimals'
 const ABI_COLUMN = 'contract ABIS'
 const LP_COLUMN = 'LP'
 const IS_DISABLED_COLUMN = 'Disabled'
+const IS_BITGET_EXCHANGE_COLUMN = 'Bitget Exch'
 const IS_BITMART_EXCHANGE_COLUMN = 'Bitmart Exch'
 const IS_BITRUE_EXCHANGE_COLUMN = 'Bitrue Exch'
 const IS_BKEX_EXCHANGE_COLUMN = 'BKEX Exch'
@@ -67,6 +70,7 @@ module.exports.DECIMALS_COLUMN = DECIMALS_COLUMN
 module.exports.ABI_COLUMN = ABI_COLUMN
 module.exports.LP_COLUMN = LP_COLUMN
 module.exports.IS_DISABLED_COLUMN = IS_DISABLED_COLUMN
+module.exports.IS_BITGET_EXCHANGE_COLUMN = IS_BITGET_EXCHANGE_COLUMN
 module.exports.IS_BITMART_EXCHANGE_COLUMN = IS_BITMART_EXCHANGE_COLUMN
 module.exports.IS_BITRUE_EXCHANGE_COLUMN = IS_BITRUE_EXCHANGE_COLUMN
 module.exports.IS_BKEX_EXCHANGE_COLUMN = IS_BKEX_EXCHANGE_COLUMN
