@@ -172,7 +172,7 @@ class ExchangeToExchangeSwap extends Swap.Swap {
       }
       this.fromAskVolume = this.maxAskVolume.isLessThan(this.minBidVolume) ? this.maxAskVolume : this.minBidVolume.multipliedBy(this.taxFormula).plus(this.withdrawFeesInTokens)
       this.fromAskUSDVolume = TOKEN_ORDERS.TokenOrders.getUSDVolumeUpToVolume(profitableSellOrders, this.fromAskVolume)
-      this.toBidVolume = this.maxAskVolume.isLessThan(this.minBidVolume) ? this.maxAskVolume.dividedBy(this.taxFormula).minus(this.withdrawFeesInTokens) : this.minBidVolume.multipliedBy(this.taxFormula)
+      this.toBidVolume = this.maxAskVolume.isLessThan(this.minBidVolume) ? this.maxAskVolume.dividedBy(this.taxFormula).minus(this.withdrawFeesInTokens) : this.minBidVolume
       this.toBidUSDVolume = TOKEN_ORDERS.TokenOrders.getUSDVolumeUpToVolume(profitableBuyOrders, this.toBidVolume)
       this.totalTakerFees = this.fromAskUSDVolume.multipliedBy(this.fromTakerFeeRate).plus(this.toBidUSDVolume.multipliedBy(this.toTakerFeeRate))
       this.profit = this.toBidUSDVolume.minus(this.fromAskUSDVolume).minus(this.totalTakerFees)
@@ -221,16 +221,10 @@ class ExchangeToExchangeSwap extends Swap.Swap {
 
   /**
    * Returns dynamic profit-ratio.
-   * @param isProfitable
    * @returns {string}
    */
-  getProfitRatio (isProfitable) {
-    if (isProfitable) {
-      return this.profitRatio ? this.profitRatio.toFixed(2) : '?'
-    }
-    else {
-      return 0
-    }
+  getProfitRatio () {
+    return this.profitRatio ? this.profitRatio.toFixed(2) : '?'
   }
 
   /**
