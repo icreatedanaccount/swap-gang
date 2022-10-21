@@ -18,4 +18,4 @@
 - [MEXC](https://mxcdevelop.github.io/APIDoc/)
 - [Whitebit](https://github.com/whitebit-exchange/api-docs)
 - [XT](https://doc.xt.com/)
-- [ZB](https://www.zb.com/api)
+- [ZB](https://www.zb.com/en/api)

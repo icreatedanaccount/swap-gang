@@ -23,6 +23,7 @@ class ExchangesService {
   exchangeCurrencyStateMap = new Map()
   bitMartApi = new BitMartApi.BitMartApi()
   static SYMBOL_SUFFIX = 'USDT'
+  static SYMBOL_SUFFIX_FORWARD_SLASH = `/${ExchangesService.SYMBOL_SUFFIX}`
   static SYMBOL_SUFFIX_HYPHEN = `-${ExchangesService.SYMBOL_SUFFIX}`
   static SYMBOL_SUFFIX_UNDERSCORE = `_${ExchangesService.SYMBOL_SUFFIX}`
 
@@ -210,9 +211,10 @@ class ExchangesService {
       ExchangesService.symbolExchangesSymbols.get(universalSymbol + exchange) : universalSymbol
     switch (exchange) {
       case EXCHANGES.Exchanges.HOTBIT:
-        return exchangeSymbol + '/USDT'
+        return exchangeSymbol + ExchangesService.SYMBOL_SUFFIX_FORWARD_SLASH
       case EXCHANGES.Exchanges.BITRUE:
       case EXCHANGES.Exchanges.COINEX:
+      case EXCHANGES.Exchanges.ZB:
         return exchangeSymbol + ExchangesService.SYMBOL_SUFFIX
       case EXCHANGES.Exchanges.KUCOIN:
         return exchangeSymbol + ExchangesService.SYMBOL_SUFFIX_HYPHEN
