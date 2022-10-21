@@ -70,7 +70,7 @@ class BkexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
         }
       }
       else {
-        console.log(`web socket ${this.exchange}:${socketIndex + 1} error with connection because: `, message)
+        console.log(`web socket ${this.exchange}:${socketIndex + 1} error with connection because: `, message.data)
       }
     }
 

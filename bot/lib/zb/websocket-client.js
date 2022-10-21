@@ -40,15 +40,12 @@ class ZbWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       if (BaseWebSocketClient.BaseWebSocketClient.isJson(message.data)) {
         msg = JSON.parse(message.data)
         // Keep connection alive by replying
-        if (msg && msg.action === 'ping' && !!msg.ping) {
+        if (msg && msg.event === 'ping') {
           this.socket.send(JSON.stringify({event: 'pong'}))
         }
-        else if (msg && msg.action !== 'pong') {
+        else if (msg && msg.event !== 'pong') {
           callback(msg)
         }
-      }
-      else {
-        console.log(`web socket ${this.exchange}:${socketIndex + 1} error with connection because: `, error)
       }
     }
 
