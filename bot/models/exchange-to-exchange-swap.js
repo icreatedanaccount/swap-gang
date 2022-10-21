@@ -215,16 +215,10 @@ class ExchangeToExchangeSwap extends Swap.Swap {
 
   /**
    * Returns dynamic profit-ratio.
-   * @param isProfitable
    * @returns {string}
    */
-  getProfitRatio (isProfitable) {
-    if (isProfitable) {
-      return this.profitRatio ? this.profitRatio.toFixed(2) : '?'
-    }
-    else {
-      return 0
-    }
+  getProfitRatio () {
+    return this.profitRatio ? this.profitRatio.toFixed(2) : '?'
   }
 
   /**
