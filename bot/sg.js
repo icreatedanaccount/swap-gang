@@ -47,6 +47,9 @@ let profitNotificationCache = null
 let reverseProfitNotificationCache = null
 let liquidityNotificationCache = null
 
+// EX-TO-EX
+let isExToExDisabled = process.env.ENABLE_EX_TO_EX == 'false'
+
 // IMAGE
 const image = new Image({filepath: './images/logo.png'})
 
@@ -74,6 +77,7 @@ function main () {
       UTILS.initCoinexWebSocketStream(tokenConfigurations)
       UTILS.initCryptoComWebSocketStream(tokenConfigurations)
       UTILS.initDigifinexWebSocketStream(tokenConfigurations)
+      UTILS.initHitBTCWebSocketStream(tokenConfigurations)
       UTILS.initKucoinWebSocketStream(tokenConfigurations)
       UTILS.initLBankWebSocketStream(tokenConfigurations)
       UTILS.initMandalaWebSocketStream(tokenConfigurations)
@@ -136,7 +140,9 @@ function mainLoop () {
       allSettled(tokenPromises.map(promise => Promise.race([promise, rejectAfterDelay(5000)]))).then(results => {
         let tokenValues = results.map(r => r.value).flat().filter(token => token != null)
         let exchangeToExchangeSwaps = ExchangeToExchangeService.ExchangeToExchangeService.getExchangeToExchangeSwaps(tokenValues)
-        tokenValues = [...tokenValues, ...exchangeToExchangeSwaps]
+        if (isExToExDisabled != true) {
+          tokenValues = [...tokenValues, ...exchangeToExchangeSwaps]
+        }
         console.log('Amount of ExtoEx swaps: ' + exchangeToExchangeSwaps.length)
         printTokensTable(tokenValues)
         if (discordBotEnabled) {
@@ -302,6 +308,9 @@ async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.DIGIFINEX)) {
     tokenInformation.push(UTILS.getDigifinexUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig))
+  }
+  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.HITBTC)) {
+    tokenInformation.push(UTILS.getHitBTCUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig))
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.GATEIO)) {
     const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, EXCHANGES.Exchanges.GATEIO)

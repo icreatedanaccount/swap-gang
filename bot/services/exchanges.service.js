@@ -7,6 +7,7 @@ const BkexApi = require('../lib/bkex/bkex')
 const CoinexApi = require('../lib/coinex/coinex')
 const DigifinexApi = require('../lib/digifinex/digifinex')
 const GateIOApi = require('../lib/gateio/gateio')
+const HitBtcApi = require('../lib/hitbtc/hitbtc')
 const KucoinApi = require('../lib/kucoin/kucoin')
 const LBankApi = require('../lib/lbank/lbank')
 const MexcApi = require('../lib/mexc/mexc')
@@ -93,6 +94,27 @@ class ExchangesService {
       if (currencies != null) {
         const symbolToStateMap = new Map(currencies.map(currency => [currency?.currency + ExchangesService.SYMBOL_SUFFIX_UNDERSCORE, currency]))
         this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.DIGIFINEX, symbolToStateMap)
+      }
+    })
+
+    // HitBTC
+    HitBtcApi.HitBtcApi.getCurrencies().then(currencies => {
+      if (currencies != null) {
+        const symbolToStateMap = new Map()
+        Object.keys(currencies).forEach(symbol => {
+          // Potentially includes multiple chains per coin, map per chain instead.
+          currencies[symbol].networks.forEach(network => {
+            let currency = {
+              symbol: symbol.toUpperCase() + ExchangesService.SYMBOL_SUFFIX + '-' + network.network.replace('-', ''),
+              symbolNoChain: symbol.toUpperCase() + ExchangesService.SYMBOL_SUFFIX,
+              withdrawEnabled: currencies[symbol].payout_enabled && network.payout_enabled,
+              depositEnabled: currencies[symbol].payin_enabled && network.payin_enabled,
+              withdrawFee: network.payout_fee,
+            }
+          symbolToStateMap.set(currency.symbol, currency)
+          })
+        })
+        this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.HITBTC, symbolToStateMap)
       }
     })
 
@@ -230,6 +252,7 @@ class ExchangesService {
       case EXCHANGES.Exchanges.BITGET:
       case EXCHANGES.Exchanges.BITRUE:
       case EXCHANGES.Exchanges.COINEX:
+      case EXCHANGES.Exchanges.HITBTC:
       case EXCHANGES.Exchanges.ZB:
         return exchangeSymbol + ExchangesService.SYMBOL_SUFFIX
       case EXCHANGES.Exchanges.KUCOIN:

@@ -307,6 +307,9 @@ class BscService {
     if (coin[APPROVED_TOKENS_COLUMNS.IS_GATIO_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.GATEIO)
     }
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_HITBTC_EXCHANGE_COLUMN] === BscService.YES) {
+      exchanges.push(EXCHANGES.Exchanges.HITBTC)
+    }
     if (coin[APPROVED_TOKENS_COLUMNS.IS_HOTBIT_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.HOTBIT)
     }
