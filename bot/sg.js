@@ -47,6 +47,9 @@ let profitNotificationCache = null
 let reverseProfitNotificationCache = null
 let liquidityNotificationCache = null
 
+// EX-TO-EX
+let isExToExDisabled = process.env.ENABLE_EX_TO_EX == 'false'
+
 // IMAGE
 const image = new Image({filepath: './images/logo.png'})
 
@@ -68,11 +71,13 @@ function main () {
         initNotificationCaches()
       }
       tokenConfigurations = chainService.getTokenConfigurations()
+      UTILS.initBitGetWebSocketStream(tokenConfigurations)
       UTILS.initBitmartWebSocketStream(tokenConfigurations)
       UTILS.initBkexWebSocketStream(tokenConfigurations)
       UTILS.initCoinexWebSocketStream(tokenConfigurations)
       UTILS.initCryptoComWebSocketStream(tokenConfigurations)
       UTILS.initDigifinexWebSocketStream(tokenConfigurations)
+      UTILS.initHitBTCWebSocketStream(tokenConfigurations)
       UTILS.initKucoinWebSocketStream(tokenConfigurations)
       UTILS.initLBankWebSocketStream(tokenConfigurations)
       UTILS.initMandalaWebSocketStream(tokenConfigurations)
@@ -91,7 +96,7 @@ function main () {
  */
 function printBannerAndWelcomeMessage (rendered) {
   console.log(rendered)
-  console.log('WELCOME JEFF')
+  console.log('WELCOME TO BITCONNECT')
   console.log('--------------------')
   console.log('')
 }
@@ -136,7 +141,9 @@ function mainLoop () {
         let tokenValues = results.map(r => r.value).flat().filter(token => token != null)
         console.log('Amount of Uni swaps: ' + tokenValues.length)
         let exchangeToExchangeSwaps = ExchangeToExchangeService.ExchangeToExchangeService.getExchangeToExchangeSwaps(tokenValues)
-        tokenValues = [...tokenValues, ...exchangeToExchangeSwaps]
+        if (isExToExDisabled != true) {
+          tokenValues = [...tokenValues, ...exchangeToExchangeSwaps]
+        }
         console.log('Amount of ExtoEx swaps: ' + exchangeToExchangeSwaps.length)
         printTokensTable(tokenValues)
         if (discordBotEnabled) {
@@ -274,6 +281,9 @@ async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
       console.error(e)
     }
   }
+  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.BITGET)) {
+    tokenInformation.push(UTILS.getBitgetUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig))
+  }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.BITMART)) {
     tokenInformation.push(UTILS.getBitmartUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig))
   }
@@ -304,6 +314,9 @@ async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
     const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, EXCHANGES.Exchanges.GATEIO)
     const gateOrders = await getAsyncTokenOrders(gateIOApi, tokenConfig, EXCHANGES.Exchanges.GATEIO, exchangeSpecificSymbol)
     tokenInformation.push(UTILS.getGateIOUniSwapSwap(EXCHANGES.Exchanges.GATEIO, pancakePrice, gateOrders, pancakeBnbLiquidity, tokenConfig, symbolSuffix, exchangeSpecificSymbol))
+  }
+  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.HITBTC)) {
+    tokenInformation.push(UTILS.getHitBTCUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig))
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.HOTBIT)) {
     tokenInformation.push(UTILS.getHotbitUniSwapSwap(

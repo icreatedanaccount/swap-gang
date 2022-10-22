@@ -283,6 +283,9 @@ class BscService {
    */
   populateCoinExchanges (coin, symbol) {
     const exchanges = []
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_BITGET_EXCHANGE_COLUMN] === BscService.YES) {
+      exchanges.push(EXCHANGES.Exchanges.BITGET)
+    }
     if (coin[APPROVED_TOKENS_COLUMNS.IS_BITMART_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.BITMART)
     }
@@ -303,6 +306,9 @@ class BscService {
     }
     if (coin[APPROVED_TOKENS_COLUMNS.IS_GATIO_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.GATEIO)
+    }
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_HITBTC_EXCHANGE_COLUMN] === BscService.YES) {
+      exchanges.push(EXCHANGES.Exchanges.HITBTC)
     }
     if (coin[APPROVED_TOKENS_COLUMNS.IS_HOTBIT_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.HOTBIT)

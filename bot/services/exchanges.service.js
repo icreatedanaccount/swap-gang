@@ -1,16 +1,18 @@
 const APPROVED_TOKENS_COLUMNS = require('../models/approved-tokens-data-columns')
 const MATRIX_COLUMNS = require('../models/matrix-and-fees-data-columns')
-const DigifinexApi = require('../lib/digifinex/digifinex')
+const BitGetApi = require('../lib/bitget/bitget')
 const BitMartApi = require('../lib/bitmart/bitmartlib')
+const BitrueApi = require('../lib/bittrue/bittrue')
+const BkexApi = require('../lib/bkex/bkex')
+const CoinexApi = require('../lib/coinex/coinex')
+const DigifinexApi = require('../lib/digifinex/digifinex')
+const GateIOApi = require('../lib/gateio/gateio')
+const HitBtcApi = require('../lib/hitbtc/hitbtc')
+const KucoinApi = require('../lib/kucoin/kucoin')
 const LBankApi = require('../lib/lbank/lbank')
 const MexcApi = require('../lib/mexc/mexc')
-const GateIOApi = require('../lib/gateio/gateio')
 const XtApi = require('../lib/xt/xt')
 const WhitebitApi = require('../lib/whitebit/whitebit')
-const BitrueApi = require('../lib/bittrue/bittrue')
-const KucoinApi = require('../lib/kucoin/kucoin')
-const CoinexApi = require('../lib/coinex/coinex')
-const BkexApi = require('../lib/bkex/bkex')
 const EXCHANGES = require('../models/exchanges')
 
 class ExchangesService {
@@ -32,10 +34,59 @@ class ExchangesService {
    */
   populateExchangeCurrenciesState () {
 
+    // BitGet
+    BitGetApi.BitGetApi.getCurrencies().then(currencies => {
+      if (currencies != null) {
+        const symbolToStateMap = new Map()
+        currencies.forEach(currency => {
+          // Potentially includes multiple chains per coin, map per chain instead.
+          currency.chains.forEach(chain => {
+            symbolToStateMap.set(currency.coinName.toUpperCase() + ExchangesService.SYMBOL_SUFFIX + '-' + chain.chain, currency)
+          })
+        })
+        this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.BITGET, symbolToStateMap)
+      }
+    })
+
     // BITMART
     this.bitMartApi.getCurrencies().then(currencies => {
       const symbolToStateMap = new Map(currencies.map(currency => [currency?.id + ExchangesService.SYMBOL_SUFFIX_UNDERSCORE, currency]))
       this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.BITMART, symbolToStateMap)
+    })
+
+    // Bitrue
+    BitrueApi.BitTrueApi.getCurrencies().then(currencies => {
+      if (currencies != null && currencies.coins != null) {
+        const symbolToStateMap = new Map()
+        currencies.coins.forEach(coin => {
+          symbolToStateMap.set(coin.coin.toUpperCase() + ExchangesService.SYMBOL_SUFFIX, coin)
+        })
+        this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.BITRUE, symbolToStateMap)
+      }
+    })
+
+
+    // BKEX
+    BkexApi.BkexApi.getCurrencies().then(currencies => {
+      if (currencies != null) {
+        const symbolToStateMap = new Map()
+        currencies.forEach(currency => {
+          symbolToStateMap.set(currency.currency.toUpperCase() + ExchangesService.SYMBOL_SUFFIX_UNDERSCORE, currency)
+        })
+        this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.BKEX, symbolToStateMap)
+      }
+    })
+
+    
+    // Coinex
+    CoinexApi.CoinexApi.getCurrencies().then(currencies => {
+      if (currencies != null) {
+        const symbolToStateMap = new Map()
+        for (var currency in currencies) {
+          symbolToStateMap.set(currencies[currency].asset.toUpperCase() + ExchangesService.SYMBOL_SUFFIX, currencies[currency])
+        }
+        this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.COINEX, symbolToStateMap)
+      }
     })
 
     // DIGIFINEX
@@ -43,6 +94,38 @@ class ExchangesService {
       if (currencies != null) {
         const symbolToStateMap = new Map(currencies.map(currency => [currency?.currency + ExchangesService.SYMBOL_SUFFIX_UNDERSCORE, currency]))
         this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.DIGIFINEX, symbolToStateMap)
+      }
+    })
+
+    // HitBTC
+    HitBtcApi.HitBtcApi.getCurrencies().then(currencies => {
+      if (currencies != null) {
+        const symbolToStateMap = new Map()
+        Object.keys(currencies).forEach(symbol => {
+          // Potentially includes multiple chains per coin, map per chain instead.
+          currencies[symbol].networks.forEach(network => {
+            let currency = {
+              symbol: symbol.toUpperCase() + ExchangesService.SYMBOL_SUFFIX + '-' + network.network.replace('-', ''),
+              symbolNoChain: symbol.toUpperCase() + ExchangesService.SYMBOL_SUFFIX,
+              withdrawEnabled: currencies[symbol].payout_enabled && network.payout_enabled,
+              depositEnabled: currencies[symbol].payin_enabled && network.payin_enabled,
+              withdrawFee: network.payout_fee,
+            }
+          symbolToStateMap.set(currency.symbol, currency)
+          })
+        })
+        this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.HITBTC, symbolToStateMap)
+      }
+    })
+
+    // Kucoin
+    KucoinApi.KucoinApi.getCurrencies().then(currencies => {
+      if (currencies != null) {
+        const symbolToStateMap = new Map()
+        currencies.forEach(currency => {
+          symbolToStateMap.set(currency.currency.toUpperCase() + ExchangesService.SYMBOL_SUFFIX_HYPHEN, currency)
+        })
+        this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.KUCOIN, symbolToStateMap)
       }
     })
 
@@ -102,52 +185,6 @@ class ExchangesService {
           symbolToStateMap.set(key + ExchangesService.SYMBOL_SUFFIX_UNDERSCORE, value)
         }
         this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.WHITEBIT, symbolToStateMap)
-      }
-    })
-
-    // Bitrue
-    BitrueApi.BitTrueApi.getCurrencies().then(currencies => {
-      if (currencies != null && currencies.coins != null) {
-        const symbolToStateMap = new Map()
-        currencies.coins.forEach(coin => {
-          symbolToStateMap.set(coin.coin.toUpperCase() + ExchangesService.SYMBOL_SUFFIX, coin)
-        })
-        this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.BITRUE, symbolToStateMap)
-      }
-    })
-
-    // Kucoin
-    KucoinApi.KucoinApi.getCurrencies().then(currencies => {
-      if (currencies != null) {
-        const symbolToStateMap = new Map()
-        currencies.forEach(currency => {
-          symbolToStateMap.set(currency.currency.toUpperCase() + ExchangesService.SYMBOL_SUFFIX_HYPHEN, currency)
-        })
-        this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.KUCOIN, symbolToStateMap)
-      }
-    })
-
-    
-    // Coinex
-    CoinexApi.CoinexApi.getCurrencies().then(currencies => {
-      if (currencies != null) {
-        const symbolToStateMap = new Map()
-        for (var currency in currencies) {
-          symbolToStateMap.set(currencies[currency].asset.toUpperCase() + ExchangesService.SYMBOL_SUFFIX, currencies[currency])
-        }
-        this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.COINEX, symbolToStateMap)
-      }
-    })
-
-
-    // BKEX
-    BkexApi.BkexApi.getCurrencies().then(currencies => {
-      if (currencies != null) {
-        const symbolToStateMap = new Map()
-        currencies.forEach(currency => {
-          symbolToStateMap.set(currency.currency.toUpperCase() + ExchangesService.SYMBOL_SUFFIX_UNDERSCORE, currency)
-        })
-        this.exchangeCurrencyStateMap.set(EXCHANGES.Exchanges.BKEX, symbolToStateMap)
       }
     })
   }
@@ -212,8 +249,10 @@ class ExchangesService {
     switch (exchange) {
       case EXCHANGES.Exchanges.HOTBIT:
         return exchangeSymbol + ExchangesService.SYMBOL_SUFFIX_FORWARD_SLASH
+      case EXCHANGES.Exchanges.BITGET:
       case EXCHANGES.Exchanges.BITRUE:
       case EXCHANGES.Exchanges.COINEX:
+      case EXCHANGES.Exchanges.HITBTC:
       case EXCHANGES.Exchanges.ZB:
         return exchangeSymbol + ExchangesService.SYMBOL_SUFFIX
       case EXCHANGES.Exchanges.KUCOIN:

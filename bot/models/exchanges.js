@@ -1,4 +1,5 @@
 class Exchanges {
+  static BITGET = 'BITGET'
   static BITMART = 'BITMART'
   static BITRUE = 'BITRUE'
   static BKEX = 'BKEX'
@@ -6,6 +7,7 @@ class Exchanges {
   static CRYPTOCOM = 'CRYPTOCOM'
   static DIGIFINEX = 'DIGIFINEX'
   static GATEIO = 'GATEIO'
+  static HITBTC = 'HITBTC'
   static HOTBIT = 'HOTBIT'
   static KUCOIN = 'KUCOIN'
   static LATOKEN = 'LATOKEN'
