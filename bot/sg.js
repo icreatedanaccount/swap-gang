@@ -78,6 +78,7 @@ function main () {
       UTILS.initCryptoComWebSocketStream(tokenConfigurations)
       UTILS.initDigifinexWebSocketStream(tokenConfigurations)
       UTILS.initHitBTCWebSocketStream(tokenConfigurations)
+      UTILS.initKrakenWebSocketStream(tokenConfigurations)
       UTILS.initKucoinWebSocketStream(tokenConfigurations)
       UTILS.initLBankWebSocketStream(tokenConfigurations)
       UTILS.initMandalaWebSocketStream(tokenConfigurations)
@@ -331,6 +332,9 @@ async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
       pancakeBnbLiquidity,
       tokenConfig,
       symbolSuffix))
+  }
+  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.KRAKEN)) {
+    tokenInformation.push(UTILS.getKrakenUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig))
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.KUCOIN)) {
     tokenInformation.push(UTILS.getKucoinUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig))

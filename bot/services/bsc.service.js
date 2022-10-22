@@ -313,6 +313,9 @@ class BscService {
     if (coin[APPROVED_TOKENS_COLUMNS.IS_HOTBIT_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.HOTBIT)
     }
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_KRAKEN_EXCHANGE_COLUMN] === BscService.YES) {
+      exchanges.push(EXCHANGES.Exchanges.KRAKEN)
+    }
     if (coin[APPROVED_TOKENS_COLUMNS.IS_KUCOIN_EXCHANGE_COLUMN] === BscService.YES) {
       exchanges.push(EXCHANGES.Exchanges.KUCOIN)
     }

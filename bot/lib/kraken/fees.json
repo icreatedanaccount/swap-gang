@@ -1,0 +1,1082 @@
+[
+ {
+   "coinFullName": "0x",
+   "withdrawalFee": "12 ZRX",
+   "minimumWithdrawal": "24 ZRX"
+ },
+ {
+   "coinFullName": "1inch",
+   "withdrawalFee": "5 1INCH",
+   "minimumWithdrawal": "10 1INCH"
+ },
+ {
+   "coinFullName": "Aave",
+   "withdrawalFee": "0.05 AAVE",
+   "minimumWithdrawal": "0.12 AAVE"
+ },
+ {
+   "coinFullName": "Aavegotchi",
+   "withdrawalFee": "2.63 GHST",
+   "minimumWithdrawal": "5.26 GHST"
+ },
+ {
+   "coinFullName": "Acala",
+   "withdrawalFee": "0.15 ACA",
+   "minimumWithdrawal": "0.3 ACA"
+ },
+ {
+   "coinFullName": "Adventure Gold",
+   "withdrawalFee": "5 AGLD",
+   "minimumWithdrawal": "10 AGLD"
+ },
+ {
+   "coinFullName": "Akash",
+   "withdrawalFee": "0.5 AKT",
+   "minimumWithdrawal": "2 AKT"
+ },
+ {
+   "coinFullName": "Alchemix",
+   "withdrawalFee": "0.03 ALCX",
+   "minimumWithdrawal": "0.06 ALCX"
+ },
+ {
+   "coinFullName": "Alchemy Pay",
+   "withdrawalFee": "150 ACH",
+   "minimumWithdrawal": "300 ACH"
+ },
+ {
+   "coinFullName": "Algorand",
+   "withdrawalFee": "0.1 ALGO",
+   "minimumWithdrawal": "1 ALGO"
+ },
+ {
+   "coinFullName": "Alien Worlds",
+   "withdrawalFee": "50 TLM",
+   "minimumWithdrawal": "100 TLM"
+ },
+ {
+   "coinFullName": "Alpha Venture DAO",
+   "withdrawalFee": "20 ALPHA",
+   "minimumWithdrawal": "40 ALPHA"
+ },
+ {
+   "coinFullName": "Altair",
+   "withdrawalFee": "3 AIR",
+   "minimumWithdrawal": "6 AIR"
+ },
+ {
+   "coinFullName": "Ambire AdEx",
+   "withdrawalFee": "15 ADX",
+   "minimumWithdrawal": "30 ADX"
+ },
+ {
+   "coinFullName": "Ampleforth Governance Token",
+   "withdrawalFee": "1 FORTH",
+   "minimumWithdrawal": "2 FORTH"
+ },
+ {
+   "coinFullName": "Ankr",
+   "withdrawalFee": "180 ANKR",
+   "minimumWithdrawal": "360 ANKR"
+ },
+ {
+   "coinFullName": "ApeCoin",
+   "withdrawalFee": "2 APE",
+   "minimumWithdrawal": "4 APE"
+ },
+ {
+   "coinFullName": "API3",
+   "withdrawalFee": "1 API3",
+   "minimumWithdrawal": "2 API3"
+ },
+ {
+   "coinFullName": "Aptos",
+   "withdrawalFee": "0.01 APT",
+   "minimumWithdrawal": "0.02 APT"
+ },
+ {
+   "coinFullName": "Aragon",
+   "withdrawalFee": "3 ANT",
+   "minimumWithdrawal": "4 ANT"
+ },
+ {
+   "coinFullName": "Arpa Chain",
+   "withdrawalFee": "80 ARPA",
+   "minimumWithdrawal": "160 ARPA"
+ },
+ {
+   "coinFullName": "Astar",
+   "withdrawalFee": "0.1 ASTR",
+   "minimumWithdrawal": "0.2 ASTR"
+ },
+ {
+   "coinFullName": "Audius",
+   "withdrawalFee": "8 AUDIO",
+   "minimumWithdrawal": "16 AUDIO"
+ },
+ {
+   "coinFullName": "Augur",
+   "withdrawalFee": "0.75 REP",
+   "minimumWithdrawal": "1.5 REP"
+ },
+ {
+   "coinFullName": "Augur v2",
+   "withdrawalFee": "0.75 REPV2",
+   "minimumWithdrawal": "1.5 REPV2"
+ },
+ {
+   "coinFullName": "Avalanche",
+   "withdrawalFee": "0.05 AVAX",
+   "minimumWithdrawal": "0.5 AVAX"
+ },
+ {
+   "coinFullName": "Axie Infinity",
+   "withdrawalFee": "0.15 AXS",
+   "minimumWithdrawal": "0.4 AXS"
+ },
+ {
+   "coinFullName": "Badger DAO",
+   "withdrawalFee": "0.8 BADGER",
+   "minimumWithdrawal": "1.6 BADGER"
+ },
+ {
+   "coinFullName": "Balancer",
+   "withdrawalFee": "0.7 BAL",
+   "minimumWithdrawal": "0.8 BAL"
+ },
+ {
+   "coinFullName": "Bancor",
+   "withdrawalFee": "4.2 BNT",
+   "minimumWithdrawal": "8 BNT"
+ },
+ {
+   "coinFullName": "Band Protocol",
+   "withdrawalFee": "3 BAND",
+   "minimumWithdrawal": "7 BAND"
+ },
+ {
+   "coinFullName": "Barnbridge",
+   "withdrawalFee": "0.3 BOND",
+   "minimumWithdrawal": "0.7 BOND"
+ },
+ {
+   "coinFullName": "Basic Attention Token",
+   "withdrawalFee": "8.24 BAT",
+   "minimumWithdrawal": "16.48 BAT"
+ },
+ {
+   "coinFullName": "Basilisk",
+   "withdrawalFee": "150 BSX",
+   "minimumWithdrawal": "300 BSX"
+ },
+ {
+   "coinFullName": "Biconomy",
+   "withdrawalFee": "3 BICO",
+   "minimumWithdrawal": "6 BICO"
+ },
+ {
+   "coinFullName": "Bifrost",
+   "withdrawalFee": "0.5 BNC",
+   "minimumWithdrawal": "1 BNC"
+ },
+ {
+   "coinFullName": "Bitcoin",
+   "withdrawalFee": "0.00001 BTC",
+   "minimumWithdrawal": "0.0005 BTC"
+ },
+ {
+   "coinFullName": "Bitcoin (Lightning Network)",
+   "withdrawalFee": "FREE",
+   "minimumWithdrawal": "0.00001 BTC"
+ },
+ {
+   "coinFullName": "Bitcoin Cash",
+   "withdrawalFee": "0.0003 BCH",
+   "minimumWithdrawal": "0.0006 BCH"
+ },
+ {
+   "coinFullName": "BitDAO",
+   "withdrawalFee": "4 BIT",
+   "minimumWithdrawal": "8 BIT"
+ },
+ {
+   "coinFullName": "Bittorrent",
+   "withdrawalFee": "2.5 BTT",
+   "minimumWithdrawal": "5 BTT"
+ },
+ {
+   "coinFullName": "Bluzelle",
+   "withdrawalFee": "28 BLZ",
+   "minimumWithdrawal": "56 BLZ"
+ },
+ {
+   "coinFullName": "Boba Network",
+   "withdrawalFee": "7 BOBA",
+   "minimumWithdrawal": "14 BOBA"
+ },
+ {
+   "coinFullName": "Bonfida",
+   "withdrawalFee": "0.5 FIDA",
+   "minimumWithdrawal": "1 FIDA"
+ },
+ {
+   "coinFullName": "Cardano",
+   "withdrawalFee": "1 ADA",
+   "minimumWithdrawal": "5 ADA"
+ },
+ {
+   "coinFullName": "Cartesi",
+   "withdrawalFee": "30 CTSI",
+   "minimumWithdrawal": "60 CTSI"
+ },
+ {
+   "coinFullName": "Celer Network",
+   "withdrawalFee": "200 CELR",
+   "minimumWithdrawal": "400 CELR"
+ },
+ {
+   "coinFullName": "Centrifuge",
+   "withdrawalFee": "0.05 CFG",
+   "minimumWithdrawal": "0.1 CFG"
+ },
+ {
+   "coinFullName": "Chain",
+   "withdrawalFee": "25 XCN",
+   "minimumWithdrawal": "50 XCN"
+ },
+ {
+   "coinFullName": "Chainlink",
+   "withdrawalFee": "0.7 LINK",
+   "minimumWithdrawal": "1.5 LINK"
+ },
+ {
+   "coinFullName": "Chiliz",
+   "withdrawalFee": "20.4 CHZ",
+   "minimumWithdrawal": "40.9 CHZ"
+ },
+ {
+   "coinFullName": "Chromia",
+   "withdrawalFee": "12 CHR",
+   "minimumWithdrawal": "24 CHR"
+ },
+ {
+   "coinFullName": "Civic",
+   "withdrawalFee": "20 CVC",
+   "minimumWithdrawal": "40 CVC"
+ },
+ {
+   "coinFullName": "Compound",
+   "withdrawalFee": "0.1 COMP",
+   "minimumWithdrawal": "0.2 COMP"
+ },
+ {
+   "coinFullName": "Coin98",
+   "withdrawalFee": "4 C98",
+   "minimumWithdrawal": "8 C98"
+ },
+ {
+   "coinFullName": "Convex Finance",
+   "withdrawalFee": "0.25 CVX",
+   "minimumWithdrawal": "0.5 CVX"
+ },
+ {
+   "coinFullName": "Cosmos",
+   "withdrawalFee": "0.1 ATOM",
+   "minimumWithdrawal": "1 ATOM"
+ },
+ {
+   "coinFullName": "COTI",
+   "withdrawalFee": "20 COTI",
+   "minimumWithdrawal": "40 COTI"
+ },
+ {
+   "coinFullName": "Covalent",
+   "withdrawalFee": "25 CQT",
+   "minimumWithdrawal": "50 CQT"
+ },
+ {
+   "coinFullName": "Crust Shadow",
+   "withdrawalFee": "25 CSM",
+   "minimumWithdrawal": "50 CSM"
+ },
+ {
+   "coinFullName": "Curve",
+   "withdrawalFee": "2.1 CRV",
+   "minimumWithdrawal": "4.2 CRV"
+ },
+ {
+   "coinFullName": "Dash (normal send)",
+   "withdrawalFee": "0.005 DASH",
+   "minimumWithdrawal": "0.01 DASH"
+ },
+ {
+   "coinFullName": "Dash (instant send)",
+   "withdrawalFee": "0.01 DASH",
+   "minimumWithdrawal": "0.05 DASH"
+ },
+ {
+   "coinFullName": "Dai",
+   "withdrawalFee": "3.55 DAI",
+   "minimumWithdrawal": "7.11 DAI"
+ },
+ {
+   "coinFullName": "Decentraland",
+   "withdrawalFee": "2.9 MANA",
+   "minimumWithdrawal": "5.7 MANA"
+ },
+ {
+   "coinFullName": "Dent",
+   "withdrawalFee": "3,000 DENT",
+   "minimumWithdrawal": "6,000 DENT"
+ },
+ {
+   "coinFullName": "Dogecoin",
+   "withdrawalFee": "4 DOGE",
+   "minimumWithdrawal": "50 DOGE"
+ },
+ {
+   "coinFullName": "dYdX",
+   "withdrawalFee": "2 DYDX",
+   "minimumWithdrawal": "4 DYDX"
+ },
+ {
+   "coinFullName": "Elrond",
+   "withdrawalFee": "0.05 EGLD",
+   "minimumWithdrawal": "0.1 EGLD"
+ },
+ {
+   "coinFullName": "Energy Web Token",
+   "withdrawalFee": "0.26 EWT",
+   "minimumWithdrawal": "1 EWT"
+ },
+ {
+   "coinFullName": "Enjin Coin",
+   "withdrawalFee": "6 ENJ",
+   "minimumWithdrawal": "12 ENJ"
+ },
+ {
+   "coinFullName": "Enzyme Finance",
+   "withdrawalFee": "0.25 MLN",
+   "minimumWithdrawal": "0.5 MLN"
+ },
+ {
+   "coinFullName": "EOS",
+   "withdrawalFee": "0.05 EOS",
+   "minimumWithdrawal": "0.5 EOS"
+ },
+ {
+   "coinFullName": "EthereumPoW**",
+   "withdrawalFee": "0.05 ETHW",
+   "minimumWithdrawal": "0.1 ETHW"
+ },
+ {
+   "coinFullName": "Ethereum",
+   "withdrawalFee": "0.0035 ETH",
+   "minimumWithdrawal": "0.005 ETH"
+ },
+ {
+   "coinFullName": "Ethereum Classic",
+   "withdrawalFee": "0.008 ETC",
+   "minimumWithdrawal": "0.01 ETC"
+ },
+ {
+   "coinFullName": "Ethereum Name Service",
+   "withdrawalFee": "0.25 ENS",
+   "minimumWithdrawal": "0.5 ENS"
+ },
+ {
+   "coinFullName": "Fantom",
+   "withdrawalFee": "0.07 FTM",
+   "minimumWithdrawal": "0.14 FTM"
+ },
+ {
+   "coinFullName": "Fetch.ai",
+   "withdrawalFee": "25 FET",
+   "minimumWithdrawal": "50 FET"
+ },
+ {
+   "coinFullName": "Filecoin",
+   "withdrawalFee": "0.01 FIL",
+   "minimumWithdrawal": "0.1 FIL"
+ },
+ {
+   "coinFullName": "Flow",
+   "withdrawalFee": "0.03 FLOW",
+   "minimumWithdrawal": "1 FLOW"
+ },
+ {
+   "coinFullName": "Frax Share",
+   "withdrawalFee": "0.4 FXS",
+   "minimumWithdrawal": "0.8 FXS"
+ },
+ {
+   "coinFullName": "Gala Games",
+   "withdrawalFee": "30 GALA",
+   "minimumWithdrawal": "60 GALA"
+ },
+ {
+   "coinFullName": "Galxe",
+   "withdrawalFee": "1 GAL",
+   "minimumWithdrawal": "2 GAL"
+ },
+ {
+   "coinFullName": "Gari Network",
+   "withdrawalFee": "5 GARI",
+   "minimumWithdrawal": "10 GARI"
+ },
+ {
+   "coinFullName": "GensoKishi Metaverse",
+   "withdrawalFee": "4 MV",
+   "minimumWithdrawal": "8 MV"
+ },
+ {
+   "coinFullName": "Gitcoin",
+   "withdrawalFee": "1 GTC",
+   "minimumWithdrawal": "2 GTC"
+ },
+ {
+   "coinFullName": "Gnosis",
+   "withdrawalFee": "0.06 GNO",
+   "minimumWithdrawal": "0.03 GNO"
+ },
+ {
+   "coinFullName": "Green Satoshi Token",
+   "withdrawalFee": "10 GST",
+   "minimumWithdrawal": "20 GST"
+ },
+ {
+   "coinFullName": "Harvest Finance",
+   "withdrawalFee": "0.1 FARM",
+   "minimumWithdrawal": "0.2 FARM"
+ },
+ {
+   "coinFullName": "IDEX",
+   "withdrawalFee": "50 IDEX",
+   "minimumWithdrawal": "100 IDEX"
+ },
+ {
+   "coinFullName": "iExec",
+   "withdrawalFee": "3 RLC",
+   "minimumWithdrawal": "6 RLC"
+ },
+ {
+   "coinFullName": "ICON",
+   "withdrawalFee": "10 ICX",
+   "minimumWithdrawal": "20 ICX"
+ },
+ {
+   "coinFullName": "Immutable X",
+   "withdrawalFee": "3 IMX",
+   "minimumWithdrawal": "6 IMX"
+ },
+ {
+   "coinFullName": "Injective Protocol",
+   "withdrawalFee": "2 INJ",
+   "minimumWithdrawal": "4 INJ"
+ },
+ {
+   "coinFullName": "Integritee",
+   "withdrawalFee": "1 TEER",
+   "minimumWithdrawal": "2 TEER"
+ },
+ {
+   "coinFullName": "Interlay",
+   "withdrawalFee": "2 INTR",
+   "minimumWithdrawal": "4 INTR"
+ },
+ {
+   "coinFullName": "Internet Computer",
+   "withdrawalFee": "0.001 ICP",
+   "minimumWithdrawal": "0.04 ICP"
+ },
+ {
+   "coinFullName": "Jasmy",
+   "withdrawalFee": "160 JASMY",
+   "minimumWithdrawal": "320 JASMY"
+ },
+ {
+   "coinFullName": "JUNO",
+   "withdrawalFee": "0.03 JUNO",
+   "minimumWithdrawal": "0.06 JUNO"
+ },
+ {
+   "coinFullName": "Karura",
+   "withdrawalFee": "1 KAR",
+   "minimumWithdrawal": "2 KAR"
+ },
+ {
+   "coinFullName": "Kava",
+   "withdrawalFee": "0.15 KAVA",
+   "minimumWithdrawal": "1 KAVA"
+ },
+ {
+   "coinFullName": "Keep Network",
+   "withdrawalFee": "19.25 KEEP",
+   "minimumWithdrawal": "38.5 KEEP"
+ },
+ {
+   "coinFullName": "Keep3r Network",
+   "withdrawalFee": "0.007 KP3R",
+   "minimumWithdrawal": "0.014 KP3R"
+ },
+ {
+   "coinFullName": "KeeperDAO",
+   "withdrawalFee": "0.1 ROOK",
+   "minimumWithdrawal": "0.2 ROOK"
+ },
+ {
+   "coinFullName": "KILT",
+   "withdrawalFee": "0.2 KILT",
+   "minimumWithdrawal": "0.4 KILT"
+ },
+ {
+   "coinFullName": "Kin",
+   "withdrawalFee": "25,000 KIN",
+   "minimumWithdrawal": "50,000 KIN"
+ },
+ {
+   "coinFullName": "Kintsugi",
+   "withdrawalFee": "0.1 KINT",
+   "minimumWithdrawal": "0.2 KINT"
+ },
+ {
+   "coinFullName": "Kusama",
+   "withdrawalFee": "0.01 KSM",
+   "minimumWithdrawal": "0.0105 KSM"
+ },
+ {
+   "coinFullName": "Kyber Network",
+   "withdrawalFee": "2.33 KNC",
+   "minimumWithdrawal": "4.67 KNC"
+ },
+ {
+   "coinFullName": "Lido DAO",
+   "withdrawalFee": "1.2 LDO",
+   "minimumWithdrawal": "2.3 LDO"
+ },
+ {
+   "coinFullName": "Liechtenstein Cryptoassets Exchange",
+   "withdrawalFee": "40 LCX",
+   "minimumWithdrawal": "80 LCX"
+ },
+ {
+   "coinFullName": "Lisk",
+   "withdrawalFee": "0.3 LSK",
+   "minimumWithdrawal": "1 LSK"
+ },
+ {
+   "coinFullName": "Litecoin",
+   "withdrawalFee": "0.002 LTC",
+   "minimumWithdrawal": "0.01 LTC"
+ },
+ {
+   "coinFullName": "Livepeer",
+   "withdrawalFee": "0.6 LPT",
+   "minimumWithdrawal": "1.6 LPT"
+ },
+ {
+   "coinFullName": "Loopring",
+   "withdrawalFee": "10 LRC",
+   "minimumWithdrawal": "20 LRC"
+ },
+ {
+   "coinFullName": "Maker",
+   "withdrawalFee": "0.0052 MKR",
+   "minimumWithdrawal": "0.013 MKR"
+ },
+ {
+   "coinFullName": "Mango",
+   "withdrawalFee": "6 MNGO",
+   "minimumWithdrawal": "12 MNGO"
+ },
+ {
+   "coinFullName": "Marinade SOL",
+   "withdrawalFee": "0.005 MSOL",
+   "minimumWithdrawal": "0.01 MSOL"
+ },
+ {
+   "coinFullName": "Marlin",
+   "withdrawalFee": "200 POND",
+   "minimumWithdrawal": "400 POND"
+ },
+ {
+   "coinFullName": "Mask Network",
+   "withdrawalFee": "1 MASK",
+   "minimumWithdrawal": "2 MASK"
+ },
+ {
+   "coinFullName": "Merit Circle",
+   "withdrawalFee": "3 MC",
+   "minimumWithdrawal": "6 MC"
+ },
+ {
+   "coinFullName": "Mina",
+   "withdrawalFee": "0.05 MINA",
+   "minimumWithdrawal": "1 MINA"
+ },
+ {
+   "coinFullName": "Mirror Protocol",
+   "withdrawalFee": "4 MIR",
+   "minimumWithdrawal": "8 MIR"
+ },
+ {
+   "coinFullName": "Monero",
+   "withdrawalFee": "0.0001 XMR",
+   "minimumWithdrawal": "0.01 XMR"
+ },
+ {
+   "coinFullName": "Moonbeam",
+   "withdrawalFee": "0.15 GLMR",
+   "minimumWithdrawal": "0.3 GLMR"
+ },
+ {
+   "coinFullName": "Moonriver",
+   "withdrawalFee": "0.07 MOVR",
+   "minimumWithdrawal": "0.14 MOVR"
+ },
+ {
+   "coinFullName": "Multichain",
+   "withdrawalFee": "0.5 MULTI",
+   "minimumWithdrawal": "1 MULTI"
+ },
+ {
+   "coinFullName": "MXC",
+   "withdrawalFee": "50 MXC",
+   "minimumWithdrawal": "100 MXC"
+ },
+ {
+   "coinFullName": "My Neighbor Alice",
+   "withdrawalFee": "1 ALICE",
+   "minimumWithdrawal": "2 ALICE"
+ },
+ {
+   "coinFullName": "Nano",
+   "withdrawalFee": "0.05 NANO",
+   "minimumWithdrawal": "0.1 NANO"
+ },
+ {
+   "coinFullName": "Near Protocol",
+   "withdrawalFee": "0.01 NEAR",
+   "minimumWithdrawal": "0.02 NEAR"
+ },
+ {
+   "coinFullName": "Nodle",
+   "withdrawalFee": "25 NODL",
+   "minimumWithdrawal": "50 NODL"
+ },
+ {
+   "coinFullName": "Numeraire",
+   "withdrawalFee": "0.3 NMR",
+   "minimumWithdrawal": "0.6 NMR"
+ },
+ {
+   "coinFullName": "Nym",
+   "withdrawalFee": "1 NYM",
+   "minimumWithdrawal": "2 NYM"
+ },
+ {
+   "coinFullName": "Ocean",
+   "withdrawalFee": "15 OCEAN",
+   "minimumWithdrawal": "30 OCEAN"
+ },
+ {
+   "coinFullName": "OMG Network",
+   "withdrawalFee": "3 OMG",
+   "minimumWithdrawal": "6 OMG"
+ },
+ {
+   "coinFullName": "Orca",
+   "withdrawalFee": "0.25 ORCA",
+   "minimumWithdrawal": "0.5 ORCA"
+ },
+ {
+   "coinFullName": "Orchid",
+   "withdrawalFee": "50 OXT",
+   "minimumWithdrawal": "100 OXT"
+ },
+ {
+   "coinFullName": "Origin Protocol",
+   "withdrawalFee": "25 OGN",
+   "minimumWithdrawal": "50 OGN"
+ },
+ {
+   "coinFullName": "Oxygen",
+   "withdrawalFee": "5 OXY",
+   "minimumWithdrawal": "10 OXY"
+ },
+ {
+   "coinFullName": "Parallel Finance",
+   "withdrawalFee": "25 PARA",
+   "minimumWithdrawal": "50 PARA"
+ },
+ {
+   "coinFullName": "PAX Gold",
+   "withdrawalFee": "0.002 PAXG + 0.02% to Paxos†",
+   "minimumWithdrawal": "0.004 PAXG"
+ },
+ {
+   "coinFullName": "Perpetual Protocol",
+   "withdrawalFee": "2 PERP",
+   "minimumWithdrawal": "4 PERP"
+ },
+ {
+   "coinFullName": "Phala",
+   "withdrawalFee": "0.07 PHA",
+   "minimumWithdrawal": "0.14 PHA"
+ },
+ {
+   "coinFullName": "PlayDapp",
+   "withdrawalFee": "10 PLA",
+   "minimumWithdrawal": "20 PLA"
+ },
+ {
+   "coinFullName": "Polkadot",
+   "withdrawalFee": "0.05 DOT",
+   "minimumWithdrawal": "1.05 DOT"
+ },
+ {
+   "coinFullName": "Polkastarter",
+   "withdrawalFee": "6 POLS",
+   "minimumWithdrawal": "12 POLS"
+ },
+ {
+   "coinFullName": "Polygon",
+   "withdrawalFee": "3.2 MATIC",
+   "minimumWithdrawal": "6.5 MATIC"
+ },
+ {
+   "coinFullName": "Powerledger",
+   "withdrawalFee": "18 POWR",
+   "minimumWithdrawal": "36 POWR"
+ },
+ {
+   "coinFullName": "pSTAKE",
+   "withdrawalFee": "3.55 PSTAKE",
+   "minimumWithdrawal": "7.11 PSTAKE"
+ },
+ {
+   "coinFullName": "Qtum",
+   "withdrawalFee": "0.01 QTUM",
+   "minimumWithdrawal": "0.1 QTUM"
+ },
+ {
+   "coinFullName": "Quant",
+   "withdrawalFee": "0.06 QNT",
+   "minimumWithdrawal": "0.12 QNT"
+ },
+ {
+   "coinFullName": "Radicle",
+   "withdrawalFee": "2 RAD",
+   "minimumWithdrawal": "4 RAD"
+ },
+ {
+   "coinFullName": "Raydium",
+   "withdrawalFee": "0.5 RAY",
+   "minimumWithdrawal": "1 RAY"
+ },
+ {
+   "coinFullName": "Rarible",
+   "withdrawalFee": "1 RARI",
+   "minimumWithdrawal": "2 RARI"
+ },
+ {
+   "coinFullName": "REN Protocol",
+   "withdrawalFee": "30 REN",
+   "minimumWithdrawal": "60 REN"
+ },
+ {
+   "coinFullName": "Render",
+   "withdrawalFee": "3 RNDR",
+   "minimumWithdrawal": "6 RNDR"
+ },
+ {
+   "coinFullName": "Request",
+   "withdrawalFee": "30 REQ",
+   "minimumWithdrawal": "60 REQ"
+ },
+ {
+   "coinFullName": "Ripple",
+   "withdrawalFee": "0.02 XRP",
+   "minimumWithdrawal": "25 XRP"
+ },
+ {
+   "coinFullName": "Robonomics",
+   "withdrawalFee": "0.2 XRT",
+   "minimumWithdrawal": "0.4 XRT"
+ },
+ {
+   "coinFullName": "Rocket Pool",
+   "withdrawalFee": "0.1 RPL",
+   "minimumWithdrawal": "0.2 RPL"
+ },
+ {
+   "coinFullName": "Rubic",
+   "withdrawalFee": "50 RBC",
+   "minimumWithdrawal": "100 RBC"
+ },
+ {
+   "coinFullName": "Saber",
+   "withdrawalFee": "100 SBR",
+   "minimumWithdrawal": "200 SBR"
+ },
+ {
+   "coinFullName": "Samoyed Coin",
+   "withdrawalFee": "30 SAMO",
+   "minimumWithdrawal": "60 SAMO"
+ },
+ {
+   "coinFullName": "Secret",
+   "withdrawalFee": "0.5 SCRT",
+   "minimumWithdrawal": "1 SCRT"
+ },
+ {
+   "coinFullName": "SelfKey",
+   "withdrawalFee": "700 KEY",
+   "minimumWithdrawal": "1400 KEY"
+ },
+ {
+   "coinFullName": "Serum",
+   "withdrawalFee": "0.5 SRM",
+   "minimumWithdrawal": "1 SRM"
+ },
+ {
+   "coinFullName": "Shiba Inu",
+   "withdrawalFee": "373,000 SHIB",
+   "minimumWithdrawal": "746,000 SHIB"
+ },
+ {
+   "coinFullName": "Shiden",
+   "withdrawalFee": "7 SDN",
+   "minimumWithdrawal": "14 SDN"
+ },
+ {
+   "coinFullName": "Siacoin",
+   "withdrawalFee": "5 SC",
+   "minimumWithdrawal": "10 SC"
+ },
+ {
+   "coinFullName": "Solana",
+   "withdrawalFee": "0.01 SOL",
+   "minimumWithdrawal": "0.02 SOL"
+ },
+ {
+   "coinFullName": "Songbird",
+   "withdrawalFee": "0.01 SGB",
+   "minimumWithdrawal": "1 SGB"
+ },
+ {
+   "coinFullName": "Spell Token",
+   "withdrawalFee": "700 SPELL",
+   "minimumWithdrawal": "1400 SPELL"
+ },
+ {
+   "coinFullName": "Stacks",
+   "withdrawalFee": "0.25 STX",
+   "minimumWithdrawal": "0.5 STX"
+ },
+ {
+   "coinFullName": "StaFi Protocol",
+   "withdrawalFee": "8 FIS",
+   "minimumWithdrawal": "16 FIS"
+ },
+ {
+   "coinFullName": "Star Atlas",
+   "withdrawalFee": "75 ATLAS",
+   "minimumWithdrawal": "150 ATLAS"
+ },
+ {
+   "coinFullName": "Star Atlas DAO",
+   "withdrawalFee": "1 POLIS",
+   "minimumWithdrawal": "2 POLIS"
+ },
+ {
+   "coinFullName": "Stargate Finance",
+   "withdrawalFee": "5 STG",
+   "minimumWithdrawal": "10 STG"
+ },
+ {
+   "coinFullName": "Stellar Lumens",
+   "withdrawalFee": "0.001 XLM",
+   "minimumWithdrawal": "25 XLM"
+ },
+ {
+   "coinFullName": "Step Finance",
+   "withdrawalFee": "10 STEP",
+   "minimumWithdrawal": "20 STEP"
+ },
+ {
+   "coinFullName": "STEPN",
+   "withdrawalFee": "0.5 GMT",
+   "minimumWithdrawal": "1 GMT"
+ },
+ {
+   "coinFullName": "Storj",
+   "withdrawalFee": "4.3 STORJ",
+   "minimumWithdrawal": "8.6 STORJ"
+ },
+ {
+   "coinFullName": "SuperFarm",
+   "withdrawalFee": "9 SUPER",
+   "minimumWithdrawal": "18 SUPER"
+ },
+ {
+   "coinFullName": "SuperRare",
+   "withdrawalFee": "13 RARE",
+   "minimumWithdrawal": "26 RARE"
+ },
+ {
+   "coinFullName": "Sushi",
+   "withdrawalFee": "1.5 SUSHI",
+   "minimumWithdrawal": "4 SUSHI"
+ },
+ {
+   "coinFullName": "Swipe",
+   "withdrawalFee": "8 SXP",
+   "minimumWithdrawal": "16 SXP"
+ },
+ {
+   "coinFullName": "Synapse",
+   "withdrawalFee": "5 SYN",
+   "minimumWithdrawal": "10 SYN"
+ },
+ {
+   "coinFullName": "Synthetix",
+   "withdrawalFee": "1.22 SNX",
+   "minimumWithdrawal": "2.44 SNX"
+ },
+ {
+   "coinFullName": "tBTC",
+   "withdrawalFee": "0.00013 TBTC",
+   "minimumWithdrawal": "0.00026 TBTC"
+ },
+ {
+   "coinFullName": "Terra 2.0",
+   "withdrawalFee": "0.1 LUNA2",
+   "minimumWithdrawal": "0.5 LUNA2"
+ },
+ {
+   "coinFullName": "Terra Classic",
+   "withdrawalFee": "0.1 LUNA + 1.2% tax burn",
+   "minimumWithdrawal": "0.5 LUNA"
+ },
+ {
+   "coinFullName": "TerraUSD Classic",
+   "withdrawalFee": "1 UST + 1.2% tax burn",
+   "minimumWithdrawal": "2 UST"
+ },
+ {
+   "coinFullName": "Terra Virtual Kolect",
+   "withdrawalFee": "60 TVK",
+   "minimumWithdrawal": "120 TVK"
+ },
+ {
+   "coinFullName": "Tether USD (ERC-20)",
+   "withdrawalFee": "3.55 USDT",
+   "minimumWithdrawal": "7.11 USDT"
+ },
+ {
+   "coinFullName": "Tether USD (TRC-20)",
+   "withdrawalFee": "2.5 USDT",
+   "minimumWithdrawal": "5 USDT"
+ },
+ {
+   "coinFullName": "Tezos",
+   "withdrawalFee": "0.4 XTZ",
+   "minimumWithdrawal": "0.8 XTZ"
+ },
+ {
+   "coinFullName": "The Graph",
+   "withdrawalFee": "22 GRT",
+   "minimumWithdrawal": "80 GRT"
+ },
+ {
+   "coinFullName": "The Sandbox",
+   "withdrawalFee": "2.51 SAND",
+   "minimumWithdrawal": "5.01 SAND"
+ },
+ {
+   "coinFullName": "Thorchain",
+   "withdrawalFee": "0.5 RUNE",
+   "minimumWithdrawal": "1 RUNE"
+ },
+ {
+   "coinFullName": "Threshold",
+   "withdrawalFee": "35 T",
+   "minimumWithdrawal": "70 T"
+ },
+ {
+   "coinFullName": "Tribe",
+   "withdrawalFee": "10 TRIBE",
+   "minimumWithdrawal": "20 TRIBE"
+ },
+ {
+   "coinFullName": "TrueFi",
+   "withdrawalFee": "44 TRU",
+   "minimumWithdrawal": "88 TRU"
+ },
+ {
+   "coinFullName": "Tokemak",
+   "withdrawalFee": "0.07 TOKE",
+   "minimumWithdrawal": "0.15 TOKE"
+ },
+ {
+   "coinFullName": "Tron",
+   "withdrawalFee": "1 TRX",
+   "minimumWithdrawal": "2 TRX"
+ },
+ {
+   "coinFullName": "Uniswap",
+   "withdrawalFee": "0.6 UNI",
+   "minimumWithdrawal": "1 UNI"
+ },
+ {
+   "coinFullName": "Unifi Protocol DAO",
+   "withdrawalFee": "0.52 UNFI",
+   "minimumWithdrawal": "1.03 UNFI"
+ },
+ {
+   "coinFullName": "Universal Market Access",
+   "withdrawalFee": "1.25 UMA",
+   "minimumWithdrawal": "2.5 UMA"
+ },
+ {
+   "coinFullName": "USD Coin",
+   "withdrawalFee": "3.55 USDC",
+   "minimumWithdrawal": "7.11 USDC"
+ },
+ {
+   "coinFullName": "Waves",
+   "withdrawalFee": "0.005 WAVES",
+   "minimumWithdrawal": "0.01 WAVES"
+ },
+ {
+   "coinFullName": "Woo Network",
+   "withdrawalFee": "12 WOO",
+   "minimumWithdrawal": "24 WOO"
+ },
+ {
+   "coinFullName": "Wrapped Bitcoin",
+   "withdrawalFee": "0.00013 WBTC",
+   "minimumWithdrawal": "0.00026 WBTC"
+ },
+ {
+   "coinFullName": "Wrapped Ether",
+   "withdrawalFee": "0.002 WETH",
+   "minimumWithdrawal": "0.004 WETH"
+ },
+ {
+   "coinFullName": "Yearn Finance",
+   "withdrawalFee": "0.0007 YFI",
+   "minimumWithdrawal": "0.0013 YFI"
+ },
+ {
+   "coinFullName": "Yield Guild Games",
+   "withdrawalFee": "2 YGG",
+   "minimumWithdrawal": "4 YGG"
+ },
+ {
+   "coinFullName": "Zcash",
+   "withdrawalFee": "0.001 ZEC",
+   "minimumWithdrawal": "0.005 ZEC"
+ }
+]

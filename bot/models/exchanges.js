@@ -9,6 +9,7 @@ class Exchanges {
   static GATEIO = 'GATEIO'
   static HITBTC = 'HITBTC'
   static HOTBIT = 'HOTBIT'
+  static KRAKEN = 'KRAKEN'
   static KUCOIN = 'KUCOIN'
   static LATOKEN = 'LATOKEN'
   static LBANK = 'LBANK'
