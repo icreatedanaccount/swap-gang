@@ -112,7 +112,7 @@ class BscService {
    */
   async parseExchangeMatrixAndTakerFees (doc) {
     console.log('Parsing move times matrix and taker fees...')
-    const matrixMoveTimesSheet = doc.sheetsByIndex[2]
+    const matrixMoveTimesSheet = doc.sheetsByTitle['Matrix And Fees']
     let moveTimesAndTakerFeesRows = await matrixMoveTimesSheet.getRows()
     moveTimesAndTakerFeesRows.forEach(row => ExchangesService.ExchangesService.setMoveTimesTakerFeesAndRouter(row))
     console.log(`Successfully parsed matrix and taker fees.`)

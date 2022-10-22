@@ -11,7 +11,7 @@ class ExchangeToExchangeSwapFactory {
    */
   static fromUniSwapSwaps (fromSwap, toSwap, timesTaxed) {
     return new ExchangeToExchangeSwap.ExchangeToExchangeSwap(
-      toSwap.symbol,
+      toSwap.symbolShort,
       toSwap.blockchain,
       toSwap.tax,
       fromSwap.orders,
