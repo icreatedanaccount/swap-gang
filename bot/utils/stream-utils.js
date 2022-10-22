@@ -453,7 +453,7 @@ function getHitBTCUniSwapSwap (pancakePrice, pancakeBnbLiquidity, tokenConfig) {
         deposit_enabled: currencyState != null ? currencyState.depositEnabled === 1 : null
       },
       exchange,
-      currencyState.withdrawFee
+      currencyState == null ? null : currencyState.withdrawFee
     )
   }
   catch (e) {

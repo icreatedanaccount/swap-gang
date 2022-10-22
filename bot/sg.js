@@ -310,13 +310,13 @@ async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.DIGIFINEX)) {
     tokenInformation.push(UTILS.getDigifinexUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig))
   }
-  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.HITBTC)) {
-    tokenInformation.push(UTILS.getHitBTCUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig))
-  }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.GATEIO)) {
     const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, EXCHANGES.Exchanges.GATEIO)
     const gateOrders = await getAsyncTokenOrders(gateIOApi, tokenConfig, EXCHANGES.Exchanges.GATEIO, exchangeSpecificSymbol)
     tokenInformation.push(UTILS.getGateIOUniSwapSwap(EXCHANGES.Exchanges.GATEIO, pancakePrice, gateOrders, pancakeBnbLiquidity, tokenConfig, symbolSuffix, exchangeSpecificSymbol))
+  }
+  if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.HITBTC)) {
+    tokenInformation.push(UTILS.getHitBTCUniSwapSwap(pancakePrice, pancakeBnbLiquidity, tokenConfig))
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.HOTBIT)) {
     tokenInformation.push(UTILS.getHotbitUniSwapSwap(
