@@ -96,6 +96,11 @@ class KucoinWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
     socket.onerror = (error) => {
       console.log(`web socket ${socketIndex + 1} error with ${this.exchange} connection because`, error.message)
+      if (error.message.indexOf('401') > -1) {
+        this.initWebSocketData().then(() => {
+          socket.close()
+        })
+      }
     }
     return () => { socket.close() }
   }
