@@ -6,9 +6,6 @@ const { MessageFlags } = require('discord.js')
 
 /**
  * - Supports a maximum of 150 connection attempts per rolling 10 minutes. If exceeded, IP is banned for 10 minutes.
- * - Supports a maximum of 1,000 topics for a single connection
- * - Supports a maximum of 1 connection per second, to a maximum of 100 connections per IP.
- * **Note: If we start to use more than 1 connection, we will need a 1s sleep between each connection.**
 */
 class KrakenWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
   exchange = 'Kraken'
@@ -53,9 +50,6 @@ class KrakenWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
         msg = JSON.parse(message.data)
         if (msg.event == 'ping') {
             socket.send(JSON.stringify({event: 'pong'}))
-        }
-        else if (msg.event == 'pong' || msg.event == 'heartbeat' || msg.event == 'systemStatus') {
-          // Do nothing
         }
         else if (msg && msg.event != 'pong' && msg.event != 'heartbeat' && msg.event != 'systemStatus') {
           callback(msg)
@@ -111,7 +105,6 @@ class KrakenWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
         }
         else if (Object.keys(message).length == 4) {
           let symbol = message[3]
-          // TODO: Order book updates before callback.
 
           // First insert!
           if ('as' in message[1]) {
