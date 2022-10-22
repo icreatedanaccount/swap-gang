@@ -13,7 +13,6 @@ class BitGetWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
   exchange = 'BitGet'
   webSocketUri = 'wss://ws.bitgetapi.com/spot/v1/stream'
 
-  static DEPTH = 20
   static SUFFIX = 'USDT'
 
   static MAX_TOPICS_PER_CONNECTION = 1000
@@ -91,7 +90,6 @@ class BitGetWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
           event, code, arg, msg, data: orders
         } = message
         if (code == null && event != 'error' && orders != null) {
-          // orders.symbol = arg.instId
           callback(Object.assign(orders[0], {symbol: arg.instId}))
           if (orders.length > 1) {
             console.log("JEFF WAS WRONG, WS CAN RETURN MORE THAN 1 RECORD")

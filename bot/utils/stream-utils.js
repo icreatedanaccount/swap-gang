@@ -7,6 +7,7 @@ const BKEXWS = require('../lib/bkex/websocket-client')
 const COINEXWS = require ('../lib/coinex/websocket-client')
 const CRYPTOCOMWS = require('../lib/cryptocom/websocket-client')
 const DIGIFINEXWS = require('../lib/digifinex/websocket-client')
+const HITBTCWS = require('../lib/hitbtc/websocket-client')
 const KUCOINWS = require('../lib/kucoin/websocket-client')
 const LBANKTWS = require('../lib/lbank/websocket-client')
 const MANDALAWS = require('../lib/mandala/mandala-websocket-client')
@@ -51,6 +52,10 @@ const cryptocomOrdersService = new BaseOrderService.BaseOrdersService()
 // DIGIFINEX
 const digifinexWebSocket = new DIGIFINEXWS.DigifinexWebSocketClient()
 const digifinexOrdersService = new PartialOrdersService.PartialOrdersService()
+
+// HITBTC
+const hitBtcWebSocket = new HITBTCWS.HitBtcWebSocketClient()
+const hitBtcOrdersService = new BaseOrderService.BaseOrdersService()
 
 // KUCOIN
 const kucoinWebSocket = new KUCOINWS.KucoinWebSocketClient()
@@ -144,6 +149,13 @@ function initCryptoComWebSocketStream (tokenConfigurations) {
  */
 function initDigifinexWebSocketStream (tokenConfigurations) {
   initWebSocketStream(tokenConfigurations, EXCHANGES.Exchanges.DIGIFINEX, digifinexWebSocket, digifinexOrdersService)
+}
+
+/**
+ * Initializes the HitBTC web socket stream to fetch order books.
+ */
+function initHitBTCWebSocketStream (tokenConfigurations) {
+  initWebSocketStream(tokenConfigurations, EXCHANGES.Exchanges.HITBTC, hitBtcWebSocket, hitBtcOrdersService)
 }
 
 /**
@@ -410,6 +422,39 @@ function getDigifinexUniSwapSwap (pancakePrice, pancakeBnbLiquidity, tokenConfig
       exchange,
       null,
       currencyState['withdraw_fee_rate'])
+  }
+  catch (e) {
+    handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
+  }
+}
+
+/**
+ * Create and return a {EXCHANGES.Exchange.HITBTC} UniSwapSwap
+ * @param pancakePrice
+ * @param pancakeBnbLiquidity
+ * @param tokenConfig {TokenConfiguration}
+ * @return {Promise<UniSwapSwap>}
+ */
+function getHitBTCUniSwapSwap (pancakePrice, pancakeBnbLiquidity, tokenConfig) {
+  const exchange = EXCHANGES.Exchanges.HITBTC
+  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange)
+  const currencyState = exchangeService.getExchangeCurrencyState(exchange, exchangeSpecificSymbol+'-'+tokenConfig.blockchain.replace('-', ''))
+  try {
+    return new UniSwapSwap.UniSwapSwap(
+      tokenConfig.symbol,
+      tokenConfig.blockchain,
+      pancakePrice,
+      pancakeBnbLiquidity,
+      tokenConfig.tax,
+      hitBtcOrdersService.getOrders(exchangeSpecificSymbol),
+      {
+        withdraw_enabled:
+          tokenConfig.disabledReverseExchanges.includes(exchange) ? false : currencyState != null ? currencyState.withdrawEnabled === 1 : null,
+        deposit_enabled: currencyState != null ? currencyState.depositEnabled === 1 : null
+      },
+      exchange,
+      currencyState == null ? null : currencyState.withdrawFee
+    )
   }
   catch (e) {
     handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
@@ -727,6 +772,7 @@ module.exports = {
   initCoinexWebSocketStream,
   initCryptoComWebSocketStream,
   initDigifinexWebSocketStream,
+  initHitBTCWebSocketStream,
   initKucoinWebSocketStream,
   initLBankWebSocketStream,
   initMandalaWebSocketStream,
@@ -741,6 +787,7 @@ module.exports = {
   getCryptoComUniSwapSwap,
   getDigifinexUniSwapSwap,
   getGateIOUniSwapSwap,
+  getHitBTCUniSwapSwap,
   getHotbitUniSwapSwap,
   getKucoinUniSwapSwap,
   getLaTokenUniSwapSwap,
