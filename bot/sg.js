@@ -139,12 +139,10 @@ function mainLoop () {
 
       allSettled(tokenPromises.map(promise => Promise.race([promise, rejectAfterDelay(8000)]))).then(results => {
         let tokenValues = results.map(r => r.value).flat().filter(token => token != null)
-        console.log('Amount of Uni swaps: ' + tokenValues.length)
         let exchangeToExchangeSwaps = ExchangeToExchangeService.ExchangeToExchangeService.getExchangeToExchangeSwaps(tokenValues)
         if (isExToExDisabled != true) {
           tokenValues = [...tokenValues, ...exchangeToExchangeSwaps]
         }
-        console.log('Amount of ExtoEx swaps: ' + exchangeToExchangeSwaps.length)
         printTokensTable(tokenValues)
         if (discordBotEnabled) {
           handleNotifications(tokenValues)
