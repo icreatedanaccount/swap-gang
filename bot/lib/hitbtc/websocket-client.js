@@ -3,12 +3,6 @@
 const BaseWebSocketClient = require('../base-websocket-client')
 const WebSocket = require('ws')
 
-/**
- * - Supports a maximum of 240 subscriptions per hour
- * - Supports a maximum of 1,000 topics for a single connection
- * - Supports a maximum of 1 connection per second, to a maximum of 100 connections per IP.
- * **Note: If we start to use more than 1 connection, we will need a 1s sleep between each connection.**
-*/
 class HitBtcWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
   exchange = 'HitBTC'
   webSocketUri = 'wss://api.hitbtc.com/api/3/ws/public'
