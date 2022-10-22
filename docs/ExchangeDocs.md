@@ -1,10 +1,10 @@
 ### API Docs for exchanges:
 
-- [Bitget](https://bitgetlimited.github.io/apidoc/en/spot/#welcome)
-- [Bitmart](https://developer-pro.bitmart.com/en/spot/#introduction)
-- [Bittrue](https://github.com/Bitrue-exchange/Spot-official-api-docs)
+- [BitGet](https://bitgetlimited.github.io/apidoc/en/spot/#welcome)
+- [BitMart](https://developer-pro.bitmart.com/en/spot/#introduction)
+- [Bitrue](https://github.com/Bitrue-exchange/Spot-official-api-docs)
 - [BKEX](https://bkexapi.github.io/docs/api_en.htm)
-- [Coinex](https://github.com/coinexcom/coinex_exchange_api/wiki)
+- [CoinEX](https://github.com/coinexcom/coinex_exchange_api/wiki)
 - [Crypto.com](https://exchange-docs.crypto.com/spot/index.html#introduction)
 - [Digifinex](https://docs.digifinex.com/en-ww/#swap)
 - [GateIO](https://www.gate.io/docs/developers/apiv4/en/)

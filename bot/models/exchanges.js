@@ -1,4 +1,5 @@
 class Exchanges {
+  static BITGET = 'BITGET'
   static BITMART = 'BITMART'
   static BITRUE = 'BITRUE'
   static BKEX = 'BKEX'

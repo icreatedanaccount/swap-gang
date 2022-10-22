@@ -1,6 +1,7 @@
 'use strict'
 
 // Web Sockets
+const BITGETWS = require('../lib/bitget/websocket-client')
 const BITMARTWS = require('../lib/bitmart/ws/websocket-client')
 const BKEXWS = require('../lib/bkex/websocket-client')
 const COINEXWS = require ('../lib/coinex/websocket-client')
@@ -26,6 +27,10 @@ const MandalaOrderService = require('../lib/mandala/mandala-orders.service')
 
 const showExchangeErrorsEnabled = process.env.SHOW_EXCHANGE_ERRORS === 'true'
 const showExchangeErrorsStacktraceEnabled = process.env.SHOW_EXCHANGE_ERRORS_STACKTRACE === 'true'
+
+// BITGET
+const bitGetWebSocket = new BITGETWS.BitGetWebSocketClient()
+const bitGetOrdersService = new BitmartOrdersService.BitmartOrdersService()
 
 // BITMART
 const bitmartWebSocket = new BITMARTWS.BitmartWebSocketClient()
@@ -84,6 +89,13 @@ function initWebSocketStream(tokenConfigurations, exchange, webSocket, ordersSer
     (symbol) => discordBotEnabled ?
       discordBot.sendUnlistedNotification(symbol, exchange) : null
   )
+}
+
+/**
+ * Initializes the BitGet web socket stream to fetch order books
+ */
+function initBitGetWebSocketStream (tokenConfigurations) {
+  initWebSocketStream(tokenConfigurations, EXCHANGES.Exchanges.BITGET, bitGetWebSocket, bitGetOrdersService)
 }
 
 /**
@@ -176,6 +188,42 @@ function initXtWebSocketStream (tokenConfigurations) {
  */
 function initZbWebSocketStream (tokenConfigurations) {
   initWebSocketStream(tokenConfigurations, EXCHANGES.Exchanges.ZB, zbWebSocket, zbOrdersService)
+}
+
+
+/**
+ * Create and return a {EXCHANGES.Exchange.BITGET} UniSwapSwap
+ * @param pancakePrice
+ * @param pancakeBnbLiquidity
+ * @param tokenConfig {TokenConfiguration}
+ * @return {Promise<UniSwapSwap>}
+ */
+function getBitgetUniSwapSwap (pancakePrice, pancakeBnbLiquidity, tokenConfig) {
+  const exchange = EXCHANGES.Exchanges.BITGET
+  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange)
+  // exchange data is mapped as `${SYMBOL}${SUFFIX}-${BLOCKCHAIN}
+  const currencyState = exchangeService.getExchangeCurrencyState(exchange, exchangeSpecificSymbol+'-'+tokenConfig.blockchain.replace('-', ''))
+  try {
+    return new UniSwapSwap.UniSwapSwap(
+      tokenConfig.symbol,
+      tokenConfig.blockchain,
+      pancakePrice,
+      pancakeBnbLiquidity,
+      tokenConfig.tax,
+      bitGetOrdersService.getOrders(exchangeSpecificSymbol),
+      {
+        withdraw_enabled:
+          tokenConfig.disabledReverseExchanges.includes(exchange) ? false : currencyState != null ? currencyState['withdrawable'] === true : null,
+        deposit_enabled:
+          currencyState != null ? currencyState['rechargeable'] === true : null
+      },
+      exchange,
+      null,
+      currencyState != null ? Number(currencyState['withdrawFee']) : 0)
+  }
+  catch (e) {
+    handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
+  }
 }
 
 /**
@@ -673,6 +721,7 @@ function handleExchangeError (exchange, tokenConfig, exchangeSpecificSymbol, exc
 }
 
 module.exports = {
+  initBitGetWebSocketStream,
   initBitmartWebSocketStream,
   initBkexWebSocketStream,
   initCoinexWebSocketStream,
@@ -684,6 +733,7 @@ module.exports = {
   initMexcWebSocketStream,
   initXtWebSocketStream,
   initZbWebSocketStream,
+  getBitgetUniSwapSwap,
   getBitmartUniSwapSwap,
   getBitrueUniSwapSwap,
   getBkexUniSwapSwap,
