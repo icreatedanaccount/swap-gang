@@ -48,7 +48,7 @@ let reverseProfitNotificationCache = null
 let liquidityNotificationCache = null
 
 // EX-TO-EX
-let isExToExDisabled = process.env.ENABLE_EX_TO_EX == 'false'
+let isExToExDisabled = process.env.ENABLE_EX_TO_EX === 'false'
 
 // IMAGE
 const image = new Image({filepath: './images/logo.png'})
