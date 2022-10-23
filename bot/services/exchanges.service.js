@@ -247,6 +247,7 @@ class ExchangesService {
     const exchangeSymbol = ExchangesService.symbolExchangesSymbols.has(universalSymbol + exchange) ?
       ExchangesService.symbolExchangesSymbols.get(universalSymbol + exchange) : universalSymbol
     switch (exchange) {
+      case EXCHANGES.Exchanges.KRAKEN:
       case EXCHANGES.Exchanges.HOTBIT:
         return exchangeSymbol + ExchangesService.SYMBOL_SUFFIX_FORWARD_SLASH
       case EXCHANGES.Exchanges.BITGET:

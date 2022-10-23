@@ -13,6 +13,7 @@ const BM_WITHDRAW_FEES = require('../lib/bitmart/fees')
 const CRYPTOCOM_WITHDRAW_FEES = require('../lib/cryptocom/fees')
 const GATEIO_WITHDRAW_FEES = require('../lib/gateio/fees')
 const HB_WITHDRAW_FEES = require('../lib/hotbit/fees')
+const KRAKEN_WITHDRAW_FEES = require('../lib/kraken/fees')
 const LATOKEN_FEES = require('../lib/latoken/fees')
 const XT_WITHDRAW_FEES = require('../lib/xt/fees')
 const ZB_WITHDRAW_FEES = require('../lib/zb/fees')
@@ -60,13 +61,16 @@ class UniSwapSwap extends Swap.Swap {
       else if (this.exchange === EXCHANGES.Exchanges.HOTBIT) {
         this.withdrawFeesInTokens = HB_WITHDRAW_FEES.hotbitFees.has(this.symbolShort) ? HB_WITHDRAW_FEES.hotbitFees.get(this.symbolShort) : 0
       }
+      else if (this.exchange === EXCHANGES.Exchanges.KRAKEN) {
+        this.withdrawFeesInTokens = KRAKEN_WITHDRAW_FEES.krakenFees.has(this.symbolShort) ? KRAKEN_WITHDRAW_FEES.krakenFees.get(this.symbolShort) : 0
+      }
       else if (this.exchange === EXCHANGES.Exchanges.LATOKEN) {
         this.withdrawFeesInTokensPercentage = LATOKEN_FEES.laTokenPercentFee
       }
       else if (this.exchange === EXCHANGES.Exchanges.XT) {
         this.withdrawFeesInTokens = XT_WITHDRAW_FEES.xtFees.has(this.symbolShort) ? XT_WITHDRAW_FEES.xtFees.get(this.symbolShort) : 0
       }
-      else if (this.toExchange === EXCHANGES.Exchanges.ZB) {
+      else if (this.exchange === EXCHANGES.Exchanges.ZB) {
         this.withdrawFeesInTokens = ZB_WITHDRAW_FEES.zbFees.has(this.symbolShort) ? ZB_WITHDRAW_FEES.zbFees.get(this.symbolShort) : 0
       }
       else {
