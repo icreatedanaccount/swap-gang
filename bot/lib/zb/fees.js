@@ -5,7 +5,7 @@ const FEES_JSON = require('./fees.json')
 const coinKey = "Coin"
 const withdrawalKey = "WithdrawalFee"
 let zbFees = new Map(FEES_JSON.map(token => [
-  `${token[coinKey]}`,
+  token[coinKey],
   token[withdrawalKey]
 ]))
 

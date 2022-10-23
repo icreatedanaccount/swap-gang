@@ -10,7 +10,7 @@
 - [GateIO](https://www.gate.io/docs/developers/apiv4/en/)
 - [HitBTC](https://api.hitbtc.com/)
 - [Hotbit](https://github.com/hotbitex/hotbit.io-api-docs)
-- [Kraken](https://docs.kraken.com/rest/)
+- [Kraken API](https://docs.kraken.com/rest/) | [Kraken WebSocket](https://docs.kraken.com/websockets/)
 - [Kucoin](https://docs.kucoin.com/#general)
 - [LAToken](https://api.latoken.com/doc/v2/)
 - [LBank](https://www.lbank.info/en-US/docs/index.html#introduction)

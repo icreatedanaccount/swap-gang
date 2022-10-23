@@ -8,6 +8,7 @@ const COINEXWS = require ('../lib/coinex/websocket-client')
 const CRYPTOCOMWS = require('../lib/cryptocom/websocket-client')
 const DIGIFINEXWS = require('../lib/digifinex/websocket-client')
 const HITBTCWS = require('../lib/hitbtc/websocket-client')
+const KRAKENWS = require('../lib/kraken/websocket-client')
 const KUCOINWS = require('../lib/kucoin/websocket-client')
 const LBANKTWS = require('../lib/lbank/websocket-client')
 const MANDALAWS = require('../lib/mandala/mandala-websocket-client')
@@ -56,6 +57,10 @@ const digifinexOrdersService = new PartialOrdersService.PartialOrdersService()
 // HITBTC
 const hitBtcWebSocket = new HITBTCWS.HitBtcWebSocketClient()
 const hitBtcOrdersService = new BaseOrderService.BaseOrdersService()
+
+// KRAKEN
+const krakenWebSocket = new KRAKENWS.KrakenWebSocketClient()
+const krakenOrdersService = new BaseOrderService.BaseOrdersService()
 
 // KUCOIN
 const kucoinWebSocket = new KUCOINWS.KucoinWebSocketClient()
@@ -156,6 +161,13 @@ function initDigifinexWebSocketStream (tokenConfigurations) {
  */
 function initHitBTCWebSocketStream (tokenConfigurations) {
   initWebSocketStream(tokenConfigurations, EXCHANGES.Exchanges.HITBTC, hitBtcWebSocket, hitBtcOrdersService)
+}
+
+/**
+ * Initializes the Kraken web socket stream to fetch order books.
+ */
+function initKrakenWebSocketStream (tokenConfigurations) {
+  initWebSocketStream(tokenConfigurations, EXCHANGES.Exchanges.KRAKEN, krakenWebSocket, krakenOrdersService)
 }
 
 /**
@@ -514,6 +526,35 @@ function getHotbitUniSwapSwap (exchange, pancakePrice, orders, pancakeBnbLiquidi
 }
 
 /**
+ * Create and return a {EXCHANGES.Exchange.KRAKEN} UniSwapSwap
+ * @param pancakePrice
+ * @param pancakeBnbLiquidity
+ * @param tokenConfig {TokenConfiguration}
+ * @return {Promise<UniSwapSwap>}
+ */
+function getKrakenUniSwapSwap (pancakePrice, pancakeBnbLiquidity, tokenConfig) {
+  const exchange = EXCHANGES.Exchanges.KRAKEN
+  const exchangeSpecificSymbol = ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, exchange)
+  try {
+    return new UniSwapSwap.UniSwapSwap(
+      tokenConfig.symbol,
+      tokenConfig.blockchain,
+      pancakePrice,
+      pancakeBnbLiquidity,
+      tokenConfig.tax,
+      krakenOrdersService.getOrders(exchangeSpecificSymbol),
+      {
+        withdraw_enabled: null,
+        deposit_enabled: null
+      },
+      exchange)
+  }
+  catch (e) {
+    handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
+  }
+}
+
+/**
  * Create and return a {EXCHANGES.Exchange.KUCOIN} UniSwapSwap
  * @param pancakePrice
  * @param pancakeBnbLiquidity
@@ -721,7 +762,7 @@ function getXTUniSwapSwap (pancakePrice, pancakeBnbLiquidity, tokenConfig) {
 }
 
 /**
- * Create and return a {EXCHANGES.Exchange.XT} UniSwapSwap
+ * Create and return a {EXCHANGES.Exchange.ZB} UniSwapSwap
  * @param pancakePrice
  * @param pancakeBnbLiquidity
  * @param tokenConfig {TokenConfiguration}
@@ -773,6 +814,7 @@ module.exports = {
   initCryptoComWebSocketStream,
   initDigifinexWebSocketStream,
   initHitBTCWebSocketStream,
+  initKrakenWebSocketStream,
   initKucoinWebSocketStream,
   initLBankWebSocketStream,
   initMandalaWebSocketStream,
@@ -789,6 +831,7 @@ module.exports = {
   getGateIOUniSwapSwap,
   getHitBTCUniSwapSwap,
   getHotbitUniSwapSwap,
+  getKrakenUniSwapSwap,
   getKucoinUniSwapSwap,
   getLaTokenUniSwapSwap,
   getLbankUniSwapSwap,
