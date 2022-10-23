@@ -101,7 +101,10 @@ class BscService {
     const approvedTokensSheet = doc.sheetsByIndex[1]
     let tokenRows = await approvedTokensSheet.getRows()
     console.log('Successfully downloaded "' + doc.title + '" (' + tokenRows.length + ' rows)')
-    this.coins = tokenRows.filter(row => !!row[APPROVED_TOKENS_COLUMNS.SYMBOL_COLUMN] && row[APPROVED_TOKENS_COLUMNS.IS_DISABLED_COLUMN] === BscService.NO)
+    this.coins = tokenRows.filter(row =>
+      !!row[APPROVED_TOKENS_COLUMNS.SYMBOL_COLUMN] &&
+      row[APPROVED_TOKENS_COLUMNS.IS_DISABLED_COLUMN] === BscService.NO &&
+      data[APPROVED_TOKENS_COLUMNS.IS_BSC_CHAIN] === BscService.YES)
     this.populateMappings(this.coins, callback)
   }
 
@@ -137,7 +140,9 @@ class BscService {
     fs.createReadStream(coinDataPath)
       .pipe(csv())
       .on('data', (data) => {
-        if (!!data[APPROVED_TOKENS_COLUMNS.SYMBOL_COLUMN] && data[APPROVED_TOKENS_COLUMNS.IS_DISABLED_COLUMN] === BscService.NO) {
+        if (!!data[APPROVED_TOKENS_COLUMNS.SYMBOL_COLUMN] &&
+          data[APPROVED_TOKENS_COLUMNS.IS_DISABLED_COLUMN] === BscService.NO &&
+          data[APPROVED_TOKENS_COLUMNS.IS_BSC_CHAIN] === BscService.YES) {
           this.coins.push(data)
         }
       })
