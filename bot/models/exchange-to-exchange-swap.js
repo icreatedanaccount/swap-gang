@@ -164,7 +164,7 @@ class ExchangeToExchangeSwap extends Swap.Swap {
       this.maxAskVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableSellOrdersVolume(profitableSellOrders))
       this.minBidVolume = new BigNumber(TOKEN_ORDERS.TokenOrders.getProfitableBuyOrdersVolume(profitableBuyOrders))
       // Fees calculations
-      if (this.withdrawFeesInTokensPercentage != null) {
+      if (this.withdrawFeesInTokensPercentage != null && isFinite(this.withdrawFeesInTokensPercentage)) {
         this.withdrawFeesInTokens = this.maxAskVolume.multipliedBy(this.withdrawFeesInTokensPercentage)
       }
       else {
@@ -183,7 +183,7 @@ class ExchangeToExchangeSwap extends Swap.Swap {
       if (this.toCurrencyInfo != null) {
         this.depositEnabled = this.fromCurrencyInfo.deposit_enabled
       }
-      if (this.withdrawFeesInTokensPercentage != null) {
+      if (this.withdrawFeesInTokensPercentage != null && isFinite(this.withdrawFeesInTokensPercentage)) {
         this.withdrawlFeeUSD = this.toBidUSDVolume.multipliedBy(this.withdrawFeesInTokensPercentage)
       }
     }

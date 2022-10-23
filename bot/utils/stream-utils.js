@@ -231,7 +231,7 @@ function getBitgetUniSwapSwap (pancakePrice, pancakeBnbLiquidity, tokenConfig) {
       },
       exchange,
       null,
-      currencyState != null ? Number(currencyState['withdrawFee']) : 0)
+      currencyState != null && currencyState['withdrawFee'] != null ? Number(currencyState['withdrawFee']) : 0)
   }
   catch (e) {
     handleExchangeError(exchange, tokenConfig, exchangeSpecificSymbol, e)
