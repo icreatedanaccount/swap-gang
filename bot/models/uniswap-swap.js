@@ -533,7 +533,7 @@ ${maxAskPrice}`
 📀 Coin Name = ${this.symbol}
 ⛓ Blockchain = ${this.blockchain}
 👈 Direction = Reverse
-📫 Withdrawal = ${this.getWithdrawStatus()}
+📫 Withdrawal = ${this.getWithdrawStatus(false, true)}
 💱 Exchange = ${this.exchange}
 💰 Reverse Profit = $${this.reverseProfit.toFixed(2)}
 🧾 Withdrawal Fee = $${this.reverseWithdrawlFeeUSD.toFixed(2)}
@@ -551,7 +551,7 @@ ${maxAskPrice}`
 📀 Coin Name = ${this.symbol}
 ⛓ Blockchain = ${this.blockchain}
 👉 Direction = Forward
-📫 Deposit = ${this.getDepositStatus()}
+📫 Deposit = ${this.getDepositStatus(true, false)}
 💱 Exchange = ${this.exchange}
 💰 Profit = $${this.forwardProfit.toFixed(2)}
 ➗ Profit Ratio = ${this.forwardProfitRatio.toFixed(2)}

@@ -140,8 +140,8 @@ function mainLoop () {
 
       allSettled(tokenPromises.map(promise => Promise.race([promise, rejectAfterDelay(8000)]))).then(results => {
         let tokenValues = results.map(r => r.value).flat().filter(token => token != null)
-        let exchangeToExchangeSwaps = ExchangeToExchangeService.ExchangeToExchangeService.getExchangeToExchangeSwaps(tokenValues)
         if (isExToExDisabled === false) {
+          let exchangeToExchangeSwaps = ExchangeToExchangeService.ExchangeToExchangeService.getExchangeToExchangeSwaps(tokenValues)
           tokenValues = [...tokenValues, ...exchangeToExchangeSwaps]
         }
         printTokensTable(tokenValues)
