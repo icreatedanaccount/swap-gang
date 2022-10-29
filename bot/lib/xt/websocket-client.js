@@ -58,11 +58,11 @@ class XtWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       clearInterval(restartInterval)
       clearTimeout(subscriptionMessageTimeout)
       // reconnect
-      this.subscribe(subscription, callback)
+      setTimeout(() => this.subscribe(subscription, callback), XtWebSocketClient.RESTART_INTERVAL_MS)
     }
 
     this.socket.onerror = (error) => {
-      console.log(`web socket error with ${this.exchange} connection: ${error.code}`)
+      console.log(`web socket error with ${this.exchange} connection: ${error.message}`)
     }
     return () => { this.socket.close() }
   }
