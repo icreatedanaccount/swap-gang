@@ -43,7 +43,7 @@ class XtWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       if (BaseWebSocketClient.BaseWebSocketClient.isJson(message.data)) {
         msg = JSON.parse(message.data)
         // Keep connection alive by replying
-        if (msg && msg.ping != null) {
+        if (msg && msg.ping != null && this.socket && this.socket.readyState === this.socket.OPEN) {
           this.socket.send(JSON.stringify({pong: msg.ping}))
         }
         else {

@@ -23,7 +23,9 @@ class BaseWebSocketClient {
     this.socket.onopen = () => {
       console.log(`${this.exchange} web socket connection open`)
       subscription.forEach((sub) => {
-        this.socket.send(JSON.stringify(sub))
+        if (this.socket && this.socket.readyState === this.socket.OPEN) {
+          this.socket.send(JSON.stringify(sub))
+        }
       })
 
       pingInterval = setInterval(() => {

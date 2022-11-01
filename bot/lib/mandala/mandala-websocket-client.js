@@ -22,7 +22,7 @@ class MandalaWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       if (BaseWebSocketClient.BaseWebSocketClient.isJson(message.data)) {
         msg = JSON.parse(message.data)
         // Keep connection alive by replying
-        if (msg && msg === 'ping') {
+        if (msg && msg === 'ping' && this.socket && this.socket.readyState === this.socket.OPEN) {
           this.socket.send('pong')
         }
         else {

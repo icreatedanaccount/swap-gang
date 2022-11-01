@@ -33,7 +33,7 @@ class MexcWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       if (BaseWebSocketClient.BaseWebSocketClient.isJson(message.data)) {
         msg = JSON.parse(message.data)
         // Keep connection alive by replying
-        if (msg && msg.action === 'ping') {
+        if (msg && msg.action === 'ping' && this.socket && this.socket.readyState === this.socket.OPEN) {
           this.socket.send('pong')
         }
         else if (msg && msg.action !== 'pong') {
