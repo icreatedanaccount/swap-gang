@@ -2,7 +2,6 @@
 
 const BaseWebSocketClient = require('../base-websocket-client')
 const WebSocket = require('ws')
-const { MessageFlags } = require('discord.js')
 
 /**
  * - Supports a maximum of 150 connection attempts per rolling 10 minutes. If exceeded, IP is banned for 10 minutes.
@@ -61,7 +60,7 @@ class KrakenWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       console.log(`${this.exchange} web socket ${socketIndex + 1} connection closed`)
       clearInterval(this.pingIntervals[socketIndex])
       // reconnect
-      if (isFirstConnect == true) {
+      if (isFirstConnect === true) {
         isFirstConnect = false
         this.subscribe(socketIndex, subscription, callback)
       } else {
