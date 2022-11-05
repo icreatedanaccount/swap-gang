@@ -86,7 +86,7 @@ class LBankWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       const {
         pair, depth, message, status
       } = msg
-      if (status !== 'error') {
+      if (status !== 'error' && pair != null) {
         callback(Object.assign(depth, {symbol: pair.toUpperCase()}))
         return
       }
