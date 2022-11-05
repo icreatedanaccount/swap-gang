@@ -8,6 +8,9 @@ class MexcWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
   exchange = 'MEXC'
   webSocketUri = 'wss://wbs.mexc.com/raw/ws'
 
+  // 5 Minutes
+  static RESTART_INTERVAL_MS = 300000
+
   subscribe (subscription, callback) {
     this.createSocket()
     let pingInterval
@@ -56,15 +59,11 @@ class MexcWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     this.socket.onclose = () => {
       console.log(`${this.exchange} web socket connection closed`)
       clearInterval(pingInterval)
-      // reconnect
-      this.subscribe(subscription, callback)
+      setTimeout(() => this.subscribe(subscription, callback), MexcWebSocketClient.RESTART_INTERVAL_MS)
     }
 
     this.socket.onerror = (error) => {
       console.log(`web socket error with ${this.exchange} connection because`, error)
-
-      // reconnect if error
-      this.subscribe(subscription, callback)
     }
     return () => { this.socket.close() }
   }
