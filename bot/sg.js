@@ -83,7 +83,7 @@ function main () {
       UTILS.initLBankWebSocketStream(tokenConfigurations)
       UTILS.initMandalaWebSocketStream(tokenConfigurations)
       UTILS.initMexcWebSocketStream(tokenConfigurations)
-      UTILS.initXtWebSocketStream(tokenConfigurations)
+      // UTILS.initXtWebSocketStream(tokenConfigurations)
       UTILS.initZbWebSocketStream(tokenConfigurations)
       initServices(() => isInitialized = true)
     })
