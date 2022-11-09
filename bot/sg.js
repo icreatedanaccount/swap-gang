@@ -97,7 +97,7 @@ function main () {
  */
 function printBannerAndWelcomeMessage (rendered) {
   console.log(rendered)
-  console.log('WELCOME TO BITCONNECT')
+  console.log('MAINTENANCE IN POGRESS')
   console.log('--------------------')
   console.log('')
 }

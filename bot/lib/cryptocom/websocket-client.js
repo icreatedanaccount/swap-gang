@@ -6,7 +6,7 @@ class CryptoComWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
   exchange = 'Crypto.com'
   webSocketUri = 'wss://stream.crypto.com/v2/market'
-  static DEPTH = 150 // Options are only 10 or 150.
+  static DEPTH = 10
   static SUFFIX = '_USDT'
 
   subscribe (subscription, callback) {
@@ -59,16 +59,16 @@ class CryptoComWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
     this.subscribe(subscription, (msg) => {
       const {
-        result, code
+        result, code, channel
       } = msg
-      if (code == 0 && result != null) {
+      if (code === 0 && result != null) {
         callback(Object.assign(result.data[0], {symbol: result.instrument_name.toUpperCase()}))
         return
       }
-      if (code != 0) {
-        console.log(`${this.exchange} web socket subscription error: ${msg.message}`)
-        // It's difficult to pickup which symbols we should unlist, the WS typically fails silently
-        // We would need an API layer to determine if certain pairs are valid trading pairs.
+      if (code !== 0) {
+        const symbolSubstring = channel.substring(channel.indexOf('.') + 1, channel.lastIndexOf('.'))
+        console.log(`${this.exchange} web socket subscription error for ${symbolSubstring}: ${msg.message}`)
+        errorCallback(symbolSubstring)
       }
     })
   }
@@ -79,13 +79,13 @@ class CryptoComWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     for (let i = 0; i < args.length; i++) {
       symbolsToSub.push(`book.${args[i]+CryptoComWebSocketClient.SUFFIX}.${CryptoComWebSocketClient.DEPTH}`)
     }
-    // Create a sub request with all symbols
     subscriptions.push({
       id: 5,
       method: 'subscribe',
       params: {
         'channels': symbolsToSub
       },
+      nonce: Date.now()
     })
     return subscriptions
   }
