@@ -9,6 +9,9 @@ class LBankWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
   exchange = 'LBANK'
   webSocketUri = 'wss://www.lbkex.net/ws/V2/'
 
+  // 5 Minutes
+  static RESTART_INTERVAL_MS = 300000
+
   subscribe (subscription, callback) {
     this.createSocket()
     let pingInterval
@@ -57,15 +60,11 @@ class LBankWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
     this.socket.onclose = () => {
       console.log(`${this.exchange} web socket connection closed`)
       clearInterval(pingInterval)
-      // reconnect
-      this.subscribe(subscription, callback)
+      setTimeout(() => this.subscribe(subscription, callback), LBankWebSocketClient.RESTART_INTERVAL_MS)
     }
 
     this.socket.onerror = (error) => {
       console.log(`web socket error with ${this.exchange} connection because`, error.message)
-      clearInterval(pingInterval)
-      // reconnect if error
-      this.subscribe(subscription, callback)
     }
     return () => { this.socket.close() }
   }
