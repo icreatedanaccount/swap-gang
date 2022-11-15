@@ -10,7 +10,7 @@ class KrakenWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
   exchange = 'Kraken'
   webSocketUri = 'wss://ws.kraken.com'
 
-  static SUFFIX = '/USDT'
+  static SUFFIX = '/USD'
   static DEPTH = 25 // Valid options include: 10, 25, 100, 500, 1000
 
   static MAX_CONNECTIONS_PER_IP = 150
