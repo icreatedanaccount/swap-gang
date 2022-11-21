@@ -139,10 +139,12 @@ function mainLoop () {
         .map(tokenConfig => getTokenInfo(tokenConfig))
 
       allSettled(tokenPromises.map(promise => Promise.race([promise, rejectAfterDelay(5000)]))).then(results => {
-        let tokenValues = results.map(r => r.value).flat().filter(token => token != null && token.pricesSet())
+        const allTokenValues = results.map(r => r.value).flat().filter(token => token != null)
+        const bscTokenValues = allTokenValues.filter(token => token.pricesSet())
+        let tokenValues = []
         if (isExToExDisabled === false) {
-          let exchangeToExchangeSwaps = ExchangeToExchangeService.ExchangeToExchangeService.getExchangeToExchangeSwaps(tokenValues)
-          tokenValues = [...tokenValues, ...exchangeToExchangeSwaps]
+          let exchangeToExchangeSwaps = ExchangeToExchangeService.ExchangeToExchangeService.getExchangeToExchangeSwaps(allTokenValues)
+          tokenValues = [...bscTokenValues, ...exchangeToExchangeSwaps]
         }
         printTokensTable(tokenValues)
         if (discordBotEnabled) {
