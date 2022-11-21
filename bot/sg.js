@@ -15,7 +15,7 @@ const Image = require('ascii-art-image')
 const Table = require('cli-table')
 const UniSwapSwap = require('./models/uniswap-swap')
 const Swap = require('./models/swap')
-const ChainService = require('./services/bsc.service')
+const TokenService = require('./services/token.service')
 const COLUMNS = require('./models/columns')
 const allSettled = require('promise.allsettled')
 const ExchangesService = require('./services/exchanges.service')
@@ -35,7 +35,7 @@ const latokenApi = new LATOKENLIB.LaTokenApi()
 const whiteBitApi = new WHITEBITLIB.WhiteBitApi()
 
 // CHAIN
-let chainService = new ChainService.BscService(process.env.SHEET_ID)
+let chainService = new TokenService.BscService(process.env.SHEET_ID)
 let tokenConfigurations = []
 
 // DISCORD
@@ -97,7 +97,7 @@ function main () {
  */
 function printBannerAndWelcomeMessage (rendered) {
   console.log(rendered)
-  console.log('LOTS OF ERRORS')
+  console.log('TIME TO GET A JOB!')
   console.log('--------------------')
   console.log('')
 }
@@ -139,7 +139,7 @@ function mainLoop () {
         .map(tokenConfig => getTokenInfo(tokenConfig))
 
       allSettled(tokenPromises.map(promise => Promise.race([promise, rejectAfterDelay(5000)]))).then(results => {
-        let tokenValues = results.map(r => r.value).flat().filter(token => token != null)
+        let tokenValues = results.map(r => r.value).flat().filter(token => token != null && token.pricesSet())
         if (isExToExDisabled === false) {
           let exchangeToExchangeSwaps = ExchangeToExchangeService.ExchangeToExchangeService.getExchangeToExchangeSwaps(tokenValues)
           tokenValues = [...tokenValues, ...exchangeToExchangeSwaps]
@@ -270,14 +270,16 @@ async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
   let pancakePrice = NaN
   let pancakeBnbLiquidity = NaN
   const tokenInformation = []
-  try {
-    pancakePrice = await chainService.getLatestPrice(tokenConfig.symbol)
-    pancakeBnbLiquidity = await chainService.getPancakeLiquidity(tokenConfig.symbol)
-  }
-  catch (e) {
-    console.error('Error fetching prices on chain for: ' + tokenConfig.symbol)
-    if (debugEnabled) {
-      console.error(e)
+  if (tokenConfig.blockchain === TokenService.BEP20) {
+    try {
+      pancakePrice = await chainService.getLatestPrice(tokenConfig.symbol)
+      pancakeBnbLiquidity = await chainService.getPancakeLiquidity(tokenConfig.symbol)
+    }
+    catch (e) {
+      console.error('Error fetching prices on chain for: ' + tokenConfig.symbol)
+      if (debugEnabled) {
+        console.error(e)
+      }
     }
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.BITGET)) {

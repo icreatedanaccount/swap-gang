@@ -1,5 +1,3 @@
-'use strict'
-
 // LIBS
 const EXCHANGES = require('../models/exchanges')
 const BigNumber = require('../lib/bignumber')
@@ -36,10 +34,11 @@ const dataPath = 'data'
 const coinDataTestFile = 'coinDataTest.csv'
 const matrixAndFeesFile = 'matrixAndFeesTest.csv'
 
-class BscService {
+class TokenService {
 
   static YES = 'YES'
   static NO = 'NO'
+  static BEP20 = 'BEP-20'
 
   pancakeswapFactoryAbi = require('../abis/PancakeFactoryV2.json')
   pancakeswapPairAbi = require('../abis/PancakePair.json')
@@ -103,8 +102,7 @@ class BscService {
     console.log('Successfully downloaded "' + doc.title + '" (' + tokenRows.length + ' rows)')
     this.coins = tokenRows.filter(row =>
       !!row[APPROVED_TOKENS_COLUMNS.SYMBOL_COLUMN] &&
-      row[APPROVED_TOKENS_COLUMNS.IS_DISABLED_COLUMN] === BscService.NO &&
-      row[APPROVED_TOKENS_COLUMNS.IS_BSC_CHAIN] === BscService.YES)
+      row[APPROVED_TOKENS_COLUMNS.IS_DISABLED_COLUMN] === TokenService.NO)
     this.populateMappings(this.coins, callback)
   }
 
@@ -141,8 +139,7 @@ class BscService {
       .pipe(csv())
       .on('data', (data) => {
         if (!!data[APPROVED_TOKENS_COLUMNS.SYMBOL_COLUMN] &&
-          data[APPROVED_TOKENS_COLUMNS.IS_DISABLED_COLUMN] === BscService.NO &&
-          data[APPROVED_TOKENS_COLUMNS.IS_BSC_CHAIN] === BscService.YES) {
+          data[APPROVED_TOKENS_COLUMNS.IS_DISABLED_COLUMN] === TokenService.NO) {
           this.coins.push(data)
         }
       })
@@ -164,7 +161,22 @@ class BscService {
       this.symbolAddressMap.set(symbol, coin[APPROVED_TOKENS_COLUMNS.CONTRACT_ADDRESS_COLUMN])
       this.symbolTaxMap.set(symbol, Number(coin[APPROVED_TOKENS_COLUMNS.TAX_COLUMN]))
       this.symbolLpMap.set(symbol, coin[APPROVED_TOKENS_COLUMNS.LP_COLUMN])
+      await this.initializeBEP20Info(blockchain, symbol, coin)
+      this.populateCoinExchanges(coin, symbol)
+    }
+    this.printTokenLoadStatistics()
+    callback.bind(this)()
+  }
 
+  /**
+   * Initializes BEP-20 related information such as ABI and contracts.
+   * @param blockchain
+   * @param symbol
+   * @param coin
+   * @return {Promise<void>}
+   */
+  async initializeBEP20Info (blockchain, symbol, coin) {
+    if (blockchain === TokenService.BEP20) {
       try {
         this.symbolABIMap.set(symbol, JSON.parse(coin[APPROVED_TOKENS_COLUMNS.ABI_COLUMN]))
 
@@ -201,11 +213,7 @@ class BscService {
         console.log('Could not create token contract for: ' + symbol)
         // console.error(e)
       }
-
-      this.populateCoinExchanges(coin, symbol)
     }
-    this.printTokenLoadStatistics()
-    callback.bind(this)()
   }
 
   /**
@@ -288,61 +296,61 @@ class BscService {
    */
   populateCoinExchanges (coin, symbol) {
     const exchanges = []
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_BITGET_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_BITGET_EXCHANGE_COLUMN] === TokenService.YES) {
       exchanges.push(EXCHANGES.Exchanges.BITGET)
     }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_BITMART_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_BITMART_EXCHANGE_COLUMN] === TokenService.YES) {
       exchanges.push(EXCHANGES.Exchanges.BITMART)
     }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_BITRUE_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_BITRUE_EXCHANGE_COLUMN] === TokenService.YES) {
       exchanges.push(EXCHANGES.Exchanges.BITRUE)
     }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_BKEX_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_BKEX_EXCHANGE_COLUMN] === TokenService.YES) {
       exchanges.push(EXCHANGES.Exchanges.BKEX)
     }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_COINEX_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_COINEX_EXCHANGE_COLUMN] === TokenService.YES) {
       exchanges.push(EXCHANGES.Exchanges.COINEX)
     }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_CRYPTOCOM_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_CRYPTOCOM_EXCHANGE_COLUMN] === TokenService.YES) {
       exchanges.push(EXCHANGES.Exchanges.CRYPTOCOM)
     }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_DIGIFINEX_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_DIGIFINEX_EXCHANGE_COLUMN] === TokenService.YES) {
       exchanges.push(EXCHANGES.Exchanges.DIGIFINEX)
     }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_GATIO_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_GATIO_EXCHANGE_COLUMN] === TokenService.YES) {
       exchanges.push(EXCHANGES.Exchanges.GATEIO)
     }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_HITBTC_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_HITBTC_EXCHANGE_COLUMN] === TokenService.YES) {
       exchanges.push(EXCHANGES.Exchanges.HITBTC)
     }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_HOTBIT_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_HOTBIT_EXCHANGE_COLUMN] === TokenService.YES) {
       exchanges.push(EXCHANGES.Exchanges.HOTBIT)
     }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_KRAKEN_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_KRAKEN_EXCHANGE_COLUMN] === TokenService.YES) {
       exchanges.push(EXCHANGES.Exchanges.KRAKEN)
     }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_KUCOIN_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_KUCOIN_EXCHANGE_COLUMN] === TokenService.YES) {
       exchanges.push(EXCHANGES.Exchanges.KUCOIN)
     }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_LATOKEN_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_LATOKEN_EXCHANGE_COLUMN] === TokenService.YES) {
       exchanges.push(EXCHANGES.Exchanges.LATOKEN)
     }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_LBANK_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_LBANK_EXCHANGE_COLUMN] === TokenService.YES) {
       exchanges.push(EXCHANGES.Exchanges.LBANK)
     }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_MEXC_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_MEXC_EXCHANGE_COLUMN] === TokenService.YES) {
       exchanges.push(EXCHANGES.Exchanges.MEXC)
     }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_MANDALA_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_MANDALA_EXCHANGE_COLUMN] === TokenService.YES) {
       exchanges.push(EXCHANGES.Exchanges.MANDALA)
     }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_WHITEBIT_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_WHITEBIT_EXCHANGE_COLUMN] === TokenService.YES) {
       exchanges.push(EXCHANGES.Exchanges.WHITEBIT)
     }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_XT_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_XT_EXCHANGE_COLUMN] === TokenService.YES) {
       exchanges.push(EXCHANGES.Exchanges.XT)
     }
-    if (coin[APPROVED_TOKENS_COLUMNS.IS_ZB_EXCHANGE_COLUMN] === BscService.YES) {
+    if (coin[APPROVED_TOKENS_COLUMNS.IS_ZB_EXCHANGE_COLUMN] === TokenService.YES) {
       exchanges.push(EXCHANGES.Exchanges.ZB)
     }
     this.symbolExchanges.set(symbol, exchanges)
@@ -591,4 +599,4 @@ class BscService {
   }
 }
 
-module.exports.BscService = BscService
+module.exports.BscService = TokenService
