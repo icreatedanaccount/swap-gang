@@ -23,6 +23,9 @@ class BkexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
   static MAX_TOPIC_LIMIT_PER_SUB = 10
   static MAX_CONNECTION_LIMIT = 1000 // Value unknown, but docs mention one exists.
 
+  // 5 Minutes
+  static RESTART_INTERVAL_MS = 300000
+
   constructor() {
     super()
     this.sockets = []
@@ -78,7 +81,7 @@ class BkexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
       console.log(`web socket ${this.exchange}:${socketIndex + 1} connection closed`)
       clearInterval(this.pingIntervals[socketIndex])
       // reconnect
-      this.subscribe(socketIndex, subscription, callback)
+      setTimeout(() => this.subscribe(socketIndex, subscription, callback), BkexWebSocketClient.RESTART_INTERVAL_MS)
     }
 
     socket.onerror = (error) => {
