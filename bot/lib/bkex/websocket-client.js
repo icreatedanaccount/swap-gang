@@ -72,9 +72,6 @@ class BkexWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
           callback(msg[1])
         }
       }
-      else {
-        console.log(`web socket ${this.exchange}:${socketIndex + 1} error with connection because: `, message.data)
-      }
     }
 
     socket.onclose = () => {
