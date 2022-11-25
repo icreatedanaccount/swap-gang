@@ -15,11 +15,11 @@ class CryptoComWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
 
     this.socket.onopen = () => {
       console.log(`${this.exchange} web socket connection open`)
-      if (this.socket && this.socket.readyState === this.socket.OPEN) {
         setTimeout(() => {
-          this.socket.send(JSON.stringify(subscription[0]))
+          if (this.socket && this.socket.readyState === this.socket.OPEN) {
+            this.socket.send(JSON.stringify(subscription[0]))
+          }
         }, 1000)
-      }
     }
 
     this.socket.onmessage = (message) => {
