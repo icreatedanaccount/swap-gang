@@ -599,4 +599,4 @@ class TokenService {
   }
 }
 
-module.exports.BscService = TokenService
+module.exports.TokenService = TokenService

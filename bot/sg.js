@@ -35,7 +35,7 @@ const latokenApi = new LATOKENLIB.LaTokenApi()
 const whiteBitApi = new WHITEBITLIB.WhiteBitApi()
 
 // CHAIN
-let chainService = new TokenService.BscService(process.env.SHEET_ID)
+let chainService = new TokenService.TokenService(process.env.SHEET_ID)
 let tokenConfigurations = []
 
 // DISCORD
@@ -97,7 +97,7 @@ function main () {
  */
 function printBannerAndWelcomeMessage (rendered) {
   console.log(rendered)
-  console.log('TIME TO GET A JOB!')
+  console.log('EX-TO-EX FOR MY EX!')
   console.log('--------------------')
   console.log('')
 }
@@ -138,14 +138,12 @@ function mainLoop () {
         .filter(tokenConfig => tokenConfig != null)
         .map(tokenConfig => getTokenInfo(tokenConfig))
 
-      allSettled(tokenPromises.map(promise => Promise.race([promise, rejectAfterDelay(5000)]))).then(results => {
+      allSettled(tokenPromises.map(promise => Promise.race([promise, rejectAfterDelay(7000)]))).then(results => {
         const allTokenValues = results.map(r => r.value).flat().filter(token => token != null)
         const bscTokenValues = allTokenValues.filter(token => token.pricesSet())
-        let tokenValues = []
-        if (isExToExDisabled === false) {
-          let exchangeToExchangeSwaps = ExchangeToExchangeService.ExchangeToExchangeService.getExchangeToExchangeSwaps(allTokenValues)
-          tokenValues = [...bscTokenValues, ...exchangeToExchangeSwaps]
-        }
+        let tokenValues = isExToExDisabled === false ?
+          [...bscTokenValues, ...ExchangeToExchangeService.ExchangeToExchangeService.getExchangeToExchangeSwaps(allTokenValues)] :
+          bscTokenValues
         printTokensTable(tokenValues)
         if (discordBotEnabled) {
           handleNotifications(tokenValues)
@@ -272,7 +270,7 @@ async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
   let pancakePrice = NaN
   let pancakeBnbLiquidity = NaN
   const tokenInformation = []
-  if (tokenConfig.blockchain === TokenService.BEP20) {
+  if (tokenConfig.blockchain === TokenService.TokenService.BEP20) {
     try {
       pancakePrice = await chainService.getLatestPrice(tokenConfig.symbol)
       pancakeBnbLiquidity = await chainService.getPancakeLiquidity(tokenConfig.symbol)
