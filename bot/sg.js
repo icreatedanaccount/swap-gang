@@ -138,7 +138,7 @@ function mainLoop () {
         .filter(tokenConfig => tokenConfig != null)
         .map(tokenConfig => getTokenInfo(tokenConfig))
 
-      allSettled(tokenPromises.map(promise => Promise.race([promise, rejectAfterDelay(7000)]))).then(results => {
+      allSettled(tokenPromises.map(promise => Promise.race([promise, rejectAfterDelay(5000)]))).then(results => {
         const allTokenValues = results.map(r => r.value).flat().filter(token => token != null)
         const bscTokenValues = allTokenValues.filter(token => token.pricesSet())
         let tokenValues = isExToExDisabled === false ?
