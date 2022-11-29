@@ -350,8 +350,7 @@ async function getTokenInfo (tokenConfig, symbolSuffix = 'USDT') {
         ExchangesService.ExchangesService.getExchangeSpecificSymbol(tokenConfig.symbol, EXCHANGES.Exchanges.LATOKEN)
       ),
       pancakeBnbLiquidity,
-      tokenConfig,
-      symbolSuffix)
+      tokenConfig)
     )
   }
   if (tokenConfig.exchanges.includes(EXCHANGES.Exchanges.LBANK)) {
