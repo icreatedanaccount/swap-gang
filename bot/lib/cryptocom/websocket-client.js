@@ -65,10 +65,13 @@ class CryptoComWebSocketClient extends BaseWebSocketClient.BaseWebSocketClient {
         callback(Object.assign(result.data[0], {symbol: result.instrument_name.toUpperCase()}))
         return
       }
-      if (code !== 0) {
+      if (code !== 0 && channel != null) {
         const symbolSubstring = channel.substring(channel.indexOf('.') + 1, channel.lastIndexOf('.'))
         console.log(`${this.exchange} web socket subscription error for ${symbolSubstring}: ${msg.message}`)
         errorCallback(symbolSubstring)
+      }
+      else {
+        console.log(`${this.exchange} web socket subscription error for: ${msg.message}`)
       }
     })
   }

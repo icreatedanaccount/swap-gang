@@ -95,7 +95,7 @@ function main () {
  */
 function printBannerAndWelcomeMessage (rendered) {
   console.log(rendered)
-  console.log('EX-TO-EX FOR MY EX!')
+  console.log('WHERE IS MY CONTRACT?')
   console.log('--------------------')
   console.log('')
 }
